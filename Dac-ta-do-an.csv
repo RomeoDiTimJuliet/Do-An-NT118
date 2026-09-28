@@ -77,4 +77,4 @@ STT,Backend,Frontend,,Phần mềm được sử dụng,
 13,NotifyAPI,Thông báo và nhắc việc,,,
 ,Gửi thông báo nhắc sự kiện theo ScheduleAPI,Nhận nhắc lịch,,,
 ,"Gửi thông báo về tin nhắn, cuộc gọi và thay đổi hoạt động",Nhận thông báo nhóm/cuộc gọi,,,
-,Gửi thông báo về tiến trình của bộ flashcard đang làm dở/chưa xong,Nhận thông báo về tiến độ bộ flashcard đang làm dở,,,
+,Gửi thông báo về tiến trình của bộ flashcard đang làm dở/chưa xong,Nhận thông báo về tiến độ bộ flashcard đang làm dở,,,.

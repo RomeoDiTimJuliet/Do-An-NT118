@@ -1,0 +1,6 @@
+web/node_modules/
+web/dist/
+web/qa/
+web/*.tsbuildinfo
+web/vite.config.js
+web/vite.config.d.ts

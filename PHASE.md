@@ -13,6 +13,7 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 | Phase | Nội dung | Trạng thái |
 | --- | --- | :---: |
 | 0 | Chốt phạm vi, kiến trúc và tài liệu | `[~]` |
+| 0.5 | Web prototype cho UX và luồng MVP | `[~]` |
 | 1 | Nền tảng hệ thống, tài khoản và hồ sơ | `[ ]` |
 | 2 | Phiên học và trạng thái hoạt động | `[ ]` |
 | 3 | Flashcard, bài kiểm tra và tiến độ ôn tập | `[ ]` |
@@ -43,6 +44,25 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 - Tiêu chí demo cuối cùng của đồ án.
 
 **Tiêu chí hoàn thành:** nhóm duyệt một tài liệu API/data model tối thiểu và chốt được danh sách chức năng bắt buộc của MVP.
+
+## Phase 0.5 — Web prototype cho UX và luồng MVP
+
+**Mục tiêu:** thử nghiệm giao diện và luồng học tập trước khi đầu tư vào Android app và backend.
+
+**Đã có:**
+
+- Web prototype React + TypeScript + Vite + Tailwind CSS trong thư mục `web/`.
+- Dashboard minh họa phiên học, tiến độ flashcard, study circle và kế hoạch trong ngày.
+- Timer có thể start/pause/reset; flashcard có thể xem đáp án và chuyển thẻ; navigation responsive cho desktop/mobile.
+- Dữ liệu mock, không lưu dữ liệu thật và không gọi API.
+
+**Chưa thuộc scope prototype:**
+
+- Đăng nhập, phân quyền, database và access/refresh token.
+- Đồng bộ realtime, chat, gọi WebRTC, push notification, bản đồ và import file.
+- Triển khai production hoặc thay thế Android app.
+
+**Tiêu chí hoàn thành:** nhóm review UI, chốt luồng MVP và chuyển các component/flow đã duyệt thành yêu cầu cho Android/frontend thật.
 
 ## Phase 1 — Nền tảng hệ thống, tài khoản và hồ sơ
 

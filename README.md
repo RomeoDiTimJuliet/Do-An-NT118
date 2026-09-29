@@ -38,17 +38,38 @@ Một luồng sử dụng tiêu biểu:
 
 ## Trạng thái repository
 
-Repository hiện đang ở giai đoạn đặc tả và chuẩn bị triển khai:
+Repository hiện có web prototype để thử nghiệm trải nghiệm người dùng. Ứng dụng Android và backend thật vẫn chưa được triển khai:
 
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Đặc tả chức năng | Đã có trong file Excel |
+| Web prototype | Có tại [`web/`](web) |
 | Source code Android | Chưa có trong repository |
 | Source code backend | Chưa có trong repository |
-| Cấu hình build và lệnh chạy | Chưa có |
+| Cấu hình Android/backend | Chưa có |
 | Roadmap triển khai | Xem [PHASE.md](PHASE.md) |
 
-Vì vậy, repository hiện chưa phải một ứng dụng có thể build hoặc chạy ngay. README này mô tả phạm vi dự án theo file đặc tả hiện có; các lệnh cài đặt và chạy sẽ được bổ sung khi source code được đưa vào repo.
+Web prototype chạy bằng dữ liệu mock để kiểm tra UI/UX; chưa có đăng nhập, database, API hoặc realtime. Các lệnh Android/backend sẽ được bổ sung khi source code tương ứng được đưa vào repo.
+
+## Chạy web prototype
+
+Yêu cầu: Node.js 20 trở lên.
+
+```bash
+cd web
+ pnpm install
+ pnpm dev
+```
+
+Mở địa chỉ Vite in ra trên terminal, thường là `http://localhost:5173`.
+
+Để kiểm tra production build:
+
+```bash
+ pnpm build
+```
+
+Prototype hiện minh họa dashboard, timer phiên học, flashcard và study circle bằng mock data. Nó được đặt trong `web/` để tách biệt với Android app và backend sẽ triển khai sau này.
 
 ## Phạm vi chức năng
 

@@ -127,11 +127,11 @@ File [Dac ta do an (temp).csv](<Dac ta do an (temp).csv>) hiện không phải C
 
 ## Thông tin môn học
 
-- **Tên môn học:** Lập trình Python cho Máy học
-- **Mã môn học:** CS116
-- **Mã lớp:** C116.M12.KHCL
-- **Năm học:** HK1 (2021 - 2022)
-- **Giảng viên:** TS. Nguyễn Vinh Tiệp
+- **Tên môn học:** Phát triển ứng dụng trên thiết bị di động
+- **Mã môn học:** NT118
+- **Mã lớp:** NT118.R15 
+- **Năm học:** HK1 (2026 - 2027)
+- **Giảng viên:** TS. Thái Huy Tân
 
 > Thông tin môn học ở trên được giữ theo nội dung nhóm cung cấp. Phạm vi kỹ thuật trong file đặc tả hiện tại lại là một ứng dụng Android với Java/XML và backend realtime; nhóm nên thống nhất lại cách trình bày nếu cần thể hiện đúng yêu cầu môn học.
 

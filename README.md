@@ -18,10 +18,10 @@
 
 | STT | MSSV | Họ và Tên | Chức vụ | Github | Email |
 | ---: | :---: | --- | --- | --- | --- |
-| 1 | 25521650 | Lê Minh Nhựt Tân | Lmao | [Acceleratorer](https://github.com/Acceleratorer) | 25521650@uit.edu.vn |
-| 2 | 25520097 | Phùng Thế Tuấn Anh | Thành viên | [bluek7041-code](https://github.com/bluek7041-code) | 25520097@uit.edu.vn |
-| 3 | 25521228 | Đoàn Đăng Nguyên | Nhóm trưởng | [FinnVnoi](https://github.com/FinnVnoi) | 25521228@uit.edu.vn |
-| 4 | 25520077 | Nguyễn Hữu Tuấn Anh | Thành viên | [RomeoDiTimJuliet](https://github.com/RomeoDiTimJuliet) | 25520077@uit.edu.vn |
+| 1 | 25521650 | Lê Minh Nhựt Tân | Lmao | [Acceleratorer](https://github.com/Acceleratorer) | 25521650@gm.uit.edu.vn |
+| 2 | 25520097 | Phùng Thế Tuấn Anh | Thành viên | [bluek7041-code](https://github.com/bluek7041-code) | 25520097@gm.uit.edu.vn |
+| 3 | 25521228 | Đoàn Đăng Nguyên | Nhóm trưởng | [FinnVnoi](https://github.com/FinnVnoi) | 25521228@gm.uit.edu.vn |
+| 4 | 25520077 | Nguyễn Hữu Tuấn Anh | Thành viên | [RomeoDiTimJuliet](https://github.com/RomeoDiTimJuliet) | 25520077@gm.uit.edu.vn |
 
 
 
@@ -42,7 +42,7 @@ Repository hiện đang ở giai đoạn đặc tả và chuẩn bị triển kh
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-| Đặc tả chức năng | Đã có trong file Excel |
+| Đặc tả chức năng | Đã có trong file XLSX |
 | Source code Android | Chưa có trong repository |
 | Source code backend | Chưa có trong repository |
 | Cấu hình build và lệnh chạy | Chưa có |
@@ -56,15 +56,16 @@ Vì vậy, repository hiện chưa phải một ứng dụng có thể build ho�
 | --- | --- | --- |
 | `UserAPI` | Tài khoản và hồ sơ | Đăng ký bằng Google hoặc số điện thoại, đăng nhập, access/refresh token, xác thực OTP, quên/đổi mật khẩu, hồ sơ, đăng xuất và xóa tài khoản |
 | `StudySessionAPI` | Phiên học | Bắt đầu, tạm dừng, tiếp tục, kết thúc, khôi phục và đồng bộ phiên học; cập nhật trạng thái qua heartbeat |
-| `FlashCardAPI` | Flashcard và ôn tập | Quản lý bộ thẻ, thẻ, thư mục; nhập dữ liệu; tạo/làm bài kiểm tra; lưu bài dở dang; cập nhật tiến độ; tìm kiếm và sắp xếp |
+| `FlashCardAPI` | Flashcard và ôn tập | Quản lý bộ thẻ, thẻ, thư mục; nhập dữ liệu; lưu bài dở dang; cập nhật tiến độ; tìm kiếm và sắp xếp |
+| `TestAPI` | Bộ kiểm tra | Tạo và chỉnh sửa bộ kiểm tra; quản lý câu hỏi trắc nghiệm/tự luận; nộp bài; tổng hợp câu đúng/sai; xem lại hoặc làm lại bài |
 | `GroupAPI` | Nhóm học tập/làm việc | Tạo nhóm, chọn loại nhóm, phân quyền, tham gia/rời nhóm, quản lý thành viên, blacklist và chia sẻ nhóm |
 | `StudyActionAPI` | Hoạt động thành viên | Hiển thị trạng thái `STUDYING`, `PAUSED`, `OFFLINE` và thời gian học của thành viên trong nhóm |
-| `ScheduleAPI` | Lịch và sự kiện | Nhập/xuất lịch `.ics`, tạo sự kiện lặp, sửa/xóa sự kiện và hiển thị lịch hiện tại |
+| `ScheduleAPI` | Lịch và sự kiện | Nhập/xuất lịch `.ics`, tạo sự kiện có tên và thời gian, lặp theo các ngày được chọn hoặc các ngày tiếp theo, sửa/xóa sự kiện và hiển thị lịch hiện tại |
 | `RoomCallingAPI` | Cuộc gọi trực tiếp | Signaling, tham gia/rời cuộc gọi, camera, micro, loa, chia sẻ màn hình, chất lượng mạng và trạng thái kết nối |
 | `MessageAPI` | Tin nhắn nhóm | Gửi/lấy lịch sử, trả lời, sửa, thu hồi hoặc xóa mềm, đính kèm file/media và cập nhật realtime |
 | `MapAPI` | Bản đồ và địa điểm | Hiển thị bản đồ, lấy vị trí, tìm địa điểm xung quanh, lưu/thích/xóa địa điểm và mở Google Maps để chỉ đường |
 | `PlaceReviewAPI` | Đánh giá địa điểm | Xem đánh giá, chuyển sang Google Maps để đánh giá và tính điểm/phân loại từ đánh giá nội bộ |
-| `StatisticAPI` | Thống kê | Thống kê phiên học, so sánh theo ngày, so sánh thành viên và thống kê tiến độ flashcard |
+| `StatisticAPI` | Thống kê | Thống kê thời gian phiên học; so sánh theo ngày và người dùng; thống kê thời gian, số lần ôn tập, tiến trình flashcard; thống kê thời gian, số câu đúng/sai và tỉ lệ đúng/sai của từng bộ kiểm tra |
 | `NotifyAPI` | Thông báo và nhắc việc | Nhắc sự kiện từ lịch, thông báo tin nhắn, cuộc gọi và thay đổi hoạt động nhóm |
 
 ## Kiến trúc dự kiến
@@ -72,32 +73,34 @@ Vì vậy, repository hiện chưa phải một ứng dụng có thể build ho�
 Đặc tả hiện tại mô tả kiến trúc ở mức chức năng, chưa chứa source code hoặc sơ đồ triển khai hoàn chỉnh:
 
 ```text
-Android app (Java + XML)
+Android app (Java + XML, MVVM)
         |
-        | REST API + WebSocket / heartbeat
+        | REST API (Spring Boot) + Retrofit 2 / heartbeat
         v
-Backend services
-  |-- User, Study Session, Flashcard, Group, Schedule, Statistic
+Backend services (Spring Boot)
+  |-- User, Study Session, Flashcard, Test, Group, Schedule, Statistic
   |-- Message, Notification, Map, Place Review
-  `-- WebRTC signaling / SFU cho cuộc gọi
+  `-- WebRTC / LiveKit cho cuộc gọi
         |
-        `-- Dịch vụ bên ngoài: Google Sign-In, OTP, Mapbox,
-            Google Maps, Google Calendar ICS, FCM
+  `-- Dịch vụ bên ngoài: Google, OTP, MapBox, Google Map,
+      Google Calendar ICS, Firebase Cloud Messaging, LiveKit
 ```
 
-## Công nghệ và dịch vụ dự kiến
+## Phần mềm và dịch vụ sử dụng
 
-Các công nghệ dưới đây được ghi trong file đặc tả, chưa có nghĩa là đã được cấu hình trong repository:
+Các phần mềm và dịch vụ được ghi trong file đặc tả:
 
 | Thành phần | Công nghệ / dịch vụ |
 | --- | --- |
-| Ứng dụng Android | Android Studio, Java, XML |
+| Ứng dụng Android | Android Studio, Java, XML, MVVM |
 | Xác thực | OAuth / Google Sign-In, OTP số điện thoại |
-| Giao tiếp backend | REST API, WebSocket, heartbeat |
+| Giao diện | Material Design Components, Figma, Lottie |
+| API và kiểm thử API | REST API, Spring Boot, Retrofit 2, Postman |
+| Cơ sở dữ liệu | PostgreSQL, SQLite |
+| Cuộc gọi và truyền media | WebRTC, LiveKit |
+| Vị trí và bản đồ | GPS, MapBox, Google Map |
 | Lịch | Google Calendar ICS |
-| Cuộc gọi | WebRTC/SFU, WebSocket signaling |
-| Bản đồ | Mapbox, Google Maps |
-| Thông báo | Firebase Cloud Messaging, NotificationCompat |
+| Thông báo | Firebase Cloud Messaging, Notification Compact |
 
 ## Định dạng dữ liệu flashcard
 
@@ -107,18 +110,16 @@ Theo đặc tả:
 - Với `.txt` hoặc `.md`, mặt trước và mặt sau được tách bằng dấu `-`.
 - Với `.csv` hoặc `.xlsx`, dữ liệu được đọc theo cột.
 
-### Lưu ý về file dữ liệu hiện tại
+### File đặc tả
 
-File [Dac ta do an (temp).xlsx](<Dac ta do an (temp).xlsx>) là nguồn đặc tả chính.
-
-File [Dac ta do an (temp).csv](<Dac ta do an (temp).csv>) hiện không phải CSV thực tế. File này có cùng SHA-256 và cùng nội dung nhị phân với file `.xlsx` (bắt đầu bằng chữ ký ZIP/Office `PK`). Trước khi dùng làm dữ liệu import, cần đổi lại thành file Excel hoặc xuất lại thành CSV đúng định dạng.
+File [Dac-ta-do-an.csv](Dac-ta-do-an.csv) là nguồn đặc tả chức năng và phần mềm được sử dụng.
 
 ## Cấu trúc repository hiện tại
 
 ```text
 .
-├── Dac ta do an (temp).xlsx   # File đặc tả chức năng
-├── Dac ta do an (temp).csv    # Bản sao nhị phân của file XLSX, cần chuẩn hóa
+├── Dac-ta-do-an.xlsx          # File đặc tả chức năng
+├── Dac-ta-do-an.csv           # Bản sao nhị phân của file XLSX, cần chuẩn hóa
 ├── PHASE.md                   # Roadmap triển khai
 └── README.md                  # Tổng quan dự án
 ```
@@ -138,7 +139,7 @@ File [Dac ta do an (temp).csv](<Dac ta do an (temp).csv>) hiện không phải C
 ## Tài liệu liên quan
 
 - [PHASE.md](PHASE.md): các phase đề xuất, thứ tự phụ thuộc và tiêu chí hoàn thành.
-- [Dac ta do an (temp).xlsx](<Dac ta do an (temp).xlsx>): file đặc tả chức năng gốc.
+- [Dac-ta-do-an.csv](Dac-ta-do-an.csv): file đặc tả chức năng và phần mềm gốc.
 
 ## Đóng góp và cập nhật
 

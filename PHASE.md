@@ -120,7 +120,7 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Phạm vi:** chỉ `TestAPI`.
 
-`TestAPI` là chức năng tạo và làm bộ kiểm tra độc lập, tương tự Azota. Người dùng tự soạn nội dung kiểm tra và câu hỏi trắc nghiệm hoặc tự luận; dữ liệu không bắt buộc được tạo từ flashcard và không cập nhật tiến độ ôn tập flashcard.
+`TestAPI` là chức năng tạo và làm bộ kiểm tra độc lập và chỉnh quyền riêng tư của bộ. Người dùng tự soạn nội dung kiểm tra và câu hỏi trắc nghiệm hoặc tự luận, Chia sẻ với các người dùng khác qua đường liên kết hoặc tìm kiếm dựa trên tên hoặc mã định danh.
 
 **Backend:**
 
@@ -128,6 +128,7 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 - Chỉnh sửa thông tin của bộ kiểm tra do người dùng tạo.
 - Tạo, sửa và xóa câu hỏi trắc nghiệm hoặc câu hỏi tự luận.
 - Nhận bài nộp và lưu đáp án của người làm bài.
+- Chia sẻ bộ kiểm tra tới các người dùng khác.
 - Chấm câu hỏi trắc nghiệm, tổng hợp số câu đúng/sai và lưu kết quả; câu tự luận cần có trạng thái chờ chấm hoặc kết quả do người tạo bài chấm.
 - Trả dữ liệu để người dùng xem kết quả, xem lại bài đã làm hoặc làm lại bài.
 - Cho phép lọc/xem riêng các câu đúng và các câu sai.
@@ -136,11 +137,12 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 - Tạo và chỉnh sửa thông tin bộ kiểm tra độc lập.
 - Thêm, sửa và xóa câu hỏi trắc nghiệm hoặc tự luận.
+- Chia sẻ bộ kiểm tra
 - Làm bài và nộp bài kiểm tra.
 - Hiển thị số câu đúng/sai và kết quả chấm bài.
 - Xem lại bài, làm lại bài và xem riêng các câu đúng hoặc sai.
 
-**Tiêu chí hoàn thành:** người dùng có thể tự tạo một bộ kiểm tra độc lập với câu hỏi trắc nghiệm/tự luận, người khác có thể làm và nộp bài, hệ thống lưu kết quả và hỗ trợ xem lại hoặc làm lại bài. Kết quả `TestAPI` được quản lý tách biệt với tiến độ của `FlashCardAPI`.
+**Tiêu chí hoàn thành:** người dùng có thể tự tạo một bộ kiểm tra độc lập với câu hỏi trắc nghiệm/tự luận, người khác có thể làm và nộp bài, hệ thống lưu kết quả và hỗ trợ xem lại hoặc làm lại bài.
 
 **Phụ thuộc:** Phase 1. Thống kê kết quả bộ kiểm tra sẽ được hoàn thiện ở Phase 9.
 

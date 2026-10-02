@@ -4,9 +4,9 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 ## Quy ước trạng thái
 
-- `[ ]` Chưa bắt đầu
+- `[x]` Chưa bắt đầu
 - `[~]` Đang thực hiện hoặc mới có đặc tả
-- `[x]` Hoàn thành và đã được kiểm thử
+- `[ ]` Hoàn thành và đã được kiểm thử
 
 ## Tổng quan tiến độ
 
@@ -16,13 +16,14 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 | 0.5 | Web prototype cho UX và luồng MVP | `[~]` |
 | 1 | Nền tảng hệ thống, tài khoản và hồ sơ | `[ ]` |
 | 2 | Phiên học và trạng thái hoạt động | `[ ]` |
-| 3 | Flashcard, bài kiểm tra và tiến độ ôn tập | `[ ]` |
-| 4 | Nhóm học tập và tin nhắn realtime | `[ ]` |
-| 5 | Lịch, sự kiện và thông báo | `[ ]` |
-| 6 | Cuộc gọi trực tiếp | `[ ]` |
-| 7 | Bản đồ, địa điểm và đánh giá | `[ ]` |
-| 8 | Thống kê và bảng tổng hợp | `[ ]` |
-| 9 | Tích hợp, kiểm thử và phát hành | `[ ]` |
+| 3 | Flashcard và bài kiểm tra từ flashcard | `[ ]` |
+| 4 | Bộ kiểm tra do người dùng tự tạo | `[ ]` |
+| 5 | Nhóm học tập và tin nhắn realtime | `[ ]` |
+| 6 | Lịch, sự kiện và thông báo | `[ ]` |
+| 7 | Cuộc gọi trực tiếp | `[ ]` |
+| 8 | Bản đồ, địa điểm và đánh giá | `[ ]` |
+| 9 | Thống kê và bảng tổng hợp | `[ ]` |
+| 10 | Tích hợp, kiểm thử và phát hành | `[ ]` |
 
 ## Phase 0 — Chốt phạm vi, kiến trúc và tài liệu
 
@@ -30,16 +31,16 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Đã có:**
 
-- Danh sách 12 module/API: `UserAPI`, `StudySessionAPI`, `FlashCardAPI`, `GroupAPI`, `StudyActionAPI`, `ScheduleAPI`, `RoomCallingAPI`, `MessageAPI`, `MapAPI`, `PlaceReviewAPI`, `StatisticAPI`, `NotifyAPI`.
+- Danh sách 13 module/API: `UserAPI`, `StudySessionAPI`, `FlashCardAPI`, `TestAPI`, `GroupAPI`, `StudyActionAPI`, `ScheduleAPI`, `RoomCallingAPI`, `MessageAPI`, `MapAPI`, `PlaceReviewAPI`, `StatisticAPI`, `NotifyAPI`.
 - Mô tả chức năng backend/frontend ở mức nghiệp vụ.
 - README và roadmap triển khai ban đầu.
 
 **Cần chốt thêm:**
 
 - Tên chính thức của sản phẩm và phạm vi MVP.
-- Backend framework, database, cách cấp token và mô hình phân quyền.
+- Cách cấp token và mô hình phân quyền
 - Hợp đồng API: endpoint, request/response, mã lỗi, pagination và versioning.
-- Mô hình dữ liệu cho user, group, session, flashcard, message, event, review và notification.
+- Mô hình dữ liệu cho user, group, session, flashcard, bài kiểm tra độc lập, message, event, review và notification.
 - Dịch vụ bên ngoài, môi trường chạy và cách quản lý secret/API key.
 - Tiêu chí demo cuối cùng của đồ án.
 
@@ -108,16 +109,18 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Phụ thuộc:** Phase 1.
 
-## Phase 3 — Flashcard, bài kiểm tra và tiến độ ôn tập
+## Phase 3 — Flashcard và bài kiểm tra từ flashcard
 
-**Phạm vi:** `FlashCardAPI`.
+**Phạm vi:** chỉ `FlashCardAPI`.
+
+`FlashCardAPI` quản lý nội dung flashcard và các bài kiểm tra được tạo từ chính dữ liệu flashcard. Các bài kiểm tra này phục vụ việc ghi nhớ và ôn tập, không phải bộ kiểm tra độc lập do người dùng tự soạn trong `TestAPI`.
 
 **Backend:**
 
 - CRUD bộ flashcard, thẻ và thư mục bộ thẻ.
 - Nhập `.txt`, `.md`, `.csv`, `.xlsx` theo quy tắc đã thống nhất.
-- Tạo bài kiểm tra từ một bộ hoặc một nhóm.
-- Lưu bài kiểm tra dở dang và trả kết quả khi nộp.
+- Tạo bài kiểm tra ôn tập từ một bộ flashcard hoặc một nhóm flashcard.
+- Lưu bài kiểm tra flashcard dở dang và trả kết quả khi nộp.
 - Cập nhật tiến độ hoàn thành và dữ liệu ôn tập.
 - Tìm kiếm, lọc và sắp xếp theo tên hoặc thời gian tạo.
 
@@ -125,14 +128,45 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 - Tạo/sửa/xóa bộ thẻ, thẻ và thư mục.
 - Nhập nhiều thẻ hoặc nhập thủ công.
-- Làm tiếp/nộp bài kiểm tra và xem kết quả.
+- Tạo và làm bài kiểm tra ôn tập từ bộ/nhóm flashcard.
+- Làm tiếp hoặc nộp bài kiểm tra flashcard và xem kết quả.
 - Xem tiến độ của từng bộ thẻ.
 
-**Tiêu chí hoàn thành:** người dùng tạo hoặc nhập được một bộ thẻ, làm bài kiểm tra, thoát giữa chừng, làm tiếp và nhận được tiến độ cập nhật chính xác.
+**Tiêu chí hoàn thành:** người dùng tạo hoặc nhập được một bộ flashcard, tạo bài kiểm tra từ dữ liệu flashcard, thoát giữa chừng, làm tiếp và nhận được tiến độ ôn tập cập nhật chính xác.
 
-**Phụ thuộc:** Phase 1. Dữ liệu thống kê chi tiết sẽ được hoàn thiện ở Phase 8.
+**Phụ thuộc:** Phase 1. Dữ liệu thống kê chi tiết sẽ được hoàn thiện ở Phase 9.
 
-## Phase 4 — Nhóm học tập và tin nhắn realtime
+## Phase 4 — Bộ kiểm tra do người dùng tự tạo
+
+**Phạm vi:** chỉ `TestAPI`.
+
+`TestAPI` là chức năng tạo và làm bộ kiểm tra độc lập và chỉnh quyền riêng tư của bộ. Người dùng tự soạn nội dung kiểm tra và câu hỏi trắc nghiệm hoặc tự luận, Chia sẻ với các người dùng khác qua đường liên kết hoặc tìm kiếm dựa trên tên hoặc mã định danh.
+
+**Backend:**
+
+- Tạo bộ kiểm tra mới, sinh mã định danh và lưu thông tin bộ kiểm tra.
+- Chỉnh sửa thông tin của bộ kiểm tra do người dùng tạo.
+- Tạo, sửa và xóa câu hỏi trắc nghiệm hoặc câu hỏi tự luận.
+- Nhận bài nộp và lưu đáp án của người làm bài.
+- Chia sẻ bộ kiểm tra tới các người dùng khác.
+- Chấm câu hỏi trắc nghiệm, tổng hợp số câu đúng/sai và lưu kết quả; câu tự luận cần có trạng thái chờ chấm hoặc kết quả do người tạo bài chấm.
+- Trả dữ liệu để người dùng xem kết quả, xem lại bài đã làm hoặc làm lại bài.
+- Cho phép lọc/xem riêng các câu đúng và các câu sai.
+
+**Android:**
+
+- Tạo và chỉnh sửa thông tin bộ kiểm tra độc lập.
+- Thêm, sửa và xóa câu hỏi trắc nghiệm hoặc tự luận.
+- Chia sẻ bộ kiểm tra
+- Làm bài và nộp bài kiểm tra.
+- Hiển thị số câu đúng/sai và kết quả chấm bài.
+- Xem lại bài, làm lại bài và xem riêng các câu đúng hoặc sai.
+
+**Tiêu chí hoàn thành:** người dùng có thể tự tạo một bộ kiểm tra độc lập với câu hỏi trắc nghiệm/tự luận, người khác có thể làm và nộp bài, hệ thống lưu kết quả và hỗ trợ xem lại hoặc làm lại bài.
+
+**Phụ thuộc:** Phase 1. Thống kê kết quả bộ kiểm tra sẽ được hoàn thiện ở Phase 9.
+
+## Phase 5 — Nhóm học tập và tin nhắn realtime
 
 **Phạm vi:** `GroupAPI`, `StudyActionAPI`, `MessageAPI`.
 
@@ -156,35 +190,36 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Phụ thuộc:** Phase 1 và hạ tầng WebSocket/realtime được chốt ở Phase 0.
 
-## Phase 5 — Lịch, sự kiện và thông báo
+## Phase 6 — Lịch, sự kiện và thông báo
 
 **Phạm vi:** `ScheduleAPI`, `NotifyAPI`.
 
 **Backend:**
 
-- Nhập/xuất lịch `.ics`.
-- Tạo, sửa, xóa sự kiện và quy tắc lặp.
+- Nhập lịch `.ics` do người dùng cung cấp và xuất lịch người dùng thành `.ics`.
+- Tạo sự kiện có tên và thời gian; lặp theo các ngày được chọn hoặc tất cả các ngày tiếp theo tính từ ngày được chọn.
+- Sửa và xóa sự kiện.
 - Trả về lịch cơ bản cùng các sự kiện của người dùng.
 - Tạo và gửi nhắc lịch, thông báo tin nhắn, cuộc gọi và thay đổi hoạt động.
 
 **Android:**
 
 - Hiển thị lịch hiện tại.
-- Tạo/sửa/xóa sự kiện và cấu hình lặp.
+- Nhập, chia sẻ hoặc tải xuống lịch; tạo sự kiện có tên và thời gian; sửa/xóa sự kiện và cấu hình ngày lặp.
 - Nhận và điều hướng từ push notification.
 
 **Tiêu chí hoàn thành:** sự kiện có thể được tạo và hiển thị đúng thời gian, sự kiện lặp không bị nhân đôi ngoài ý muốn, và thông báo dẫn người dùng đến đúng nội dung.
 
-**Phụ thuộc:** Phase 1; `NotifyAPI` phụ thuộc thêm vào các sự kiện từ Phase 4 và Phase 6.
+**Phụ thuộc:** Phase 1; `NotifyAPI` phụ thuộc thêm vào các sự kiện từ Phase 5 và Phase 7.
 
-## Phase 6 — Cuộc gọi trực tiếp
+## Phase 7 — Cuộc gọi trực tiếp
 
 **Phạm vi:** `RoomCallingAPI`.
 
 **Backend/realtime:**
 
 - Signaling qua WebSocket.
-- Kết nối WebRTC/SFU cho media thực tế.
+- Kết nối WebRTC/LiveKit cho media thực tế.
 - Đồng bộ trạng thái camera, micro, loa và chia sẻ màn hình.
 - Phát `networkQuality`, `connectionState` và trạng thái người tham gia.
 
@@ -197,15 +232,15 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Tiêu chí hoàn thành:** ít nhất hai thiết bị có thể tham gia và rời cùng một phòng, truyền được audio/video, thay đổi thiết bị được đồng bộ và xử lý được mất kết nối cơ bản.
 
-**Phụ thuộc:** Phase 1 và Phase 4. Đây là phase có rủi ro kỹ thuật cao, nên làm prototype sớm.
+**Phụ thuộc:** Phase 1 và Phase 5. Đây là phase có rủi ro kỹ thuật cao, nên làm prototype sớm.
 
-## Phase 7 — Bản đồ, địa điểm và đánh giá
+## Phase 8 — Bản đồ, địa điểm và đánh giá
 
 **Phạm vi:** `MapAPI`, `PlaceReviewAPI`.
 
 **Backend/Android:**
 
-- Hiển thị bản đồ, marker và khu vực bằng Mapbox.
+- Hiển thị bản đồ, marker và khu vực bằng MapBox.
 - Kiểm tra quyền GPS, lấy vị trí và tìm địa điểm trong bán kính/khu vực.
 - Lưu, thích và xóa địa điểm.
 - Mở Google Maps để xem chi tiết hoặc chỉ đường.
@@ -214,9 +249,9 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Tiêu chí hoàn thành:** người dùng tìm được địa điểm gần vị trí hợp lệ, lưu/xóa được địa điểm và xem được đánh giá mà không làm lộ dữ liệu vị trí ngoài phạm vi cho phép.
 
-**Phụ thuộc:** Phase 1 và API key/quyền truy cập Mapbox, Google Maps.
+**Phụ thuộc:** Phase 1 và API key/quyền truy cập MapBox, Google Map.
 
-## Phase 8 — Thống kê và bảng tổng hợp
+## Phase 9 — Thống kê và bảng tổng hợp
 
 **Phạm vi:** `StatisticAPI`.
 
@@ -225,26 +260,28 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 - Tổng hợp mốc thời gian phiên học.
 - So sánh hôm nay với các ngày trước.
 - So sánh người dùng trong nhóm hoặc toàn hệ thống theo quyền được phép.
-- Tổng hợp thời gian, số lần ôn tập và tiến trình từng bộ flashcard.
+- Tổng hợp thời gian, số lần ôn tập và tiến trình từng bộ flashcard từ `FlashCardAPI`.
+- Tổng hợp thời gian làm bài, số câu đúng, số câu sai và tỉ lệ đúng/sai của từng bộ kiểm tra độc lập từ `TestAPI`.
 
 **Android:**
 
 - Bảng thống kê học tập.
 - So sánh thời gian học theo ngày.
-- Thống kê thành viên và thống kê từng bộ thẻ.
+- Thống kê thành viên và thống kê từng bộ flashcard.
+- Xem riêng thống kê thời gian làm bài, số câu đúng/sai và tỉ lệ đúng/sai của từng bộ kiểm tra độc lập.
 
-**Tiêu chí hoàn thành:** số liệu trên màn hình khớp với dữ liệu phiên học/ôn tập gốc, có quy ước rõ cho múi giờ, khoảng thời gian, dữ liệu thiếu và quyền xem dữ liệu người khác.
+**Tiêu chí hoàn thành:** số liệu trên màn hình khớp với dữ liệu phiên học, ôn tập flashcard và kết quả bộ kiểm tra độc lập; thống kê của `FlashCardAPI` và `TestAPI` được trình bày, lưu trữ và tính toán tách biệt.
 
-**Phụ thuộc:** Phase 2, Phase 3 và Phase 4.
+**Phụ thuộc:** Phase 2, Phase 3, Phase 4 và Phase 5.
 
-## Phase 9 — Tích hợp, kiểm thử và phát hành
+## Phase 10 — Tích hợp, kiểm thử và phát hành
 
 **Kiểm thử cần có:**
 
-- Unit test cho xử lý phiên học, tiến độ flashcard, quyền nhóm và tính thống kê.
+- Unit test cho xử lý phiên học, tiến độ flashcard, chấm bộ kiểm tra độc lập, quyền nhóm và tính thống kê.
 - API/integration test cho xác thực, refresh token, WebSocket và notification event.
-- UI test cho các luồng MVP trên Android.
-- Kiểm thử import `.txt`, `.md`, CSV thật và XLSX thật.
+- UI test riêng cho luồng flashcard và luồng tạo/làm bộ kiểm tra độc lập trên Android.
+- Kiểm thử import `.txt`, `.md`, `.csv` và `.xlsx` theo định dạng đã đặc tả.
 - Kiểm thử mất mạng, khôi phục phiên, duplicate event và đăng nhập trên nhiều thiết bị.
 - Kiểm tra quyền camera, micro, GPS, notification và file/media.
 - Kiểm tra không commit API key, token, mật khẩu hoặc private URL.
@@ -267,9 +304,10 @@ Nếu thời gian có hạn, nên ưu tiên một luồng có thể demo hoàn c
 1. Phase 0: chốt API, data model và môi trường.
 2. Phase 1: đăng nhập và hồ sơ.
 3. Phase 2: phiên học.
-4. Phase 3: flashcard và bài kiểm tra.
-5. Phase 4: nhóm và chat cơ bản.
-6. Phase 9: kiểm thử và đóng gói demo.
+4. Phase 3: flashcard và bài kiểm tra ôn tập từ flashcard.
+5. Phase 4: tạo và làm bộ kiểm tra độc lập.
+6. Phase 5: nhóm và chat cơ bản.
+7. Phase 10: kiểm thử và đóng gói demo.
 
 `ScheduleAPI`, `NotifyAPI`, `RoomCallingAPI`, `MapAPI`, `PlaceReviewAPI` và `StatisticAPI` có thể làm tiếp sau MVP, trừ khi đề bài bắt buộc phải trình diễn các chức năng này.
 

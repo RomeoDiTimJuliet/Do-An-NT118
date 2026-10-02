@@ -5,15 +5,15 @@ STT,Backend,Frontend,,Phần mềm được sử dụng,
 ,"Đăng nhập và cấp access token, refresh token",Đăng nhập,,Bộ logo giao diện từ Google,Material Design Components
 ,Xác thực hai bước bằng email Google hoặc gửi otp qua số điện thoại,Quên mật khẩu,,"Thiết kế giao diện, tạo hoạt ảnh animation","Figma, Lottie"
 ,Đặt mật khẩu mới,Đổi mật khẩu,,BackEnd:,
-,Lấy và chỉnh sửa hồ sơ của người dùng,Xem và chỉnh sửa hồ sơ cá nhân,,API,"REST API, SpringBoot, Retrofit 2, Postman"
-,"Lấy hồ sơ, dữ liệu của người dùng khác",Xem hồ sơ người dùng khác,,Cơ sở dữ liệu,"PostgreSQL, SQLite"
-,"Đăng xuất, thu hồi phiên/token và xóa tài khoản",Đăng xuất và xóa tài khoản,,"Bộ giao thức truyền video, âm thanh, dữ liệu và server truyền video","WebRTC, LiveKit"
-,Lựa chọn các ngôn ngữ/quốc gia được hiển thị,Chọn ngôn ngữ,,"Phần mềm gửi thông báo, hiển thị thông báo","Firebase Cloud Messaging, Notification Compact"
-2,StudySessionAPI,Quản lý phiên học và tiến độ,,lấy vị trí,GPS
-,"Bắt đầu, tạm dừng, tiếp tục, kết thúc, khôi phục và đồng bộ phiên học",Điều khiển phiên học,,Bản đồ hiển thị và lấy dữ liệu,"MapBox, Google Map"
-,"Quản lý trạng thái hoạt động, không hoạt động của người dùng qua heartbeat",Duy trì và cập nhật trạng thái phiên học,,"Bộ lịch của Google, định dạng tệp ics",Google CalendarICS
-3,FlashCardAPI,"Bộ flashcard, kiểm tra và ôn tập",,Kiến trúc phần mềm,MVVM
-,"Tạo, sửa, xóa bộ flashcard và thẻ; tạo thư mục bộ thẻ","Điều chỉnh bộ flashcard, thẻ và thư mục bộ thẻ",,,
+,Lấy và chỉnh sửa hồ sơ của người dùng,Xem và chỉnh sửa hồ sơ cá nhân,,Xác thực,"OAuth / Google Sign-In, OTP số điện thoại"
+,"Lấy hồ sơ, dữ liệu của người dùng khác",Xem hồ sơ người dùng khác,,API,"REST API, SpringBoot, Retrofit 2, Postman"
+,"Đăng xuất, thu hồi phiên/token và xóa tài khoản",Đăng xuất và xóa tài khoản,,Cơ sở dữ liệu,"PostgreSQL, SQLite"
+,Lựa chọn các ngôn ngữ/quốc gia được hiển thị,Chọn ngôn ngữ,,"Bộ giao thức truyền video, âm thanh, dữ liệu và server truyền video","WebRTC, LiveKit"
+2,StudySessionAPI,Quản lý phiên học và tiến độ,,"Phần mềm gửi thông báo, hiển thị thông báo","Firebase Cloud Messaging, Notification Compact"
+,"Bắt đầu, tạm dừng, tiếp tục, kết thúc, khôi phục và đồng bộ phiên học",Điều khiển phiên học,,lấy vị trí,GPS
+,"Quản lý trạng thái hoạt động, không hoạt động của người dùng qua heartbeat",Duy trì và cập nhật trạng thái phiên học,,Bản đồ hiển thị và lấy dữ liệu,"MapBox, Google Map"
+3,FlashCardAPI,"Bộ flashcard, kiểm tra và ôn tập",,"Bộ lịch của Google, định dạng tệp ics",Google CalendarICS
+,"Tạo, sửa, xóa bộ flashcard và thẻ; tạo thư mục bộ thẻ","Điều chỉnh bộ flashcard, thẻ và thư mục bộ thẻ",,Kiến trúc phần mềm,MVVM
 ,"người dùng tự điền vào flashcard hoặc nhập vào các file, nếu là file .txt/.md tách mặt trước và sau bằng dấu '-'; csv/.xlsx đọc theo cột",Nhập hoặc tự nhập nhiều thẻ,,,
 ,Tạo bài kiểm tra từ cả một bộ hoặc cả một nhóm,Tạo và làm bài kiểm tra,,,
 ,"Lưu bài kiểm tra dở dang, sau khi xong bài kiểm tra thì trả về kết quả",Làm tiếp hoặc nộp bài kiểm tra,,,
@@ -24,6 +24,8 @@ STT,Backend,Frontend,,Phần mềm được sử dụng,
 ,Gửi yêu cầu lên máy chủ tạo 1 bộ kiểm tra mới và tạo mã định danh cho bộ kiểm tra,Tạo bộ kiểm tra mới,,,
 ,Chỉnh sửa thông tin bộ kiểm tra.,Chỉnh sửa thông tin bộ kiểm tra,,,
 ,"Tạo, xóa, sửa một trong hai loại trắc nghiệm hoặc tự luận của câu hỏi","Thêm, xóa, sửa loại trắc nghiệm hoặc tự luận của từng câu hỏi trong bộ",,,
+,"Xóa, sửa bộ kiểm tra","Xóa, Sửa bộ kiểm tra",,,
+,Chia sẻ bộ kiểm tra qua đường liên kết hoặc tìm kiếm dựa trên tên hoặc mã định danh bộ kiểm tra,"Chia sẻ, Tìm kiếm bộ kiểm tra",,,
 ,Tính toán và tổng hợp số câu đúng và sai từ đáp án của người dùng,Nộp bài,,,
 ,Lấy dữ liệu từ số kết quả các số câu đúng và sai ,"Hiển thị số câu đúng, số câu sai",,,
 ,Gửi yêu cầu xem lại bài đã làm hoặc làm lại bài,Xem lại bài hoặc làm lại bài,,,
@@ -77,4 +79,4 @@ STT,Backend,Frontend,,Phần mềm được sử dụng,
 13,NotifyAPI,Thông báo và nhắc việc,,,
 ,Gửi thông báo nhắc sự kiện theo ScheduleAPI,Nhận nhắc lịch,,,
 ,"Gửi thông báo về tin nhắn, cuộc gọi và thay đổi hoạt động",Nhận thông báo nhóm/cuộc gọi,,,
-,Gửi thông báo về tiến trình của bộ flashcard đang làm dở/chưa xong,Nhận thông báo về tiến độ bộ flashcard đang làm dở,,,.
+,Gửi thông báo về tiến trình của bộ flashcard đang làm dở/chưa xong,Nhận thông báo về tiến độ bộ flashcard đang làm dở,,,

@@ -42,7 +42,6 @@ Repository hiện có web prototype để thử nghiệm trải nghiệm ngườ
 
 | Hạng mục | Trạng thái |
 | --- | --- |
-<<<<<<< HEAD
 | Đặc tả chức năng | Đã có trong file XLSX |
 | Web prototype | Có tại [`web/`](web) |
 | Source code Android | Chưa có trong repository |

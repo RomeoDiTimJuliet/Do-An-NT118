@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/item_notification_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:background="@drawable/bg_422_2361"
+    android:paddingStart="@dimen/_12sdp"
+    android:paddingEnd="@dimen/_12sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Icon loại thông báo -->
+    <FrameLayout
+        android:id="@+id/fl_notification_icon_bg"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:background="@drawable/bg_422_2362">
+
+        <ImageView
+            android:id="@+id/iv_notification_icon"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_bell_notification"
+            android:scaleType="fitCenter"
+            android:contentDescription="Notification Icon" />
+    </FrameLayout>
+
+    <!-- Cột nội dung (Tiêu đề, Nội dung tóm tắt, Thời gian) -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_notification_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            tools:text="Nhắc lịch học"
+            android:textSize="@dimen/_12ssp"
+            android:textColor="#ff18233c"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_notification_body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:text=""
+            tools:text="Bạn có lịch học nhóm lúc 19:30 tối nay"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_notification_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:text=""
+            tools:text="10 phút trước"
+            android:textSize="@dimen/_9ssp"
+            android:textColor="#ff9aa5b8"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <!-- Chấm tròn báo chưa đọc -->
+    <View
+        android:id="@+id/view_unread_dot"
+        android:layout_width="@dimen/_8sdp"
+        android:layout_height="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_6sdp"
+        android:background="@drawable/bg_422_1253" />
+
+    <!-- Mũi tên chuyển tiếp -->
+    <ImageView
+        android:id="@+id/iv_notification_arrow"
+        android:layout_width="@dimen/_14sdp"
+        android:layout_height="@dimen/_14sdp"
+        android:src="@drawable/ic_chevron_right"
+        android:scaleType="fitCenter"
+        android:contentDescription="Detail" />
+
+</LinearLayout>

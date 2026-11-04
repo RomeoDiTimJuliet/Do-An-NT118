@@ -1,0 +1,3941 @@
+{
+  "fileKey": "LY9Y8DKqdGHjqCw5NUCSgX",
+  "screens": [
+    {
+      "id": "422:7",
+      "name": "SCREEN 4 | 09b • Nhập thủ công hai câu hỏi",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:95",
+      "name": "SCREEN 4 | 09a • Nhập câu hỏi thủ công",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:142",
+      "name": "SCREEN 9 | 03a • Menu nhóm",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:188",
+      "name": "SCREEN 9 | 01a • Menu nhóm",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:234",
+      "name": "SCREEN 8 | 05 • Menu cài đặt",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:300",
+      "name": "SCREEN 4 | 12 • Xác nhận thoát bài",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:511",
+      "name": "SCREEN 1 | 01 • Đăng nhập",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:535",
+      "name": "SCREEN 1 | 02 • Đăng ký tài khoản",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:570",
+      "name": "SCREEN 1 | 03 • Quên mật khẩu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:591",
+      "name": "SCREEN 1 | 04 • Mã OTP & đặt lại",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:622",
+      "name": "SCREEN 1 | 05 • Hồ sơ cá nhân",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:659",
+      "name": "SCREEN 2 | 01 • Học ngoài app",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:688",
+      "name": "SCREEN 2 | 02 • Cách ghi nhận thời gian",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:716",
+      "name": "SCREEN 2 | 03 • Chờ úp điện thoại",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:730",
+      "name": "SCREEN 2 | 04 • Đang tự học",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:740",
+      "name": "SCREEN 2 | 05 • Tạm dừng / Rời app",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:752",
+      "name": "SCREEN 2 | 06 • Tổng kết phiên học",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:774",
+      "name": "SCREEN 3 | 01 • Thư viện flashcard",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:840",
+      "name": "SCREEN 3 | 02 • Tạo bộ flashcard",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:906",
+      "name": "SCREEN 3 | 03 • Nhập tệp flashcard",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:941",
+      "name": "SCREEN 3 | 04 • Flashcard có hình ảnh",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:963",
+      "name": "SCREEN 3 | 05 • Lật thẻ / Đáp án",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:983",
+      "name": "SCREEN 4 | 01 • Khám phá đề",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1033",
+      "name": "SCREEN 4 | 04 • Làm bài kiểm tra",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1052",
+      "name": "SCREEN 4 | 05 • Danh sách câu hỏi",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1149",
+      "name": "SCREEN 4 | 06 • Câu đánh dấu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1186",
+      "name": "SCREEN 4 | 11 • Chi tiết bộ đề",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1196",
+      "name": "SCREEN 4 | 07 • Xem lại câu sai",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1221",
+      "name": "SCREEN 4 | 08 • Kết quả kiểm tra",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1251",
+      "name": "SCREEN 5 | 01 • Danh sách phòng học",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1341",
+      "name": "SCREEN 5 | 03 • Tạo nhóm",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1380",
+      "name": "SCREEN 5 | 04 • Chi tiết phòng học",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1423",
+      "name": "SCREEN 5 | 06 • Thành viên & quyền",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1459",
+      "name": "SCREEN 5 | 09 • Tham gia phòng",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1475",
+      "name": "SCREEN 6 | 01 • Trạng thái thành viên",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1526",
+      "name": "SCREEN 6 | 02 • Thông tin học viên",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1568",
+      "name": "SCREEN 10 | 06 • Xếp hạng nhóm theo tuần",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1621",
+      "name": "SCREEN 7 | 01 • Lịch học & sự kiện",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1698",
+      "name": "SCREEN 7 | 02 • Tạo sự kiện",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1738",
+      "name": "SCREEN 7 | 03 • Lịch lặp & ICS",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1764",
+      "name": "SCREEN 8 | 01 • Chủ phòng họp",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1840",
+      "name": "SCREEN 8 | 02 • Khách tham gia",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1916",
+      "name": "SCREEN 8 | 03 • Chia sẻ màn hình",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:1992",
+      "name": "SCREEN 8 | 04 • Thiết bị & kết nối",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2038",
+      "name": "SCREEN 9 | 01 • Kênh trò chuyện",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2081",
+      "name": "SCREEN 9 | 02 • Tệp & trả lời",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2118",
+      "name": "SCREEN 9 | 03 • Gửi ảnh & trạng thái đã xem",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2167",
+      "name": "SCREEN 10 | 01 • Tổng thời gian học",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2242",
+      "name": "SCREEN 10 | 02 • Phân bổ thời gian",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2298",
+      "name": "SCREEN 10 | 03 • TB theo ngày / tháng",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2351",
+      "name": "SCREEN 11 | 01 • Trung tâm thông báo",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2406",
+      "name": "SCREEN 11 | 02 • Nhắc việc",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2450",
+      "name": "SCREEN 11 | 03 • Cài đặt thông báo",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2507",
+      "name": "SCREEN 12 | 01 • Trang chủ StudyY",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2592",
+      "name": "SCREEN 12 | 02 • Xem tất cả",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2656",
+      "name": "SCREEN 12 | 03 • Menu từ avatar",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2715",
+      "name": "STATE / Home • Học ngoài app đang tạm dừng",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2799",
+      "name": "SCREEN 4 | 09 • Nhập câu hỏi",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2853",
+      "name": "SCREEN 4 | 10 • Cài đặt bộ kiểm tra",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2890",
+      "name": "SCREEN 3 | 06 • Sắp xếp bộ thẻ",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:2959",
+      "name": "SCREEN 4 | 02 • Bài của tôi",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3003",
+      "name": "SCREEN 4 | 03 • Đã làm",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3044",
+      "name": "SCREEN 7 | 04 • Chỉnh thời gian bắt đầu, kết thúc",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3111",
+      "name": "SCREEN 5 | 02 • Sắp xếp",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3182",
+      "name": "SCREEN 5 | 05 • Xóa nhóm",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3245",
+      "name": "SCREEN 5 | 07 • Thành viên & quyền",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3292",
+      "name": "SCREEN 5 | 08 • Danh sách chặn",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3403",
+      "name": "SCREEN 10 | 04 • Thống kê flashcard",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3437",
+      "name": "SCREEN 10 | 05 • Thống kê kiểm tra",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3476",
+      "name": "SCREEN 1 | 06 • Điều khoản sử dụng",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3519",
+      "name": "SCREEN 1 | 07 • Chính sách bảo mật",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3565",
+      "name": "SCREEN 1 | 02a • Lỗi chưa đồng ý điều khoản",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3605",
+      "name": "SCREEN 1 | 02b • Đã đồng ý điều khoản",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:3639",
+      "name": "SCREEN 4 | 08b • Làm bài kiểm tra (Câu 50/50)",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4101",
+      "name": "SCREEN 4 | 10b • Chỉnh sửa bộ kiểm tra",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4150",
+      "name": "SCREEN 1 | 05a • Sửa hồ sơ",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4205",
+      "name": "SCREEN 13 | 01 • Mục tiêu học tập",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4357",
+      "name": "SCREEN 13 | 01a • Giải thích lặp lại mục tiêu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4516",
+      "name": "SCREEN 13 | 02 • Danh sách mục tiêu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4669",
+      "name": "SCREEN 13 | 03 • Nhập mục tiêu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4821",
+      "name": "SCREEN 13 | 01b • Đã tăng 1 phút & Lưu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:4975",
+      "name": "SCREEN 7 | 05 • Điều chỉnh sự kiện/mục tiêu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:5263",
+      "name": "SCREEN 7 | 06 • Lặp theo lịch (Calendar)",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:5339",
+      "name": "SCREEN 13 | 04 • Tạo sự kiện/mục tiêu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:5383",
+      "name": "SCREEN 13 | 06 • Đã cập nhật mục tiêu & Chờ lưu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:5566",
+      "name": "SCREEN 13 | 05 • Điều chỉnh mục tiêu",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    },
+    {
+      "id": "422:5608",
+      "name": "SCREEN 7 | 07 • Chỉnh thời gian (Điều chỉnh)",
+      "width": "393",
+      "height": "852",
+      "hidden": false,
+      "parent": "StudyY • MASTER",
+      "depth": 1
+    }
+  ],
+  "prototype": {
+    "pages": [
+      {
+        "id": "0:1",
+        "name": "StudyY • MASTER"
+      }
+    ],
+    "start": "422:511",
+    "flows": [
+      {
+        "nodeId": "422:511",
+        "name": "LogIn"
+      },
+      {
+        "nodeId": "422:774",
+        "name": "FlashCard"
+      },
+      {
+        "nodeId": "422:983",
+        "name": "Test"
+      },
+      {
+        "nodeId": "422:1251",
+        "name": "Group"
+      },
+      {
+        "nodeId": "422:2507",
+        "name": "Home"
+      }
+    ],
+    "fonts": [
+      "Roboto / Regular",
+      "Roboto / Bold",
+      "Roboto / Medium",
+      "Inter / Regular",
+      "Inter / Semi Bold",
+      "Roboto / SemiBold"
+    ],
+    "screens": [
+      {
+        "id": "422:7",
+        "name": "SCREEN 4 | 09b • Nhập thủ công hai câu hỏi",
+        "routes": [
+          [
+            "Back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Save question button",
+            "NODE",
+            "422:2853",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3473",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Component / Checkbox",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Component / Checkbox",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Component / Checkbox",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Component / Checkbox",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:95",
+        "name": "SCREEN 4 | 09a • Nhập câu hỏi thủ công",
+        "routes": [
+          [
+            "Add question button",
+            "NODE",
+            "422:7",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Save question button",
+            "NODE",
+            "422:2853",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3473",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Correct answer selection",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:142",
+        "name": "SCREEN 9 | 03a • Menu nhóm",
+        "routes": [
+          [
+            "Back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Nút / Trạng thái",
+            "NODE",
+            "422:1475",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Nút / Xóa nhóm",
+            "NODE",
+            "422:3182",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:188",
+        "name": "SCREEN 9 | 01a • Menu nhóm",
+        "routes": [
+          [
+            "Back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "More actions",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Nút / Trạng thái",
+            "NODE",
+            "422:1475",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Nút / Xóa nhóm",
+            "NODE",
+            "422:3182",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:234",
+        "name": "SCREEN 8 | 05 • Menu cài đặt",
+        "routes": [
+          [
+            "Back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Settings",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Nút / Thành viên",
+            "NODE",
+            "422:1423",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Nút / Thiết bị",
+            "NODE",
+            "422:1992",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:300",
+        "name": "SCREEN 4 | 12 • Xác nhận thoát bài",
+        "routes": [
+          [
+            "Tiếp tục làm bài",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Thoát bài",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:511",
+        "name": "SCREEN 1 | 01 • Đăng nhập",
+        "routes": [
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Login -> Home",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Forgot password",
+            "NODE",
+            "422:570",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Register",
+            "NODE",
+            "422:535",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:535",
+        "name": "SCREEN 1 | 02 • Đăng ký tài khoản",
+        "routes": [
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Đã có tài khoản? Đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Create account complete",
+            "NODE",
+            "422:3565",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Quay lại đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Checkbox",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Checkbox",
+            "NODE",
+            "422:3605",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Link Điều khoản",
+            "NODE",
+            "422:3476",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Link Chính sách",
+            "NODE",
+            "422:3519",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:570",
+        "name": "SCREEN 1 | 03 • Quên mật khẩu",
+        "routes": [
+          [
+            "‹ Quay lại đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Verify OTP",
+            "NODE",
+            "422:591",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Quay lại đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:591",
+        "name": "SCREEN 1 | 04 • Mã OTP & đặt lại",
+        "routes": [
+          [
+            "PROTOTYPE / Reset password",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Quay lại đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:622",
+        "name": "SCREEN 1 | 05 • Hồ sơ cá nhân",
+        "routes": [
+          [
+            "Pill Sửa hồ sơ",
+            "NODE",
+            "422:4150",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Card / Đăng xuất",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:659",
+        "name": "SCREEN 2 | 01 • Học ngoài app",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Học ngoài app",
+            "NODE",
+            "422:688",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Chuyển tự học ngoài app",
+            "NODE",
+            "422:688",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:688",
+        "name": "SCREEN 2 | 02 • Cách ghi nhận thời gian",
+        "routes": [
+          [
+            "PROTOTYPE / Bắt đầu học ngoài app",
+            "NODE",
+            "422:716",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:716",
+        "name": "SCREEN 2 | 03 • Chờ úp điện thoại",
+        "routes": [
+          [
+            "CTA / Thoát học ngoài app",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Phát hiện úp máy",
+            "NODE",
+            "422:730",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về trang chủ",
+            "NODE",
+            "422:2715",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về trang chủ",
+            "BACK",
+            null,
+            null,
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:730",
+        "name": "SCREEN 2 | 04 • Đang tự học",
+        "routes": [
+          [
+            "00:35:42",
+            "NODE",
+            "422:740",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:740",
+        "name": "SCREEN 2 | 05 • Tạm dừng / Rời app",
+        "routes": [
+          [
+            "PROTOTYPE / Thoát chế độ tự học",
+            "NODE",
+            "422:752",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back tự tạm dừng",
+            "NODE",
+            "422:2715",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back tự tạm dừng",
+            "BACK",
+            null,
+            null,
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:752",
+        "name": "SCREEN 2 | 06 • Tổng kết phiên học",
+        "routes": [
+          [
+            "CTA / Hoàn tất, về Trang chủ",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:774",
+        "name": "SCREEN 3 | 01 • Thư viện flashcard",
+        "routes": [
+          [
+            "PROTOTYPE / Mở thẻ có hình ảnh",
+            "NODE",
+            "422:941",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Tạo flashcard",
+            "NODE",
+            "422:840",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 2",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 3",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 0 • route",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Sắp xếp",
+            "NODE",
+            "422:2890",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:840",
+        "name": "SCREEN 3 | 02 • Tạo bộ flashcard",
+        "routes": [
+          [
+            "CTA / Import",
+            "NODE",
+            "422:906",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Lưu bộ thẻ",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            null,
+            "NAVIGATE",
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:906",
+        "name": "SCREEN 3 | 03 • Nhập tệp flashcard",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:941",
+        "name": "SCREEN 3 | 04 • Flashcard có hình ảnh",
+        "routes": [
+          [
+            "PROTOTYPE / Lật thẻ",
+            "NODE",
+            "422:963",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:963",
+        "name": "SCREEN 3 | 05 • Lật thẻ / Đáp án",
+        "routes": [
+          [
+            "PROTOTYPE / Học lại",
+            "NODE",
+            "422:941",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Đã thuộc",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:983",
+        "name": "SCREEN 4 | 01 • Khám phá đề",
+        "routes": [
+          [
+            "PROTOTYPE / Bottom nav 0",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 3",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bài của tôi • in-place",
+            "NODE",
+            "422:2959",
+            "SWAP",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Đã làm • in-place",
+            "NODE",
+            "422:3003",
+            "SWAP",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 1 • route",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Card / Item 1",
+            "NODE",
+            "422:3940",
+            "CHANGE_TO",
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:1033",
+        "name": "SCREEN 4 | 04 • Làm bài kiểm tra",
+        "routes": [
+          [
+            "CTA / Tiếp theo →",
+            "NODE",
+            "422:3639",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Danh sách câu hỏi",
+            "NODE",
+            "422:1052",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Nộp bài minh họa",
+            "NODE",
+            "422:3639",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:300",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            null,
+            "NAVIGATE",
+            "ON_DRAG"
+          ],
+          [
+            "CTA / Đánh dấu câu hỏi",
+            "NODE",
+            "422:3680",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1052",
+        "name": "SCREEN 4 | 05 • Danh sách câu hỏi",
+        "routes": [
+          [
+            "PROTOTYPE / Chọn câu hỏi",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:1149",
+        "name": "SCREEN 4 | 06 • Câu đánh dấu",
+        "routes": [
+          [
+            "PROTOTYPE / Xem câu đánh dấu",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1186",
+        "name": "SCREEN 4 | 11 • Chi tiết bộ đề",
+        "routes": [
+          [
+            "CTA / Bắt đầu làm",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Quay về khám phá",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1196",
+        "name": "SCREEN 4 | 07 • Xem lại câu sai",
+        "routes": [
+          [
+            "PROTOTYPE / Ôn lại câu sai",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:1221",
+        "name": "SCREEN 4 | 08 • Kết quả kiểm tra",
+        "routes": [
+          [
+            "PROTOTYPE / Xem câu sai",
+            "NODE",
+            "422:1196",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Làm lại bài",
+            "NODE",
+            "422:1033",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Xem lại các câu được đánh dấu",
+            "NODE",
+            "422:1149",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1251",
+        "name": "SCREEN 5 | 01 • Danh sách phòng học",
+        "routes": [
+          [
+            "PROTOTYPE / Vào danh sách phòng",
+            "NODE",
+            "422:1380",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Tạo phòng",
+            "NODE",
+            "422:1341",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 0",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 1",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 2 • route",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Sắp xếp",
+            "NODE",
+            "422:3111",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1341",
+        "name": "SCREEN 5 | 03 • Tạo nhóm",
+        "routes": [
+          [
+            "Icon / back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "CTA",
+            "NODE",
+            "422:1380",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA",
+            "NODE",
+            "422:1380",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA",
+            "NODE",
+            "422:1380",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1380",
+        "name": "SCREEN 5 | 04 • Chi tiết phòng học",
+        "routes": [
+          [
+            "CTA / Tham gia cuộc họp",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bắt đầu họp",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Card / Kênh chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Xóa nhóm",
+            "NODE",
+            "422:3182",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Xóa nhóm",
+            "NODE",
+            "422:3182",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Thành viên trong nhóm",
+            "NODE",
+            "422:1423",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Card / Danh sách chặn",
+            "NODE",
+            "422:3292",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1423",
+        "name": "SCREEN 5 | 06 • Thành viên & quyền",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1459",
+        "name": "SCREEN 5 | 09 • Tham gia phòng",
+        "routes": [
+          [
+            "PROTOTYPE / Tham gia với quyền khách",
+            "NODE",
+            "422:1840",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1475",
+        "name": "SCREEN 6 | 01 • Trạng thái thành viên",
+        "routes": [
+          [
+            "Row / Thái Thành Trí",
+            "NODE",
+            "422:1526",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Xem trạng thái học",
+            "NODE",
+            "422:1526",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1526",
+        "name": "SCREEN 6 | 02 • Thông tin học viên",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1568",
+        "name": "SCREEN 10 | 06 • Xếp hạng nhóm theo tuần",
+        "routes": [
+          [
+            "Row / 2. Thái Thành Trí",
+            "NODE",
+            "422:1526",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1621",
+        "name": "SCREEN 7 | 01 • Lịch học & sự kiện",
+        "routes": [
+          [
+            "Row / 19:30 · Họp nhóm NT118",
+            "NODE",
+            "422:4975",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Tạo lịch",
+            "NODE",
+            "422:1698",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1698",
+        "name": "SCREEN 7 | 02 • Tạo sự kiện",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Input Bắt đầu",
+            "NODE",
+            "422:3044",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lặp lịch",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Lưu sự kiện",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lưu lịch",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1738",
+        "name": "SCREEN 7 | 03 • Lịch lặp & ICS",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Hằng ngày",
+            "NODE",
+            "422:5217",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Hằng tuần",
+            "NODE",
+            "422:5240",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Tùy chọn",
+            "NODE",
+            "422:5263",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1764",
+        "name": "SCREEN 8 | 01 • Chủ phòng họp",
+        "routes": [
+          [
+            "Icon / back",
+            "NODE",
+            "422:1380",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / settings",
+            "NODE",
+            "422:234",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Participant tile",
+            "NODE",
+            "422:1840",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Chia sẻ",
+            "NODE",
+            "422:1916",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Thoát",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1840",
+        "name": "SCREEN 8 | 02 • Khách tham gia",
+        "routes": [
+          [
+            "Icon / back",
+            "NODE",
+            "422:1380",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / settings",
+            "NODE",
+            "422:234",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Participant tile",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Chia sẻ",
+            "NODE",
+            "422:1916",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / Chia sẻ",
+            "NODE",
+            "422:1916",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Thoát",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1916",
+        "name": "SCREEN 8 | 03 • Chia sẻ màn hình",
+        "routes": [
+          [
+            "Icon / back",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / settings",
+            "NODE",
+            "422:1992",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / settings",
+            "NODE",
+            "422:234",
+            "NAVIGATE",
+            "ON_DRAG"
+          ],
+          [
+            "Control / Chia sẻ",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Control / Thoát",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:1992",
+        "name": "SCREEN 8 | 04 • Thiết bị & kết nối",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            null,
+            "NAVIGATE",
+            "ON_DRAG"
+          ],
+          [
+            "CTA / Lưu và quay lại phòng",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:1764",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:2038",
+        "name": "SCREEN 9 | 01 • Kênh trò chuyện",
+        "routes": [
+          [
+            "More actions",
+            "NODE",
+            "422:188",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Message",
+            "NODE",
+            "422:2081",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Vector",
+            "NODE",
+            "422:2118",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2081",
+        "name": "SCREEN 9 | 02 • Tệp & trả lời",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2118",
+        "name": "SCREEN 9 | 03 • Gửi ảnh & trạng thái đã xem",
+        "routes": [
+          [
+            "More actions",
+            "NODE",
+            "422:188",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Icon / add attachment",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2167",
+        "name": "SCREEN 10 | 01 • Tổng thời gian học",
+        "routes": [
+          [
+            "Tag / Flashcard",
+            "NODE",
+            "422:3403",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Luyện đề",
+            "NODE",
+            "422:3437",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Học nhóm",
+            "NODE",
+            "422:1568",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Thống kê tháng",
+            "NODE",
+            "422:2298",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Stats tab / Phân bổ",
+            "NODE",
+            "422:2242",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Stats tab / Trung bình",
+            "NODE",
+            "422:2298",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2242",
+        "name": "SCREEN 10 | 02 • Phân bổ thời gian",
+        "routes": [
+          [
+            "Tag / THÁNG 10 / 2026",
+            "NODE",
+            "422:2201",
+            "OVERLAY",
+            "ON_CLICK"
+          ],
+          [
+            "Legend",
+            "NODE",
+            "422:3403",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Legend",
+            "NODE",
+            "422:3437",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Legend",
+            "NODE",
+            "422:1568",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Stats tab / Tổng thời gian",
+            "NODE",
+            "422:2167",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Stats tab / Trung bình",
+            "NODE",
+            "422:2298",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2298",
+        "name": "SCREEN 10 | 03 • TB theo ngày / tháng",
+        "routes": [
+          [
+            "Tag / THÁNG 10 / 2026",
+            "NODE",
+            "422:2201",
+            "OVERLAY",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Stats tab / Tổng thời gian",
+            "NODE",
+            "422:2167",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Stats tab / Phân bổ",
+            "NODE",
+            "422:2242",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2351",
+        "name": "SCREEN 11 | 01 • Trung tâm thông báo",
+        "routes": [
+          [
+            "Icon / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Xem nhắc lịch",
+            "NODE",
+            "422:2406",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2406",
+        "name": "SCREEN 11 | 02 • Nhắc việc",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2450",
+        "name": "SCREEN 11 | 03 • Cài đặt thông báo",
+        "routes": [
+          [
+            "Icon / Chat",
+            "NODE",
+            "422:2038",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2507",
+        "name": "SCREEN 12 | 01 • Trang chủ StudyY",
+        "routes": [
+          [
+            "PROTOTYPE / Học ngoài",
+            "NODE",
+            "422:688",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Xem tất cả",
+            "NODE",
+            "422:2592",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lịch học",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Mục tiêu",
+            "NODE",
+            "422:4205",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Thống kê",
+            "NODE",
+            "422:2167",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Trung bình ngày",
+            "NODE",
+            "422:2167",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 1",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 2",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 3 • route",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2592",
+        "name": "SCREEN 12 | 02 • Xem tất cả",
+        "routes": [
+          [
+            "PROTOTYPE / Học ngoài từ Xem tất cả",
+            "NODE",
+            "422:688",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lịch từ Xem tất cả",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Mục tiêu từ Xem tất cả",
+            "NODE",
+            "422:4205",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Thống kê từ Xem tất cả",
+            "NODE",
+            "422:2167",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Thông báo từ Xem tất cả",
+            "NODE",
+            "422:2351",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Hoạt động nhóm",
+            "NODE",
+            "422:1475",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2656",
+        "name": "SCREEN 12 | 03 • Menu từ avatar",
+        "routes": [
+          [
+            "PROTOTYPE / Hồ sơ cá nhân",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2715",
+        "name": "STATE / Home • Học ngoài app đang tạm dừng",
+        "routes": [
+          [
+            "PROTOTYPE / Học ngoài app mới",
+            "NODE",
+            "422:688",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2799",
+        "name": "SCREEN 4 | 09 • Nhập câu hỏi",
+        "routes": [
+          [
+            "Icon / back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Button / manual",
+            "NODE",
+            "422:95",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / next",
+            "NODE",
+            "422:2853",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2853",
+        "name": "SCREEN 4 | 10 • Cài đặt bộ kiểm tra",
+        "routes": [
+          [
+            "Icon / back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Button / publish",
+            "NODE",
+            "422:2959",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2890",
+        "name": "SCREEN 3 | 06 • Sắp xếp bộ thẻ",
+        "routes": [
+          [
+            "Button / Sắp xếp",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Row 1",
+            "NODE",
+            "422:3370",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 2",
+            "NODE",
+            "422:3362",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 1",
+            "NODE",
+            "422:3378",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 2",
+            "NODE",
+            "422:3386",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:2959",
+        "name": "SCREEN 4 | 02 • Bài của tôi",
+        "routes": [
+          [
+            "Pill Khám phá",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Pill Đã làm",
+            "NODE",
+            "422:3003",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Tạo bộ kiểm tra",
+            "NODE",
+            "422:2799",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Item 1 Wrapper",
+            "NODE",
+            "422:1186",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Hotspot_Drag_Right",
+            "NODE",
+            "422:3862",
+            "CHANGE_TO",
+            "ON_DRAG"
+          ],
+          [
+            "Hotspot_Drag_Left",
+            "NODE",
+            "422:3772",
+            "CHANGE_TO",
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:3003",
+        "name": "SCREEN 4 | 03 • Đã làm",
+        "routes": [
+          [
+            "Pill Khám phá",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Pill Bài của tôi",
+            "NODE",
+            "422:2959",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Card / Item 1",
+            "NODE",
+            "422:4037",
+            "CHANGE_TO",
+            "ON_DRAG"
+          ]
+        ]
+      },
+      {
+        "id": "422:3044",
+        "name": "SCREEN 7 | 04 • Chỉnh thời gian bắt đầu, kết thúc",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            "422:1698",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Input Bắt đầu",
+            "NODE",
+            "422:1698",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Row / Lặp lại sự kiện",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Lưu sự kiện",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Lưu sự kiện/mục tiêu",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lặp lịch",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lưu lịch",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:1698",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:1698",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3111",
+        "name": "SCREEN 5 | 02 • Sắp xếp",
+        "routes": [
+          [
+            "PROTOTYPE / Tạo phòng",
+            "NODE",
+            "422:1341",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Sắp xếp",
+            "NODE",
+            "422:1251",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Row 1",
+            "NODE",
+            "422:3322",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 2",
+            "NODE",
+            "422:3314",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 1",
+            "NODE",
+            "422:3330",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 2",
+            "NODE",
+            "422:3338",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 1",
+            "NODE",
+            "422:1318",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Row 2",
+            "NODE",
+            "422:1326",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3182",
+        "name": "SCREEN 5 | 05 • Xóa nhóm",
+        "routes": [
+          [
+            "PROTOTYPE / Tạo phòng",
+            "NODE",
+            "422:1341",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 0",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 1",
+            "NODE",
+            "422:774",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Avatar / hồ sơ",
+            "NODE",
+            "422:622",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Bottom nav 2 • route",
+            "NODE",
+            "422:983",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Sắp xếp",
+            "NODE",
+            "422:3111",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3245",
+        "name": "SCREEN 5 | 07 • Thành viên & quyền",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3292",
+        "name": "SCREEN 5 | 08 • Danh sách chặn",
+        "routes": [
+          [
+            "PROTOTYPE / Back về Chi tiết phòng",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3403",
+        "name": "SCREEN 10 | 04 • Thống kê flashcard",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Tag / THÁNG 10 / 2026",
+            "NODE",
+            "422:2201",
+            "OVERLAY",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3437",
+        "name": "SCREEN 10 | 05 • Thống kê kiểm tra",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Tag / THÁNG 10 / 2026",
+            "NODE",
+            "422:2201",
+            "OVERLAY",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3476",
+        "name": "SCREEN 1 | 06 • Điều khoản sử dụng",
+        "routes": [
+          [
+            "Button / Back",
+            "NODE",
+            "422:535",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Đã hiểu và đồng ý",
+            "NODE",
+            "422:535",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3519",
+        "name": "SCREEN 1 | 07 • Chính sách bảo mật",
+        "routes": [
+          [
+            "Button / Back",
+            "NODE",
+            "422:535",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Đã hiểu và đồng ý",
+            "NODE",
+            "422:535",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3565",
+        "name": "SCREEN 1 | 02a • Lỗi chưa đồng ý điều khoản",
+        "routes": [
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Đã có tài khoản? Đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Quay lại đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Checkbox",
+            "NODE",
+            "422:3474",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Checkbox",
+            "NODE",
+            "422:3605",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Link Điều khoản",
+            "NODE",
+            "422:3476",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Link Chính sách",
+            "NODE",
+            "422:3519",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3605",
+        "name": "SCREEN 1 | 02b • Đã đồng ý điều khoản",
+        "routes": [
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Icon / Eye Toggle",
+            "NODE",
+            "422:5674",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Đã có tài khoản? Đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Create account complete",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Quay lại đăng nhập",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Checkbox",
+            "NODE",
+            "422:3473",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Checkbox",
+            "NODE",
+            "422:535",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Link Điều khoản",
+            "NODE",
+            "422:3476",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Link Chính sách",
+            "NODE",
+            "422:3519",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:3639",
+        "name": "SCREEN 4 | 08b • Làm bài kiểm tra (Câu 50/50)",
+        "routes": [
+          [
+            "CTA / Nộp bài",
+            "NODE",
+            "422:1221",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Danh sách câu hỏi",
+            "NODE",
+            "422:1052",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Nộp bài minh họa",
+            "NODE",
+            "422:1221",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:300",
+            "NAVIGATE",
+            "ON_DRAG"
+          ],
+          [
+            "CTA / Đánh dấu câu hỏi",
+            "NODE",
+            "422:3711",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4101",
+        "name": "SCREEN 4 | 10b • Chỉnh sửa bộ kiểm tra",
+        "routes": [
+          [
+            "Icon / back",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Button / publish",
+            "NODE",
+            "422:2959",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4150",
+        "name": "SCREEN 1 | 05a • Sửa hồ sơ",
+        "routes": [
+          [
+            "Card / Đăng xuất",
+            "NODE",
+            "422:511",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4205",
+        "name": "SCREEN 13 | 01 • Mục tiêu học tập",
+        "routes": [
+          [
+            "Grab handle",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Btn / Plus",
+            "NODE",
+            "422:4821",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Empty state / Chưa có mục tiêu",
+            "NODE",
+            "422:4516",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Vector",
+            "NODE",
+            "422:4357",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / FAB (+)",
+            "NODE",
+            "422:5339",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4357",
+        "name": "SCREEN 13 | 01a • Giải thích lặp lại mục tiêu",
+        "routes": [
+          [
+            "Grab handle",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Btn / Plus",
+            "NODE",
+            "422:1698",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Vector",
+            "NODE",
+            "422:4205",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / FAB (+)",
+            "NODE",
+            "422:5339",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4516",
+        "name": "SCREEN 13 | 02 • Danh sách mục tiêu",
+        "routes": [
+          [
+            "Grab handle",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Hotspot_Drag_Right",
+            "NODE",
+            "422:5147",
+            "CHANGE_TO",
+            "ON_DRAG"
+          ],
+          [
+            "Hotspot_Drag_Left",
+            "NODE",
+            "422:5071",
+            "CHANGE_TO",
+            "ON_DRAG"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / FAB (+)",
+            "NODE",
+            "422:5339",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4669",
+        "name": "SCREEN 13 | 03 • Nhập mục tiêu",
+        "routes": [
+          [
+            "Grab handle",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / FAB (+)",
+            "NODE",
+            "422:5339",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:4205",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4821",
+        "name": "SCREEN 13 | 01b • Đã tăng 1 phút & Lưu",
+        "routes": [
+          [
+            "Grab handle",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / FAB (+)",
+            "NODE",
+            "422:5339",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:4205",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:4975",
+        "name": "SCREEN 7 | 05 • Điều chỉnh sự kiện/mục tiêu",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Input Bắt đầu",
+            "NODE",
+            "422:5608",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Lưu sự kiện",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lưu lịch",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Lưu sự kiện/mục tiêu",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lặp lịch",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:5263",
+        "name": "SCREEN 7 | 06 • Lặp theo lịch (Calendar)",
+        "routes": [
+          [
+            "PROTOTYPE / Back về module",
+            "BACK",
+            null,
+            null,
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Hằng ngày",
+            "NODE",
+            "422:5217",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ],
+          [
+            "Tag / Hằng tuần",
+            "NODE",
+            "422:5240",
+            "CHANGE_TO",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:5339",
+        "name": "SCREEN 13 | 04 • Tạo sự kiện/mục tiêu",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            "422:4516",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Input Bắt đầu",
+            "NODE",
+            "422:3044",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lưu lịch",
+            "NODE",
+            "422:4669",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lặp lịch",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:4516",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:5383",
+        "name": "SCREEN 13 | 06 • Đã cập nhật mục tiêu & Chờ lưu",
+        "routes": [
+          [
+            "Grab handle",
+            "NODE",
+            "422:2507",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / FAB (+)",
+            "NODE",
+            "422:4669",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:4516",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:5566",
+        "name": "SCREEN 13 | 05 • Điều chỉnh mục tiêu",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            "422:4516",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Input Bắt đầu",
+            "NODE",
+            "422:5608",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Lưu sự kiện",
+            "NODE",
+            "422:5383",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lưu lịch",
+            "NODE",
+            "422:5383",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Lưu sự kiện/mục tiêu",
+            "NODE",
+            "422:5383",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lặp lịch",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:4516",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      },
+      {
+        "id": "422:5608",
+        "name": "SCREEN 7 | 07 • Chỉnh thời gian (Điều chỉnh)",
+        "routes": [
+          [
+            "Icon / chevron-left",
+            "NODE",
+            "422:4975",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Input Bắt đầu",
+            "NODE",
+            "422:4975",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Row / Lặp lại sự kiện/mục tiêu",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "CTA / Lưu sự kiện",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lưu lịch",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Lưu sự kiện/mục tiêu",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Lặp lịch",
+            "NODE",
+            "422:1738",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "PROTOTYPE / Back về module",
+            "NODE",
+            "422:4975",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Rectangle 5",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Xóa sự kiện/mục tiêu",
+            "NODE",
+            "422:1621",
+            "NAVIGATE",
+            "ON_CLICK"
+          ],
+          [
+            "Button / Lưu",
+            "NODE",
+            "422:4975",
+            "NAVIGATE",
+            "ON_CLICK"
+          ]
+        ]
+      }
+    ]
+  }
+}

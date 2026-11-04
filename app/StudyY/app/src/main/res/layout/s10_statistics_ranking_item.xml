@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/btn_statistics_ranking_item_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/_52sdp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/_12sdp"
+    android:paddingEnd="@dimen/_12sdp"
+    android:paddingTop="@dimen/_8sdp"
+    android:paddingBottom="@dimen/_8sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:background="@drawable/bg_422_1575"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Thứ hạng (Rank #1, #2, #3...) -->
+    <TextView
+        android:id="@+id/tv_statistics_ranking_position"
+        android:layout_width="wrap_content"
+        android:minWidth="@dimen/_20sdp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/tv_statistics_ranking_position"
+        tools:text="1"
+        android:textSize="@dimen/_13ssp"
+        android:textColor="#ff6158ef"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto" />
+
+    <!-- Avatar container (chữ cái viết tắt hoặc ảnh) -->
+    <FrameLayout
+        android:id="@+id/fl_statistics_ranking_avatar"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:background="@drawable/bg_422_1576">
+
+        <ImageView
+            android:id="@+id/iv_statistics_ranking_avatar_icon"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_users_group"
+            android:scaleType="fitCenter"
+            android:visibility="gone"
+            android:contentDescription="@string/desc_statistics_ranking_avatar" />
+
+        <TextView
+            android:id="@+id/tv_statistics_ranking_avatar_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/tv_statistics_ranking_avatar_text"
+            tools:text="ĐN"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ff6158ef"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto" />
+    </FrameLayout>
+
+    <!-- Tên thành viên -->
+    <TextView
+        android:id="@+id/tv_statistics_ranking_user_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:text="@string/tv_statistics_ranking_user_name"
+        tools:text="Đoàn Đăng Nguyên"
+        android:textSize="@dimen/_13ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:ellipsize="end"
+        android:singleLine="true" />
+
+    <!-- Tổng thời gian học căn phải -->
+    <TextView
+        android:id="@+id/tv_statistics_ranking_study_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:text="@string/tv_statistics_ranking_study_time"
+        tools:text="9h 12p"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff5f6b84"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto" />
+
+    <!-- Mũi tên chi tiết (Static, không tương tác riêng hay làm điểm tựa) -->
+    <ImageView
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:src="@drawable/ic_chevron_right"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/desc_statistics_chevron_right" />
+
+</LinearLayout>

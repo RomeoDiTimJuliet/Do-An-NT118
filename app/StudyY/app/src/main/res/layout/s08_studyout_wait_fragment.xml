@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_studyout_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_716"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Back Button -->
+    <ImageView
+        android:id="@+id/btn_studyout_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:padding="@dimen/_9sdp"
+        android:src="@drawable/ic_chevron_left_white"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_studyout_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/tv_studyout_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/tv_studyout_prepare_title"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_18ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/btn_studyout_back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_studyout_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_studyout_back" />
+
+    <!-- Center Content: Prompt, Action Guidance, and Status Pill -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
+        app:layout_constraintTop_toBottomOf="@id/btn_studyout_back"
+        app:layout_constraintBottom_toTopOf="@id/btn_studyout_exit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Title description -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto"
+            android:gravity="center"
+            android:letterSpacing="0"
+            android:text="@string/tv_studyout_record_time_flip_phone_desc"
+            android:textColor="#ffffffff"
+            android:textSize="@dimen/_18ssp"
+            android:textStyle="bold"
+            android:includeFontPadding="false" />
+
+        <!-- Highlight action callout -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:fontFamily="@font/roboto"
+            android:gravity="center"
+            android:letterSpacing="0"
+            android:text="@string/tv_studyout_flip_phone_start_timing_callout"
+            android:textColor="#ffa6e4d8"
+            android:textSize="@dimen/_16ssp"
+            android:textStyle="bold"
+            android:includeFontPadding="false" />
+
+        <!-- Subtitle note -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:fontFamily="@font/roboto"
+            android:gravity="center"
+            android:letterSpacing="0"
+            android:text="@string/tv_studyout_reopen_to_check_time_note"
+            android:textColor="#ff8590a2"
+            android:textSize="@dimen/_11ssp"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+    <!-- Bottom CTA: ThoĂ¡t há»c ngoĂ i app (route btn_studyout_exit -> 422:2507, gá»™p FrameLayout vĂ  TextView theo B4/B2) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_studyout_exit"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:background="@drawable/bg_422_726"
+        android:stateListAnimator="@null"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/btn_studyout_exit_study_outside"
+        android:textAllCaps="false"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

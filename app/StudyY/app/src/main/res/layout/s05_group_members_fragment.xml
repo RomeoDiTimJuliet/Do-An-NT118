@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_1423"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_1423"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Fake status bar preserved for ID audit -->
+    <View
+        android:id="@+id/node_422_1424"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        android:tag="422:1424" />
+
+    <!-- Back button container (route node_422_1450 -> back) -->
+    <FrameLayout
+        android:id="@+id/node_422_1450"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:1450"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/node_422_1425"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_chevron_left"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / chevron-left"
+            android:tag="422:1425" />
+    </FrameLayout>
+
+    <!-- Header Title & Subtitle -->
+    <TextView
+        android:id="@+id/node_422_1427"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="Thành viên"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff19243e"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:1427"
+        app:layout_constraintStart_toEndOf="@id/node_422_1450"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/node_422_1450" />
+
+    <TextView
+        android:id="@+id/node_422_1458"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:text="Các thành viên hiện tại trong nhóm"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:1458"
+        app:layout_constraintStart_toStartOf="@id/node_422_1427"
+        app:layout_constraintEnd_toEndOf="@id/node_422_1427"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1427" />
+
+    <!-- Member count header (zero-data, outside scrollview) -->
+    <TextView
+        android:id="@+id/node_422_1428"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:text=""
+        tools:text="4 thành viên hiện tại"
+        android:textSize="@dimen/_13ssp"
+        android:textColor="#ff19243e"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:1428"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1458"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Scrollable Member List (Below node_422_1428) -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1428"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/layout_member_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingEnd="@dimen/_16sdp"
+            android:paddingBottom="@dimen/_24sdp">
+
+            <!-- Dynamic group members list container -->
+            <LinearLayout
+                android:id="@+id/ll_group_members_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <include
+                    android:id="@+id/item_member_sample"
+                    layout="@layout/s05_group_member_box_fragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+            </LinearLayout>
+
+            <!-- Route view preservation for 422:1432 (Mở thêm quyền thành viên) -->
+            <View
+                android:id="@+id/node_422_1432"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:tag="422:1432" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

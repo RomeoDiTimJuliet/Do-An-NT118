@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_statistics_test_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_3437"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header App Bar: Back Button -->
+    <ImageView
+        android:id="@+id/btn_statistics_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:padding="@dimen/_8sdp"
+        android:src="@drawable/ic_chevron_left_stats"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/desc_statistics_back"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Screen Title (điểm tựa cho Subtitle bên dưới) -->
+    <TextView
+        android:id="@+id/tv_statistics_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="@string/tv_statistics_test_title"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff17213b"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/btn_statistics_back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_statistics_back" />
+
+    <!-- Subtitle (điểm tựa cho NestedScrollView bên dưới) -->
+    <TextView
+        android:id="@+id/tv_statistics_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="@string/tv_statistics_test_daily_usage_desc"
+        android:textSize="@dimen/_11ssp"
+        android:textColor="#ff637594"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_statistics_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_statistics_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_statistics_title" />
+
+    <!-- Month Selector Row -->
+    <LinearLayout
+        android:id="@+id/ll_statistics_date_nav"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_statistics_subtitle">
+
+        <!-- Left chevron (Previous Month) -->
+        <TextView
+            android:id="@+id/btn_statistics_prev_month"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:text="@string/tv_statistics_prev_arrow"
+            android:textSize="@dimen/_20ssp"
+            android:textColor="#ff6158ef"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Month Tag (route btn_statistics_date_picker -> toggle) -->
+        <TextView
+            android:id="@+id/btn_statistics_date_picker"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_28sdp"
+            android:gravity="center"
+            android:background="@drawable/bg_422_3446"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingEnd="@dimen/_16sdp"
+            android:text="@string/btn_statistics_date_picker"
+            tools:text="THÁNG 10 / 2026"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ff6158ef"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Right chevron (Next Month) -->
+        <TextView
+            android:id="@+id/btn_statistics_next_month"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:text="@string/tv_statistics_next_arrow"
+            android:textSize="@dimen/_20ssp"
+            android:textColor="#ff6158ef"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_statistics_test"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_24sdp"
+        app:layout_constraintTop_toBottomOf="@id/ll_statistics_date_nav"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Donut Chart Container -->
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pc_statistics_test"
+                android:layout_width="@dimen/_160sdp"
+                android:layout_height="@dimen/_160sdp"
+                android:layout_marginTop="@dimen/_32sdp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.517"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Dynamic Test Stat List Container -->
+            <LinearLayout
+                android:id="@+id/ll_statistics_test_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginBottom="@dimen/_24sdp"
+                android:orientation="vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/pc_statistics_test"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

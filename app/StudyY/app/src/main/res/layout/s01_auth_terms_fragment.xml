@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cl_auth_terms_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_3476"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Top Fixed Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/node_422_3478"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_54sdp"
+        android:background="@drawable/bg_422_3478"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Back Button (route node_422_3479 -> 422:535) -->
+        <ImageView
+            android:id="@+id/node_422_3479"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_chevron_left"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Icon / chevron-left"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Header: Title -->
+        <TextView
+            android:id="@+id/node_422_3483"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            android:text="Äiá»u khoáº£n sá»­ dá»¥ng"
+            android:textSize="@dimen/_15ssp"
+            android:textColor="#ff0f172a"
+            android:fontFamily="@font/roboto"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@+id/node_422_3479"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/node_422_3484"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <!-- Header: Subtitle (Start-aligned with Title) -->
+        <TextView
+            android:id="@+id/node_422_3484"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text="StudyY â€¢ Cáº­p nháº­t ngĂ y 18/10/2026"
+            android:textSize="@dimen/_9ssp"
+            android:textColor="#ff64748b"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintStart_toStartOf="@+id/node_422_3483"
+            app:layout_constraintEnd_toEndOf="@+id/node_422_3483"
+            app:layout_constraintTop_toBottomOf="@+id/node_422_3483"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Header Divider Line -->
+    <View
+        android:id="@+id/node_422_3485"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@drawable/bg_422_3485"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/node_422_3478" />
+
+    <!-- Fixed Bottom Bar CTA Button (route node_422_3517 -> 422:535, gá»™p 3 táº§ng FrameLayout/TextView thĂ nh 1 AppCompatButton) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/node_422_3517"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_44sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_14sdp"
+        android:background="@drawable/bg_422_3517"
+        android:stateListAnimator="@null"
+        android:gravity="center"
+        android:text="TĂ´i Ä‘Ă£ Ä‘á»c vĂ  hiá»ƒu rĂµ"
+        android:textAllCaps="false"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Fixed Bottom Bar Divider Line -->
+    <View
+        android:id="@+id/node_422_3516"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/bg_422_3516"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/node_422_3517" />
+
+    <!-- Scrollable Content -->
+    <ScrollView
+        android:id="@+id/node_422_3486"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_422_3486"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_24sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/node_422_3485"
+        app:layout_constraintBottom_toTopOf="@+id/node_422_3516">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingEnd="@dimen/_16sdp"
+            android:paddingTop="@dimen/_14sdp">
+
+            <!-- Banner Card: Thá»a thuáº­n phĂ¡p lĂ½ chĂ­nh thá»©c -->
+            <LinearLayout
+                android:id="@+id/node_422_3487"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_422_3487"
+                android:orientation="vertical"
+                android:padding="@dimen/_12sdp">
+
+                <!-- Badge (gá»™p FrameLayout bá»c TextView thĂ nh 1 TextView theo B4) -->
+                <TextView
+                    android:id="@+id/node_422_3489"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_422_3488"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_8sdp"
+                    android:paddingTop="@dimen/_3sdp"
+                    android:paddingBottom="@dimen/_3sdp"
+                    android:text="THá»A THUáº¬N PHĂP LĂ CHĂNH THá»¨C"
+                    android:textSize="@dimen/_9ssp"
+                    android:textColor="#ff6158ef"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/node_422_3490"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:text="ChĂ o má»«ng báº¡n Ä‘áº¿n vá»›i StudyY. Khi sá»­ dá»¥ng á»©ng dá»¥ng, báº¡n Ä‘á»“ng Ă½ tuĂ¢n thá»§ toĂ n bá»™ cĂ¡c Äiá»u khoáº£n sá»­ dá»¥ng dÆ°á»›i Ä‘Ă¢y. Vui lĂ²ng Ä‘á»c ká»¹ trÆ°á»›c khi báº¯t Ä‘áº§u hĂ nh trĂ¬nh há»c táº­p cĂ¹ng chĂºng tĂ´i."
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="#ff334155"
+                    android:fontFamily="@font/roboto" />
+            </LinearLayout>
+
+            <!-- Section 1 -->
+            <TextView
+                android:id="@+id/node_422_3492"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="1. Dá»‹ch vá»¥ cá»§a StudyY"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3493"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="StudyY lĂ  ná»n táº£ng cĂ´ng nghá»‡ giĂ¡o dá»¥c há»— trá»£ há»c táº­p toĂ n diá»‡n: phĂ²ng há»c trá»±c tuyáº¿n, tá»± há»c Ăºp mĂ¡y (Flip to focus), thÆ° viá»‡n flashcard, luyá»‡n Ä‘á» thi tráº¯c nghiá»‡m, quáº£n lĂ½ nhĂ³m há»c vĂ  lá»‹ch trĂ¬nh cĂ¡ nhĂ¢n."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 2 -->
+            <TextView
+                android:id="@+id/node_422_3495"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="2. Quyá»n sá»Ÿ há»¯u trĂ­ tuá»‡"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3496"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="ToĂ n bá»™ mĂ£ nguá»“n, thiáº¿t káº¿ giao diá»‡n, logo, nhĂ£n hiá»‡u vĂ  tĂ i liá»‡u há»c thuáº­t thuá»™c quyá»n sá»Ÿ há»¯u cá»§a StudyY hoáº·c bĂªn cáº¥p phĂ©p há»£p phĂ¡p. NgÆ°á»i dĂ¹ng chá»‰ Ä‘Æ°á»£c cáº¥p quyá»n truy cáº­p cĂ¡ nhĂ¢n, phi thÆ°Æ¡ng máº¡i."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 3 -->
+            <TextView
+                android:id="@+id/node_422_3498"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="3. ÄÄƒng kĂ½ tĂ i khoáº£n &amp; Báº£o máº­t"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3499"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Báº¡n cam káº¿t cung cáº¥p thĂ´ng tin chĂ­nh xĂ¡c, há»£p phĂ¡p khi táº¡o tĂ i khoáº£n. Báº¡n chá»‹u trĂ¡ch nhiá»‡m hoĂ n toĂ n vá» viá»‡c báº£o máº­t thĂ´ng tin Ä‘Äƒng nháº­p vĂ  má»i hĂ nh Ä‘á»™ng diá»…n ra dÆ°á»›i tĂ i khoáº£n cá»§a mĂ¬nh."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 4 -->
+            <TextView
+                android:id="@+id/node_422_3501"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="4. HĂ nh vi bá»‹ nghiĂªm cáº¥m"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3502"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="NghiĂªm cáº¥m: (1) Gian láº­n káº¿t quáº£ thi hoáº·c thá»i gian há»c; (2) Quáº¥y rá»‘i, xĂºc pháº¡m thĂ nh viĂªn khĂ¡c trong phĂ²ng há»c hoáº·c kĂªnh chat; (3) Táº£i lĂªn ná»™i dung Ä‘á»™c háº¡i, vi pháº¡m báº£n quyá»n hoáº·c trĂ¡i phĂ¡p luáº­t."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 5 -->
+            <TextView
+                android:id="@+id/node_422_3504"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="5. Ná»™i dung ngÆ°á»i dĂ¹ng Ä‘Ă³ng gĂ³p"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3505"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Khi táº¡o bá»™ flashcard, Ä‘á» thi hoáº·c chia sáº» tĂ i liá»‡u, báº¡n giá»¯ quyá»n sá»Ÿ há»¯u nhÆ°ng cáº¥p quyá»n cho StudyY lÆ°u trá»¯ vĂ  hiá»ƒn thá»‹ phá»¥c vá»¥ má»¥c Ä‘Ă­ch há»c táº­p cá»§a cá»™ng Ä‘á»“ng ngÆ°á»i dĂ¹ng."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 6 -->
+            <TextView
+                android:id="@+id/node_422_3507"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="6. Giáº¥y phĂ©p á»©ng dá»¥ng di Ä‘á»™ng"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3508"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Ăp dá»¥ng theo quy Ä‘á»‹nh giáº¥y phĂ©p pháº§n má»m trĂªn ná»n táº£ng Android. StudyY cĂ³ quyá»n nĂ¢ng cáº¥p, sá»­a Ä‘á»•i hoáº·c báº£o trĂ¬ Ä‘á»‹nh ká»³ nháº±m cáº£i thiá»‡n cháº¥t lÆ°á»£ng dá»‹ch vá»¥."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 7 -->
+            <TextView
+                android:id="@+id/node_422_3510"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="7. Luáº­t Ă¡p dá»¥ng &amp; Giáº£i quyáº¿t tranh cháº¥p"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3511"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="CĂ¡c Ä‘iá»u khoáº£n nĂ y Ä‘Æ°á»£c Ä‘iá»u chá»‰nh theo phĂ¡p luáº­t nÆ°á»›c CHXHCN Viá»‡t Nam. Má»i báº¥t Ä‘á»“ng trÆ°á»›c tiĂªn sáº½ Ä‘Æ°á»£c Æ°u tiĂªn giáº£i quyáº¿t thĂ´ng qua thÆ°Æ¡ng lÆ°á»£ng thiá»‡n chĂ­ giá»¯a cĂ¡c bĂªn."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Section 8 -->
+            <TextView
+                android:id="@+id/node_422_3513"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:text="8. ThĂ´ng tin liĂªn há»‡"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#ff0f172a"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/node_422_3514"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Má»i tháº¯c máº¯c hoáº·c yĂªu cáº§u giáº£i Ä‘Ă¡p vá» Äiá»u khoáº£n sá»­ dá»¥ng, vui lĂ²ng liĂªn há»‡ nhĂ³m phĂ¡t triá»ƒn StudyY qua email chĂ­nh thá»©c: itdamn049@gmail.com."
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff334155"
+                android:fontFamily="@font/roboto" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+

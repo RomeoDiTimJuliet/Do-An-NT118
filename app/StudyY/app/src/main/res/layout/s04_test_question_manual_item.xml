@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/item_question_manual_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_422_129"
+    android:padding="@dimen/_14sdp"
+    android:layout_marginBottom="@dimen/_14sdp">
+
+    <!-- Header câu hỏi: Số thứ tự + badge kiểu trắc nghiệm + nút xóa câu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tv_question_index"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            tools:text="Câu hỏi 01"
+            android:textSize="@dimen/_14ssp"
+            android:textColor="#ff18233c"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_question_type"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@drawable/bg_422_133"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_3sdp"
+            android:text="Trắc nghiệm · 1 đáp án"
+            android:textColor="#ff635bff"
+            android:textSize="@dimen/_9ssp"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/btn_delete_question"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Xóa câu"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ffef4444"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="@dimen/_4sdp" />
+    </LinearLayout>
+
+    <!-- Tiêu đề câu hỏi -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text="Tiêu đề / nội dung câu hỏi *"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
+
+    <EditText
+        android:id="@+id/et_question_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:background="@drawable/bg_422_105"
+        android:hint="Nhập nội dung câu hỏi *"
+        android:text=""
+        android:textColor="#ff18233c"
+        android:textColorHint="#ff5f6b84"
+        android:textSize="@dimen/_11ssp"
+        android:paddingStart="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_10sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingBottom="@dimen/_8sdp"
+        android:gravity="start|center_vertical"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:inputType="textMultiLine"
+        android:importantForAutofill="no" />
+
+    <!-- Tiêu đề phần đáp án -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:text="Các câu trả lời"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:text="Chọn ô bên phải để đánh dấu đáp án đúng."
+        android:textSize="@dimen/_9ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
+
+    <!-- Đáp án A -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_422_105"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp">
+
+        <TextView
+            android:layout_width="@dimen/_22sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:background="@drawable/bg_422_106"
+            android:gravity="center"
+            android:text="A"
+            android:textColor="#ff18233c"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <EditText
+            android:id="@+id/et_choice_a"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@null"
+            android:hint="Nhập đáp án A *"
+            android:text=""
+            android:textColor="#ff18233c"
+            android:textColorHint="#ff5f6b84"
+            android:textSize="@dimen/_11ssp"
+            android:gravity="center_vertical"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <CheckBox
+            android:id="@+id/cb_choice_a"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/study_purple"
+            android:contentDescription="Chọn đáp án đúng A" />
+    </LinearLayout>
+
+    <!-- Đáp án B -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_422_105"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp">
+
+        <TextView
+            android:layout_width="@dimen/_22sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:background="@drawable/bg_422_106"
+            android:gravity="center"
+            android:text="B"
+            android:textColor="#ff18233c"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <EditText
+            android:id="@+id/et_choice_b"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@null"
+            android:hint="Nhập đáp án B *"
+            android:text=""
+            android:textColor="#ff18233c"
+            android:textColorHint="#ff5f6b84"
+            android:textSize="@dimen/_11ssp"
+            android:gravity="center_vertical"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <CheckBox
+            android:id="@+id/cb_choice_b"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/study_purple"
+            android:contentDescription="Chọn đáp án đúng B" />
+    </LinearLayout>
+
+    <!-- Đáp án C -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_422_105"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp">
+
+        <TextView
+            android:layout_width="@dimen/_22sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:background="@drawable/bg_422_106"
+            android:gravity="center"
+            android:text="C"
+            android:textColor="#ff18233c"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <EditText
+            android:id="@+id/et_choice_c"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@null"
+            android:hint="Nhập đáp án C *"
+            android:text=""
+            android:textColor="#ff18233c"
+            android:textColorHint="#ff5f6b84"
+            android:textSize="@dimen/_11ssp"
+            android:gravity="center_vertical"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <CheckBox
+            android:id="@+id/cb_choice_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/study_purple"
+            android:contentDescription="Chọn đáp án đúng C" />
+    </LinearLayout>
+
+    <!-- Đáp án D -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_422_105"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp">
+
+        <TextView
+            android:layout_width="@dimen/_22sdp"
+            android:layout_height="@dimen/_22sdp"
+            android:background="@drawable/bg_422_106"
+            android:gravity="center"
+            android:text="D"
+            android:textColor="#ff18233c"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <EditText
+            android:id="@+id/et_choice_d"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:background="@null"
+            android:hint="Nhập đáp án D *"
+            android:text=""
+            android:textColor="#ff18233c"
+            android:textColorHint="#ff5f6b84"
+            android:textSize="@dimen/_11ssp"
+            android:gravity="center_vertical"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <CheckBox
+            android:id="@+id/cb_choice_d"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/study_purple"
+            android:contentDescription="Chọn đáp án đúng D" />
+    </LinearLayout>
+
+    <!-- Ghi chú đáp án đúng đã chọn -->
+    <TextView
+        android:id="@+id/tv_correct_answer_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text=""
+        tools:text="Đáp án đúng: B · Chỉ chọn một đáp án"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff635bff"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
+
+</LinearLayout>

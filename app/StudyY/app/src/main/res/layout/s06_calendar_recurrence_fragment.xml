@@ -1,0 +1,637 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_5263"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_5263"
+    android:focusableInTouchMode="true">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/_18sdp"
+            android:paddingEnd="@dimen/_18sdp"
+            android:paddingTop="@dimen/_16sdp"
+            android:paddingBottom="@dimen/_24sdp">
+
+            <!-- Header: Back Button & Title -->
+            <ImageView
+                android:id="@+id/node_422_5284"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                app:layout_constraintTop_toTopOf="@id/node_422_5267"
+                app:layout_constraintBottom_toBottomOf="@id/node_422_5267"
+                app:layout_constraintStart_toStartOf="parent"
+                android:src="@drawable/ic_chevron_left_dark"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / chevron-left"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/node_422_5267"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toEndOf="@id/node_422_5284"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="Lặp lại sự kiện"
+                android:textSize="@dimen/_18ssp"
+                android:textColor="#ff18233c"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Tabs: Hằng ngày, Hằng tuần, Tùy chọn (Được đưa lên trên) -->
+            <LinearLayout
+                android:id="@+id/layout_recurrence_tabs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/node_422_5267"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/node_i422_5287_422_5195"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:background="@drawable/bg_i422_5287_422_5195"
+                    android:gravity="center"
+                    android:text="Hằng ngày"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_11ssp"
+                    android:fontFamily="@font/roboto"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/node_i422_5287_422_5197"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:background="@drawable/bg_i422_5287_422_5197"
+                    android:gravity="center"
+                    android:text="Hằng tuần"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_11ssp"
+                    android:fontFamily="@font/roboto"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/node_i422_5287_422_5199"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/_4sdp"
+                    android:background="@drawable/bg_i422_5287_422_5199"
+                    android:gravity="center"
+                    android:text="Tùy chọn"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_11ssp"
+                    android:fontFamily="@font/roboto" />
+            </LinearLayout>
+
+            <!-- Card: Chọn các ngày lặp -->
+            <LinearLayout
+                android:id="@+id/node_i422_5287_422_5201"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:background="@drawable/bg_i422_5287_422_5201"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingTop="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_12sdp"
+                app:layout_constraintTop_toBottomOf="@id/layout_recurrence_tabs"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/node_i422_5287_422_5202"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chọn các ngày lặp"
+                    android:textColor="#ff18233c"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto" />
+
+                <LinearLayout
+                    android:id="@+id/layout_recurrence_weekday_chips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:orientation="horizontal"
+                    android:weightSum="7">
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5203"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="@dimen/_3sdp"
+                        android:background="@drawable/bg_i422_5287_422_5203"
+                        android:gravity="center"
+                        android:text="T2"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5205"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/bg_i422_5287_422_5205"
+                        android:gravity="center"
+                        android:text="T3"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5207"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/bg_i422_5287_422_5207"
+                        android:gravity="center"
+                        android:text="T4"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5209"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/bg_i422_5287_422_5209"
+                        android:gravity="center"
+                        android:text="T5"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5211"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/bg_i422_5287_422_5211"
+                        android:gravity="center"
+                        android:text="T6"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5213"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_2sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        android:background="@drawable/bg_i422_5287_422_5213"
+                        android:gravity="center"
+                        android:text="T7"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_i422_5287_422_5215"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_30sdp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="@dimen/_3sdp"
+                        android:background="@drawable/bg_i422_5287_422_5215"
+                        android:gravity="center"
+                        android:text="CN"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Month Calendar Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/node_422_5295"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:background="@drawable/bg_422_5295"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingTop="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_12sdp"
+                app:layout_constraintTop_toBottomOf="@id/node_i422_5287_422_5201"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/node_422_5297"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:gravity="center"
+                    android:text="Tháng 10, 2026"
+                    android:textSize="@dimen/_14ssp"
+                    android:textColor="#ff18233c"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto" />
+
+                <View
+                    android:id="@+id/node_422_5296"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="#ffe5eaf3"
+                    app:layout_constraintTop_toBottomOf="@id/node_422_5297"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!-- Weekday Row -->
+                <LinearLayout
+                    android:id="@+id/layout_recurrence_calendar_weekdays"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:orientation="horizontal"
+                    android:weightSum="7"
+                    app:layout_constraintTop_toBottomOf="@id/node_422_5296"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/node_422_5298"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T2"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_422_5299"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T3"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_422_5300"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T4"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_422_5301"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T5"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_422_5302"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T6"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_422_5303"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="T7"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/node_422_5304"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="CN"
+                        android:textColor="#ff5f6b84"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
+
+                <!-- RecyclerView for Day numbers -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rv_calendar_recurrence_days"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    android:overScrollMode="never"
+                    android:nestedScrollingEnabled="false"
+                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                    app:spanCount="7"
+                    app:layout_constraintTop_toBottomOf="@id/layout_recurrence_calendar_weekdays"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Adjust Time & Recurrence Options Section (Được đưa xuống dưới) -->
+            <TextView
+                android:id="@+id/node_422_5285"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_18sdp"
+                app:layout_constraintTop_toBottomOf="@id/node_422_5295"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="Điều chỉnh thời gian"
+                android:textSize="@dimen/_14ssp"
+                android:textColor="#ff18233c"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+
+            <TextView
+                android:id="@+id/node_422_5286"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                app:layout_constraintTop_toBottomOf="@id/node_422_5285"
+                app:layout_constraintStart_toStartOf="@id/node_422_5285"
+                android:layout_marginStart="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:text="Chọn các ngày muốn lặp và có thể điều chỉnh lại thời gian"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff5f6b84"
+                android:fontFamily="@font/roboto" />
+
+            <!-- Time Picker Card (Được đưa xuống dưới cùng) -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/node_422_5269"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_1sdp"
+                android:background="@drawable/bg_422_5269"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingTop="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:paddingBottom="@dimen/_14sdp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/node_422_5286">
+
+                <LinearLayout
+                    android:id="@+id/layout_recurrence_time_wheels"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <!-- Hour Column -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/node_422_5270"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto"
+                            android:text="23"
+                            android:textColor="#ffa6a6a6"
+                            android:textSize="@dimen/_13ssp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_marginBottom="@dimen/_4sdp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/node_422_5271"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto"
+                                android:text="00"
+                                android:textColor="#ff1a1a1a"
+                                android:textSize="@dimen/_22ssp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/node_422_5272"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_2sdp"
+                                android:fontFamily="@font/roboto"
+                                android:text="H"
+                                android:textColor="#ff737373"
+                                android:textSize="@dimen/_11ssp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/node_422_5273"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto"
+                            android:text="01"
+                            android:textColor="#ffa6a6a6"
+                            android:textSize="@dimen/_13ssp" />
+                    </LinearLayout>
+
+                    <!-- Minute Column -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/node_422_5274"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto"
+                            android:text="09"
+                            android:textColor="#ffa6a6a6"
+                            android:textSize="@dimen/_13ssp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_marginBottom="@dimen/_4sdp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/node_422_5275"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto"
+                                android:text="10"
+                                android:textColor="#ff1a1a1a"
+                                android:textSize="@dimen/_22ssp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/node_422_5276"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_2sdp"
+                                android:fontFamily="@font/roboto"
+                                android:text="M"
+                                android:textColor="#ff737373"
+                                android:textSize="@dimen/_11ssp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/node_422_5277"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto"
+                            android:text="11"
+                            android:textColor="#ffa6a6a6"
+                            android:textSize="@dimen/_13ssp" />
+                    </LinearLayout>
+
+                    <!-- Second Column -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/node_422_5278"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto"
+                            android:text="29"
+                            android:textColor="#ffa6a6a6"
+                            android:textSize="@dimen/_13ssp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_4sdp"
+                            android:layout_marginBottom="@dimen/_4sdp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/node_422_5279"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/roboto"
+                                android:text="30"
+                                android:textColor="#ff1a1a1a"
+                                android:textSize="@dimen/_22ssp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/node_422_5280"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_2sdp"
+                                android:fontFamily="@font/roboto"
+                                android:text="S"
+                                android:textColor="#ff737373"
+                                android:textSize="@dimen/_11ssp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/node_422_5281"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/roboto"
+                            android:text="31"
+                            android:textColor="#ffa6a6a6"
+                            android:textSize="@dimen/_13ssp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/node_422_5282"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_38sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/bg_422_5282"
+                    android:fontFamily="@font/roboto"
+                    android:text="Lưu tùy chọn"
+                    android:textAllCaps="false"
+                    android:textColor="#ffffffff"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/layout_recurrence_time_wheels" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

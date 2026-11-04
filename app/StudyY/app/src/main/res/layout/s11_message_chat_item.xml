@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/node_422_2048"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_422_2048"
+    android:paddingStart="@dimen/_14sdp"
+    android:paddingEnd="@dimen/_14sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:tag="422:2048">
+
+    <!-- Sender name & timestamp (Rule B1: Dynamic Base Case tools:text, Rule B3: sibling node_422_2049) -->
+    <TextView
+        android:id="@+id/node_422_2049"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        tools:text="Bạn · 09:19"
+        android:textSize="@dimen/_11ssp"
+        android:textColor="#ff635bff"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:2049" />
+
+    <!-- Message content (Rule B1: Dynamic Base Case tools:text, Rule B3: sibling node_422_2050) -->
+    <TextView
+        android:id="@+id/node_422_2050"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:text=""
+        tools:text="aloaloalo"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff17213b"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:2050" />
+
+</LinearLayout>

@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_2450"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_2450"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Back Button (route node_422_2506 -> back) -->
+    <FrameLayout
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/node_422_2452"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_chevron_left_dark"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / chevron-left"
+            android:tag="422:2452" />
+
+        <View
+            android:id="@+id/node_422_2506"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:2506" />
+    </FrameLayout>
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/node_422_2454"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="Cài đặt thông báo"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:2454"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
+
+    <!-- Section Title: Tùy chỉnh thông báo -->
+    <TextView
+        android:id="@+id/node_422_2455"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:text="Tùy chỉnh thông báo"
+        android:textSize="@dimen/_14ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:2455"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btn_back" />
+
+    <!-- Card 1: Tin nhắn nhóm (route node_422_2458 -> 422:2038) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/node_422_2456"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/_58sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:background="@drawable/bg_422_2456"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:tag="422:2456"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_2455">
+
+        <!-- Icon Container -->
+        <FrameLayout
+            android:id="@+id/node_422_2457"
+            android:layout_width="@dimen/_38sdp"
+            android:layout_height="@dimen/_38sdp"
+            android:background="@drawable/bg_422_2457"
+            android:tag="422:2457"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/node_422_2459"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_chat_bubble_notification"
+                android:scaleType="fitCenter"
+                android:contentDescription="Chat bubble"
+                android:tag="422:2459" />
+        </FrameLayout>
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/node_422_2462"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:text="Tin nhắn nhóm"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ff18233c"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2462"
+            app:layout_constraintStart_toEndOf="@id/node_422_2457"
+            app:layout_constraintEnd_toStartOf="@id/node_422_2464"
+            app:layout_constraintTop_toTopOf="@id/node_422_2457"
+            app:layout_constraintBottom_toTopOf="@id/node_422_2463"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <!-- Subtitle (Dynamic: empty android:text, tools:text) -->
+        <TextView
+            android:id="@+id/node_422_2463"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text=""
+            tools:text="Đang tắt"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2463"
+            app:layout_constraintStart_toStartOf="@id/node_422_2462"
+            app:layout_constraintEnd_toEndOf="@id/node_422_2462"
+            app:layout_constraintTop_toBottomOf="@id/node_422_2462"
+            app:layout_constraintBottom_toBottomOf="@id/node_422_2457" />
+
+        <!-- Chevron Right -->
+        <ImageView
+            android:id="@+id/node_422_2464"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / chevron-right"
+            android:tag="422:2464"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- Clickable route overlay for node_422_2458 -->
+        <View
+            android:id="@+id/node_422_2458"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:2458"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Card 2: Cuộc gọi & mời họp -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/node_422_2466"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/_58sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_422_2466"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:tag="422:2466"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_2456">
+
+        <FrameLayout
+            android:id="@+id/node_422_2467"
+            android:layout_width="@dimen/_38sdp"
+            android:layout_height="@dimen/_38sdp"
+            android:background="@drawable/bg_422_2467"
+            android:tag="422:2467"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/node_422_2468"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_users_notification"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / group"
+                android:tag="422:2468" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/node_422_2470"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:text="Cuộc gọi &amp; mời họp"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ff18233c"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2470"
+            app:layout_constraintStart_toEndOf="@id/node_422_2467"
+            app:layout_constraintEnd_toStartOf="@id/node_422_2472"
+            app:layout_constraintTop_toTopOf="@id/node_422_2467"
+            app:layout_constraintBottom_toTopOf="@id/node_422_2471"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/node_422_2471"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text=""
+            tools:text="Đang tắt"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2471"
+            app:layout_constraintStart_toStartOf="@id/node_422_2470"
+            app:layout_constraintEnd_toEndOf="@id/node_422_2470"
+            app:layout_constraintTop_toBottomOf="@id/node_422_2470"
+            app:layout_constraintBottom_toBottomOf="@id/node_422_2467" />
+
+        <ImageView
+            android:id="@+id/node_422_2472"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / chevron-right"
+            android:tag="422:2472"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Card 3: Nhắc lịch học -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/node_422_2474"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/_58sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_422_2474"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:tag="422:2474"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_2466">
+
+        <FrameLayout
+            android:id="@+id/node_422_2475"
+            android:layout_width="@dimen/_38sdp"
+            android:layout_height="@dimen/_38sdp"
+            android:background="@drawable/bg_422_2475"
+            android:tag="422:2475"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageView
+                android:id="@+id/node_422_2476"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_bell_settings"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / bell"
+                android:tag="422:2476" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/node_422_2484"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:text="Nhắc lịch học"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ff18233c"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2484"
+            app:layout_constraintStart_toEndOf="@id/node_422_2475"
+            app:layout_constraintEnd_toStartOf="@id/node_422_2486"
+            app:layout_constraintTop_toTopOf="@id/node_422_2475"
+            app:layout_constraintBottom_toTopOf="@id/node_422_2485"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/node_422_2485"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text=""
+            tools:text="Đang tắt"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2485"
+            app:layout_constraintStart_toStartOf="@id/node_422_2484"
+            app:layout_constraintEnd_toEndOf="@id/node_422_2484"
+            app:layout_constraintTop_toBottomOf="@id/node_422_2484"
+            app:layout_constraintBottom_toBottomOf="@id/node_422_2475" />
+
+        <ImageView
+            android:id="@+id/node_422_2486"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / chevron-right"
+            android:tag="422:2486"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Card 4: Nhắc flashcard học dở -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/node_422_2488"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/_58sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_422_2488"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:tag="422:2488"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_2474">
+
+        <!-- Flashcard Composite Icon Container -->
+        <FrameLayout
+            android:id="@+id/node_422_2489"
+            android:layout_width="@dimen/_38sdp"
+            android:layout_height="@dimen/_38sdp"
+            android:background="@drawable/bg_422_2489"
+            android:tag="422:2489"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:layout_gravity="center">
+
+                <View
+                    android:id="@+id/node_422_2492"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:background="@drawable/bg_422_2492"
+                    android:tag="422:2492"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/node_422_2493"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:background="@drawable/bg_422_2493"
+                    android:tag="422:2493"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@+id/node_422_2494"
+                    android:layout_width="@dimen/_15sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:background="@drawable/bg_422_2494"
+                    android:tag="422:2494"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <View
+                    android:id="@+id/node_422_2495"
+                    android:layout_width="@dimen/_17sdp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:background="@drawable/bg_422_2495"
+                    android:tag="422:2495"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <ImageView
+                    android:id="@+id/node_422_2496"
+                    android:layout_width="@dimen/_9sdp"
+                    android:layout_height="@dimen/_9sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:src="@drawable/ic_star_bookmark"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Star 1"
+                    android:tag="422:2496"
+                    app:layout_constraintStart_toStartOf="@id/node_422_2495"
+                    app:layout_constraintEnd_toEndOf="@id/node_422_2495"
+                    app:layout_constraintTop_toTopOf="@id/node_422_2495" />
+
+                <ImageView
+                    android:id="@+id/node_422_2497"
+                    android:layout_width="@dimen/_10sdp"
+                    android:layout_height="@dimen/_2sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:src="@drawable/ic_settings_divider_line"
+                    android:scaleType="fitXY"
+                    android:contentDescription="Line 1"
+                    android:tag="422:2497"
+                    app:layout_constraintStart_toStartOf="@id/node_422_2495"
+                    app:layout_constraintEnd_toEndOf="@id/node_422_2495"
+                    app:layout_constraintTop_toBottomOf="@id/node_422_2496" />
+
+                <TextView
+                    android:id="@+id/node_422_2498"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Abc..."
+                    android:textSize="3.23sp"
+                    android:textColor="#ff141414"
+                    android:fontFamily="@font/inter"
+                    android:includeFontPadding="false"
+                    android:tag="422:2498"
+                    app:layout_constraintStart_toStartOf="@id/node_422_2495"
+                    app:layout_constraintEnd_toEndOf="@id/node_422_2495"
+                    app:layout_constraintTop_toBottomOf="@id/node_422_2497" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </FrameLayout>
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/node_422_2499"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:text="Nhắc flashcard học dở"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ff18233c"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2499"
+            app:layout_constraintStart_toEndOf="@id/node_422_2489"
+            app:layout_constraintEnd_toStartOf="@id/node_422_2501"
+            app:layout_constraintTop_toTopOf="@id/node_422_2489"
+            app:layout_constraintBottom_toTopOf="@id/node_422_2500"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <!-- Subtitle (Dynamic: empty android:text, tools:text) -->
+        <TextView
+            android:id="@+id/node_422_2500"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="0dp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:text=""
+            tools:text="Đang tắt"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2500"
+            app:layout_constraintStart_toStartOf="@id/node_422_2499"
+            app:layout_constraintEnd_toEndOf="@id/node_422_2499"
+            app:layout_constraintTop_toBottomOf="@id/node_422_2499"
+            app:layout_constraintBottom_toBottomOf="@id/node_422_2489" />
+
+        <!-- Chevron Right -->
+        <ImageView
+            android:id="@+id/node_422_2501"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / chevron-right"
+            android:tag="422:2501"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Notice Banner: Không làm phiền khi tự học -->
+    <LinearLayout
+        android:id="@+id/node_422_2503"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:background="@drawable/bg_422_2503"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        android:paddingTop="@dimen/_14sdp"
+        android:paddingBottom="@dimen/_14sdp"
+        android:tag="422:2503"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_2488">
+
+        <TextView
+            android:id="@+id/node_422_2504"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Không làm phiền khi tự học"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ff986016"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2504" />
+
+        <TextView
+            android:id="@+id/node_422_2505"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:text="Vui lòng cấp đủ quyền để sử dụng được tính năng."
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff66ba7a"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:tag="422:2505" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

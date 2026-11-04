@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sv_auth_profile_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_4150"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none"
+    android:focusableInTouchMode="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/_24sdp">
+
+        <!-- Header: Back button + Title & Subtitle optimized with ConstraintLayout -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/ll_header"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_16sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <!-- Nút Back -->
+            <ImageView
+                android:id="@+id/btn_auth_back"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:padding="@dimen/_9sdp"
+                android:src="@drawable/ic_chevron_left"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/btn_auth_back"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_header_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:text="@string/tv_auth_profile_title"
+                android:textSize="@dimen/_18ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                app:layout_constraintVertical_chainStyle="packed"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/tv_header_subtitle"
+                app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_header_subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:text="@string/tv_auth_profile_subtitle"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false"
+                app:layout_constraintTop_toBottomOf="@+id/tv_header_title"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Avatar Container with Edit Pen Icon -->
+        <FrameLayout
+            android:id="@+id/fl_avatar"
+            android:layout_width="@dimen/_76sdp"
+            android:layout_height="@dimen/_76sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:background="@drawable/ic_avatar_placeholder_circle"
+            android:clipToOutline="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_header">
+
+            <!-- Add an ImageView for the actual user avatar image (if they upload one) -->
+            <ImageView
+                android:id="@+id/iv_avatar_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:scaleType="centerCrop"
+                android:contentDescription="@string/desc_auth_user_avatar" />
+
+            <TextView
+                android:id="@+id/tv_auth_avatar_initials"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:text="@string/et_auth_username"
+                tools:text="ĐN"
+                android:textSize="@dimen/_24ssp"
+                android:visibility="visible"
+                android:textColor="@color/study_purple"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold" />
+
+            <!-- Edit Pen Icon on top-right corner of avatar -->
+            <ImageView
+                android:id="@+id/btn_auth_edit_avatar"
+                android:layout_width="@dimen/_24sdp"
+                android:layout_height="@dimen/_24sdp"
+                android:layout_gravity="top|end"
+                android:padding="@dimen/_5sdp"
+                android:layout_marginTop="-4dp"
+                android:layout_marginEnd="-4dp"
+                android:src="@drawable/ic_pencil_avatar"
+                android:scaleType="fitCenter"
+                android:clickable="true"
+                android:focusable="true"
+                android:visibility="invisible"
+                android:contentDescription="@string/desc_auth_edit_avatar" />
+        </FrameLayout>
+
+        <!-- Editable Name Input Container (Hidden in Profile View) -->
+        <LinearLayout
+            android:id="@+id/ll_auth_name_input_container"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:background="@drawable/bg_422_4185"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/fl_avatar">
+
+            <EditText
+                android:id="@+id/et_auth_username"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:textColor="@color/study_navy"
+                android:text="@string/et_auth_username"
+                android:hint="@string/hint_auth_enter_name"
+                android:textSize="@dimen/_13ssp"
+                android:fontFamily="@font/roboto"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_6sdp"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:inputType="textPersonName"
+                android:importantForAutofill="no" />
+
+            <!-- Nút xóa tên: TextView có background shape tròn -->
+            <TextView
+                android:id="@+id/btn_auth_clear_name"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:background="@drawable/bg_422_4187"
+                android:gravity="center"
+                android:text="@string/tv_auth_clear_icon"
+                android:textSize="@dimen/_8ssp"
+                android:textColor="@color/white"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_clear_name" />
+        </LinearLayout>
+
+        <!-- Name Display TextView -->
+        <TextView
+            android:id="@+id/tv_auth_user_name_display"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_24sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:gravity="center"
+            android:text="@string/et_auth_username"
+            tools:text="Đoàn Đăng Nguyên"
+            android:textSize="@dimen/_18ssp"
+            android:textColor="@color/study_navy"
+            android:fontFamily="@font/roboto"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/ll_auth_name_input_container" />
+
+        <!-- Email Text -->
+        <TextView
+            android:id="@+id/tv_auth_user_email"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_24sdp"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:gravity="center"
+            android:text="@string/tv_auth_enter_email"
+            tools:text="nguyendoandang123@gmail.com"
+            android:hint="@string/hint_auth_enter_email"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_auth_user_name_display" />
+
+        <!-- Pill Button: Sửa hồ sơ -->
+        <TextView
+            android:id="@+id/btn_auth_edit_profile"
+            android:layout_width="@dimen/_96sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:background="@drawable/bg_422_4159"
+            android:gravity="center"
+            android:text="@string/tv_auth_edit_profile_btn"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/study_purple"
+            android:fontFamily="@font/roboto"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tv_auth_user_email" />
+
+        <!-- Cụm 4 card cài đặt gom vào LinearLayout dọc theo B4 -->
+        <LinearLayout
+            android:id="@+id/ll_auth_settings_cards"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/btn_auth_edit_profile"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <!-- Setting Card 1: Đổi mật khẩu -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btn_auth_password"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_64sdp"
+                android:background="@drawable/bg_422_4160"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_card_password">
+
+                <View
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@drawable/bg_422_4161"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_password_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:text="@string/tv_auth_change_password"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="@color/study_navy"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toTopOf="@+id/tv_auth_password_description"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_password_description"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:text="@string/tv_auth_change_password_info"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="@color/study_muted"
+                    android:fontFamily="@font/roboto"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_auth_password_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_14sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Setting Card 2: Tài khoản liên kết -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btn_auth_account"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_422_4166"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_card_account">
+
+                <View
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@drawable/bg_422_4167"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_account_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:text="@string/tv_auth_linked_account"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="@color/study_navy"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toTopOf="@+id/tv_auth_account_description"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_account_description"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:text="@string/tv_auth_google_phone"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="@color/study_muted"
+                    android:fontFamily="@font/roboto"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_auth_account_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_14sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Setting Card 3: Cài đặt ngôn ngữ -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btn_auth_language"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_422_4172"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_card_language">
+
+                <View
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@drawable/bg_422_4173"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_language_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:text="@string/tv_auth_language_settings"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="@color/study_navy"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toTopOf="@+id/tv_auth_language_description"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_language_description"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:text="@string/tv_auth_vietnamese"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="@color/study_muted"
+                    android:fontFamily="@font/roboto"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_auth_language_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_14sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Setting Card 4: Đăng xuất -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btn_auth_logout"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_422_4178"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_card_logout">
+
+                <View
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:background="@drawable/bg_422_4179"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_logout_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:text="@string/tv_auth_logout"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="@color/study_navy"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    app:layout_constraintVertical_chainStyle="packed"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toTopOf="@+id/tv_auth_logout_description"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_auth_logout_description"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:text="@string/tv_auth_logout_device"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="@color/study_muted"
+                    android:fontFamily="@font/roboto"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_auth_logout_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <ImageView
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_marginEnd="@dimen/_14sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

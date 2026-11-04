@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_1052"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_1052"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Back Button (route node_422_1148 -> back, merged with icon node_422_1054) -->
+    <ImageView
+        android:id="@+id/node_422_1148"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:padding="@dimen/_9sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:src="@drawable/ic_chevron_left"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Icon / chevron-left"
+        android:tag="422:1148"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/node_422_1056"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="Danh sách câu hỏi"
+        android:textColor="#ff19243e"
+        android:textSize="@dimen/_18ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:tag="422:1056"
+        app:layout_constraintStart_toEndOf="@id/node_422_1148"
+        app:layout_constraintTop_toTopOf="@id/node_422_1148"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Header: Subtitle (Start-aligned with Title, marginStart=0dp) -->
+    <TextView
+        android:id="@+id/node_422_1057"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="Lưới câu đã làm / chưa làm"
+        android:textColor="#ff5f6b84"
+        android:textSize="@dimen/_10ssp"
+        android:includeFontPadding="false"
+        android:tag="422:1057"
+        app:layout_constraintStart_toStartOf="@id/node_422_1056"
+        app:layout_constraintEnd_toEndOf="@id/node_422_1056"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1056" />
+
+    <!-- Progress Heading (Zero-Data Base Case) -->
+    <TextView
+        android:id="@+id/node_422_1058"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text=""
+        tools:text="Tiến độ: 12 / 50"
+        android:textColor="#ff19243e"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:tag="422:1058"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1057" />
+
+    <!-- Legend Pills Row -->
+    <LinearLayout
+        android:id="@+id/ll_legend_pills"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_24sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1058">
+
+        <!-- Pill: Đã làm (Zero-Data Base Case, merged node_422_1059 & node_422_1060) -->
+        <TextView
+            android:id="@+id/node_422_1060"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/bg_422_1059"
+            android:gravity="center"
+            android:paddingStart="@dimen/_4sdp"
+            android:paddingEnd="@dimen/_4sdp"
+            android:fontFamily="@font/roboto"
+            android:letterSpacing="0"
+            android:text=""
+            tools:text="Đã làm 12"
+            android:textColor="#ff15b597"
+            android:textSize="@dimen/_9ssp"
+            android:includeFontPadding="false"
+            android:tag="422:1060" />
+
+        <!-- Pill: Chưa làm (Zero-Data Base Case, merged node_422_1061 & node_422_1062) -->
+        <TextView
+            android:id="@+id/node_422_1062"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/bg_422_1061"
+            android:gravity="center"
+            android:paddingStart="@dimen/_4sdp"
+            android:paddingEnd="@dimen/_4sdp"
+            android:fontFamily="@font/roboto"
+            android:letterSpacing="0"
+            android:text=""
+            tools:text="Chưa làm 38"
+            android:textColor="#ff5f6b84"
+            android:textSize="@dimen/_9ssp"
+            android:includeFontPadding="false"
+            android:tag="422:1062" />
+
+        <!-- Pill: Đánh dấu (Zero-Data Base Case, merged node_422_1063 & node_422_1064) -->
+        <TextView
+            android:id="@+id/node_422_1064"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_422_1063"
+            android:gravity="center"
+            android:paddingStart="@dimen/_4sdp"
+            android:paddingEnd="@dimen/_4sdp"
+            android:fontFamily="@font/roboto"
+            android:letterSpacing="0"
+            android:text=""
+            tools:text="Đánh dấu 4"
+            android:textColor="#ffaa7926"
+            android:textSize="@dimen/_9ssp"
+            android:includeFontPadding="false"
+            android:tag="422:1064" />
+    </LinearLayout>
+
+    <!-- Question Grid RecyclerView (Base Case: bound to s04_test_small_box_fragment) -->
+
+    <!-- Bottom CTA Button (route node_422_1147 -> 422:1033, merged node_422_1145 & node_422_1146) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_question_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginBottom="@dimen/_12sdp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/node_422_1147"
+        app:layout_constraintTop_toBottomOf="@id/ll_legend_pills"
+        app:layout_constraintVertical_bias="0.0"
+        app:spanCount="5"
+        tools:itemCount="30"
+        tools:layout_editor_absoluteX="0dp"
+        tools:listitem="@layout/s04_test_small_box_fragment" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/node_422_1147"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_44sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:background="@drawable/bg_422_1145"
+        android:text="Quay lại bài đang làm"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:1147"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Preserved IDs from screen_422_1052 (mock question grid cells replaced by rv_question_grid) -->
+    <View android:id="@+id/node_422_1065" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1066" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1067" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1068" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1069" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1070" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1071" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1072" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1073" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1074" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1075" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1076" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1077" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1078" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1079" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1080" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1081" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1082" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1083" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1084" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1085" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1086" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1087" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1088" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1089" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1090" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1091" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1092" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1093" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1094" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1095" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1096" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1097" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1098" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1099" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1100" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1101" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1102" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1103" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1104" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1105" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1106" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1107" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1108" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1109" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1110" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1111" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1112" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1113" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1114" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1115" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1116" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1117" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1118" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1119" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1120" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1121" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1122" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1123" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1124" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1125" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1126" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1127" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1128" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1129" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1130" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1131" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1132" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1133" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1134" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1135" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1136" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1137" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1138" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1139" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1140" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1141" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1142" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1143" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <View android:id="@+id/node_422_1144" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

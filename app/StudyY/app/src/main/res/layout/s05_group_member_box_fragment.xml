@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/node_422_1436"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/_48sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:background="@drawable/bg_422_1436"
+    android:padding="@dimen/_10sdp"
+    android:tag="422:1436">
+
+    <View
+        android:id="@+id/node_422_1437"
+        android:layout_width="@dimen/_3sdp"
+        android:layout_height="@dimen/_26sdp"
+        android:background="@drawable/bg_422_1437"
+        android:tag="422:1437"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/node_422_1438"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:text=""
+        tools:text="Đoàn (Nhóm trưởng)"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff19243e"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:1438"
+        app:layout_constraintStart_toEndOf="@id/node_422_1437"
+        app:layout_constraintEnd_toStartOf="@id/node_422_1439"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <ImageView
+        android:id="@+id/node_422_1439"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:padding="@dimen/_6sdp"
+        android:src="@drawable/ic_more_horiz"
+        android:scaleType="fitCenter"
+        android:contentDescription="More"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:1439"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

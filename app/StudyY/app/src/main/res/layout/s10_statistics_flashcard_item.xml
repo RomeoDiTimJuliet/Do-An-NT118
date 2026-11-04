@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/ll_statistics_flashcard_item_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/_12sdp"
+    android:paddingEnd="@dimen/_12sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_10sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:background="@drawable/bg_422_3420">
+
+    <!-- Dải màu đại diện (tương ứng lát cắt donut chart) -->
+    <View
+        android:id="@+id/v_statistics_flashcard_indicator"
+        android:layout_width="@dimen/_4sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:background="@drawable/bg_422_3421" />
+
+    <!-- Tên bộ thẻ và phụ đề tiến trình -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_statistics_flashcard_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tv_statistics_flashcard_item_title"
+            tools:text="Tiếng Anh B1"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ff17213b"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto" />
+
+        <TextView
+            android:id="@+id/tv_statistics_flashcard_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:text="@string/tv_statistics_flashcard_item_progress"
+            tools:text="Số lần ôn tập: 2 | Tiến trình: 85%"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff738099"
+            android:fontFamily="@font/roboto" />
+    </LinearLayout>
+
+    <!-- Thời lượng học -->
+    <TextView
+        android:id="@+id/tv_statistics_flashcard_duration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:text="@string/tv_statistics_flashcard_item_duration"
+        tools:text="35 phút"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff635bff"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto" />
+
+</LinearLayout>

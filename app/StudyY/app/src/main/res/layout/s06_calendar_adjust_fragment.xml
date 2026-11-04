@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_root_422_4975"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_4975"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_24sdp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Header: Back button + Title & Subtitle gom vào LinearLayout ngang theo B4 -->
+            <LinearLayout
+                android:id="@+id/ll_header"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Nút Back (route node_422_4977 -> 422:1621) -->
+                <ImageView
+                    android:id="@+id/node_422_4977"
+                    android:layout_width="@dimen/_36sdp"
+                    android:layout_height="@dimen/_36sdp"
+                    android:padding="@dimen/_9sdp"
+                    android:src="@drawable/ic_chevron_left_dark"
+                    android:scaleType="fitCenter"
+                    android:tag="422:4977"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="Icon / chevron-left" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/node_422_4979"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Điều chỉnh"
+                        android:textSize="@dimen/_18ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:textStyle="bold"
+                        android:includeFontPadding="false"
+                        android:tag="422:4979" />
+
+                    <TextView
+                        android:id="@+id/node_422_5014"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:text="Điều chỉnh lại sự kiện/mục tiêu được chọn"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff5f6b84"
+                        android:fontFamily="@font/roboto"
+                        android:includeFontPadding="false"
+                        android:tag="422:5014" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Field 1: Tên sự kiện/mục tiêu -->
+            <TextView
+                android:id="@+id/node_422_4980"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_18sdp"
+                android:text="Tên sự kiện/mục tiêu"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff5f6b84"
+                android:fontFamily="@font/roboto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/ll_header" />
+
+            <EditText
+                android:id="@+id/node_422_4981"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:background="@drawable/bg_422_4981"
+                android:hint="Họp nhóm NT118"
+                android:textColor="#ff18233c"
+                android:textColorHint="#ff5f6b84"
+                android:textSize="@dimen/_11ssp"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:singleLine="true"
+                android:inputType="text"
+                android:importantForAutofill="no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/node_422_4980" />
+
+            <!-- Field 2: Bắt đầu -->
+            <TextView
+                android:id="@+id/node_422_4983"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="Bắt đầu"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff5f6b84"
+                android:fontFamily="@font/roboto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/node_422_4981" />
+
+            <FrameLayout
+                android:id="@+id/fl_start_time"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/node_422_4983">
+
+                <!-- Clickable Background (route node_422_4984 -> 422:5608) -->
+                <View
+                    android:id="@+id/node_422_4984"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_422_4984"
+                    android:tag="422:4984"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/node_422_4987"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:hint="Chọn giờ bắt đầu"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:textSize="@dimen/_11ssp"
+                    android:textColor="#ff18233c"
+                    android:fontFamily="@font/roboto" />
+
+                <ImageView
+                    android:id="@+id/node_422_4985"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:src="@drawable/ic_chevron_up"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / calendar" />
+            </FrameLayout>
+
+            <!-- Field 3: Kết thúc -->
+            <TextView
+                android:id="@+id/node_422_4988"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="Kết thúc"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff5f6b84"
+                android:fontFamily="@font/roboto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/fl_start_time" />
+
+            <FrameLayout
+                android:id="@+id/fl_end_time"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/node_422_4988">
+
+                <View
+                    android:id="@+id/node_422_4989"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_422_4989"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/node_422_4992"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:hint="Chọn giờ kết thúc"
+                    android:paddingStart="@dimen/_12sdp"
+                    android:textSize="@dimen/_11ssp"
+                    android:textColor="#ff18233c"
+                    android:fontFamily="@font/roboto" />
+
+                <ImageView
+                    android:id="@+id/node_422_4990"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:src="@drawable/ic_chevron_up"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / calendar" />
+            </FrameLayout>
+
+            <!-- Card 1: Lặp lại sự kiện/mục tiêu -->
+            <FrameLayout
+                android:id="@+id/fl_recurrence_card"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/fl_end_time">
+
+                <!-- Card Background -->
+                <View
+                    android:id="@+id/node_422_4993"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_422_4993" />
+
+                <!-- Icon Background Square -->
+                <View
+                    android:id="@+id/node_422_4994"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_34sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/bg_422_4994" />
+
+                <!-- Icon: Repeat -->
+                <ImageView
+                    android:id="@+id/node_422_5010"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_17sdp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/ic_repeat_recurrence"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / repeat" />
+
+                <!-- Text Content -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/_48sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/node_422_4995"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Lặp lại sự kiện/mục tiêu"
+                        android:textSize="@dimen/_12ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/node_422_4996"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:hint="Mỗi thứ bảy hàng tuần"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff5f6b84"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
+
+                <!-- Chevron Right -->
+                <ImageView
+                    android:id="@+id/node_422_4997"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / chevron-right" />
+
+                <!-- Route Overlay (node_422_5008 -> 422:1738) -->
+                <View
+                    android:id="@+id/node_422_5008"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:tag="422:5008"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </FrameLayout>
+
+            <!-- Card 2: Nhắc lịch -->
+            <FrameLayout
+                android:id="@+id/fl_reminder_card"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/fl_recurrence_card">
+
+                <!-- Card Background -->
+                <View
+                    android:id="@+id/node_422_4999"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_422_4999" />
+
+                <!-- Icon Background Square -->
+                <View
+                    android:id="@+id/node_422_5000"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_34sdp"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/bg_422_5000" />
+
+                <!-- Icon: Bell -->
+                <ImageView
+                    android:id="@+id/node_422_5012"
+                    android:layout_width="@dimen/_18sdp"
+                    android:layout_height="@dimen/_18sdp"
+                    android:layout_marginStart="@dimen/_17sdp"
+                    android:layout_gravity="center_vertical"
+                    android:src="@drawable/ic_bell_feature"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / bell" />
+
+                <!-- Text Content -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="@dimen/_48sdp"
+                    android:layout_marginEnd="@dimen/_36sdp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/node_422_5001"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nhắc lịch"
+                        android:textSize="@dimen/_12ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/node_422_5002"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:hint="Trước khi bắt đầu 15 phút"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff5f6b84"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
+
+                <!-- Chevron Right -->
+                <ImageView
+                    android:id="@+id/node_422_5003"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / chevron-right" />
+            </FrameLayout>
+
+            <!-- Bottom action buttons: Lưu & Xóa gom vào LinearLayout dọc theo B4 -->
+            <LinearLayout
+                android:id="@+id/ll_bottom_buttons"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_22sdp"
+                android:layout_marginBottom="@dimen/_24sdp"
+                android:orientation="vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/fl_reminder_card"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <!-- CTA Button 1: Lưu sự kiện/mục tiêu (route node_422_5005 -> 422:1621) -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/node_422_5005"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_42sdp"
+                    android:background="@drawable/bg_422_5005"
+                    android:stateListAnimator="@null"
+                    android:gravity="center"
+                    android:text="Lưu sự kiện/mục tiêu"
+                    android:textAllCaps="false"
+                    android:textColor="#ffffffff"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:5005" />
+
+                <!-- CTA Button 2: Xóa sự kiện/mục tiêu -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/node_422_5015"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_42sdp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@drawable/bg_422_5015"
+                    android:stateListAnimator="@null"
+                    android:gravity="center"
+                    android:text="Xóa sự kiện/mục tiêu"
+                    android:textAllCaps="false"
+                    android:textColor="#ffffffff"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:5015" />
+            </LinearLayout>
+
+            <!-- Route views preserved for screen_registry audit & navigation integrity -->
+            <View
+                android:id="@+id/node_422_5009"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:tag="422:5009"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/node_422_5006"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:tag="422:5006"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <View
+                android:id="@+id/node_422_5007"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone"
+                android:tag="422:5007"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/bottom_navigation"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/_54sdp"
+    android:background="@drawable/bg_422_2513"
+    android:tag="422:2513">
+
+    <!-- Active Indicator Pill -->
+    <!-- Default layout_marginStart assumes 4 tabs evenly distributed.
+         Animation logic will control translationX at runtime -->
+    <View
+        android:id="@+id/nav_indicator"
+        android:layout_width="@dimen/_42sdp"
+        android:layout_height="@dimen/_22sdp"
+        android:layout_gravity="top|start"
+        android:layout_marginTop="@dimen/_9sdp"
+        android:background="@drawable/bg_422_2515"
+        android:tag="422:2515" />
+
+    <!-- Navigation Tabs Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Tab 1: Trang chủ -->
+        <TextView
+            android:id="@+id/nav_btn_home"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="@string/tv_nav_home"
+            android:textSize="@dimen/_8ssp"
+            android:textColor="#ff6158ef"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:drawableTopCompat="@drawable/tab_home"
+            android:drawablePadding="@dimen/_4sdp" />
+
+        <!-- Tab 2: Flashcard -->
+        <TextView
+            android:id="@+id/nav_btn_flashcard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:2586"
+            android:text="@string/tv_nav_flashcard"
+            android:textSize="@dimen/_8ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:drawableTopCompat="@drawable/tab_flashcard"
+            android:drawablePadding="@dimen/_4sdp" />
+
+        <!-- Tab 3: Luyện đề -->
+        <TextView
+            android:id="@+id/nav_btn_exam"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:2587"
+            android:text="@string/tv_nav_test"
+            android:textSize="@dimen/_8ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:drawableTopCompat="@drawable/tab_test"
+            android:drawablePadding="@dimen/_4sdp" />
+
+        <!-- Tab 4: Nhóm -->
+        <TextView
+            android:id="@+id/nav_btn_group"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:2591"
+            android:text="@string/tv_nav_group"
+            android:textSize="@dimen/_8ssp"
+            android:textColor="#ff5f6b84"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:drawableTopCompat="@drawable/tab_group"
+            android:drawablePadding="@dimen/_4sdp" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/screen_root_422_963"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_963"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Back Button + Badge Thẻ index + Return icon (Gom nhóm LinearLayout ngang theo B4) -->
+    <LinearLayout
+        android:id="@+id/ll_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Nút Back (route node_422_979 -> back, gộp FrameLayout và View theo B4 & A2) -->
+        <ImageView
+            android:id="@+id/node_422_979"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_chevron_left"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Icon / chevron-left"
+            android:tag="422:979" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Badge index thẻ (Gộp FrameLayout node_422_967 bọc TextView node_422_968 theo B4) -->
+        <TextView
+            android:id="@+id/node_422_968"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_24sdp"
+            android:minWidth="@dimen/_90sdp"
+            android:paddingStart="@dimen/_12sdp"
+            android:paddingEnd="@dimen/_12sdp"
+            android:background="@drawable/bg_422_967"
+            android:gravity="center"
+            android:tag="422:968"
+            android:text=""
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff6158ef"
+            android:fontFamily="@font/roboto"
+            android:textStyle="normal"
+            android:includeFontPadding="false" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Return Icon (Quay lại) -->
+        <ImageView
+            android:id="@+id/node_422_980"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:padding="@dimen/_8sdp"
+            android:tag="422:980"
+            android:src="@drawable/ic_rotate_return"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="Icon / return (Quay lại)" />
+    </LinearLayout>
+
+    <!-- Card Flashcard Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/node_422_970"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        android:background="@drawable/bg_422_970"
+        android:tag="422:970"
+        android:padding="@dimen/_16sdp"
+        app:layout_constraintTop_toBottomOf="@id/ll_header"
+        app:layout_constraintBottom_toTopOf="@id/ll_bottom_actions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/node_422_969"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:tag="422:969"
+            android:text="THẺ 01 / 40"
+            android:textSize="@dimen/_9ssp"
+            android:textColor="#ff15b597"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Center Content: Title, Content -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            app:layout_constraintTop_toBottomOf="@id/node_422_969"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/node_422_971"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:tag="422:971"
+                android:text=""
+                android:textSize="@dimen/_22ssp"
+                android:textColor="#ff19243e"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/node_422_972"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:gravity="center"
+                android:tag="422:972"
+                android:text=""
+                android:textSize="@dimen/_18ssp"
+                android:textColor="#ff6158ef"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Bottom Actions Row -->
+    <LinearLayout
+        android:id="@+id/ll_bottom_actions"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Button 1: Cần ôn lại (route node_422_975 -> 422:941, gộp FrameLayout và View theo B4/B2) -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/node_422_975"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/bg_422_974"
+            android:stateListAnimator="@null"
+            android:fontFamily="@font/roboto"
+            android:letterSpacing="0"
+            android:text="Cần ôn lại"
+            android:textAllCaps="false"
+            android:textColor="#ffe45468"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:975" />
+
+        <!-- Button 2: Đã thuộc (route node_422_977 -> 422:774, gộp FrameLayout và TextView theo B4/B2) -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/node_422_977"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_422_977"
+            android:stateListAnimator="@null"
+            android:fontFamily="@font/roboto"
+            android:letterSpacing="0"
+            android:text="Đã thuộc"
+            android:textAllCaps="false"
+            android:textColor="#ffffffff"
+            android:textSize="@dimen/_13ssp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true"
+            android:tag="422:977" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

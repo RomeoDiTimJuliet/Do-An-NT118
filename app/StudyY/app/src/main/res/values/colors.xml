@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="study_bg">#F6F8FD</color>
+    <color name="study_navy">#18233C</color>
+    <color name="study_muted">#5F6B84</color>
+    <color name="study_purple">#6158EF</color>
+    <color name="study_blue">#0E5EB7</color>
+</resources>

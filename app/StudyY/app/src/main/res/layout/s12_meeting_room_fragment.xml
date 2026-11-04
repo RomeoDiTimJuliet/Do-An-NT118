@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_1840"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_1840"
+    android:paddingStart="@dimen/_16sdp"
+    android:paddingEnd="@dimen/_16sdp"
+    android:paddingTop="@dimen/_20sdp"
+    android:clipChildren="true"
+    android:clipToPadding="false"
+    android:focusableInTouchMode="true">
+
+    <!-- Back Button -->
+    <FrameLayout
+        android:id="@+id/fl_back_button"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/node_422_1842"
+            android:layout_width="@dimen/_20sdp"
+            android:layout_height="@dimen/_20sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_arrow_back_room"
+            android:scaleType="fitCenter"
+            android:contentDescription="Icon / back" />
+    </FrameLayout>
+
+    <!-- Settings Button -->
+    <FrameLayout
+        android:id="@+id/node_422_1845"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/node_422_1846"
+            android:layout_width="@dimen/_18sdp"
+            android:layout_height="@dimen/_18sdp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_meeting_settings"
+            android:scaleType="fitCenter"
+            android:contentDescription="settings" />
+    </FrameLayout>
+
+    <!-- Room Title -->
+    <TextView
+        android:id="@+id/node_422_1844"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:text=""
+        tools:text="NT118 · Đồ án nhóm 15"
+        android:textSize="@dimen/_16ssp"
+        android:textColor="#fff5f7ff"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/fl_back_button"
+        app:layout_constraintEnd_toStartOf="@id/node_422_1845"
+        app:layout_constraintTop_toTopOf="@id/fl_back_button"
+        app:layout_constraintBottom_toBottomOf="@id/fl_back_button" />
+
+    <!-- Subtitle (Phần mô tả neo Start trùng với Title) -->
+    <TextView
+        android:id="@+id/node_422_1848"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginStart="0dp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:text=""
+        tools:text="Phòng cố định · Bạn đang tham gia"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ffb8c2e0"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1844"
+        app:layout_constraintStart_toStartOf="@id/node_422_1844"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Container for meeting participants (holding meeting_participant1_fragment / meeting_participant2_fragment) -->
+    <LinearLayout
+        android:id="@+id/ll_participants_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:layout_marginBottom="@dimen/_12sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1848"
+        app:layout_constraintBottom_toTopOf="@id/ll_bottom_controls">
+
+        <!-- Route view node_422_1781 preserved for screen_registry audit -->
+        <View
+            android:id="@+id/node_422_1781"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:tag="422:1781" />
+
+        <!-- Route views preserved for 422:1764 (Chủ phòng họp) navigation audit -->
+        <View
+            android:id="@+id/node_422_1766"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:tag="422:1766" />
+
+        <View
+            android:id="@+id/node_422_1769"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:tag="422:1769" />
+
+        <View
+            android:id="@+id/node_422_1824"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:tag="422:1824" />
+
+        <View
+            android:id="@+id/node_422_1829"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:tag="422:1829" />
+
+        <View
+            android:id="@+id/node_422_1835"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            android:tag="422:1835" />
+
+        <!-- Top Participant (Featured) -->
+        <include
+            android:id="@+id/participant_featured"
+            layout="@layout/s12_meeting_participant1_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_10sdp" />
+
+        <!-- 2x2 Participants (Secondary) -->
+        <include
+            android:id="@+id/participant_secondary"
+            layout="@layout/s12_meeting_participant2_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- Member Count -->
+        <TextView
+            android:id="@+id/node_422_1889"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:text=""
+            tools:text="4 người đang tham gia"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ffb8c2e0"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+    </LinearLayout>
+
+    <!-- Bottom Control Bar -->
+    <LinearLayout
+        android:id="@+id/ll_bottom_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Button 1: Mic -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/node_422_1890"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_422_1890"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/node_422_1891"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_mic_microphone"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / Mic" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/node_422_1894"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Mic"
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Button 2: Camera -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/node_422_1895"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_422_1895"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/node_422_1896"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_camera_room"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / Camera" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/node_422_1899"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Camera"
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Button 3: Chia sẻ -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/node_422_1900"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_422_1900"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/node_422_1901"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_share_screen"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Icon / Chia sẻ" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/node_422_1904"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Chia sẻ"
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Button 4: Chat -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/node_422_1905"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_422_1905"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/node_422_1906"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/node_422_1907"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_chat_bubble_room"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="Chat bubble" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/node_422_1910"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Chat"
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Button 5: Thoát -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/node_422_1911"
+                android:layout_width="@dimen/_42sdp"
+                android:layout_height="@dimen/_42sdp"
+                android:background="@drawable/bg_422_1911"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/node_422_1913"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_end_call"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="End call" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/node_422_1915"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="Thoát"
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

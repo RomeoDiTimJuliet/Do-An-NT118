@@ -1,0 +1,532 @@
+{
+  "pairs": 87,
+  "viewport": "393x852",
+  "channel_threshold": 12,
+  "mean_absolute_error": 3.239,
+  "mean_changed_pixel_percent": 4.3122,
+  "notes": "Raw RGB pixel metrics, not a pass/fail visual acceptance test. Font rasterization, shadows and fixtures may differ.",
+  "screens": [
+    {
+      "id": "422:3476",
+      "name": "SCREEN 1 | 06 • Điều khoản sử dụng",
+      "mean_absolute_error": 13.0883,
+      "changed_pixel_percent": 14.818
+    },
+    {
+      "id": "422:3519",
+      "name": "SCREEN 1 | 07 • Chính sách bảo mật",
+      "mean_absolute_error": 13.0583,
+      "changed_pixel_percent": 15.1226
+    },
+    {
+      "id": "422:3437",
+      "name": "SCREEN 10 | 05 • Thống kê kiểm tra",
+      "mean_absolute_error": 8.1333,
+      "changed_pixel_percent": 9.4861
+    },
+    {
+      "id": "422:3403",
+      "name": "SCREEN 10 | 04 • Thống kê flashcard",
+      "mean_absolute_error": 8.0996,
+      "changed_pixel_percent": 9.3676
+    },
+    {
+      "id": "422:4357",
+      "name": "SCREEN 13 | 01a • Giải thích lặp lại mục tiêu",
+      "mean_absolute_error": 6.586,
+      "changed_pixel_percent": 8.3121
+    },
+    {
+      "id": "422:7",
+      "name": "SCREEN 4 | 09b • Nhập thủ công hai câu hỏi",
+      "mean_absolute_error": 6.4432,
+      "changed_pixel_percent": 7.2659
+    },
+    {
+      "id": "422:4101",
+      "name": "SCREEN 4 | 10b • Chỉnh sửa bộ kiểm tra",
+      "mean_absolute_error": 5.6136,
+      "changed_pixel_percent": 6.5907
+    },
+    {
+      "id": "422:5383",
+      "name": "SCREEN 13 | 06 • Đã cập nhật mục tiêu & Chờ lưu",
+      "mean_absolute_error": 5.5155,
+      "changed_pixel_percent": 6.7358
+    },
+    {
+      "id": "422:4516",
+      "name": "SCREEN 13 | 02 • Danh sách mục tiêu",
+      "mean_absolute_error": 5.5076,
+      "changed_pixel_percent": 6.7116
+    },
+    {
+      "id": "422:95",
+      "name": "SCREEN 4 | 09a • Nhập câu hỏi thủ công",
+      "mean_absolute_error": 4.8789,
+      "changed_pixel_percent": 5.3862
+    },
+    {
+      "id": "422:2118",
+      "name": "SCREEN 9 | 03 • Gửi ảnh & trạng thái đã xem",
+      "mean_absolute_error": 4.8167,
+      "changed_pixel_percent": 7.6399
+    },
+    {
+      "id": "422:142",
+      "name": "SCREEN 9 | 03a • Menu nhóm",
+      "mean_absolute_error": 4.8161,
+      "changed_pixel_percent": 7.8125
+    },
+    {
+      "id": "422:188",
+      "name": "SCREEN 9 | 01a • Menu nhóm",
+      "mean_absolute_error": 4.8097,
+      "changed_pixel_percent": 7.7934
+    },
+    {
+      "id": "422:2853",
+      "name": "SCREEN 4 | 10 • Cài đặt bộ kiểm tra",
+      "mean_absolute_error": 4.6255,
+      "changed_pixel_percent": 5.6466
+    },
+    {
+      "id": "422:2038",
+      "name": "SCREEN 9 | 01 • Kênh trò chuyện",
+      "mean_absolute_error": 4.4098,
+      "changed_pixel_percent": 7.2573
+    },
+    {
+      "id": "422:716",
+      "name": "SCREEN 2 | 03 • Chờ úp điện thoại",
+      "mean_absolute_error": 4.2938,
+      "changed_pixel_percent": 4.2206
+    },
+    {
+      "id": "422:3111",
+      "name": "SCREEN 5 | 02 • Sắp xếp",
+      "mean_absolute_error": 4.1563,
+      "changed_pixel_percent": 5.5382
+    },
+    {
+      "id": "422:906",
+      "name": "SCREEN 3 | 03 • Nhập tệp flashcard",
+      "mean_absolute_error": 4.1259,
+      "changed_pixel_percent": 5.3349
+    },
+    {
+      "id": "422:2799",
+      "name": "SCREEN 4 | 09 • Nhập câu hỏi",
+      "mean_absolute_error": 4.1095,
+      "changed_pixel_percent": 4.8277
+    },
+    {
+      "id": "422:688",
+      "name": "SCREEN 2 | 02 • Cách ghi nhận thời gian",
+      "mean_absolute_error": 3.8905,
+      "changed_pixel_percent": 5.015
+    },
+    {
+      "id": "422:4669",
+      "name": "SCREEN 13 | 03 • Nhập mục tiêu",
+      "mean_absolute_error": 3.8773,
+      "changed_pixel_percent": 5.2345
+    },
+    {
+      "id": "422:1341",
+      "name": "SCREEN 5 | 03 • Tạo nhóm",
+      "mean_absolute_error": 3.7007,
+      "changed_pixel_percent": 5.0234
+    },
+    {
+      "id": "422:4205",
+      "name": "SCREEN 13 | 01 • Mục tiêu học tập",
+      "mean_absolute_error": 3.6548,
+      "changed_pixel_percent": 5.0867
+    },
+    {
+      "id": "422:4821",
+      "name": "SCREEN 13 | 01b • Đã tăng 1 phút & Lưu",
+      "mean_absolute_error": 3.6189,
+      "changed_pixel_percent": 5.0544
+    },
+    {
+      "id": "422:1251",
+      "name": "SCREEN 5 | 01 • Danh sách phòng học",
+      "mean_absolute_error": 3.5158,
+      "changed_pixel_percent": 4.4876
+    },
+    {
+      "id": "422:1380",
+      "name": "SCREEN 5 | 04 • Chi tiết phòng học",
+      "mean_absolute_error": 3.4805,
+      "changed_pixel_percent": 4.4944
+    },
+    {
+      "id": "422:1916",
+      "name": "SCREEN 8 | 03 • Chia sẻ màn hình",
+      "mean_absolute_error": 3.3692,
+      "changed_pixel_percent": 3.9413
+    },
+    {
+      "id": "422:234",
+      "name": "SCREEN 8 | 05 • Menu cài đặt",
+      "mean_absolute_error": 3.3039,
+      "changed_pixel_percent": 3.473
+    },
+    {
+      "id": "422:2715",
+      "name": "STATE / Home • Học ngoài app đang tạm dừng",
+      "mean_absolute_error": 3.2616,
+      "changed_pixel_percent": 4.6689
+    },
+    {
+      "id": "422:840",
+      "name": "SCREEN 3 | 02 • Tạo bộ flashcard",
+      "mean_absolute_error": 3.2353,
+      "changed_pixel_percent": 4.2164
+    },
+    {
+      "id": "422:2507",
+      "name": "SCREEN 12 | 01 • Trang chủ StudyY",
+      "mean_absolute_error": 3.2296,
+      "changed_pixel_percent": 4.573
+    },
+    {
+      "id": "422:3565",
+      "name": "SCREEN 1 | 02a • Lỗi chưa đồng ý điều khoản",
+      "mean_absolute_error": 3.207,
+      "changed_pixel_percent": 5.5681
+    },
+    {
+      "id": "422:1764",
+      "name": "SCREEN 8 | 01 • Chủ phòng họp",
+      "mean_absolute_error": 3.1002,
+      "changed_pixel_percent": 3.2616
+    },
+    {
+      "id": "422:1840",
+      "name": "SCREEN 8 | 02 • Khách tham gia",
+      "mean_absolute_error": 3.0932,
+      "changed_pixel_percent": 3.1756
+    },
+    {
+      "id": "422:3182",
+      "name": "SCREEN 5 | 05 • Xóa nhóm",
+      "mean_absolute_error": 2.9843,
+      "changed_pixel_percent": 3.913
+    },
+    {
+      "id": "422:535",
+      "name": "SCREEN 1 | 02 • Đăng ký tài khoản",
+      "mean_absolute_error": 2.9543,
+      "changed_pixel_percent": 5.0571
+    },
+    {
+      "id": "422:3605",
+      "name": "SCREEN 1 | 02b • Đã đồng ý điều khoản",
+      "mean_absolute_error": 2.9255,
+      "changed_pixel_percent": 5.0275
+    },
+    {
+      "id": "422:300",
+      "name": "SCREEN 4 | 12 • Xác nhận thoát bài",
+      "mean_absolute_error": 2.8427,
+      "changed_pixel_percent": 4.5598
+    },
+    {
+      "id": "422:2890",
+      "name": "SCREEN 3 | 06 • Sắp xếp bộ thẻ",
+      "mean_absolute_error": 2.77,
+      "changed_pixel_percent": 4.1065
+    },
+    {
+      "id": "422:1568",
+      "name": "SCREEN 10 | 06 • Xếp hạng nhóm theo tuần",
+      "mean_absolute_error": 2.7078,
+      "changed_pixel_percent": 3.9739
+    },
+    {
+      "id": "422:3639",
+      "name": "SCREEN 4 | 08b • Làm bài kiểm tra (Câu 50/50)",
+      "mean_absolute_error": 2.7022,
+      "changed_pixel_percent": 3.488
+    },
+    {
+      "id": "422:740",
+      "name": "SCREEN 2 | 05 • Tạm dừng / Rời app",
+      "mean_absolute_error": 2.6705,
+      "changed_pixel_percent": 2.4469
+    },
+    {
+      "id": "422:570",
+      "name": "SCREEN 1 | 03 • Quên mật khẩu",
+      "mean_absolute_error": 2.489,
+      "changed_pixel_percent": 2.9961
+    },
+    {
+      "id": "422:2592",
+      "name": "SCREEN 12 | 02 • Xem tất cả",
+      "mean_absolute_error": 2.4869,
+      "changed_pixel_percent": 3.6382
+    },
+    {
+      "id": "422:1992",
+      "name": "SCREEN 8 | 04 • Thiết bị & kết nối",
+      "mean_absolute_error": 2.4715,
+      "changed_pixel_percent": 3.0669
+    },
+    {
+      "id": "422:2167",
+      "name": "SCREEN 10 | 01 • Tổng thời gian học",
+      "mean_absolute_error": 2.4687,
+      "changed_pixel_percent": 3.9613
+    },
+    {
+      "id": "422:983",
+      "name": "SCREEN 4 | 01 • Khám phá đề",
+      "mean_absolute_error": 2.3937,
+      "changed_pixel_percent": 3.149
+    },
+    {
+      "id": "422:1526",
+      "name": "SCREEN 6 | 02 • Thông tin học viên",
+      "mean_absolute_error": 2.3726,
+      "changed_pixel_percent": 3.224
+    },
+    {
+      "id": "422:752",
+      "name": "SCREEN 2 | 06 • Tổng kết phiên học",
+      "mean_absolute_error": 2.3671,
+      "changed_pixel_percent": 3.0098
+    },
+    {
+      "id": "422:1621",
+      "name": "SCREEN 7 | 01 • Lịch học & sự kiện",
+      "mean_absolute_error": 2.3629,
+      "changed_pixel_percent": 3.3984
+    },
+    {
+      "id": "422:774",
+      "name": "SCREEN 3 | 01 • Thư viện flashcard",
+      "mean_absolute_error": 2.3255,
+      "changed_pixel_percent": 3.267
+    },
+    {
+      "id": "422:2450",
+      "name": "SCREEN 11 | 03 • Cài đặt thông báo",
+      "mean_absolute_error": 2.3221,
+      "changed_pixel_percent": 3.2246
+    },
+    {
+      "id": "422:2959",
+      "name": "SCREEN 4 | 02 • Bài của tôi",
+      "mean_absolute_error": 2.272,
+      "changed_pixel_percent": 3.1583
+    },
+    {
+      "id": "422:5339",
+      "name": "SCREEN 13 | 04 • Tạo sự kiện/mục tiêu",
+      "mean_absolute_error": 2.2621,
+      "changed_pixel_percent": 3.2231
+    },
+    {
+      "id": "422:730",
+      "name": "SCREEN 2 | 04 • Đang tự học",
+      "mean_absolute_error": 2.2415,
+      "changed_pixel_percent": 2.2017
+    },
+    {
+      "id": "422:5566",
+      "name": "SCREEN 13 | 05 • Điều chỉnh mục tiêu",
+      "mean_absolute_error": 2.2262,
+      "changed_pixel_percent": 3.2637
+    },
+    {
+      "id": "422:1221",
+      "name": "SCREEN 4 | 08 • Kết quả kiểm tra",
+      "mean_absolute_error": 2.2055,
+      "changed_pixel_percent": 3.298
+    },
+    {
+      "id": "422:4150",
+      "name": "SCREEN 1 | 05a • Sửa hồ sơ",
+      "mean_absolute_error": 2.2005,
+      "changed_pixel_percent": 3.227
+    },
+    {
+      "id": "422:4975",
+      "name": "SCREEN 7 | 05 • Điều chỉnh sự kiện/mục tiêu",
+      "mean_absolute_error": 2.1704,
+      "changed_pixel_percent": 3.1839
+    },
+    {
+      "id": "422:2351",
+      "name": "SCREEN 11 | 01 • Trung tâm thông báo",
+      "mean_absolute_error": 2.1618,
+      "changed_pixel_percent": 3.0746
+    },
+    {
+      "id": "422:1196",
+      "name": "SCREEN 4 | 07 • Xem lại câu sai",
+      "mean_absolute_error": 2.1465,
+      "changed_pixel_percent": 2.9077
+    },
+    {
+      "id": "422:2406",
+      "name": "SCREEN 11 | 02 • Nhắc việc",
+      "mean_absolute_error": 2.1384,
+      "changed_pixel_percent": 2.7052
+    },
+    {
+      "id": "422:2242",
+      "name": "SCREEN 10 | 02 • Phân bổ thời gian",
+      "mean_absolute_error": 2.1354,
+      "changed_pixel_percent": 2.8814
+    },
+    {
+      "id": "422:511",
+      "name": "SCREEN 1 | 01 • Đăng nhập",
+      "mean_absolute_error": 2.1311,
+      "changed_pixel_percent": 3.4889
+    },
+    {
+      "id": "422:1698",
+      "name": "SCREEN 7 | 02 • Tạo sự kiện",
+      "mean_absolute_error": 2.1201,
+      "changed_pixel_percent": 3.0143
+    },
+    {
+      "id": "422:2081",
+      "name": "SCREEN 9 | 02 • Tệp & trả lời",
+      "mean_absolute_error": 2.1042,
+      "changed_pixel_percent": 2.9573
+    },
+    {
+      "id": "422:622",
+      "name": "SCREEN 1 | 05 • Hồ sơ cá nhân",
+      "mean_absolute_error": 2.1028,
+      "changed_pixel_percent": 3.0283
+    },
+    {
+      "id": "422:3003",
+      "name": "SCREEN 4 | 03 • Đã làm",
+      "mean_absolute_error": 2.0556,
+      "changed_pixel_percent": 2.741
+    },
+    {
+      "id": "422:5608",
+      "name": "SCREEN 7 | 07 • Chỉnh thời gian (Điều chỉnh)",
+      "mean_absolute_error": 2.0469,
+      "changed_pixel_percent": 3.6809
+    },
+    {
+      "id": "422:941",
+      "name": "SCREEN 3 | 04 • Flashcard có hình ảnh",
+      "mean_absolute_error": 2.0297,
+      "changed_pixel_percent": 2.767
+    },
+    {
+      "id": "422:3044",
+      "name": "SCREEN 7 | 04 • Chỉnh thời gian bắt đầu, kết thúc",
+      "mean_absolute_error": 1.9998,
+      "changed_pixel_percent": 3.514
+    },
+    {
+      "id": "422:591",
+      "name": "SCREEN 1 | 04 • Mã OTP & đặt lại",
+      "mean_absolute_error": 1.9337,
+      "changed_pixel_percent": 2.7324
+    },
+    {
+      "id": "422:1738",
+      "name": "SCREEN 7 | 03 • Lịch lặp & ICS",
+      "mean_absolute_error": 1.9137,
+      "changed_pixel_percent": 2.7936
+    },
+    {
+      "id": "422:1475",
+      "name": "SCREEN 6 | 01 • Trạng thái thành viên",
+      "mean_absolute_error": 1.909,
+      "changed_pixel_percent": 2.7148
+    },
+    {
+      "id": "422:1149",
+      "name": "SCREEN 4 | 06 • Câu đánh dấu",
+      "mean_absolute_error": 1.8656,
+      "changed_pixel_percent": 2.7888
+    },
+    {
+      "id": "422:659",
+      "name": "SCREEN 2 | 01 • Học ngoài app",
+      "mean_absolute_error": 1.8399,
+      "changed_pixel_percent": 2.8208
+    },
+    {
+      "id": "422:1033",
+      "name": "SCREEN 4 | 04 • Làm bài kiểm tra",
+      "mean_absolute_error": 1.7746,
+      "changed_pixel_percent": 2.6332
+    },
+    {
+      "id": "422:1052",
+      "name": "SCREEN 4 | 05 • Danh sách câu hỏi",
+      "mean_absolute_error": 1.7713,
+      "changed_pixel_percent": 2.6025
+    },
+    {
+      "id": "422:2656",
+      "name": "SCREEN 12 | 03 • Menu từ avatar",
+      "mean_absolute_error": 1.6776,
+      "changed_pixel_percent": 2.5144
+    },
+    {
+      "id": "422:5263",
+      "name": "SCREEN 7 | 06 • Lặp theo lịch (Calendar)",
+      "mean_absolute_error": 1.5957,
+      "changed_pixel_percent": 2.7703
+    },
+    {
+      "id": "422:2298",
+      "name": "SCREEN 10 | 03 • TB theo ngày / tháng",
+      "mean_absolute_error": 1.5676,
+      "changed_pixel_percent": 2.6712
+    },
+    {
+      "id": "422:3245",
+      "name": "SCREEN 5 | 07 • Thành viên & quyền",
+      "mean_absolute_error": 1.5287,
+      "changed_pixel_percent": 2.3901
+    },
+    {
+      "id": "422:1459",
+      "name": "SCREEN 5 | 09 • Tham gia phòng",
+      "mean_absolute_error": 1.4812,
+      "changed_pixel_percent": 1.8609
+    },
+    {
+      "id": "422:3292",
+      "name": "SCREEN 5 | 08 • Danh sách chặn",
+      "mean_absolute_error": 1.3459,
+      "changed_pixel_percent": 1.6306
+    },
+    {
+      "id": "422:1186",
+      "name": "SCREEN 4 | 11 • Chi tiết bộ đề",
+      "mean_absolute_error": 1.2738,
+      "changed_pixel_percent": 1.5198
+    },
+    {
+      "id": "422:963",
+      "name": "SCREEN 3 | 05 • Lật thẻ / Đáp án",
+      "mean_absolute_error": 1.1991,
+      "changed_pixel_percent": 2.0619
+    },
+    {
+      "id": "422:1423",
+      "name": "SCREEN 5 | 06 • Thành viên & quyền",
+      "mean_absolute_error": 1.1215,
+      "changed_pixel_percent": 1.6937
+    }
+  ]
+}

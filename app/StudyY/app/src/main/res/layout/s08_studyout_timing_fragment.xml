@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cl_studyout_timing_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_688"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_24sdp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Header: Back Button -->
+            <ImageView
+                android:id="@+id/btn_studyout_back"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:padding="@dimen/_9sdp"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:src="@drawable/ic_chevron_left"
+                android:scaleType="fitCenter"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_studyout_back"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Header: Title -->
+            <TextView
+                android:id="@+id/tv_studyout_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_8sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_how_to_record_time_title"
+                android:textColor="#ff19243e"
+                android:textSize="@dimen/_18ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                app:layout_constraintStart_toEndOf="@id/btn_studyout_back"
+                app:layout_constraintTop_toTopOf="@id/btn_studyout_back"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Header: Subtitle (neo dưới Title và marginStart=0dp) -->
+            <TextView
+                android:id="@+id/tv_studyout_subtitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_auto_in_app_outside_needed_subtitle"
+                android:textColor="#ff5f6b84"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="normal"
+                android:includeFontPadding="false"
+                app:layout_constraintStart_toStartOf="@id/tv_studyout_title"
+                app:layout_constraintTop_toBottomOf="@id/tv_studyout_title"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Hero Card: Tự động trong ứng dụng -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_studyout_auto_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/bg_422_694"
+                android:padding="@dimen/_16sdp"
+                app:layout_constraintTop_toBottomOf="@id/tv_studyout_subtitle"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_studyout_auto_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_auto_in_app_title"
+                    android:textColor="#6158EF"
+                    android:textSize="@dimen/_15ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_open_features_auto_record_desc"
+                    android:textColor="#19243E"
+                    android:textSize="@dimen/_11ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintTop_toBottomOf="@id/tv_studyout_auto_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card 1: Không cần thao tác tay -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_studyout_no_touch_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/bg_422_697"
+                android:padding="@dimen/_10sdp"
+                app:layout_constraintTop_toBottomOf="@id/cl_studyout_auto_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <View
+                    android:id="@+id/v_studyout_no_touch_bar"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/bg_422_698"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_studyout_no_touch_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_no_manual_action_title"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_studyout_no_touch_bar"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_time_calculated_auto_start_study_desc"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_studyout_no_touch_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_studyout_no_touch_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card 2: Học ngoài app -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_studyout_outside_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/bg_422_701"
+                android:padding="@dimen/_10sdp"
+                app:layout_constraintTop_toBottomOf="@id/cl_studyout_no_touch_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <View
+                    android:id="@+id/v_studyout_outside_bar"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/bg_422_702"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_studyout_outside_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_study_outside_title"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_studyout_outside_bar"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_press_study_outside_to_record_desc"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_studyout_outside_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_studyout_outside_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card 3: Khi kết thúc phiên -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_studyout_finish_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:background="@drawable/bg_422_705"
+                android:padding="@dimen/_10sdp"
+                app:layout_constraintTop_toBottomOf="@id/cl_studyout_outside_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <View
+                    android:id="@+id/v_studyout_finish_bar"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/bg_422_706"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_studyout_finish_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_when_session_ends_title"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_studyout_finish_bar"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_studyout_reopen_to_check_recorded_time_desc"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_studyout_finish_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_studyout_finish_title"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- CTA Button: Bắt đầu học ngoài app (route btn_studyout_start -> 422:716) -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_studyout_start"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginBottom="@dimen/_24sdp"
+                android:background="@drawable/bg_422_711"
+                android:stateListAnimator="@null"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:text="@string/btn_studyout_start_study_outside"
+                android:textAllCaps="false"
+                android:textColor="#ffffffff"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:clickable="true"
+                android:focusable="true"
+                app:layout_constraintTop_toBottomOf="@id/cl_studyout_finish_card"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

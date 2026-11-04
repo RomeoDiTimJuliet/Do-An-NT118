@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_home_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_2507"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/tv_home_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:text="@string/tv_home_title"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:2511"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btn_home_avatar"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Subtitle (Start-aligned with Title, marginStart=0dp) -->
+    <TextView
+        android:id="@+id/tv_home_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:text=""
+        tools:text="Chào buổi sáng, Nguyên!"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:tag="422:2512"
+        app:layout_constraintStart_toStartOf="@id/tv_home_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_home_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_home_title" />
+
+    <!-- Header: Avatar Circle (route btn_home_avatar -> 422:2656, 422:622) -->
+    <TextView
+        android:id="@+id/btn_home_avatar"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:background="@drawable/bg_422_2509"
+        android:gravity="center"
+        android:text=""
+        tools:text="ĐN"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff6158ef"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:2509"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Scrollable Content between Header and Bottom Navigation -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_home_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_16sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_home_subtitle"
+        app:layout_constraintBottom_toTopOf="@id/v_home_bottom_divider">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Card 1: Học tập hôm nay (route btn_home_today_study -> 422:659) -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btn_home_today_study"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:background="@drawable/bg_422_2536"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingEnd="@dimen/_16sdp"
+                android:paddingTop="@dimen/_14sdp"
+                android:paddingBottom="@dimen/_16sdp"
+                android:clickable="true"
+                android:focusable="true"
+                android:tag="422:2536">
+
+                <!-- Header row: Label + Badge -->
+                <TextView
+                    android:id="@+id/tv_home_today_study_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tv_home_today_study_label"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="#ffe5e2ff"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:tag="422:2537"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Timer (Dynamic) -->
+                <TextView
+                    android:id="@+id/tv_home_today_timer"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:text=""
+                    tools:text="13:18:36"
+                    android:textSize="@dimen/_32ssp"
+                    android:textColor="#ffffffff"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:tag="422:2538"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_home_today_study_label" />
+
+                <!-- Goal subtitle -->
+                <TextView
+                    android:id="@+id/tv_home_today_goal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:text="@string/tv_home_today_goal_desc"
+                    android:textSize="@dimen/_11ssp"
+                    android:textColor="#ffffffff"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:tag="422:2539"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_home_today_timer" />
+
+                <!-- CTA Button: Học ngoài app (route btn_home_study_outside -> 422:688) -->
+                <TextView
+                    android:id="@+id/btn_home_study_outside"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/_40sdp"
+                    android:layout_marginTop="@dimen/_14sdp"
+                    android:background="@drawable/bg_422_2540"
+                    android:gravity="center"
+                    android:text="@string/btn_home_study_outside_app"
+                    android:textSize="@dimen/_12ssp"
+                    android:textColor="#ffffffff"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:2541"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_home_today_goal" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card 2: Thời gian học TB (route btn_home_average_time -> 422:2167) -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/btn_home_average_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/_60sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_422_2542"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:paddingTop="@dimen/_10sdp"
+                android:paddingBottom="@dimen/_10sdp"
+                android:clickable="true"
+                android:focusable="true"
+                android:tag="422:2542">
+
+                <TextView
+                    android:id="@+id/tv_home_average_time_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:text="@string/tv_home_average_study_time_label"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="#ff5f6b84"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:tag="422:2543"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/iv_home_average_time_chevron"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_home_average_time_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:text=""
+                    tools:text="01 giờ 48 phút"
+                    android:textSize="@dimen/_18ssp"
+                    android:textColor="#ff6158ef"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:tag="422:2544"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/iv_home_average_time_chevron"
+                    app:layout_constraintTop_toBottomOf="@id/tv_home_average_time_label" />
+
+                <ImageView
+                    android:id="@+id/iv_home_average_time_chevron"
+                    android:layout_width="@dimen/_16sdp"
+                    android:layout_height="@dimen/_16sdp"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/desc_home_chevron_right"
+                    android:tag="422:2545"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Section Title: Tiện ích học tập -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/tv_home_study_utilities_title"
+                android:textSize="@dimen/_14ssp"
+                android:textColor="#ff18233c"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <!-- Utility 4 Cards Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:orientation="horizontal">
+
+                <!-- Utility 1: Lịch học (route btn_home_schedule -> 422:1621) -->
+                <LinearLayout
+                    android:id="@+id/btn_home_schedule"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:background="@drawable/bg_422_2548"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:paddingStart="@dimen/_4sdp"
+                    android:paddingEnd="@dimen/_4sdp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:2548">
+
+                    <TextView
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:background="@drawable/bg_422_2549"
+                        app:drawableTopCompat="@drawable/ic_calendar_feature"
+                        android:gravity="center"
+                        android:paddingTop="@dimen/_3sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:text="@string/tv_home_schedule_utility"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:includeFontPadding="false" />
+                </LinearLayout>
+
+                <!-- Utility 2: Mục tiêu (route btn_home_goals -> 422:4205) -->
+                <LinearLayout
+                    android:id="@+id/btn_home_goals"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:background="@drawable/bg_422_2555"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:paddingStart="@dimen/_4sdp"
+                    android:paddingEnd="@dimen/_4sdp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:2555">
+
+                    <TextView
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:background="@drawable/bg_422_2556"
+                        app:drawableTopCompat="@drawable/ic_target_feature"
+                        android:gravity="center"
+                        android:paddingTop="@dimen/_3sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:text="@string/tv_home_goals_utility"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:includeFontPadding="false" />
+                </LinearLayout>
+
+                <!-- Utility 3: Thống kê (route btn_home_statistics -> 422:2167) -->
+                <LinearLayout
+                    android:id="@+id/btn_home_statistics"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:background="@drawable/bg_422_2560"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:paddingStart="@dimen/_4sdp"
+                    android:paddingEnd="@dimen/_4sdp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:2560">
+
+                    <TextView
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:background="@drawable/bg_422_2561"
+                        app:drawableTopCompat="@drawable/ic_chart_feature"
+                        android:gravity="center"
+                        android:paddingTop="@dimen/_3sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:text="@string/tv_home_statistics_utility"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:includeFontPadding="false" />
+                </LinearLayout>
+
+                <!-- Utility 4: Xem tất cả (route btn_home_view_all -> 422:2592) -->
+                <LinearLayout
+                    android:id="@+id/btn_home_view_all"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_422_2566"
+                    android:paddingTop="@dimen/_10sdp"
+                    android:paddingBottom="@dimen/_10sdp"
+                    android:paddingStart="@dimen/_4sdp"
+                    android:paddingEnd="@dimen/_4sdp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:tag="422:2566">
+
+                    <TextView
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:background="@drawable/bg_422_2567"
+                        app:drawableTopCompat="@drawable/ic_studyout_feature"
+                        android:gravity="center"
+                        android:paddingTop="@dimen/_3sdp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_6sdp"
+                        android:text="@string/tv_home_view_all_utility"
+                        android:textSize="@dimen/_10ssp"
+                        android:textColor="#ff18233c"
+                        android:fontFamily="@font/roboto"
+                        android:includeFontPadding="false" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Section Title: Sắp diễn ra -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/tv_home_upcoming_section_title"
+                android:textSize="@dimen/_14ssp"
+                android:textColor="#ff18233c"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <!-- Card: Sắp diễn ra (Using Calendar Event Item) -->
+            <include
+                android:id="@+id/inc_home_upcoming_event"
+                layout="@layout/s06_calendar_event_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:layout_marginBottom="@dimen/_8sdp"
+                android:tag="422:2577" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Navigation Divider -->
+    <View
+        android:id="@+id/v_home_bottom_divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:background="@drawable/bg_422_2514"
+        android:tag="422:2514"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

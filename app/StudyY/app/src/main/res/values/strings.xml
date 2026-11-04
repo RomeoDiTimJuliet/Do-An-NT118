@@ -1,0 +1,276 @@
+<resources>
+    <string name="app_name">StudyY</string>
+
+    <!--s01_auth-->
+        <!--item_navigation_bar.xml-->
+            <string name="tv_nav_home">Trang chủ</string>
+            <string name="tv_nav_flashcard">Flashcard</string>
+            <string name="tv_nav_test">Luyện đề</string>
+            <string name="tv_nav_group">Nhóm</string>
+
+        <!--s01_auth_profile_fragment.xml-->
+            <string name="desc_auth_card_password">Nút Mở cài đặt thay đổi thông tin mật khẩu</string>
+            <string name="desc_auth_card_account">Nút Mở quản lý tài khoản liên kết Google, số điện thoại</string>
+            <string name="desc_auth_card_language">Nút Mở tùy chọn ngôn ngữ ứng dụng</string>
+            <string name="desc_auth_card_logout">Nút Đăng xuất khỏi tài khoản trên thiết bị</string>
+            <string name="tv_auth_change_password">Đổi mật khẩu</string>
+            <string name="tv_auth_change_password_info">Thay đổi thông tin mật khẩu</string>
+            <string name="desc_auth_back">Quay lại</string>
+            <string name="tv_auth_linked_account">Tài khoản liên kết</string>
+            <string name="tv_auth_google_phone">Google, số điện thoại</string>
+            <string name="tv_auth_language_settings">Cài đặt ngôn ngữ</string>
+            <string name="tv_auth_vietnamese">Tiếng Việt</string>
+            <string name="tv_auth_logout">Đăng xuất</string>
+            <string name="tv_auth_logout_device">Đăng xuất khỏi thiết bị</string>
+            <string name="tv_auth_profile_title">Hồ sơ cá nhân</string>
+            <string name="tv_auth_profile_subtitle">Thông tin về bạn</string>
+            <string name="desc_auth_user_avatar">Ảnh đại diện người dùng</string>
+            <string name="desc_auth_edit_avatar">Sửa ảnh đại diện</string>
+            <string name="et_auth_username"></string>
+            <string name="hint_auth_enter_name">Nhập vào tên</string>
+            <string name="desc_auth_clear_name">Xóa tên đã nhập</string>
+            <string name="tv_auth_enter_email"></string>
+            <string name="hint_auth_enter_email">Nhập vào email</string>
+            <string name="tv_auth_edit_profile_btn">Sửa hồ sơ</string>
+            <string name="tv_auth_clear_icon">✕</string>
+            <string name="btn_auth_back">Quay lại</string>
+
+        <!--s01_auth_forgot_pass_fragment.xml-->
+            <string name="tv_auth_forgot_password">Quên mật khẩu</string>
+            <string name="tv_auth_verify_email_otp">Xác thực qua email / OTP</string>
+            <string name="tv_auth_recover_account">Khôi phục tài khoản</string>
+            <string name="tv_auth_enter_email_phone_desc">Nhập email hoặc số điện thoại để nhận mã xác thực</string>
+            <string name="tv_auth_email_phone_label">Email / Số điện thoại</string>
+            <string name="et_auth_email_phone">nguyen.dd@example.com</string>
+            <string name="hint_auth_email_phone">nguyen.dd@example.com</string>
+            <string name="btn_auth_send_code">Gửi mã xác thực</string>
+            <string name="btn_auth_resend_code">Gửi lại mã</string>
+            <string name="tv_auth_resend_timer">60s</string>
+
+        <!--s01_auth_login_fragment.xml-->
+            <string name="tv_auth_login_title">Đăng nhập</string>
+            <string name="tv_auth_login_subtitle">Email / SĐT • Google</string>
+            <string name="desc_auth_studyy_logo">Brand / StudyY mark</string>
+            <string name="tv_auth_banner_title">Học tập hiệu quả\ncùng StudyY</string>
+            <string name="tv_auth_banner_subtitle">Đăng nhập để tiếp tục</string>
+            <string name="et_auth_login_email_phone"></string>
+            <string name="hint_auth_enter_email_phone">Nhập email hoặc số điện thoại</string>
+            <string name="tv_auth_password_label">Mật khẩu</string>
+            <string name="et_auth_login_password"></string>
+            <string name="hint_auth_enter_password">Nhập mật khẩu</string>
+            <string name="desc_auth_show_password">Hiển thị mật khẩu</string>
+            <string name="btn_auth_forgot_password">Quên mật khẩu?</string>
+            <string name="btn_auth_login">Đăng nhập</string>
+            <string name="btn_auth_login_google">G  Tiếp tục với Google</string>
+            <string name="tv_auth_no_account">Chưa có tài khoản? </string>
+            <string name="btn_auth_register_now">Đăng ký ngay</string>
+
+        <!--s01_auth_otp_reset_fragment.xml-->
+            <string name="tv_auth_otp_reset_title">Mã OTP &amp; đặt lại</string>
+            <string name="tv_auth_recover_security">Khôi phục bảo mật tài khoản</string>
+            <string name="tv_auth_enter_verification_code">Nhập mã xác thực</string>
+            <string name="tv_auth_otp_code_sent_desc">Mã gồm 6 số đã được gửi đến email của bạn.</string>
+            <string name="tv_auth_new_password_label">Mật khẩu mới</string>
+            <string name="et_auth_new_password"></string>
+            <string name="hint_auth_enter_new_password">Nhập mật khẩu mới</string>
+            <string name="desc_auth_show_new_password">Hiển thị mật khẩu mới</string>
+            <string name="tv_auth_confirm_password_label">Xác nhận mật khẩu</string>
+            <string name="et_auth_confirm_new_password"></string>
+            <string name="hint_auth_reenter_new_password">Nhập lại mật khẩu mới</string>
+            <string name="desc_auth_show_confirm_password">Hiển thị mật khẩu xác nhận</string>
+            <string name="btn_auth_confirm_reset_password">Xác nhận &amp; đặt lại mật khẩu</string>
+
+        <!--s01_auth_register_fragment.xml-->
+            <string name="tv_auth_register_title">Đăng ký tài khoản</string>
+            <string name="tv_auth_create_new_account">Tạo tài khoản mới</string>
+            <string name="tv_auth_last_name_label">Họ</string>
+            <string name="et_auth_last_name"></string>
+            <string name="hint_auth_enter_last_name">Nhập họ</string>
+            <string name="tv_auth_first_name_label">Tên đệm và tên</string>
+            <string name="et_auth_first_name"></string>
+            <string name="hint_auth_enter_first_name">Nhập tên đệm và tên</string>
+            <string name="tv_auth_email_label">Email</string>
+            <string name="et_auth_email"></string>
+            <string name="hint_auth_email_example">email@example.com</string>
+            <string name="tv_auth_phone_label">Số điện thoại</string>
+            <string name="et_auth_phone"></string>
+            <string name="hint_auth_phone_example">(+84) 9xx xxx xxx</string>
+            <string name="tv_auth_reenter_password_label">Nhập lại mật khẩu</string>
+            <string name="et_auth_password"></string>
+            <string name="et_auth_reenter_password"></string>
+            <string name="hint_auth_reenter_password">Nhập lại mật khẩu</string>
+            <string name="tv_auth_agree_terms_prefix">"Tôi đồng ý với "</string>
+            <string name="btn_auth_terms_of_use">Điều khoản sử dụng</string>
+            <string name="tv_auth_and_conjunction">" và "</string>
+            <string name="btn_auth_privacy_policy">Chính sách bảo mật</string>
+            <string name="tv_auth_terms_error">Vui lòng đồng ý với điều khoản sử dụng và chính sách bảo mật</string>
+            <string name="btn_auth_create_account">Tạo tài khoản</string>
+            <string name="btn_auth_already_have_account">Đã có tài khoản? Đăng nhập</string>
+
+    <!--s02_home-->
+        <!--s02_home_fragment.xml-->
+            <string name="tv_home_title">Trang chủ StudyY</string>
+            <string name="tv_home_today_study_label">HỌC TẬP HÔM NAY</string>
+            <string name="tv_home_today_goal_desc">Mục tiêu: 2 giờ / ngày</string>
+            <string name="btn_home_study_outside_app">Học ngoài app</string>
+            <string name="tv_home_average_study_time_label">Thời gian học TB / ngày (tháng này)</string>
+            <string name="desc_home_chevron_right">Icon / chevron-right</string>
+            <string name="tv_home_study_utilities_title">Tiện ích học tập</string>
+            <string name="tv_home_schedule_utility">Lịch học</string>
+            <string name="tv_home_goals_utility">Mục tiêu</string>
+            <string name="tv_home_statistics_utility">Thống kê</string>
+            <string name="tv_home_view_all_utility">Xem tất cả</string>
+            <string name="tv_home_upcoming_section_title">Sắp diễn ra</string>
+
+        <!--s02_home_view_all_fragment.xml-->
+            <string name="desc_home_back">Quay lại</string>
+            <string name="tv_home_view_all_title">Xem tất cả</string>
+            <string name="tv_home_extended_features_subtitle">Chức năng mở rộng</string>
+            <string name="tv_home_all_features_section_title">Tất cả chức năng</string>
+            <string name="tv_home_study_outside_title">Bắt đầu học ngoài</string>
+            <string name="tv_home_flip_phone_to_focus_desc">Úp máy để tập trung</string>
+            <string name="tv_home_study_schedule_title">Lịch học</string>
+            <string name="tv_home_events_and_reminders_desc">Sự kiện và nhắc việc</string>
+            <string name="tv_home_study_goals_title">Mục tiêu học tập</string>
+            <string name="tv_home_daily_study_goal_desc">Mục tiêu học tập trong ngày</string>
+            <string name="tv_home_time_statistics_title">Thống kê thời gian</string>
+            <string name="tv_home_total_time_summary_desc">Tổng thời gian / ngày / tháng</string>
+            <string name="tv_home_notifications_title">Thông báo</string>
+            <string name="tv_home_notifications_desc">Tin nhắn nhóm, lịch học, cuộc gọi</string>
+            <string name="tv_home_group_activities_title">Hoạt động nhóm</string>
+            <string name="tv_home_member_status_desc">Trạng thái thành viên</string>
+
+    <!--s08_studyout-->
+        <!--s08_studyout_wait_fragment.xml-->
+            <string name="desc_studyout_back">Quay lại</string>
+            <string name="tv_studyout_prepare_title">Chuẩn bị học ngoài app</string>
+            <string name="tv_studyout_record_time_flip_phone_desc">StudyY sẽ ghi nhận thời gian khi điện thoại úp xuống.</string>
+            <string name="tv_studyout_flip_phone_start_timing_callout">Úp điện thoại xuống để bắt đầu tính giờ</string>
+            <string name="tv_studyout_reopen_to_check_time_note">Bạn có thể mở lại StudyY để xem thời lượng đã ghi nhận.</string>
+            <string name="tv_studyout_sensor_not_flipped_status">Chưa phát hiện úp máy</string>
+            <string name="btn_studyout_exit_study_outside">Thoát học ngoài app</string>
+
+        <!--s08_studyout_pause_fragment.xml-->
+            <string name="tv_studyout_paused_title">Học ngoài app đang tạm dừng</string>
+            <string name="tv_studyout_paused_status">ĐANG TẠM DỪNG</string>
+            <string name="tv_studyout_paused_pickup_phone_desc">StudyY đã tạm dừng khi bạn nhấc điện thoại lên.</string>
+            <string name="btn_studyout_finish_study_outside">Kết thúc học ngoài app</string>
+
+        <!--s08_studyout_studying_fragment.xml-->
+            <string name="tv_studyout_studying_title">Đang học ngoài app</string>
+            <string name="tv_studyout_recording_status">ĐANG GHI NHẬN HỌC NGOÀI APP</string>
+            <string name="tv_studyout_phone_face_down_status">ĐIỆN THOẠI ĐANG ÚP XUỐNG</string>
+            <string name="tv_studyout_keep_phone_face_down_desc">Giữ điện thoại úp xuống để tiếp tục</string>
+
+        <!--s08_studyout_summary_fragment.xml-->
+            <string name="tv_studyout_summary_title">Tổng kết phiên học ngoài app</string>
+            <string name="desc_studyout_check_mark">Check mark</string>
+            <string name="tv_studyout_session_ended_status">Phiên học đã kết thúc</string>
+            <string name="tv_studyout_total_time_label">Tổng thời gian</string>
+            <string name="tv_studyout_study_outside_title">Học ngoài app</string>
+            <string name="tv_studyout_in_app_title">Trong ứng dụng</string>
+            <string name="btn_studyout_complete">Hoàn tất</string>
+
+        <!--s08_studyout_timing_fragment.xml-->
+            <string name="tv_studyout_how_to_record_time_title">Cách ghi nhận thời gian</string>
+            <string name="tv_studyout_auto_in_app_outside_needed_subtitle">Trong app tự động · Học ngoài app khi cần</string>
+            <string name="tv_studyout_auto_in_app_title">Tự động trong ứng dụng</string>
+            <string name="tv_studyout_open_features_auto_record_desc">Mở Flashcard, Luyện đề hoặc Học nhóm; StudyY tự ghi nhận thời gian ngay.</string>
+            <string name="tv_studyout_no_manual_action_title">Không cần thao tác tay</string>
+            <string name="tv_studyout_time_calculated_auto_start_study_desc">Thời gian được tính tự động khi bạn bắt đầu nội dung học.</string>
+            <string name="tv_studyout_press_study_outside_to_record_desc">"Bấm “Học ngoài app” để ghi nhận phiên tự học bên ngoài StudyY."</string>
+            <string name="tv_studyout_when_session_ends_title">Khi kết thúc phiên</string>
+            <string name="tv_studyout_reopen_to_check_recorded_time_desc">Mở lại StudyY để xem thời lượng đã ghi nhận.</string>
+            <string name="btn_studyout_start_study_outside">Bắt đầu học ngoài app</string>
+
+    <!--s10_statistics-->
+        <!--s10_statistics_average_fragment.xml-->
+            <string name="desc_statistics_back">Quay lại</string>
+            <string name="tv_statistics_average_day_month_title">TB theo ngày / tháng</string>
+            <string name="tv_statistics_total_time_tab">Tổng thời gian</string>
+            <string name="tv_statistics_distribution_tab">Phân bổ</string>
+            <string name="tv_statistics_average_tab">Trung bình</string>
+            <string name="tv_statistics_prev_arrow">‹</string>
+            <string name="tv_statistics_next_arrow">›</string>
+            <string name="tv_statistics_daily_average_label">TRUNG BÌNH MỖI NGÀY</string>
+            <string name="tv_statistics_weekly_average_label">TRUNG BÌNH TUẦN</string>
+            <string name="tv_statistics_last_7_days_title">7 ngày gần nhất</string>
+            <string name="btn_statistics_date_picker"></string>
+            <string name="tv_statistics_daily_average"></string>
+            <string name="tv_statistics_weekly_average"></string>
+
+        <!--s10_statistics_distribution_fragment.xml-->
+            <string name="tv_statistics_time_distribution_title">Phân bổ thời gian</string>
+            <string name="tv_statistics_time_distribution_24h_title">Phân bổ thời gian trong 24 giờ</string>
+            <string name="tv_statistics_distribution_chart_title">Biểu đồ phân bổ</string>
+            <string name="tv_statistics_scale_0h">0h</string>
+            <string name="tv_statistics_scale_6h">6h</string>
+            <string name="tv_statistics_scale_12h">12h</string>
+            <string name="tv_statistics_scale_18h">18h</string>
+            <string name="tv_statistics_scale_24h">24h</string>
+            <string name="tv_statistics_legend_flashcard">Flashcard</string>
+            <string name="tv_statistics_legend_test_practice">Luyện đề</string>
+            <string name="tv_statistics_legend_group_study">Học nhóm</string>
+            <string name="tv_statistics_legend_self_study_outside">Tự học ngoài app</string>
+            <string name="tv_statistics_chart_duration"></string>
+            <string name="tv_statistics_flashcard_duration"></string>
+            <string name="tv_statistics_test_duration"></string>
+            <string name="tv_statistics_group_duration"></string>
+            <string name="tv_statistics_outside_duration"></string>
+
+        <!--s10_statistics_flashcard_fragment.xml-->
+            <string name="tv_statistics_flashcard_title">Thống kê flashcard</string>
+            <string name="tv_statistics_flashcard_daily_usage_desc">thống kê thời gian sử dụng flashcard trong 1 ngày</string>
+
+        <!--s10_statistics_flashcard_item.xml-->
+            <string name="tv_statistics_flashcard_item_title"></string>
+            <string name="tv_statistics_flashcard_item_progress"></string>
+            <string name="tv_statistics_flashcard_item_duration"></string>
+
+        <!--s10_statistics_ranking_fragment.xml-->
+            <string name="tv_statistics_study_time_ranking_title">Xếp hạng thời gian học</string>
+            <string name="tv_statistics_by_week_group_subtitle">Theo tuần / nhóm</string>
+            <string name="btn_statistics_group_tab_nt118_project">NT118 - Đồ án 15</string>
+            <string name="btn_statistics_group_tab_english_speaking">English Speaking</string>
+            <string name="btn_statistics_group_tab_evening_study">Cùng học tối</string>
+            <string name="tv_statistics_weekly_ranking_section_title">Bảng xếp hạng tuần</string>
+            <string name="tv_statistics_group_average_study_time_label">Thời gian học trung bình của nhóm</string>
+            <string name="btn_statistics_week_picker"></string>
+            <string name="tv_statistics_group_average_time"></string>
+
+        <!--s10_statistics_ranking_item.xml-->
+            <string name="desc_statistics_ranking_avatar">Ảnh đại diện</string>
+            <string name="desc_statistics_chevron_right">Icon / chevron-right</string>
+            <string name="tv_statistics_ranking_position"></string>
+            <string name="tv_statistics_ranking_avatar_text"></string>
+            <string name="tv_statistics_ranking_user_name"></string>
+            <string name="tv_statistics_ranking_study_time"></string>
+
+        <!--s10_statistics_test_fragment.xml-->
+            <string name="tv_statistics_test_title">Thống kê kiểm tra</string>
+            <string name="tv_statistics_test_daily_usage_desc">thống kê kết quả và thời gian làm bài kiểm tra trong 1 ngày</string>
+
+        <!--s10_statistics_test_item.xml-->
+            <string name="tv_statistics_test_item_title"></string>
+            <string name="tv_statistics_test_item_result"></string>
+            <string name="tv_statistics_test_item_duration"></string>
+
+        <!--s10_statistics_total_time_fragment.xml-->
+            <string name="tv_statistics_total_study_time_title">Tổng thời gian học</string>
+            <string name="tv_statistics_daily_total_study_time_label">TỔNG THỜI GIAN HỌC TRONG NGÀY</string>
+            <string name="tv_statistics_in_app_and_outside_study_desc">Trong app + Tự học ngoài app</string>
+            <string name="tv_statistics_daily_average_this_month_desc">Trung bình học mỗi ngày (tháng này)</string>
+            <string name="tv_statistics_feature_usage_time_section_title">Thời gian sử dụng tính năng</string>
+            <string name="tv_statistics_feature_flashcard">Flashcard</string>
+            <string name="tv_statistics_feature_test_practice">Luyện đề</string>
+            <string name="tv_statistics_feature_group_study">Học nhóm</string>
+            <string name="tv_statistics_feature_self_study_outside">Tự học ngoài app</string>
+            <string name="tv_statistics_today_total_time"></string>
+            <string name="tv_statistics_daily_average_time"></string>
+            <string name="tv_statistics_flashcard_time"></string>
+            <string name="tv_statistics_test_time"></string>
+            <string name="tv_statistics_group_time"></string>
+            <string name="tv_statistics_outside_time"></string>
+
+    <!--s0n_...-->
+</resources>

@@ -1,0 +1,279 @@
+[
+  {
+    "id": "sv_auth_root",
+    "name": "SCREEN 1 | 01 • Đăng nhập",
+    "module": 1,
+    "layout": "s01_auth_login_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_auth_login",
+        "target": "cl_home_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Login -> Home"
+      },
+      {
+        "view": "btn_auth_forgot_password",
+        "target": "sv_auth_forgot_pass_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Forgot password"
+      },
+      {
+        "view": "btn_auth_register",
+        "target": "ll_auth_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Register"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "ll_auth_root",
+    "name": "SCREEN 1 | 02 • Đăng ký tài khoản",
+    "module": 1,
+    "layout": "s01_auth_register_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_auth_login",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "Đã có tài khoản? Đăng nhập"
+      },
+      {
+        "view": "btn_auth_register",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Create account complete"
+      },
+      {
+        "view": "btn_auth_back",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Quay lại đăng nhập"
+      },
+      {
+        "view": "btn_auth_terms",
+        "target": "cl_auth_terms_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Link Điều khoản"
+      },
+      {
+        "view": "btn_auth_privacy",
+        "target": "cl_auth_privacy_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Link Chính sách"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "sv_auth_forgot_pass_root",
+    "name": "SCREEN 1 | 03 • Quên mật khẩu",
+    "module": 1,
+    "layout": "s01_auth_forgot_pass_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_auth_send_code",
+        "target": "sv_auth_otp_reset_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Verify OTP"
+      },
+      {
+        "view": "btn_auth_resend_code",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "‹ Quay lại đăng nhập"
+      },
+      {
+        "view": "btn_auth_back",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Quay lại đăng nhập"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "sv_auth_otp_reset_root",
+    "name": "SCREEN 1 | 04 • Mã OTP & đặt lại",
+    "module": 1,
+    "layout": "s01_auth_otp_reset_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_auth_confirm_reset",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Reset password"
+      },
+      {
+        "view": "btn_auth_back",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Quay lại đăng nhập"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "sv_auth_profile_root",
+    "name": "SCREEN 1 | 05 • Hồ sơ cá nhân",
+    "module": 1,
+    "layout": "s01_auth_profile_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_auth_edit_profile",
+        "target": "sv_auth_profile_edit_root",
+        "action": "navigate",
+        "label": "Sửa hồ sơ"
+      },
+      {
+        "view": "btn_auth_logout",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "Card / Đăng xuất"
+      },
+      {
+        "view": "btn_auth_back",
+        "target": "cl_home_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Back về module"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "sv_auth_profile_edit_root",
+    "name": "SCREEN 1 | 05a • Sửa hồ sơ",
+    "module": 1,
+    "layout": "s01_auth_profile_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_auth_logout",
+        "target": "sv_auth_root",
+        "action": "navigate",
+        "label": "Card / Đăng xuất"
+      },
+      {
+        "view": "btn_auth_back",
+        "target": "cl_home_root",
+        "action": "navigate",
+        "label": "PROTOTYPE / Back về module"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_auth_terms_root",
+    "name": "SCREEN 1 | 06 • Điều khoản sử dụng",
+    "module": 1,
+    "layout": "s01_auth_terms_fragment",
+    "background": "#ffffffff",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "node_422_3479",
+        "target": "ll_auth_root",
+        "action": "navigate",
+        "label": "Button / Back"
+      },
+      {
+        "view": "node_422_3517",
+        "target": "ll_auth_root",
+        "action": "navigate",
+        "label": "CTA / Đã hiểu và đồng ý"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_auth_privacy_root",
+    "name": "SCREEN 1 | 07 • Chính sách bảo mật",
+    "module": 1,
+    "layout": "s01_auth_privacy_fragment",
+    "background": "#ffffffff",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "node_422_3522",
+        "target": "ll_auth_root",
+        "action": "navigate",
+        "label": "Button / Back"
+      },
+      {
+        "view": "node_422_3563",
+        "target": "ll_auth_root",
+        "action": "navigate",
+        "label": "CTA / Đã hiểu và đồng ý"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_home_root",
+    "name": "SCREEN 02 | 01 • Trang chủ StudyY",
+    "module": 12,
+    "layout": "s02_home_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_home_average_time",
+        "target": "s10",
+        "action": "navigate",
+        "label": "Thời gian học TB"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_home_view_all_root",
+    "name": "SCREEN 02 | 02 • Xem tất cả",
+    "module": 12,
+    "layout": "s02_home_view_all_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  }
+]

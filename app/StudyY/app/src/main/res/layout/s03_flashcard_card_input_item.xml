@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/item_flashcard_card_input_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/_16sdp"
+    android:layout_marginTop="@dimen/_12sdp"
+    android:layout_marginEnd="@dimen/_16sdp"
+    android:background="@drawable/bg_422_851"
+    android:padding="@dimen/_12sdp">
+
+    <!-- Card Header: Title & Trash -->
+    <TextView
+        android:id="@+id/tv_card_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text=""
+        tools:text="Thẻ mới"
+        android:textColor="#ff19243e"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btn_delete_card" />
+
+    <ImageView
+        android:id="@+id/btn_delete_card"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:src="@drawable/ic_trash_delete"
+        android:scaleType="fitCenter"
+        android:contentDescription="Icon / trash"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_card_label"
+        app:layout_constraintBottom_toBottomOf="@id/tv_card_label" />
+
+    <!-- Card Front: Dot & Label -->
+    <ImageView
+        android:id="@+id/iv_dot_front"
+        android:layout_width="@dimen/_5sdp"
+        android:layout_height="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:src="@drawable/ic_dot_indicator"
+        android:scaleType="fitCenter"
+        android:contentDescription="Dot / indicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_card_label" />
+
+    <TextView
+        android:id="@+id/tv_label_front"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="Mặt trước"
+        android:textColor="#ff5f6b84"
+        android:textSize="@dimen/_10ssp"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/iv_dot_front"
+        app:layout_constraintTop_toTopOf="@id/iv_dot_front"
+        app:layout_constraintBottom_toBottomOf="@id/iv_dot_front" />
+
+    <!-- Card Front: Input + Image Button -->
+    <LinearLayout
+        android:id="@+id/ll_front"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tv_label_front"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <EditText
+            android:id="@+id/et_card_front"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_422_856"
+            android:backgroundTint="@null"
+            android:fontFamily="@font/roboto"
+            android:gravity="center_vertical"
+            android:hint="Nhập thuật ngữ / câu hỏi"
+            android:text=""
+            android:textColor="#ff18233c"
+            android:textColorHint="#ff5f6b84"
+            android:textSize="@dimen/_11ssp"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:singleLine="true"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <FrameLayout
+            android:id="@+id/fl_btn_image_front"
+            android:layout_width="@dimen/_32sdp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_422_858"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_image_picker"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / image" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Card Back: Dot & Label -->
+    <ImageView
+        android:id="@+id/iv_dot_back"
+        android:layout_width="@dimen/_5sdp"
+        android:layout_height="@dimen/_5sdp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:src="@drawable/ic_dot_indicator"
+        android:scaleType="fitCenter"
+        android:contentDescription="Dot / indicator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ll_front" />
+
+    <TextView
+        android:id="@+id/tv_label_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="Mặt sau"
+        android:textColor="#ff5f6b84"
+        android:textSize="@dimen/_10ssp"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/iv_dot_back"
+        app:layout_constraintTop_toTopOf="@id/iv_dot_back"
+        app:layout_constraintBottom_toBottomOf="@id/iv_dot_back" />
+
+    <!-- Card Back: Input + Image Button -->
+    <LinearLayout
+        android:id="@+id/ll_back"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/tv_label_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <EditText
+            android:id="@+id/et_card_back"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_422_864"
+            android:backgroundTint="@null"
+            android:fontFamily="@font/roboto"
+            android:gravity="center_vertical"
+            android:hint="Nhập định nghĩa / đáp án"
+            android:text=""
+            android:textColor="#ff18233c"
+            android:textColorHint="#ff5f6b84"
+            android:textSize="@dimen/_11ssp"
+            android:paddingStart="@dimen/_8sdp"
+            android:paddingEnd="@dimen/_8sdp"
+            android:singleLine="true"
+            android:inputType="text"
+            android:importantForAutofill="no" />
+
+        <FrameLayout
+            android:id="@+id/fl_btn_image_back"
+            android:layout_width="@dimen/_32sdp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:background="@drawable/bg_422_866"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_image_picker"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / image" />
+        </FrameLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

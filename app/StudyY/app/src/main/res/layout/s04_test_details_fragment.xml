@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_1186"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_422_1186"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Close Button (route node_422_1195 -> back, merged with icon node_422_1193) -->
+    <ImageView
+        android:id="@+id/node_422_1195"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:padding="@dimen/_9sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:src="@drawable/ic_chevron_left_rounded"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="Icon / close"
+        android:tag="422:1195"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/node_422_1188"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="Bắt đầu bộ kiểm tra"
+        android:textColor="#ff19243e"
+        android:textSize="@dimen/_18ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:tag="422:1188"
+        app:layout_constraintStart_toEndOf="@id/node_422_1195"
+        app:layout_constraintTop_toTopOf="@id/node_422_1195"
+        app:layout_constraintBottom_toBottomOf="@id/node_422_1195"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Center Content: Test Title & Metadata -->
+    <LinearLayout
+        android:id="@+id/layout_test_details"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1195"
+        app:layout_constraintBottom_toTopOf="@id/node_422_1191"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Test Title (Zero-Data Base Case) -->
+        <TextView
+            android:id="@+id/node_422_1189"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto"
+            android:gravity="center"
+            android:letterSpacing="0"
+            android:text=""
+            tools:text="Cơ sở dữ liệu SQL"
+            android:textColor="#ff1a243d"
+            android:textSize="@dimen/_18ssp"
+            android:textStyle="bold"
+            android:includeFontPadding="false"
+            android:tag="422:1189" />
+
+        <!-- Test Metadata (Zero-Data Base Case) -->
+        <TextView
+            android:id="@+id/node_422_1190"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:fontFamily="@font/roboto"
+            android:gravity="center"
+            android:letterSpacing="0"
+            android:text=""
+            tools:text="50 câu · 40 phút · NT118"
+            android:textColor="#ff5e6b85"
+            android:textSize="@dimen/_12ssp"
+            android:includeFontPadding="false"
+            android:tag="422:1190" />
+    </LinearLayout>
+
+    <!-- Bottom CTA Button (route node_422_1191 -> 422:1033, merged node_422_1191 & node_422_1192) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/node_422_1191"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_44sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:background="@drawable/bg_422_1191"
+        android:text="Bắt đầu làm"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:1191"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Route view / icon node_422_1193 preserved for audit -->
+    <View
+        android:id="@+id/node_422_1193"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        android:tag="422:1193"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

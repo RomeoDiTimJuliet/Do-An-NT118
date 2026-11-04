@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Chat bubble">
+<path id="Vector" d="M21 11.5C21.0027 12.8198 20.6944 14.1216 20.1 15.3C19.3944 16.7117 18.3098 17.8992 16.9674 18.7293C15.6251 19.5594 14.0782 19.9994 12.5 20C11.1802 20.0027 9.87838 19.6944 8.7 19.1L3 21L4.9 15.3C4.30564 14.1216 3.99731 12.8198 4 11.5C4.00061 9.92176 4.44061 8.37485 5.27072 7.03255C6.10083 5.69025 7.28825 4.60557 8.7 3.9C9.87838 3.30564 11.1802 2.99731 12.5 3H13C15.0829 3.11931 17.0491 4.00046 18.5243 5.47568C19.9995 6.9509 20.8807 8.91714 21 11V11.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M8 10H16M8 14H13" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>

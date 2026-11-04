@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="DesignLayout">
+        <attr name="designWidth" format="float|dimension" />
+        <attr name="designHeight" format="float|dimension" />
+    </declare-styleable>
+</resources>

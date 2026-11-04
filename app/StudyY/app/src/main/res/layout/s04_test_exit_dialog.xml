@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_300"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_422_331"
+    android:paddingStart="@dimen/_20sdp"
+    android:paddingEnd="@dimen/_20sdp"
+    android:paddingTop="@dimen/_20sdp"
+    android:paddingBottom="@dimen/_20sdp"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Dialog Title (node_422_332) -->
+    <TextView
+        android:id="@+id/node_422_332"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Thoát bài kiểm tra?"
+        android:textSize="@dimen/_16ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:gravity="start|center_vertical"
+        android:tag="422:332"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Dialog Message (node_422_333) -->
+    <TextView
+        android:id="@+id/node_422_333"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:text=""
+        tools:text="Bạn vẫn còn 28 phút 16 giây làm bài. Bạn có muốn thoát bài kiểm tra không?"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:lineSpacingExtra="@dimen/_3sdp"
+        android:gravity="start|center_vertical"
+        android:tag="422:333"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_332" />
+
+    <!-- Button: Tiếp tục làm bài (node_422_335 merged with text node_422_336) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/node_422_335"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:background="@drawable/bg_422_335"
+        android:text="Tiếp tục làm bài"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:335"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_333" />
+
+    <!-- Button: Thoát bài (node_422_337 merged with text node_422_338) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/node_422_337"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@drawable/bg_422_337"
+        android:text="Thoát bài"
+        android:textColor="#ff6158ef"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:clickable="true"
+        android:focusable="true"
+        android:tag="422:337"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/node_422_335"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

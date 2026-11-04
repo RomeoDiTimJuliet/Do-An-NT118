@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/screen_root_422_1992"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_422_1992"
+    android:paddingStart="@dimen/_16sdp"
+    android:paddingEnd="@dimen/_16sdp"
+    android:paddingTop="@dimen/_20sdp"
+    android:paddingBottom="@dimen/_24sdp"
+    android:clipToPadding="false">
+
+    <!-- Top App Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- Back Button (route node_422_2037 -> 422:1764) -->
+        <FrameLayout
+            android:id="@+id/node_422_2037"
+            android:layout_width="@dimen/_32sdp"
+            android:layout_height="@dimen/_32sdp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:id="@+id/node_422_1994"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_chevron_left_white"
+                android:scaleType="fitCenter"
+                android:contentDescription="Back" />
+        </FrameLayout>
+
+        <!-- Title & Subtitle Block -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_8sdp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/node_422_1996"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Thiết bị &amp; kết nối"
+                android:textSize="@dimen/_16ssp"
+                android:textColor="#fff5f7ff"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/node_422_1997"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text="Mic / Camera / Loa / Network"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Section Title: Thiết bị của bạn -->
+    <TextView
+        android:id="@+id/node_422_1998"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:text="Thiết bị của bạn"
+        android:textSize="@dimen/_14ssp"
+        android:textColor="#fff5f7ff"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
+
+    <!-- Card 1: Microphone -->
+    <LinearLayout
+        android:id="@+id/node_422_1999"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_422_1999"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Squircle Icon Box -->
+        <FrameLayout
+            android:id="@+id/node_422_2000"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_422_2000">
+
+            <ImageView
+                android:id="@+id/node_422_2001"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_radio_device_checked"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / Mic" />
+        </FrameLayout>
+
+        <!-- Texts -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/node_422_2002"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Microphone"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#fff5f7ff"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/node_422_2003"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text=""
+                tools:text="Đang bật · Có thể đổi thiết bị"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Chevron Right -->
+        <ImageView
+            android:id="@+id/node_422_2004"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right_device"
+            android:scaleType="fitCenter"
+            android:contentDescription="Next" />
+    </LinearLayout>
+
+    <!-- Card 2: Camera -->
+    <LinearLayout
+        android:id="@+id/node_422_2006"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@drawable/bg_422_2006"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Squircle Icon Box -->
+        <FrameLayout
+            android:id="@+id/node_422_2007"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_422_2007">
+
+            <ImageView
+                android:id="@+id/node_422_2008"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_camera_device"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / Camera" />
+        </FrameLayout>
+
+        <!-- Texts -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/node_422_2011"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Camera"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#fff5f7ff"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/node_422_2012"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text=""
+                tools:text="Đang bật · Trước / Sau"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Chevron Right -->
+        <ImageView
+            android:id="@+id/node_422_2013"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right_device"
+            android:scaleType="fitCenter"
+            android:contentDescription="Next" />
+    </LinearLayout>
+
+    <!-- Card 3: Loa ngoài -->
+    <LinearLayout
+        android:id="@+id/node_422_2015"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@drawable/bg_422_2015"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Squircle Icon Box -->
+        <FrameLayout
+            android:id="@+id/node_422_2016"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_422_2016">
+
+            <ImageView
+                android:id="@+id/node_422_2018"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_speaker_volume"
+                android:scaleType="fitCenter"
+                android:contentDescription="Speaker / Volume" />
+        </FrameLayout>
+
+        <!-- Texts -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/node_422_2022"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Loa ngoài"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#fff5f7ff"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/node_422_2023"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text=""
+                tools:text="Đang bật"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Chevron Right -->
+        <ImageView
+            android:id="@+id/node_422_2024"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right_device"
+            android:scaleType="fitCenter"
+            android:contentDescription="Next" />
+    </LinearLayout>
+
+    <!-- Card 4: Chất lượng kết nối -->
+    <LinearLayout
+        android:id="@+id/node_422_2026"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_60sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:background="@drawable/bg_422_2026"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Squircle Icon Box -->
+        <FrameLayout
+            android:id="@+id/node_422_2027"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:background="@drawable/bg_422_2027">
+
+            <ImageView
+                android:id="@+id/node_422_2028"
+                android:layout_width="@dimen/_20sdp"
+                android:layout_height="@dimen/_20sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_radio_device_unchecked"
+                android:scaleType="fitCenter"
+                android:contentDescription="Icon / radio" />
+        </FrameLayout>
+
+        <!-- Texts -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/node_422_2029"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chất lượng kết nối"
+                android:textSize="@dimen/_12ssp"
+                android:textColor="#fff5f7ff"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/node_422_2030"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text=""
+                tools:text="Ổn định · 4G / Wi-Fi"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ffb8c2e0"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Chevron Right -->
+        <ImageView
+            android:id="@+id/node_422_2031"
+            android:layout_width="@dimen/_16sdp"
+            android:layout_height="@dimen/_16sdp"
+            android:src="@drawable/ic_chevron_right_device"
+            android:scaleType="fitCenter"
+            android:contentDescription="Next" />
+    </LinearLayout>
+
+    <!-- Call Participants Status Card -->
+    <FrameLayout
+        android:id="@+id/node_422_2033"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_54sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:background="@drawable/bg_422_2033">
+
+        <TextView
+            android:id="@+id/node_422_2034"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text=""
+            tools:text="4 người trong cuộc gọi"
+            android:textSize="@dimen/_12ssp"
+            android:textColor="#ff53ddb8"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+    </FrameLayout>
+
+    <!-- Flexible space to push CTA button to bottom -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Pinned CTA Button: Lưu và quay lại phòng (route node_422_2035 -> 422:1764) -->
+    <FrameLayout
+        android:id="@+id/node_422_2035"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_44sdp"
+        android:background="@drawable/bg_422_2035"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/node_422_2036"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Lưu và quay lại phòng"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="#ffffffff"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+    </FrameLayout>
+
+</LinearLayout>

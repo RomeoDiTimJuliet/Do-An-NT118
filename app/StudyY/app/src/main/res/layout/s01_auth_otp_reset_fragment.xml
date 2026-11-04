@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/sv_auth_otp_reset_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/bg_422_591"
+    android:focusableInTouchMode="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/_18sdp"
+        android:paddingEnd="@dimen/_18sdp"
+        android:paddingTop="@dimen/_16sdp"
+        android:paddingBottom="@dimen/_16sdp">
+
+        <ImageView
+            android:id="@+id/btn_auth_back"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:padding="@dimen/_9sdp"
+            app:layout_constraintTop_toTopOf="@id/tv_title"
+            app:layout_constraintBottom_toBottomOf="@id/tv_title"
+            app:layout_constraintStart_toStartOf="parent"
+            android:src="@drawable/ic_chevron_left"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_auth_back"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_auth_back"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/tv_auth_otp_reset_title"
+            android:textSize="@dimen/_18ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto" />
+
+        <TextView
+            android:id="@+id/tv_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_title"
+            app:layout_constraintStart_toStartOf="@id/tv_title"
+            android:layout_marginStart="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/tv_auth_recover_security"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto" />
+
+        <TextView
+            android:id="@+id/tv_input_otp_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_24sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_subtitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/tv_auth_enter_verification_code"
+            android:textSize="@dimen/_18ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto" />
+
+        <TextView
+            android:id="@+id/tv_input_otp_hint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_input_otp_label"
+            app:layout_constraintStart_toStartOf="@id/tv_input_otp_label"
+            android:layout_marginStart="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/tv_auth_otp_code_sent_desc"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto" />
+
+        <com.chaos.view.PinView
+            android:id="@+id/otp_pin_view"
+            style="@style/PinWidget.PinView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_input_otp_hint"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:cursorVisible="true"
+            app:itemCount="6"
+            app:itemWidth="@dimen/_40sdp"
+            app:itemHeight="@dimen/_44sdp"
+            app:itemSpacing="@dimen/_6sdp"
+            app:itemRadius="@dimen/_8sdp"
+            app:lineColor="#E0E0E0"
+            app:lineWidth="2dp"
+            app:viewType="rectangle"
+            android:text=""
+            android:inputType="number"
+            android:textColor="@color/study_navy"
+            android:textSize="@dimen/_18ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:autofillHints="smsOTPCode" />
+
+        <TextView
+            android:id="@+id/tv_new_password_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:layout_constraintTop_toBottomOf="@id/otp_pin_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/tv_auth_new_password_label"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto" />
+
+        <FrameLayout
+            android:id="@+id/fl_new_password_container"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_new_password_label"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <EditText
+                android:id="@+id/et_new_password"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_422_612"
+                android:text="@string/et_auth_new_password"
+                android:hint="@string/hint_auth_enter_new_password"
+                android:textColorHint="@color/study_muted"
+                android:textColor="@color/study_navy"
+                android:textSize="@dimen/_12ssp"
+                android:inputType="textPassword"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_36sdp"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:fontFamily="@font/roboto"
+                android:importantForAutofill="no" />
+
+            <ImageView
+                android:id="@+id/btn_auth_toggle_password"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_gravity="center_vertical|end"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_eye_toggle_closed"
+                android:scaleType="fitCenter"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_show_new_password" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_confirm_password_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_10sdp"
+            app:layout_constraintTop_toBottomOf="@id/fl_new_password_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/tv_auth_confirm_password_label"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto" />
+
+        <FrameLayout
+            android:id="@+id/fl_confirm_password_container"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_4sdp"
+            app:layout_constraintTop_toBottomOf="@id/tv_confirm_password_label"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <EditText
+                android:id="@+id/et_confirm_password"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_422_615"
+                android:text="@string/et_auth_confirm_new_password"
+                android:hint="@string/hint_auth_reenter_new_password"
+                android:textColorHint="@color/study_muted"
+                android:textColor="@color/study_navy"
+                android:textSize="@dimen/_12ssp"
+                android:inputType="textPassword"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_36sdp"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:fontFamily="@font/roboto"
+                android:importantForAutofill="no" />
+
+            <ImageView
+                android:id="@+id/btn_auth_toggle_confirm_password"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:layout_gravity="center_vertical|end"
+                android:layout_marginEnd="@dimen/_2sdp"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_eye_toggle_closed"
+                android:scaleType="fitCenter"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/desc_auth_show_confirm_password" />
+        </FrameLayout>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_auth_confirm_reset"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_20sdp"
+            app:layout_constraintTop_toBottomOf="@id/fl_confirm_password_container"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:background="@drawable/bg_422_617"
+            android:text="@string/btn_auth_confirm_reset_password"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:textAllCaps="false" />
+
+        <TextView
+            android:id="@+id/btn_auth_resend_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            app:layout_constraintTop_toBottomOf="@id/btn_auth_confirm_reset"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="@string/btn_auth_resend_code"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_purple"
+            android:fontFamily="@font/roboto"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

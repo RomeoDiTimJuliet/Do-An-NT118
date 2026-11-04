@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/node_422_1307"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/_64sdp"
+    android:background="@drawable/bg_422_1287"
+    android:clickable="true"
+    android:focusable="true"
+    android:paddingStart="@dimen/_12sdp"
+    android:paddingEnd="@dimen/_12sdp"
+    android:paddingTop="@dimen/_10sdp"
+    android:paddingBottom="@dimen/_10sdp">
+
+    <View
+        android:id="@+id/node_422_1288"
+        android:layout_width="@dimen/_3sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:background="@drawable/bg_422_1288"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/node_422_1289"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:text=""
+        tools:text="NT118 · Đồ án nhóm 15"
+        android:textSize="@dimen/_13ssp"
+        android:textColor="#ff19243e"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:singleLine="true"
+        android:ellipsize="end"
+        app:layout_constraintStart_toEndOf="@id/node_422_1288"
+        app:layout_constraintEnd_toStartOf="@id/node_422_1291"
+        app:layout_constraintTop_toTopOf="@id/node_422_1288"
+        app:layout_constraintBottom_toTopOf="@id/node_422_1290"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@+id/node_422_1290"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:text=""
+        tools:text="5/8 thành viên · Micro &amp; camera"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:singleLine="true"
+        android:ellipsize="end"
+        app:layout_constraintStart_toStartOf="@id/node_422_1289"
+        app:layout_constraintEnd_toEndOf="@id/node_422_1289"
+        app:layout_constraintTop_toBottomOf="@id/node_422_1289"
+        app:layout_constraintBottom_toBottomOf="@id/node_422_1288" />
+
+    <ImageView
+        android:id="@+id/node_422_1291"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:src="@drawable/ic_chevron_right"
+        android:scaleType="fitXY"
+        android:contentDescription="Icon / chevron-right"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

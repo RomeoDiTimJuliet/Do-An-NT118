@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/node_422_184"
+    android:layout_width="wrap_content"
+    android:minWidth="@dimen/_130sdp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_422_182"
+    android:paddingTop="@dimen/_4sdp"
+    android:paddingBottom="@dimen/_4sdp">
+
+    <!-- Preserved route node_422_145 (Back) -->
+    <View
+        android:id="@+id/node_422_145"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone" />
+
+    <!-- Option 1: Trạng thái -->
+    <TextView
+        android:id="@+id/node_422_185"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_14sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:text="Trạng thái"
+        android:textSize="@dimen/_11ssp"
+        android:textColor="#ff18233c"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
+
+    <!-- Divider -->
+    <View
+        android:id="@+id/node_422_183"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@drawable/bg_422_183" />
+
+    <!-- Option 2: Xóa nhóm (route node_422_186 -> 422:3182) -->
+    <TextView
+        android:id="@+id/node_422_186"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_32sdp"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/_14sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:text="Xóa nhóm"
+        android:textSize="@dimen/_11ssp"
+        android:textColor="#ff18233c"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>

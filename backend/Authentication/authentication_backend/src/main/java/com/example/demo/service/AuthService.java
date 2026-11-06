@@ -1,0 +1,294 @@
+package com.example.demo.service;
+
+import com.example.demo.dto.RegisterRequest;
+import com.example.demo.dto.RegisterResponse;
+import com.example.demo.dto.LoginRequest;
+import com.example.demo.dto.LoginResponse;
+import com.example.demo.dto.RefreshRequest;
+
+import com.example.demo.entity.AuthSession;
+import com.example.demo.entity.RefreshToken;
+
+import com.example.demo.entity.User;
+
+import com.example.demo.repository.UserRepository;
+import com.example.demo.repository.AuthSessionRepository;
+import com.example.demo.repository.RefreshTokenRepository;
+
+import com.example.demo.exception.InvalidCredentialsException;
+import com.example.demo.exception.PhoneNotVerifiedException;
+import com.example.demo.exception.InvalidRefreshTokenException;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.nio.charset.StandardCharsets;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+
+@Service
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+    private final AuthSessionRepository authSessionRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final RefreshTokenService refreshTokenService;
+
+    public AuthService(
+            UserRepository userRepository,
+            JwtService jwtService,
+            AuthSessionRepository authSessionRepository,
+            RefreshTokenRepository refreshTokenRepository,
+            RefreshTokenService refreshTokenService
+    ) {
+        this.userRepository = userRepository;
+        this.jwtService = jwtService;
+
+        this.authSessionRepository = authSessionRepository;
+        this.refreshTokenRepository = refreshTokenRepository;
+        this.refreshTokenService = refreshTokenService;
+
+        this.passwordEncoder = new BCryptPasswordEncoder();
+    }
+
+
+    @Transactional
+    public RegisterResponse register(RegisterRequest request) {
+
+        if (!request.acceptedTerms()) {
+            throw new IllegalArgumentException(
+                    "Bạn chưa chấp nhận điều khoản sử dụng"
+            );
+        }
+
+        if (!request.password().equals(request.confirmPassword())) {
+            throw new IllegalArgumentException(
+                    "Mật khẩu xác nhận không khớp"
+            );
+        }
+
+        // Kiểm tra giới hạn 72 byte của BCrypt
+        int passwordBytes = request.password()
+                .getBytes(StandardCharsets.UTF_8).length;
+
+        if (passwordBytes > 72) {
+            throw new IllegalArgumentException(
+                    "Mật khẩu vượt quá 72 byte"
+            );
+        }
+        if (userRepository.existsByPhoneNumber(request.phoneNumber())) {
+            throw new IllegalArgumentException(
+                    "Số điện thoại đã được đăng ký"
+            );
+        }
+
+        User user = new User();
+
+        user.setLastName(request.lastName());
+        user.setFirstName(request.firstName());
+        user.setPhoneNumber(request.phoneNumber());
+        user.setPhoneVerified(false);
+
+        String hashedPassword =
+                passwordEncoder.encode(request.password());
+
+        user.setPasswordHash(hashedPassword);
+
+        // Lưu tài khoản vào PostgreSQL
+        User savedUser = userRepository.save(user);
+
+        return new RegisterResponse(
+                savedUser.getId(),
+                savedUser.getPhoneNumber(),
+                savedUser.isPhoneVerified(),
+                true
+        );
+    }
+
+
+    @Transactional
+    public LoginResponse login(LoginRequest request) {
+
+        // Xác thực thông tin đăng nhập
+        User user = validateLoginCredentials(request);
+
+        OffsetDateTime now =
+                OffsetDateTime.now(ZoneOffset.UTC);
+
+        // Tạo phiên đăng nhập
+        AuthSession session = new AuthSession();
+
+        session.setUser(user);
+        session.setExpiresAt(now.plusDays(7));
+
+        AuthSession savedSession =
+                authSessionRepository.save(session);
+
+        String refreshToken =
+                refreshTokenService.generateRefreshToken();
+
+        String tokenHash =
+                refreshTokenService.hashRefreshToken(refreshToken);
+
+        // Tạo bản ghi Refresh Token
+        RefreshToken tokenEntity = new RefreshToken();
+
+        tokenEntity.setSession(savedSession);
+        tokenEntity.setTokenHash(tokenHash);
+        tokenEntity.setExpiresAt(now.plusDays(7));
+
+        refreshTokenRepository.save(tokenEntity);
+
+        String accessToken =
+                jwtService.generateAccessToken(
+                        user,
+                        savedSession.getId()
+                );
+
+        return new LoginResponse(
+                accessToken,
+                refreshToken,
+                "Bearer",
+                900
+        );
+    }
+
+
+
+    private User validateLoginCredentials(LoginRequest request) {
+
+        User user = userRepository
+                .findByPhoneNumber(request.phoneNumber())
+                .orElseThrow(() -> new InvalidCredentialsException(
+                        "Số điện thoại hoặc mật khẩu không chính xác"
+                ));
+
+        if (request.password()
+                .getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new InvalidCredentialsException(
+                    "Số điện thoại hoặc mật khẩu không chính xác"
+            );
+        }
+
+        if (!passwordEncoder.matches(
+                request.password(),
+                user.getPasswordHash()
+        )) {
+            throw new InvalidCredentialsException(
+                    "Số điện thoại hoặc mật khẩu không chính xác"
+            );
+        }
+
+        if (!user.isPhoneVerified()) {
+            throw new PhoneNotVerifiedException(
+                    "Số điện thoại chưa được xác minh"
+            );
+        }
+
+        return user;
+    }
+
+
+    @Transactional
+    public LoginResponse refresh(RefreshRequest request) {
+
+        String tokenHash = refreshTokenService
+                .hashRefreshToken(request.refreshToken());
+
+        // Tìm token trong PostgreSQL
+        RefreshToken oldToken = refreshTokenRepository
+                .findByTokenHash(tokenHash)
+                .orElseThrow(() -> new InvalidRefreshTokenException(
+                        "Refresh Token không hợp lệ hoặc đã hết hạn"
+                ));
+
+        OffsetDateTime now =
+                OffsetDateTime.now(ZoneOffset.UTC);
+
+        AuthSession session = oldToken.getSession();
+
+        if (oldToken.getRevokedAt() != null
+                || !now.isBefore(oldToken.getExpiresAt())
+                || session.getRevokedAt() != null
+                || !now.isBefore(session.getExpiresAt())) {
+
+            throw new InvalidRefreshTokenException(
+                    "Refresh Token không hợp lệ hoặc đã hết hạn"
+            );
+        }
+
+        //  Thu hồi Refresh Token cũ
+        oldToken.setRevokedAt(now);
+
+        // Gia hạn phiên đăng nhập
+        OffsetDateTime newExpiration = now.plusDays(7);
+        session.setExpiresAt(newExpiration);
+
+        String newRefreshToken =
+                refreshTokenService.generateRefreshToken();
+
+        RefreshToken newToken = new RefreshToken();
+
+        newToken.setSession(session);
+        newToken.setTokenHash(
+                refreshTokenService.hashRefreshToken(
+                        newRefreshToken
+                )
+        );
+        newToken.setExpiresAt(newExpiration);
+
+        refreshTokenRepository.save(newToken);
+
+        //  Cấp Access Token mới
+        String newAccessToken =
+                jwtService.generateAccessToken(
+                        session.getUser(),
+                        session.getId()
+                );
+
+                return new LoginResponse(
+                newAccessToken,
+                newRefreshToken,
+                "Bearer",
+                900
+        );
+    }
+
+    @Transactional
+    public void logout(RefreshRequest request) {
+
+        String tokenHash = refreshTokenService
+                .hashRefreshToken(request.refreshToken());
+
+        RefreshToken token = refreshTokenRepository
+                .findByTokenHash(tokenHash)
+                .orElseThrow(() -> new InvalidRefreshTokenException(
+                        "Refresh Token không hợp lệ hoặc đã hết hạn"
+                ));
+
+        OffsetDateTime now =
+                OffsetDateTime.now(ZoneOffset.UTC);
+
+        AuthSession session = token.getSession();
+        if (token.getRevokedAt() != null
+                || !now.isBefore(token.getExpiresAt())
+                || session.getRevokedAt() != null
+                || !now.isBefore(session.getExpiresAt())) {
+
+            throw new InvalidRefreshTokenException(
+                    "Refresh Token không hợp lệ hoặc đã hết hạn"
+            );
+        }
+        // Thu hồi Refresh Token
+        token.setRevokedAt(now);
+
+        // Thu hồi phiên đăng nhập
+        session.setRevokedAt(now);
+    }
+
+
+}

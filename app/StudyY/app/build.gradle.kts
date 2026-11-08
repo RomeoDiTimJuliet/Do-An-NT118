@@ -2,6 +2,12 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// Backend base URL. Override at build time with:
+//   -PstudyyApiBaseUrl=http://10.0.2.2:8081/api/v1/
+val studyyApiBaseUrl: String = (providers.gradleProperty("studyyApiBaseUrl").orNull
+        ?: "https://studxy-api.finnvnoi.top/api/v1/")
+    .let { if (it.endsWith("/")) it else "$it/" }
+
 android {
     namespace = "com.doan.studyy"
     compileSdk {
@@ -16,6 +22,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "API_BASE_URL", "\"$studyyApiBaseUrl\"")
     }
 
     buildFeatures {
@@ -34,6 +42,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    testOptions {
+        unitTests {
+            // org.json comes from the JVM artifact on the unit test classpath;
+            // everything else that is not stubbed out returns a default value
+            // instead of throwing "not mocked".
+            isReturnDefaultValues = true
+        }
+    }
 }
 
 dependencies {
@@ -48,9 +65,12 @@ dependencies {
     implementation(libs.sdp)
     implementation(libs.ssp)
     implementation(libs.annotation)
+    implementation(libs.okhttp)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
     testImplementation(libs.junit)
+    testImplementation(libs.json)
+    testImplementation(libs.mockwebserver)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }

@@ -1,0 +1,1158 @@
+# StudyY API — Tài liệu cho lập trình viên
+
+Tài liệu này giải thích **từng API dùng để làm gì**, cần gửi gì lên và nhận về cái gì.
+Toàn bộ nội dung viết cho phiên bản backend đang chạy trên VPS.
+
+---
+
+## 1. Thông tin chung
+
+| Mục | Giá trị |
+|---|---|
+| Base URL (production) | `https://studxy-api.finnvnoi.top/api/v1` |
+| Base URL (máy local) | `http://localhost:8081/api/v1` |
+| Định dạng dữ liệu | JSON, `Content-Type: application/json; charset=UTF-8` |
+| Xác thực | `Authorization: Bearer <access_token>` |
+| Thời gian sống Access Token | 15 phút |
+| Thời gian sống Refresh Token | 7 ngày (tự động gia hạn mỗi lần refresh) |
+| Thời gian sống Admin Token | 8 giờ |
+| Thời gian sống Link Token (đăng ký Google) | 15 phút |
+| Múi giờ trong response | UTC, dạng ISO-8601 (`2026-11-08T01:23:45Z`) |
+
+### 1.1. Khuôn dạng response (envelope)
+
+Mọi endpoint — thành công hay thất bại — đều trả về **cùng một khuôn dạng**:
+
+```json
+{
+  "success": true,
+  "message": "Mô tả ngắn cho người dùng đọc",
+  "data": { }
+}
+```
+
+- `success`: `true` khi thành công, `false` khi có lỗi.
+- `message`: câu tiếng Việt, có thể hiển thị trực tiếp trên app.
+- `data`: dữ liệu thật. Với lỗi hoặc endpoint không trả dữ liệu thì `data = null`.
+
+> Khi viết app, hãy kiểm tra `success` **và** HTTP status code. Đừng chỉ đọc `data`.
+
+### 1.2. Bảng mã HTTP dùng trong hệ thống
+
+| Mã | Ý nghĩa | Khi nào gặp |
+|---|---|---|
+| `200` | OK | Gọi thành công |
+| `201` | Created | Đăng ký tài khoản thành công |
+| `400` | Bad Request | Dữ liệu sai định dạng, mật khẩu không khớp, nghiệp vụ không hợp lệ |
+| `401` | Unauthorized | Sai số điện thoại/mật khẩu, token hết hạn hoặc không hợp lệ |
+| `403` | Forbidden | Tài khoản chưa xác minh, hoặc đã bị quản trị viên khóa |
+| `404` | Not Found | Không tìm thấy tài nguyên (chủ yếu ở API quản trị) |
+| `409` | Conflict | TOTP đã được bật trước đó |
+| `429` | Too Many Requests | Nhập sai quá nhiều lần (mã TOTP hoặc đăng nhập admin) |
+| `500` | Server Error | Lỗi không mong đợi phía server |
+
+---
+
+## 2. Các luồng nghiệp vụ chính
+
+### 2.1. Đăng ký tài khoản + thiết lập Google Authenticator
+
+Điểm quan trọng: **hệ thống không gửi SMS/email OTP**. Việc xác minh dùng TOTP
+(mã 6 số đổi mỗi 30 giây) theo chuẩn RFC 6238.
+
+```
+1. POST /auth/register
+   -> nhận data.totp.secret và data.totp.otpauthUri
+2. App vẽ QR từ otpauthUri, người dùng quét bằng Google Authenticator
+3. POST /auth/totp/confirm  { phoneNumber, code }
+   -> tài khoản được kích hoạt (phoneVerified = true)
+   -> nhận 10 mã khôi phục, CHỈ HIỆN MỘT LẦN
+4. POST /auth/login  { phoneNumber, password }
+   -> nhận accessToken + refreshToken
+```
+
+Thứ tự này là bắt buộc: **chưa gọi `/auth/totp/confirm` thì `/auth/login` trả 403**.
+
+### 2.2. Đăng nhập và gia hạn phiên
+
+- `/auth/login` trả về cặp token.
+- Access token hết hạn sau 15 phút; app gọi `/auth/refresh` để lấy cặp mới.
+- Mỗi lần refresh, refresh token cũ bị thu hồi và trả về refresh token mới
+  (rotate token — chống đánh cắp token).
+- Refresh token hết hạn hoặc bị thu hồi → phải đăng nhập lại.
+
+### 2.3. Quên mật khẩu
+
+```
+1. POST /auth/password/forgot   { phoneNumber }     -> luôn trả 200 (không lộ tài khoản có tồn tại hay không)
+2. POST /auth/password/reset    { phoneNumber, code, newPassword, confirmPassword }
+   -> code là mã 6 số trong Google Authenticator HOẶC một mã khôi phục
+```
+
+Mã khôi phục dùng một lần. Nếu đặt mật khẩu mới **trùng mật khẩu cũ**, hệ thống
+báo lỗi 400 và **không** tiêu tốn mã xác thực vừa nhập.
+
+### 2.4. Đổi mật khẩu khi đang đăng nhập
+
+`POST /auth/password/change` yêu cầu access token. Sau khi đổi thành công, **mọi
+phiên đăng nhập bị thu hồi** — app phải đăng nhập lại.
+
+Tài khoản tạo bằng Google có thể **chưa có mật khẩu** (`hasPassword = false` trong
+`/auth/me`). Với các tài khoản đó, `currentPassword` được phép bỏ trống — đây là
+lần **đặt mật khẩu đầu tiên**. Tài khoản đã có mật khẩu mà bỏ trống
+`currentPassword` sẽ nhận lỗi `400`.
+
+### 2.5. Đăng nhập bằng Google (Flow A — Credential Manager)
+
+Backend xác minh **ID token** do Google phát hành, nên app **không cần client
+secret** và không phải mở trình duyệt. Android dùng Credential Manager để lấy ID
+token, gửi lên `POST /auth/oauth/google`.
+
+```
+1. App: Credential Manager -> ID token của Google
+2. POST /auth/oauth/google  { idToken }
+   ├─ Tài khoản đã hoàn tất  -> 200, data.onboardingRequired = false, có session
+   └─ Tài khoản mới/chưa xong -> 200, data.onboardingRequired = true,
+                                  data.linkToken (sống 15 phút),
+                                  data.nextStep = "PHONE" hoặc "TOTP"
+3. Nếu nextStep = "PHONE":  POST /auth/oauth/google/phone
+   -> gắn số điện thoại, nhận secret + otpauthUri để vẽ QR
+4. Nếu nextStep = "TOTP" (đã gắn SĐT nhưng thoát giữa lúc quét QR):
+   POST /auth/oauth/google/phone/resume { linkToken }
+   -> nhận lại secret + otpauthUri mới
+5. POST /auth/oauth/google/phone/confirm { linkToken, code }
+   -> kích hoạt tài khoản, nhận session + 10 mã khôi phục
+```
+
+Những điểm cần nhớ khi viết app:
+
+- `linkToken` **không phải** access token: nó chỉ dùng cho đúng 3 endpoint ở trên
+  và hết hạn sau **15 phút**. Khi `onboardingRequired = true` thì `session = null`,
+  nghĩa là app **chưa đăng nhập** và không được gọi các API cần token.
+- Tài khoản Google **bắt buộc liên kết số điện thoại** vì StudyY dùng số điện
+  thoại làm tên đăng nhập. Số điện thoại đã có người dùng sẽ bị từ chối (`400`).
+- Tài khoản Google vẫn phải qua bước TOTP y như đăng ký thường, nên lần đăng nhập
+  Google đầu tiên kết thúc bằng màn hình **mã khôi phục**.
+- Email Google **không được tự động gộp** vào tài khoản có cùng email. Đây là chủ
+  đích: tránh việc kẻ tấn công chiếm tài khoản chỉ vì trùng email.
+- Nếu người dùng hủy bảng chọn tài khoản Google, app **không hiện lỗi** — đó là
+  thao tác bình thường.
+
+---
+
+## 3. Danh sách API
+
+### 3.1. Nhóm xác thực người dùng — `/auth`
+
+| # | Method | Đường dẫn | Mục đích | Cần token |
+|---|---|---|---|---|
+| 1 | POST | `/auth/register` | Tạo tài khoản mới và trả về secret TOTP | Không |
+| 2 | POST | `/auth/totp/confirm` | Xác nhận mã 6 số, kích hoạt tài khoản, cấp mã khôi phục | Không |
+| 3 | POST | `/auth/totp/setup` | Cấp lại secret TOTP khi chưa xác nhận (hoặc sau khi admin reset) | Không |
+| 4 | POST | `/auth/login` | Đăng nhập bằng số điện thoại + mật khẩu | Không |
+| 5 | POST | `/auth/refresh` | Đổi refresh token lấy cặp token mới | Không |
+| 6 | POST | `/auth/logout` | Thu hồi phiên hiện tại | Không |
+| 7 | GET | `/auth/me` | Lấy hồ sơ người dùng đang đăng nhập | Có |
+| 8 | POST | `/auth/password/forgot` | Bắt đầu luồng quên mật khẩu | Không |
+| 9 | POST | `/auth/password/reset` | Đặt lại mật khẩu bằng mã TOTP / mã khôi phục | Không |
+| 10 | POST | `/auth/password/change` | Đổi mật khẩu khi đang đăng nhập (hoặc đặt mật khẩu lần đầu cho tài khoản Google) | Có |
+| 11 | POST | `/auth/oauth/google` | Đăng nhập bằng Google ID token; trả session hoặc bước đăng ký tiếp theo | Không |
+| 12 | POST | `/auth/oauth/google/phone` | Liên kết số điện thoại cho tài khoản Google vừa tạo (bước 2) | Không (dùng `linkToken`) |
+| 13 | POST | `/auth/oauth/google/phone/resume` | Lấy lại mã QR TOTP khi thoát giữa lúc quét (bước 2b) | Không (dùng `linkToken`) |
+| 14 | POST | `/auth/oauth/google/phone/confirm` | Xác nhận mã TOTP, kích hoạt tài khoản Google, cấp session + mã khôi phục | Không (dùng `linkToken`) |
+| 15 | DELETE | `/users/me` | Xóa vĩnh viễn tài khoản của chính mình | Có |
+| 16 | GET | `/health` | Kiểm tra API còn sống | Không |
+
+---
+
+#### 1. `POST /auth/register` — Đăng ký
+
+**Dùng để:** tạo tài khoản mới. Trả về secret TOTP để app vẽ QR cho
+Google Authenticator. Tài khoản ở trạng thái **chưa xác minh** cho tới khi
+gọi `/auth/totp/confirm`.
+
+**Request**
+
+```json
+{
+  "lastName": "Nguyễn",
+  "firstName": "An",
+  "phoneNumber": "0901234567",
+  "password": "MatKhau123",
+  "confirmPassword": "MatKhau123",
+  "acceptedTerms": true
+}
+```
+
+| Trường | Bắt buộc | Ràng buộc |
+|---|---|---|
+| `lastName` | Có | Tối đa 100 ký tự |
+| `firstName` | Có | Tối đa 100 ký tự |
+| `phoneNumber` | Có | Đúng 10 số, bắt đầu bằng `03/05/07/08/09` |
+| `password` | Có | 8–72 ký tự, tối đa 72 **byte** UTF-8 |
+| `confirmPassword` | Có | Phải trùng `password` |
+| `acceptedTerms` | Có | Phải là `true` |
+
+**Response `201`**
+
+```json
+{
+  "success": true,
+  "message": "Đăng ký thành công. Vui lòng xác minh bằng Google Authenticator.",
+  "data": {
+    "userId": 12,
+    "phoneNumber": "0901234567",
+    "phoneVerified": false,
+    "verificationRequired": true,
+    "totp": {
+      "userId": 12,
+      "phoneNumber": "0901234567",
+      "secret": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+      "otpauthUri": "otpauth://totp/StudyY:0901234567?secret=JBSW...&issuer=StudyY&algorithm=SHA1&digits=6&period=30",
+      "issuer": "StudyY",
+      "algorithm": "SHA1",
+      "digits": 6,
+      "periodSeconds": 30
+    }
+  }
+}
+```
+
+**Lỗi thường gặp**
+
+| Mã | message |
+|---|---|
+| 400 | `Số điện thoại đã được đăng ký` |
+| 400 | `Mật khẩu xác nhận không khớp` |
+| 400 | `Bạn chưa chấp nhận điều khoản sử dụng` |
+| 400 | `Mật khẩu vượt quá 72 byte` |
+| 400 | `Số điện thoại không hợp lệ` |
+
+---
+
+#### 2. `POST /auth/totp/confirm` — Kích hoạt tài khoản
+
+**Dùng để:** kiểm tra mã 6 số đầu tiên từ Google Authenticator. Nếu đúng:
+bật `totpEnabled`, đánh dấu số điện thoại đã xác minh, và sinh **10 mã khôi phục**
+(chỉ trả về đúng một lần — app phải cho người dùng lưu lại).
+
+**Request**
+
+```json
+{ "phoneNumber": "0901234567", "code": "123456" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Xác minh thành công",
+  "data": {
+    "totpEnabled": true,
+    "phoneVerified": true,
+    "recoveryCodes": [
+      "7QF4G-TU26X", "B2K9M-PQ4RT", "..."
+    ]
+  }
+}
+```
+
+**Lỗi thường gặp**
+
+| Mã | message |
+|---|---|
+| 400 | `Mã xác thực không đúng hoặc đã hết hiệu lực` |
+| 429 | `Bạn đã nhập sai quá số lần cho phép. Vui lòng thử lại sau 15 phút` |
+
+> Sai 5 lần liên tiếp sẽ khóa nhập mã trong 15 phút.
+
+---
+
+#### 3. `POST /auth/totp/setup` — Cấp lại secret TOTP
+
+**Dùng để:** lấy secret mới khi người dùng đã đăng ký nhưng chưa kịp quét QR,
+hoặc sau khi quản trị viên đặt lại TOTP cho tài khoản.
+
+**Request**
+
+```json
+{ "phoneNumber": "0901234567", "password": "MatKhau123" }
+```
+
+**Response `200`**: giống khối `totp` trong response đăng ký.
+
+| Mã | message |
+|---|---|
+| 401 | `Số điện thoại hoặc mật khẩu không chính xác` |
+| 409 | `Tài khoản đã bật xác thực hai lớp` |
+
+---
+
+#### 4. `POST /auth/login` — Đăng nhập
+
+**Dùng để:** đổi số điện thoại + mật khẩu thành cặp token.
+
+Không có bước nhập mã TOTP khi đăng nhập — TOTP chỉ dùng cho đăng ký và
+quên mật khẩu.
+
+**Request**
+
+```json
+{ "phoneNumber": "0901234567", "password": "MatKhau123" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Login successful",
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+    "refreshToken": "9f1c2d...",
+    "tokenType": "Bearer",
+    "expiresInSeconds": 900
+  }
+}
+```
+
+**Lỗi thường gặp**
+
+| Mã | message | Cách xử lý trên app |
+|---|---|---|
+| 401 | `Số điện thoại hoặc mật khẩu không chính xác` | Báo sai thông tin đăng nhập |
+| 403 | `Số điện thoại chưa được xác minh` | Chuyển sang màn hình nhập mã TOTP |
+| 403 | `Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.` | Hiển thị thông báo khóa |
+
+---
+
+#### 5. `POST /auth/refresh` — Gia hạn token
+
+**Dùng để:** lấy access token mới khi token cũ hết hạn (15 phút). Mỗi lần gọi,
+refresh token cũ bị vô hiệu hóa và trả về refresh token mới.
+
+**Request**
+
+```json
+{ "refreshToken": "9f1c2d..." }
+```
+
+**Response `200`**: giống response của `/auth/login`.
+
+| Mã | message |
+|---|---|
+| 401 | `Refresh Token không hợp lệ hoặc đã hết hạn` |
+| 403 | `Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.` |
+
+> App phải lưu **cả hai** token mới. Dùng lại refresh token cũ sẽ nhận 401.
+
+---
+
+#### 6. `POST /auth/logout` — Đăng xuất
+
+**Dùng để:** thu hồi phiên hiện tại trên server.
+
+**Request**
+
+```json
+{ "refreshToken": "9f1c2d..." }
+```
+
+**Response `200`**
+
+```json
+{ "success": true, "message": "Đăng xuất thành công", "data": null }
+```
+
+---
+
+#### 7. `GET /auth/me` — Hồ sơ người dùng
+
+**Dùng để:** hiển thị tên, số điện thoại và trạng thái bảo mật ở màn hình Profile.
+
+**Header:** `Authorization: Bearer <accessToken>`
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Xác thực thành công",
+  "data": {
+    "id": 12,
+    "phoneNumber": "0901234567",
+    "email": null,
+    "firstName": "An",
+    "lastName": "Nguyễn",
+    "phoneVerified": true,
+    "totpEnabled": true,
+    "hasPassword": true
+  }
+}
+```
+
+| Trường | Ý nghĩa |
+|---|---|
+| `phoneNumber` | Có thể `null` với tài khoản Google chưa liên kết số điện thoại |
+| `email` | Email Google nếu đăng nhập bằng Google, ngược lại `null` |
+| `hasPassword` | `false` với tài khoản Google chưa đặt mật khẩu → app hiện **Đặt mật khẩu** thay vì **Đổi mật khẩu** |
+
+| Mã | message |
+|---|---|
+| 401 | `Chưa được xác thực` / `Access Token không hợp lệ hoặc đã hết hạn` |
+
+---
+
+#### 8. `POST /auth/password/forgot` — Bắt đầu quên mật khẩu
+
+**Dùng để:** thông báo cho người dùng bước tiếp theo. Endpoint này **không gửi**
+SMS/email và **luôn trả 200**, kể cả khi số điện thoại không tồn tại — để kẻ tấn
+công không dò được tài khoản nào có thật.
+
+**Request**
+
+```json
+{ "phoneNumber": "0901234567" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Nếu tài khoản hợp lệ, hãy nhập mã từ Google Authenticator",
+  "data": null
+}
+```
+
+---
+
+#### 9. `POST /auth/password/reset` — Đặt lại mật khẩu
+
+**Dùng để:** đặt mật khẩu mới khi người dùng quên. `code` có thể là mã 6 số
+trong Google Authenticator **hoặc** một mã khôi phục (`XXXXX-XXXXX`).
+
+**Request**
+
+```json
+{
+  "phoneNumber": "0901234567",
+  "code": "7QF4G-TU26X",
+  "newPassword": "MatKhauMoi456",
+  "confirmPassword": "MatKhauMoi456"
+}
+```
+
+**Response `200`**
+
+```json
+{ "success": true, "message": "Đặt lại mật khẩu thành công", "data": null }
+```
+
+| Mã | message | Ghi chú |
+|---|---|---|
+| 400 | `Mã xác thực không đúng hoặc đã hết hiệu lực` | Mã sai hoặc đã dùng |
+| 400 | `Mật khẩu mới không được trùng mật khẩu cũ` | Không tiêu tốn mã |
+| 429 | `Bạn đã nhập sai quá số lần cho phép. Vui lòng thử lại sau 15 phút` | Sai 5 lần |
+
+---
+
+#### 10. `POST /auth/password/change` — Đổi / đặt mật khẩu
+
+**Dùng để:** người dùng đang đăng nhập tự đổi mật khẩu.
+Sau khi thành công, **tất cả phiên bị thu hồi** → app phải đăng nhập lại.
+
+**Header:** `Authorization: Bearer <accessToken>`
+
+**Request**
+
+```json
+{
+  "currentPassword": "MatKhau123",
+  "newPassword": "MatKhauMoi456",
+  "confirmPassword": "MatKhauMoi456"
+}
+```
+
+Với tài khoản tạo bằng Google **chưa có mật khẩu** (`hasPassword = false`),
+bỏ hẳn `currentPassword` — đây là lần đặt mật khẩu đầu tiên:
+
+```json
+{
+  "newPassword": "MatKhauMoi456",
+  "confirmPassword": "MatKhauMoi456"
+}
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Đổi mật khẩu thành công. Vui lòng đăng nhập lại",
+  "data": null
+}
+```
+
+| Mã | message |
+|---|---|
+| 400 | `Mật khẩu hiện tại không chính xác` |
+| 400 | `Mật khẩu mới không được trùng mật khẩu cũ` |
+
+---
+
+#### 11. `POST /auth/oauth/google` — Đăng nhập bằng Google
+
+**Dùng để:** đổi **Google ID token** thành phiên StudyY, hoặc biết được người
+dùng còn thiếu bước nào để hoàn tất đăng ký.
+
+Backend xác minh chữ ký RS256 bằng bộ khóa công khai của Google
+(`https://www.googleapis.com/oauth2/v3/certs`), kiểm tra `issuer` và `audience`.
+**App không cần client secret.**
+
+**Request**
+
+```json
+{ "idToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6..." }
+```
+
+**Response `200` — tài khoản đã hoàn tất**
+
+```json
+{
+  "success": true,
+  "message": "Đăng nhập Google thành công",
+  "data": {
+    "onboardingRequired": false,
+    "nextStep": "DONE",
+    "linkToken": null,
+    "linkTokenExpiresInSeconds": 0,
+    "account": {
+      "userId": 12,
+      "fullName": "Nguyễn Văn An",
+      "email": "an.nguyen@gmail.com",
+      "phoneNumber": "0901234567",
+      "avatarUrl": "https://lh3.googleusercontent.com/..."
+    },
+    "session": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+      "refreshToken": "9f1c2d...",
+      "tokenType": "Bearer",
+      "expiresInSeconds": 900
+    }
+  }
+}
+```
+
+**Response `200` — tài khoản mới, cần liên kết số điện thoại**
+
+```json
+{
+  "success": true,
+  "message": "Vui lòng liên kết số điện thoại để hoàn tất đăng ký",
+  "data": {
+    "onboardingRequired": true,
+    "nextStep": "PHONE",
+    "linkToken": "eyJhbGciOiJIUzI1NiIs...",
+    "linkTokenExpiresInSeconds": 900,
+    "account": {
+      "userId": 21,
+      "fullName": "Nguyễn Văn An",
+      "email": "an.nguyen@gmail.com",
+      "phoneNumber": null,
+      "avatarUrl": "https://lh3.googleusercontent.com/..."
+    },
+    "session": null
+  }
+}
+```
+
+- `nextStep = "PHONE"`: chưa có số điện thoại → gọi `/auth/oauth/google/phone`.
+- `nextStep = "TOTP"`: đã có số điện thoại nhưng chưa xác nhận TOTP → gọi
+  `/auth/oauth/google/phone/resume` để lấy lại QR.
+- `session = null` khi `onboardingRequired = true`: **app chưa đăng nhập được**.
+
+| Mã | message |
+|---|---|
+| 400 | `Thiếu mã đăng nhập Google` |
+| 401 | `Mã đăng nhập Google không hợp lệ hoặc đã hết hạn` |
+| 403 | `Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.` |
+| 503 | `Máy chủ chưa cấu hình đăng nhập Google` |
+
+> `linkToken` sống **15 phút** và chỉ dùng được cho 3 endpoint bên dưới.
+
+---
+
+#### 12. `POST /auth/oauth/google/phone` — Liên kết số điện thoại
+
+**Dùng để:** gắn số điện thoại cho tài khoản Google vừa tạo. Đây là bước **bắt
+buộc** vì StudyY dùng số điện thoại làm tên đăng nhập.
+
+**Request**
+
+```json
+{
+  "linkToken": "eyJhbGciOiJIUzI1NiIs...",
+  "phoneNumber": "0901234567",
+  "lastName": "Nguyễn",
+  "firstName": "An"
+}
+```
+
+**Response `201`**
+
+```json
+{
+  "success": true,
+  "message": "Đã liên kết số điện thoại. Vui lòng quét mã QR.",
+  "data": {
+    "userId": 21,
+    "phoneNumber": "0901234567",
+    "totp": {
+      "userId": 21,
+      "phoneNumber": "0901234567",
+      "secret": "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP",
+      "otpauthUri": "otpauth://totp/StudyY:0901234567?secret=...&issuer=StudyY",
+      "issuer": "StudyY",
+      "algorithm": "SHA1",
+      "digits": 6,
+      "periodSeconds": 30
+    }
+  }
+}
+```
+
+| Mã | message |
+|---|---|
+| 400 | `Số điện thoại không hợp lệ` |
+| 400 | `Số điện thoại đã được đăng ký` |
+| 401 | `Phiên liên kết không hợp lệ hoặc đã hết hạn` |
+| 401 | `Bạn cần liên kết số điện thoại trước` (khi gọi nhầm thứ tự) |
+
+---
+
+#### 13. `POST /auth/oauth/google/phone/resume` — Lấy lại mã QR
+
+**Dùng để:** người dùng đã liên kết số điện thoại nhưng thoát app giữa lúc quét
+QR. Gọi endpoint này để nhận **secret + otpauthUri mới** thay vì phải nhập lại số
+điện thoại.
+
+**Request**
+
+```json
+{ "linkToken": "eyJhbGciOiJIUzI1NiIs..." }
+```
+
+**Response `200`**: cùng cấu trúc với `/auth/oauth/google/phone`.
+
+| Mã | message |
+|---|---|
+| 400 | `Bạn cần liên kết số điện thoại trước` |
+| 400 | `Tài khoản đã bật xác thực hai lớp` |
+| 401 | `Phiên liên kết không hợp lệ hoặc đã hết hạn` |
+
+> Endpoint này **không** cấp secret mới cho tài khoản đã kích hoạt, để không vô
+> hiệu hóa ứng dụng Authenticator đang dùng.
+
+---
+
+#### 14. `POST /auth/oauth/google/phone/confirm` — Kích hoạt tài khoản Google
+
+**Dùng để:** xác nhận mã 6 số, kích hoạt tài khoản và cấp **phiên đăng nhập thật**
+cùng 10 mã khôi phục (chỉ hiện một lần).
+
+**Request**
+
+```json
+{ "linkToken": "eyJhbGciOiJIUzI1NiIs...", "code": "123456" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Kích hoạt tài khoản thành công",
+  "data": {
+    "session": {
+      "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+      "refreshToken": "9f1c2d...",
+      "tokenType": "Bearer",
+      "expiresInSeconds": 900
+    },
+    "totpEnabled": true,
+    "phoneVerified": true,
+    "recoveryCodes": ["7QF4G-TU26X", "B2K9M-PQ4RT", "..."]
+  }
+}
+```
+
+| Mã | message |
+|---|---|
+| 400 | `Mã xác thực không đúng hoặc đã hết hiệu lực` |
+| 429 | `Bạn đã nhập sai quá số lần cho phép. Vui lòng thử lại sau 15 phút` |
+| 401 | `Phiên liên kết không hợp lệ hoặc đã hết hạn` |
+
+---
+
+#### 15. `DELETE /users/me` — Xóa tài khoản
+
+**Dùng để:** người dùng tự xóa vĩnh viễn tài khoản và toàn bộ dữ liệu liên quan.
+Yêu cầu nhập lại mật khẩu để tránh xóa nhầm.
+
+**Header:** `Authorization: Bearer <accessToken>`
+
+**Request**
+
+```json
+{ "password": "MatKhau123" }
+```
+
+Tài khoản Google **chưa đặt mật khẩu** thì bỏ trống `password` (hoặc gửi `""`).
+
+**Response `200`**
+
+```json
+{ "success": true, "message": "Tài khoản đã được xóa", "data": null }
+```
+
+| Mã | message |
+|---|---|
+| 400 | `Mật khẩu xác nhận không chính xác` |
+
+---
+
+#### 16. `GET /health` — Kiểm tra tình trạng API
+
+**Dùng để:** monitoring, kiểm tra sau khi deploy. Không trả dữ liệu nhạy cảm.
+
+```json
+{
+  "success": true,
+  "message": "API đang hoạt động",
+  "data": { "status": "UP", "time": "2026-11-08T01:23:45Z" }
+}
+```
+
+---
+
+## 4. Nhóm API quản trị — `/admin`
+
+Trang quản trị dùng **token riêng** (8 giờ), tách hoàn toàn khỏi token người dùng.
+Token người dùng gọi vào `/admin/**` sẽ nhận `401` và ngược lại.
+
+Giao diện web: **`https://studxy-api.finnvnoi.top/admin/`**
+
+| # | Method | Đường dẫn | Mục đích |
+|---|---|---|---|
+| 17 | POST | `/admin/auth/login` | Đăng nhập quản trị |
+| 18 | GET | `/admin/me` | Thông tin quản trị viên đang đăng nhập |
+| 19 | GET | `/admin/stats` | Số liệu tổng quan cho dashboard |
+| 20 | GET | `/admin/users` | Danh sách người dùng (tìm kiếm, lọc, phân trang) |
+| 21 | GET | `/admin/users/{id}` | Chi tiết một người dùng |
+| 22 | POST | `/admin/users/{id}/lock` | Khóa tài khoản |
+| 23 | POST | `/admin/users/{id}/unlock` | Mở khóa tài khoản |
+| 24 | POST | `/admin/users/{id}/sessions/revoke` | Đăng xuất khỏi mọi thiết bị |
+| 25 | POST | `/admin/users/{id}/totp/reset` | Đặt lại TOTP |
+| 26 | POST | `/admin/users/{id}/delete` | Xóa vĩnh viễn tài khoản |
+| 27 | GET | `/admin/audit` | Nhật ký thao tác quản trị |
+
+---
+
+#### 17. `POST /admin/auth/login` — Đăng nhập quản trị
+
+**Dùng để:** lấy admin token. Tài khoản quản trị lấy từ biến môi trường
+`ADMIN_USERNAME` / `ADMIN_PASSWORD` trên server, **không** nằm trong database.
+
+**Request**
+
+```json
+{ "username": "admin", "password": "mat-khau-quan-tri" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Đăng nhập thành công",
+  "data": {
+    "username": "admin",
+    "accessToken": "eyJhbGciOiJIUzI1NiIs...",
+    "tokenType": "Bearer",
+    "expiresInSeconds": 28800
+  }
+}
+```
+
+| Mã | message |
+|---|---|
+| 401 | `Tên đăng nhập hoặc mật khẩu không chính xác` |
+| 429 | `Bạn đã nhập sai quá nhiều lần. Vui lòng thử lại sau vài phút.` |
+| 503 | `Chưa cấu hình tài khoản quản trị trên máy chủ` |
+
+> Sai 5 lần trong 5 phút sẽ bị chặn theo cặp (tên đăng nhập + IP).
+
+---
+
+#### 18. `GET /admin/me` — Thông tin quản trị viên
+
+```json
+{
+  "success": true,
+  "message": "Thông tin quản trị viên",
+  "data": { "username": "admin", "role": "ROLE_ADMIN", "tokenType": "Bearer" }
+}
+```
+
+---
+
+#### 19. `GET /admin/stats` — Số liệu tổng quan
+
+**Dùng để:** vẽ 6 thẻ số liệu trên dashboard.
+
+```json
+{
+  "success": true,
+  "message": "Số liệu tổng quan",
+  "data": {
+    "totalUsers": 128,
+    "verifiedUsers": 96,
+    "unverifiedUsers": 32,
+    "lockedUsers": 4,
+    "totpEnabledUsers": 96,
+    "activeSessions": 51,
+    "newUsersLast7Days": 9,
+    "newUsersLast30Days": 27
+  }
+}
+```
+
+---
+
+#### 20. `GET /admin/users` — Danh sách người dùng
+
+**Dùng để:** bảng người dùng có tìm kiếm, lọc trạng thái, sắp xếp, phân trang.
+
+**Query params**
+
+| Tên | Mặc định | Ý nghĩa |
+|---|---|---|
+| `q` | (rỗng) | Tìm gần đúng theo số điện thoại, họ hoặc tên |
+| `status` | `all` | `all` / `verified` / `unverified` / `totp` / `locked` |
+| `page` | `0` | Trang, bắt đầu từ 0 |
+| `size` | `20` | Số dòng mỗi trang (tối đa 100) |
+| `sort` | `createdAt,desc` | `createdAt` / `phoneNumber` / `name` / `id` + `,asc` hoặc `,desc` |
+
+**Ví dụ**
+
+```
+GET /api/v1/admin/users?q=0901&status=verified&page=0&size=20&sort=createdAt,desc
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Danh sách người dùng",
+  "data": {
+    "content": [
+      {
+        "id": 12,
+        "phoneNumber": "0901234567",
+        "firstName": "An",
+        "lastName": "Nguyễn",
+        "fullName": "Nguyễn An",
+        "phoneVerified": true,
+        "totpEnabled": true,
+        "locked": false,
+        "createdAt": "2026-11-01T09:12:00Z",
+        "lastLoginAt": "2026-11-08T00:40:12Z",
+        "activeSessions": 2
+      }
+    ],
+    "page": 0,
+    "size": 20,
+    "totalElements": 128,
+    "totalPages": 7,
+    "hasNext": true,
+    "hasPrevious": false
+  }
+}
+```
+
+---
+
+#### 21. `GET /admin/users/{id}` — Chi tiết người dùng
+
+**Dùng để:** mở panel chi tiết trước khi thao tác (khóa, thu hồi phiên, xóa...).
+
+```json
+{
+  "success": true,
+  "message": "Chi tiết người dùng",
+  "data": {
+    "id": 12,
+    "phoneNumber": "0901234567",
+    "firstName": "An",
+    "lastName": "Nguyễn",
+    "fullName": "Nguyễn An",
+    "phoneVerified": true,
+    "totpEnabled": true,
+    "totpConfirmedAt": "2026-11-01T09:15:00Z",
+    "locked": false,
+    "lockedAt": null,
+    "lockedReason": null,
+    "createdAt": "2026-11-01T09:12:00Z",
+    "lastLoginAt": "2026-11-08T00:40:12Z",
+    "activeSessions": 2,
+    "recoveryCodesLeft": 8,
+    "auditEntries": 1
+  }
+}
+```
+
+| Mã | message |
+|---|---|
+| 404 | `Không tìm thấy người dùng` |
+
+---
+
+#### 22. `POST /admin/users/{id}/lock` — Khóa tài khoản
+
+**Dùng để:** chặn đăng nhập mà **không** xóa dữ liệu. Đồng thời thu hồi mọi phiên
+đang hoạt động (người dùng bị đăng xuất ngay).
+
+**Request** (body có thể bỏ trống)
+
+```json
+{ "reason": "Vi phạm điều khoản sử dụng" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Đã khóa tài khoản",
+  "data": {
+    "message": "Đã khóa tài khoản 0901234567",
+    "userId": 12,
+    "action": "USER_LOCKED"
+  }
+}
+```
+
+---
+
+#### 23. `POST /admin/users/{id}/unlock` — Mở khóa
+
+Không cần body. Người dùng có thể đăng nhập lại ngay.
+
+```json
+{
+  "success": true,
+  "message": "Đã mở khóa tài khoản",
+  "data": {
+    "message": "Đã mở khóa tài khoản 0901234567",
+    "userId": 12,
+    "action": "USER_UNLOCKED"
+  }
+}
+```
+
+---
+
+#### 24. `POST /admin/users/{id}/sessions/revoke` — Thu hồi phiên
+
+**Dùng để:** đăng xuất người dùng khỏi **mọi thiết bị**. Hữu ích khi nghi ngờ
+tài khoản bị lộ. Access token cũ mất hiệu lực ngay lập tức.
+
+```json
+{
+  "success": true,
+  "message": "Đã thu hồi phiên đăng nhập",
+  "data": {
+    "message": "Đã thu hồi 2 phiên đăng nhập",
+    "userId": 12,
+    "action": "SESSIONS_REVOKED"
+  }
+}
+```
+
+---
+
+#### 25. `POST /admin/users/{id}/totp/reset` — Đặt lại TOTP
+
+**Dùng để:** xử lý trường hợp người dùng mất điện thoại và hết mã khôi phục.
+Xóa secret TOTP hiện tại và **toàn bộ mã khôi phục**. Người dùng phải gọi
+`/auth/totp/setup` rồi `/auth/totp/confirm` để thiết lập lại.
+
+```json
+{
+  "success": true,
+  "message": "Đã đặt lại TOTP",
+  "data": {
+    "message": "Đã đặt lại TOTP. Người dùng cần thiết lập lại trên ứng dụng.",
+    "userId": 12,
+    "action": "TOTP_RESET"
+  }
+}
+```
+
+---
+
+#### 26. `POST /admin/users/{id}/delete` — Xóa vĩnh viễn
+
+**Dùng để:** xóa hẳn tài khoản khỏi hệ thống. Bắt buộc nhập lại **đúng** số điện
+thoại của tài khoản để tránh bấm nhầm.
+
+**Request**
+
+```json
+{ "confirmPhoneNumber": "0901234567" }
+```
+
+**Response `200`**
+
+```json
+{
+  "success": true,
+  "message": "Đã xóa tài khoản",
+  "data": {
+    "message": "Đã xóa vĩnh viễn tài khoản 0901234567",
+    "userId": 12,
+    "action": "USER_DELETED"
+  }
+}
+```
+
+| Mã | message |
+|---|---|
+| 400 | `Số điện thoại xác nhận không khớp` |
+
+---
+
+#### 27. `GET /admin/audit` — Nhật ký thao tác
+
+**Dùng để:** biết ai đã làm gì, khi nào. Chỉ ghi thêm, không sửa/xóa.
+
+**Query params:** `page` (mặc định 0), `size` (mặc định 20).
+
+```json
+{
+  "success": true,
+  "message": "Nhật ký thao tác quản trị",
+  "data": {
+    "content": [
+      {
+        "id": 41,
+        "adminUsername": "admin",
+        "action": "USER_LOCKED",
+        "actionLabel": "Khóa tài khoản",
+        "targetUserId": 12,
+        "targetPhone": "0901234567",
+        "detail": "Vi phạm điều khoản sử dụng",
+        "createdAt": "2026-11-08T01:10:00Z"
+      }
+    ],
+    "page": 0,
+    "size": 20,
+    "totalElements": 1,
+    "totalPages": 1,
+    "hasNext": false,
+    "hasPrevious": false
+  }
+}
+```
+
+Các giá trị `action`:
+
+| action | actionLabel |
+|---|---|
+| `USER_LOCKED` | Khóa tài khoản |
+| `USER_UNLOCKED` | Mở khóa tài khoản |
+| `SESSIONS_REVOKED` | Thu hồi phiên đăng nhập |
+| `TOTP_RESET` | Đặt lại TOTP |
+| `USER_DELETED` | Xóa tài khoản |
+
+---
+
+## 5. Ví dụ gọi API bằng curl
+
+```bash
+BASE=https://studxy-api.finnvnoi.top/api/v1
+
+# Đăng ký
+curl -X POST "$BASE/auth/register" \
+  -H 'Content-Type: application/json' \
+  -d '{"lastName":"Nguyễn","firstName":"An","phoneNumber":"0901234567",
+       "password":"MatKhau123","confirmPassword":"MatKhau123","acceptedTerms":true}'
+
+# Đăng nhập
+curl -X POST "$BASE/auth/login" \
+  -H 'Content-Type: application/json' \
+  -d '{"phoneNumber":"0901234567","password":"MatKhau123"}'
+
+# Đăng nhập bằng Google: đổi ID token lấy phiên StudyY
+curl -X POST "$BASE/auth/oauth/google" \
+  -H 'Content-Type: application/json' \
+  -d '{"idToken":"<google-id-token>"}'
+
+# Tài khoản Google mới: liên kết số điện thoại (linkToken lấy từ bước trên)
+curl -X POST "$BASE/auth/oauth/google/phone" \
+  -H 'Content-Type: application/json' \
+  -d '{"linkToken":"<link-token>","phoneNumber":"0901234567",
+       "lastName":"Nguyễn","firstName":"An"}'
+
+# Kích hoạt bằng mã TOTP vừa quét
+curl -X POST "$BASE/auth/oauth/google/phone/confirm" \
+  -H 'Content-Type: application/json' \
+  -d '{"linkToken":"<link-token>","code":"123456"}'
+
+# Gọi API cần token
+curl "$BASE/auth/me" -H "Authorization: Bearer $ACCESS_TOKEN"
+
+# Đăng nhập quản trị
+curl -X POST "$BASE/admin/auth/login" \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"admin","password":"..."}'
+
+# Danh sách người dùng (admin)
+curl "$BASE/admin/users?q=090&status=all&page=0&size=20" \
+  -H "Authorization: Bearer $ADMIN_TOKEN"
+```
+
+---
+
+## 6. Những gì **chưa** có trong API
+
+| Tính năng | Trạng thái |
+|---|---|
+| Đăng nhập bằng Google | **Đã có** (Flow A — ID token qua Credential Manager). Xem mục 2.5. |
+| Gửi SMS/email OTP | Đã loại bỏ — thay bằng TOTP. |
+| Đăng nhập bằng mật khẩu một lần | Chưa có. |
+| Quản lý hồ sơ (ảnh, email) | Chưa có màn hình sửa hồ sơ; dữ liệu `email`/`avatarUrl` do Google cung cấp ở chế độ chỉ đọc. |
+| Phân quyền nhiều mức quản trị | Chưa có; hiện chỉ một vai trò `ROLE_ADMIN`. |
+
+---
+
+## 7. Ghi chú khi tích hợp app Android
+
+1. **Lưu token an toàn**: access token trong bộ nhớ, refresh token trong
+   `EncryptedSharedPreferences`, không ghi vào log.
+2. **Tự động refresh**: khi nhận `401`, gọi `/auth/refresh` một lần rồi thử lại
+   request cũ. Nếu refresh cũng `401` → chuyển về màn hình đăng nhập.
+3. **Xử lý 403 khi đăng nhập**: phân biệt `Số điện thoại chưa được xác minh`
+   (chuyển sang màn nhập TOTP) và `Tài khoản đã bị khóa` (hiển thị thông báo).
+4. **Mã khôi phục**: chỉ trả về một lần ở `/auth/totp/confirm`; phải cho người
+   dùng sao chép/lưu trước khi rời màn hình.
+5. **Đồng hồ thiết bị**: mã TOTP phụ thuộc giờ hệ thống. Nếu mã luôn sai, kiểm tra
+   chế độ "giờ tự động" trên điện thoại.
+6. **Đăng nhập Google**: dùng `data.onboardingRequired` để quyết định, **không** dựa
+   vào việc `session` có tồn tại hay không. Khi `onboardingRequired = true`, app
+   chưa có phiên và chỉ được giữ `linkToken` (15 phút) để hoàn tất 2 bước còn lại.
+7. **Hủy chọn tài khoản Google**: `GetCredentialCancellationException` là thao tác
+   bình thường của người dùng, không hiển thị thông báo lỗi.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <TextView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/tv_day_number"
+    android:id="@+id/tv_calendar_day_number_root"
     android:layout_width="match_parent"
     android:layout_height="@dimen/_32sdp"
     android:gravity="center"

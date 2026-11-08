@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/item_flashcard_card_input_root"
+    android:id="@+id/cl_flashcard_card_input_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginStart="@dimen/_16sdp"
@@ -14,7 +14,7 @@
 
     <!-- Card Header: Title & Trash -->
     <TextView
-        android:id="@+id/tv_card_label"
+        android:id="@+id/tv_flashcard_card_label"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:fontFamily="@font/roboto"
@@ -27,10 +27,10 @@
         android:includeFontPadding="false"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btn_delete_card" />
+        app:layout_constraintEnd_toStartOf="@id/btn_flashcard_delete_card" />
 
     <ImageView
-        android:id="@+id/btn_delete_card"
+        android:id="@+id/btn_flashcard_delete_card"
         android:layout_width="@dimen/_16sdp"
         android:layout_height="@dimen/_16sdp"
         android:src="@drawable/ic_trash_delete"
@@ -39,12 +39,12 @@
         android:clickable="true"
         android:focusable="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/tv_card_label"
-        app:layout_constraintBottom_toBottomOf="@id/tv_card_label" />
+        app:layout_constraintTop_toTopOf="@id/tv_flashcard_card_label"
+        app:layout_constraintBottom_toBottomOf="@id/tv_flashcard_card_label" />
 
     <!-- Card Front: Dot & Label -->
     <ImageView
-        android:id="@+id/iv_dot_front"
+        android:id="@+id/iv_flashcard_dot_front"
         android:layout_width="@dimen/_5sdp"
         android:layout_height="@dimen/_5sdp"
         android:layout_marginTop="@dimen/_12sdp"
@@ -52,10 +52,10 @@
         android:scaleType="fitCenter"
         android:contentDescription="Dot / indicator"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_card_label" />
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_card_label" />
 
     <TextView
-        android:id="@+id/tv_label_front"
+        android:id="@+id/tv_flashcard_label_front"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_6sdp"
@@ -65,23 +65,23 @@
         android:textColor="#ff5f6b84"
         android:textSize="@dimen/_10ssp"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/iv_dot_front"
-        app:layout_constraintTop_toTopOf="@id/iv_dot_front"
-        app:layout_constraintBottom_toBottomOf="@id/iv_dot_front" />
+        app:layout_constraintStart_toEndOf="@id/iv_flashcard_dot_front"
+        app:layout_constraintTop_toTopOf="@id/iv_flashcard_dot_front"
+        app:layout_constraintBottom_toBottomOf="@id/iv_flashcard_dot_front" />
 
     <!-- Card Front: Input + Image Button -->
     <LinearLayout
-        android:id="@+id/ll_front"
+        android:id="@+id/ll_flashcard_front"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_32sdp"
         android:layout_marginTop="@dimen/_6sdp"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/tv_label_front"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_label_front"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <EditText
-            android:id="@+id/et_card_front"
+            android:id="@+id/et_flashcard_front_term"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -101,7 +101,7 @@
             android:importantForAutofill="no" />
 
         <FrameLayout
-            android:id="@+id/fl_btn_image_front"
+            android:id="@+id/btn_flashcard_image_front"
             android:layout_width="@dimen/_32sdp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_6sdp"
@@ -121,7 +121,7 @@
 
     <!-- Card Back: Dot & Label -->
     <ImageView
-        android:id="@+id/iv_dot_back"
+        android:id="@+id/iv_flashcard_dot_back"
         android:layout_width="@dimen/_5sdp"
         android:layout_height="@dimen/_5sdp"
         android:layout_marginTop="@dimen/_12sdp"
@@ -129,10 +129,10 @@
         android:scaleType="fitCenter"
         android:contentDescription="Dot / indicator"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_front" />
+        app:layout_constraintTop_toBottomOf="@id/ll_flashcard_front" />
 
     <TextView
-        android:id="@+id/tv_label_back"
+        android:id="@+id/tv_flashcard_label_back"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_6sdp"
@@ -142,23 +142,23 @@
         android:textColor="#ff5f6b84"
         android:textSize="@dimen/_10ssp"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/iv_dot_back"
-        app:layout_constraintTop_toTopOf="@id/iv_dot_back"
-        app:layout_constraintBottom_toBottomOf="@id/iv_dot_back" />
+        app:layout_constraintStart_toEndOf="@id/iv_flashcard_dot_back"
+        app:layout_constraintTop_toTopOf="@id/iv_flashcard_dot_back"
+        app:layout_constraintBottom_toBottomOf="@id/iv_flashcard_dot_back" />
 
     <!-- Card Back: Input + Image Button -->
     <LinearLayout
-        android:id="@+id/ll_back"
+        android:id="@+id/ll_flashcard_back"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_32sdp"
         android:layout_marginTop="@dimen/_6sdp"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/tv_label_back"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_label_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <EditText
-            android:id="@+id/et_card_back"
+            android:id="@+id/et_flashcard_back_definition"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -178,7 +178,7 @@
             android:importantForAutofill="no" />
 
         <FrameLayout
-            android:id="@+id/fl_btn_image_back"
+            android:id="@+id/btn_flashcard_image_back"
             android:layout_width="@dimen/_32sdp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_6sdp"

@@ -1,51 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main_nav"
-    app:startDestination="@id/module_auth">
-    <fragment android:id="@+id/module_auth" android:name="com.doan.studyy.features.auth.ui.AuthFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_study" android:name="com.doan.studyy.features.study.ui.StudyFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_flashcards" android:name="com.doan.studyy.features.flashcard.ui.FlashcardsFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_exams" android:name="com.doan.studyy.features.test.ui.ExamsFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_rooms" android:name="com.doan.studyy.features.room.ui.RoomsFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_members" android:name="com.doan.studyy.features.group.ui.MembersFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_calendar" android:name="com.doan.studyy.features.calendar.ui.CalendarFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_meeting" android:name="com.doan.studyy.features.room.ui.MeetingFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_chat" android:name="com.doan.studyy.features.message.ui.ChatFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_statistics" android:name="com.doan.studyy.features.statistics.ui.StatisticsFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_notifications" android:name="com.doan.studyy.features.notifications.ui.NotificationsFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_home" android:name="com.doan.studyy.features.home.ui.HomeFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <fragment android:id="@+id/module_goals" android:name="com.doan.studyy.features.mission.ui.GoalsFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </fragment>
-    <dialog android:id="@+id/screen_dialog" android:name="com.doan.studyy.core.base.ScreenDialogFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </dialog>
-    <dialog android:id="@+id/screen_sheet" android:name="com.doan.studyy.core.base.ScreenSheetFragment">
-        <argument android:name="screenId" app:argType="string" />
-    </dialog>
+    android:id="@+id/main_nav">
+
+    <include app:graph="@navigation/auth_nav" />
+    <include app:graph="@navigation/home_nav" />
+    <include app:graph="@navigation/studyout_nav" />
+    <include app:graph="@navigation/statistics_nav" />
+
 </navigation>

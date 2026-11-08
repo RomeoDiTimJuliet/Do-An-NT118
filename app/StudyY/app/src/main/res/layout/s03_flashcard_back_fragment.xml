@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screen_root_422_963"
+    android:id="@+id/cl_flashcard_back_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_963"
@@ -12,7 +12,7 @@
 
     <!-- Header: Back Button + Badge Thẻ index + Return icon (Gom nhóm LinearLayout ngang theo B4) -->
     <LinearLayout
-        android:id="@+id/ll_header"
+        android:id="@+id/ll_flashcard_header"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -26,7 +26,7 @@
 
         <!-- Nút Back (route node_422_979 -> back, gộp FrameLayout và View theo B4 & A2) -->
         <ImageView
-            android:id="@+id/node_422_979"
+            android:id="@+id/btn_flashcard_back"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
             android:padding="@dimen/_9sdp"
@@ -44,7 +44,7 @@
 
         <!-- Badge index thẻ (Gộp FrameLayout node_422_967 bọc TextView node_422_968 theo B4) -->
         <TextView
-            android:id="@+id/node_422_968"
+            android:id="@+id/tv_flashcard_progress_badge"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_24sdp"
             android:minWidth="@dimen/_90sdp"
@@ -67,7 +67,7 @@
 
         <!-- Return Icon (Quay lại) -->
         <ImageView
-            android:id="@+id/node_422_980"
+            android:id="@+id/btn_flashcard_previous_card"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
             android:padding="@dimen/_8sdp"
@@ -81,7 +81,7 @@
 
     <!-- Card Flashcard Container -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_970"
+        android:id="@+id/cl_flashcard_card_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -91,13 +91,13 @@
         android:background="@drawable/bg_422_970"
         android:tag="422:970"
         android:padding="@dimen/_16sdp"
-        app:layout_constraintTop_toBottomOf="@id/ll_header"
-        app:layout_constraintBottom_toTopOf="@id/ll_bottom_actions"
+        app:layout_constraintTop_toBottomOf="@id/ll_flashcard_header"
+        app:layout_constraintBottom_toTopOf="@id/ll_flashcard_bottom_actions"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            android:id="@+id/node_422_969"
+            android:id="@+id/tv_flashcard_card_index"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
@@ -117,13 +117,13 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            app:layout_constraintTop_toBottomOf="@id/node_422_969"
+            app:layout_constraintTop_toBottomOf="@id/tv_flashcard_card_index"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
             <TextView
-                android:id="@+id/node_422_971"
+                android:id="@+id/tv_flashcard_term_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -136,7 +136,7 @@
                 android:includeFontPadding="false" />
 
             <TextView
-                android:id="@+id/node_422_972"
+                android:id="@+id/tv_flashcard_definition_text"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
@@ -154,7 +154,7 @@
 
     <!-- Bottom Actions Row -->
     <LinearLayout
-        android:id="@+id/ll_bottom_actions"
+        android:id="@+id/ll_flashcard_bottom_actions"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -167,7 +167,7 @@
 
         <!-- Button 1: Cần ôn lại (route node_422_975 -> 422:941, gộp FrameLayout và View theo B4/B2) -->
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/node_422_975"
+            android:id="@+id/btn_flashcard_rate_again"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -188,7 +188,7 @@
 
         <!-- Button 2: Đã thuộc (route node_422_977 -> 422:774, gộp FrameLayout và TextView theo B4/B2) -->
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/node_422_977"
+            android:id="@+id/btn_flashcard_rate_good"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"

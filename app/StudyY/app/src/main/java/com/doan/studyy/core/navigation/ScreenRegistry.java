@@ -60,17 +60,25 @@ public final class ScreenRegistry {
         }
     }
 
+    private static final List<spec> specs = new ArrayList<>();
+    private static final List<route> routes = new ArrayList<>();
+    private static final Map<String, spec> specMap = new HashMap<>();
+
     public ScreenRegistry() {
+        for (int i = 0; i < specs.size(); i++) {
+            specMap.put(specs.get(i).id, specs.get(i));
+        }
     }
 
     public static ScreenRegistry load(Context main) {
         try {
-            List<spec> specs = new ArrayList<>();
-            List<route> routes = new ArrayList<>();
+            specs.clear();
+            routes.clear();
+            specMap.clear();
 
-            String SpecData = ReadAssest(main, "screen_registry.json");
+            String SpecData = readAsset(main, "screen_registry.json");
 
-            specs = ParseAssetJsonString(SpecData);
+            specs.addAll(parseAssetJsonString(SpecData));
             return new ScreenRegistry();
         } catch (IOException | JSONException e) {
             e.printStackTrace();
@@ -78,7 +86,7 @@ public final class ScreenRegistry {
         }
     }
 
-    private static String ReadAssest(Context context, String path) throws IOException {
+    private static String readAsset(Context context, String path) throws IOException {
         InputStream input = context.getAssets().open(path);
         ByteArrayOutputStream output = new ByteArrayOutputStream();
 
@@ -90,7 +98,7 @@ public final class ScreenRegistry {
         return output.toString("UTF-8");
     }
 
-    private static List<spec> ParseAssetJsonString(String data) throws JSONException {
+    private static List<spec> parseAssetJsonString(String data) throws JSONException {
         List<spec> specList = new ArrayList<>();
         JSONArray InfoArray = new JSONArray(data);
         for(int i = 0; i < InfoArray.length(); i++) {
@@ -121,5 +129,10 @@ public final class ScreenRegistry {
             specList.add(item);
         }
         return specList;
+    }
+
+    //get a specific screen
+    public static spec get(String id){
+        return specMap.get(id);
     }
 }

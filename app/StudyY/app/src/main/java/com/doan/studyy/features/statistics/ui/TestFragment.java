@@ -1,0 +1,50 @@
+package com.doan.studyy.features.statistics.ui;
+
+import com.doan.studyy.R;
+import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S10StatisticsTestFragmentBinding;
+
+import android.os.Bundle;
+import android.view.View;
+import android.content.Intent;
+
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+public final class TestFragment extends BaseScreenFragment {
+
+    private S10StatisticsTestFragmentBinding binding;
+
+    public TestFragment() {
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        binding = S10StatisticsTestFragmentBinding.bind(view);
+
+        //handle back button to return to the previous statistics screen
+        binding.btnStatisticsBack.setOnClickListener(v -> {
+            NavHostFragment.findNavController(this).popBackStack();
+        });
+
+        //load dynamic test practice statistics data into views
+        getData();
+    }
+
+    //template method to bind dynamic test practice statistics data to UI views
+    //the actual data from ViewModel, chart processing (pc_statistics_test), and list rendering (ll_statistics_test_list) will be handled later
+    private void getData() {
+        binding.btnStatisticsDatePicker.setText(getSelectedMonthYear());
+
+        //TODO: chart rendering for binding.pcStatisticsTest, dynamic list for binding.llStatisticsTestList, and ViewModel data binding will be implemented later
+    }
+
+    //helper method to get selected month/year label from ViewModel (demo template)
+    private String getSelectedMonthYear() {
+        return "THÁNG 10 / 2026";
+    }
+}

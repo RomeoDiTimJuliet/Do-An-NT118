@@ -1,6 +1,6 @@
 [
   {
-    "id": "sv_auth_root",
+    "id": "sv_auth_login_root",
     "name": "SCREEN 1 | 01 • Đăng nhập",
     "module": 1,
     "layout": "s01_auth_login_fragment",
@@ -21,7 +21,7 @@
       },
       {
         "view": "btn_auth_register",
-        "target": "ll_auth_root",
+        "target": "ll_auth_register_root",
         "action": "navigate",
         "label": "PROTOTYPE / Register"
       }
@@ -32,7 +32,7 @@
     "parent": ""
   },
   {
-    "id": "ll_auth_root",
+    "id": "ll_auth_register_root",
     "name": "SCREEN 1 | 02 • Đăng ký tài khoản",
     "module": 1,
     "layout": "s01_auth_register_fragment",
@@ -41,21 +41,15 @@
     "routes": [
       {
         "view": "btn_auth_login",
-        "target": "sv_auth_root",
+        "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "Đã có tài khoản? Đăng nhập"
       },
       {
         "view": "btn_auth_register",
-        "target": "sv_auth_root",
+        "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "PROTOTYPE / Create account complete"
-      },
-      {
-        "view": "btn_auth_back",
-        "target": "sv_auth_root",
-        "action": "navigate",
-        "label": "PROTOTYPE / Quay lại đăng nhập"
       },
       {
         "view": "btn_auth_terms",
@@ -91,15 +85,9 @@
       },
       {
         "view": "btn_auth_resend_code",
-        "target": "sv_auth_root",
+        "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "‹ Quay lại đăng nhập"
-      },
-      {
-        "view": "btn_auth_back",
-        "target": "sv_auth_root",
-        "action": "navigate",
-        "label": "PROTOTYPE / Quay lại đăng nhập"
       }
     ],
     "primary": true,
@@ -117,15 +105,9 @@
     "routes": [
       {
         "view": "btn_auth_confirm_reset",
-        "target": "sv_auth_root",
+        "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "PROTOTYPE / Reset password"
-      },
-      {
-        "view": "btn_auth_back",
-        "target": "sv_auth_root",
-        "action": "navigate",
-        "label": "PROTOTYPE / Quay lại đăng nhập"
       }
     ],
     "primary": true,
@@ -149,15 +131,9 @@
       },
       {
         "view": "btn_auth_logout",
-        "target": "sv_auth_root",
+        "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "Card / Đăng xuất"
-      },
-      {
-        "view": "btn_auth_back",
-        "target": "cl_home_root",
-        "action": "navigate",
-        "label": "PROTOTYPE / Back về module"
       }
     ],
     "primary": true,
@@ -175,15 +151,9 @@
     "routes": [
       {
         "view": "btn_auth_logout",
-        "target": "sv_auth_root",
+        "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "Card / Đăng xuất"
-      },
-      {
-        "view": "btn_auth_back",
-        "target": "cl_home_root",
-        "action": "navigate",
-        "label": "PROTOTYPE / Back về module"
       }
     ],
     "primary": true,
@@ -200,14 +170,8 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_3479",
-        "target": "ll_auth_root",
-        "action": "navigate",
-        "label": "Button / Back"
-      },
-      {
         "view": "node_422_3517",
-        "target": "ll_auth_root",
+        "target": "ll_auth_register_root",
         "action": "navigate",
         "label": "CTA / Đã hiểu và đồng ý"
       }
@@ -226,14 +190,8 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_3522",
-        "target": "ll_auth_root",
-        "action": "navigate",
-        "label": "Button / Back"
-      },
-      {
         "view": "node_422_3563",
-        "target": "ll_auth_root",
+        "target": "ll_auth_register_root",
         "action": "navigate",
         "label": "CTA / Đã hiểu và đồng ý"
       }
@@ -246,16 +204,22 @@
   {
     "id": "cl_home_root",
     "name": "SCREEN 02 | 01 • Trang chủ StudyY",
-    "module": 12,
+    "module": 2,
     "layout": "s02_home_fragment",
     "background": "#fff6f8fc",
     "kind": "page",
     "routes": [
       {
         "view": "btn_home_average_time",
-        "target": "s10",
+        "target": "cl_statistics_total_time_root",
         "action": "navigate",
         "label": "Thời gian học TB"
+      },
+      {
+        "view": "btn_home_study_outside",
+        "target": "cl_studyout_timing_root",
+        "action": "navigate",
+        "label": "Học ngoài app"
       }
     ],
     "primary": true,
@@ -266,8 +230,239 @@
   {
     "id": "cl_home_view_all_root",
     "name": "SCREEN 02 | 02 • Xem tất cả",
-    "module": 12,
+    "module": 2,
     "layout": "s02_home_view_all_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_studyout_timing_root",
+    "name": "SCREEN 8 | 01 • Cách ghi nhận thời gian",
+    "module": 8,
+    "layout": "s08_studyout_timing_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_studyout_start",
+        "target": "cl_studyout_waiting_root",
+        "action": "navigate",
+        "label": "Bắt đầu học ngoài app"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_studyout_root",
+    "name": "SCREEN 8 | 02 • Chờ úp điện thoại",
+    "module": 8,
+    "layout": "s08_studyout_wait_fragment",
+    "background": "#ff060a10",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_studyout_studying_root",
+    "name": "SCREEN 8 | 03 • Đang tự học",
+    "module": 8,
+    "layout": "s08_studyout_studying_fragment",
+    "background": "#ff060a10",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_studyout_pause_root",
+    "name": "SCREEN 8 | 04 • Tạm dừng / Rời app",
+    "module": 8,
+    "layout": "s08_studyout_pause_fragment",
+    "background": "#ff060a10",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_studyout_summary_root",
+    "name": "SCREEN 8 | 05 • Tổng kết phiên học",
+    "module": 8,
+    "layout": "s08_studyout_summary_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_statistics_total_time_root",
+    "name": "SCREEN 10 | 01 • Tổng thời gian học",
+    "module": 10,
+    "layout": "s10_statistics_total_time_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_statistics_tab_distribution",
+        "target": "cl_statistics_distribution_root",
+        "action": "navigate",
+        "label": "Phân bổ"
+      },
+      {
+        "view": "btn_statistics_tab_average",
+        "target": "cl_statistics_average_root",
+        "action": "navigate",
+        "label": "Trung bình"
+      },
+      {
+        "view": "btn_statistics_average_day_card",
+        "target": "cl_statistics_average_root",
+        "action": "navigate",
+        "label": "Trung bình mỗi ngày trong tháng này"
+      },
+      {
+        "view": "btn_statistics_feature_flashcard",
+        "target": "cl_statistics_flashcard_root",
+        "action": "navigate",
+        "label": "Flashcard"
+      },
+      {
+        "view": "btn_statistics_feature_test",
+        "target": "cl_statistics_test_root",
+        "action": "navigate",
+        "label": "Luyện đề"
+      },
+      {
+        "view": "btn_statistics_feature_group",
+        "target": "cl_statistics_ranking_root",
+        "action": "navigate",
+        "label": "Học nhóm"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_statistics_distribution_root",
+    "name": "SCREEN 10 | 02 • Phân bổ thời gian",
+    "module": 10,
+    "layout": "s10_statistics_distribution_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_statistics_tab_total_time",
+        "target": "cl_statistics_total_time_root",
+        "action": "navigate",
+        "label": "Tổng thời gian"
+      },
+      {
+        "view": "btn_statistics_tab_average",
+        "target": "cl_statistics_average_root",
+        "action": "navigate",
+        "label": "Trung bình"
+      },
+      {
+        "view": "btn_statistics_legend_flashcard",
+        "target": "cl_statistics_flashcard_root",
+        "action": "navigate",
+        "label": "Flashcard"
+      },
+      {
+        "view": "btn_statistics_legend_test",
+        "target": "cl_statistics_test_root",
+        "action": "navigate",
+        "label": "Luyện đề"
+      },
+      {
+        "view": "btn_statistics_legend_group",
+        "target": "cl_statistics_ranking_root",
+        "action": "navigate",
+        "label": "Học nhóm"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_statistics_average_root",
+    "name": "SCREEN 10 | 03 • TB theo ngày / tháng",
+    "module": 10,
+    "layout": "s10_statistics_average_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_statistics_tab_total_time",
+        "target": "cl_statistics_total_time_root",
+        "action": "navigate",
+        "label": "Tổng thời gian"
+      },
+      {
+        "view": "btn_statistics_tab_distribution",
+        "target": "cl_statistics_distribution_root",
+        "action": "navigate",
+        "label": "Phân bổ"
+      }
+    ],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_statistics_flashcard_root",
+    "name": "SCREEN 10 | 04 • Thống kê flashcard",
+    "module": 10,
+    "layout": "s10_statistics_flashcard_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_statistics_test_root",
+    "name": "SCREEN 10 | 05 • Thống kê kiểm tra",
+    "module": 10,
+    "layout": "s10_statistics_test_fragment",
+    "background": "#fff6f8fc",
+    "kind": "page",
+    "routes": [],
+    "primary": true,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_statistics_ranking_root",
+    "name": "SCREEN 10 | 06 • Xếp hạng nhóm theo tuần",
+    "module": 10,
+    "layout": "s10_statistics_ranking_fragment",
     "background": "#fff6f8fc",
     "kind": "page",
     "routes": [],

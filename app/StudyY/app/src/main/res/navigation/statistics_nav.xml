@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/statistics_nav">
+    android:id="@+id/statistics_nav"
+    app:startDestination="@id/cl_statistics_average_root">
+
+    <fragment
+        android:id="@+id/cl_statistics_average_root"
+        android:name="com.doan.studyy.features.statistics.ui.AverageFragment" />
+
+    <fragment
+        android:id="@+id/cl_statistics_distribution_root"
+        android:name="com.doan.studyy.features.statistics.ui.DistributionFragment" />
+
+    <fragment
+        android:id="@+id/cl_statistics_flashcard_root"
+        android:name="com.doan.studyy.features.statistics.ui.FlashcardFragment" />
+
+    <fragment
+        android:id="@+id/cl_statistics_ranking_root"
+        android:name="com.doan.studyy.features.statistics.ui.RankingFragment" />
+
+    <fragment
+        android:id="@+id/cl_statistics_test_root"
+        android:name="com.doan.studyy.features.statistics.ui.TestFragment" />
+
+    <fragment
+        android:id="@+id/cl_statistics_total_time_root"
+        android:name="com.doan.studyy.features.statistics.ui.TotalTimeFragment" />
+
 </navigation>

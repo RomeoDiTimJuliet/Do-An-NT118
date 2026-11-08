@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_1459"
+    android:id="@+id/cl_group_join_pass_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_1459"
@@ -13,14 +13,14 @@
 
     <!-- Fake status bar preserved for ID audit -->
     <View
-        android:id="@+id/node_422_1460"
+        android:id="@+id/v_group_status_bar"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
 
     <!-- Back button (route node_422_1472 -> back) -->
     <FrameLayout
-        android:id="@+id/node_422_1472"
+        android:id="@+id/btn_group_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -31,7 +31,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/node_422_1461"
+            android:id="@+id/iv_group_back_icon"
             android:layout_width="@dimen/_20sdp"
             android:layout_height="@dimen/_20sdp"
             android:layout_gravity="center"
@@ -42,7 +42,7 @@
 
     <!-- Header Title & Subtitle -->
     <TextView
-        android:id="@+id/node_422_1463"
+        android:id="@+id/tv_group_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
@@ -53,12 +53,12 @@
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/node_422_1472"
+        app:layout_constraintStart_toEndOf="@id/btn_group_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_1472" />
+        app:layout_constraintTop_toTopOf="@id/btn_group_back" />
 
     <TextView
-        android:id="@+id/node_422_1474"
+        android:id="@+id/tv_group_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
@@ -68,9 +68,9 @@
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toStartOf="@id/node_422_1463"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1463"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1463" />
+        app:layout_constraintStart_toStartOf="@id/tv_group_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_group_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_title" />
 
     <!-- Form Content -->
     <LinearLayout
@@ -80,13 +80,13 @@
         android:orientation="vertical"
         android:paddingStart="@dimen/_16sdp"
         android:paddingEnd="@dimen/_16sdp"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1474"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_subtitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Room Name (zero-data dynamic text) -->
         <TextView
-            android:id="@+id/node_422_1473"
+            android:id="@+id/tv_group_room_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text=""
@@ -99,7 +99,7 @@
 
         <!-- Password Label -->
         <TextView
-            android:id="@+id/node_422_1464"
+            android:id="@+id/tv_group_password_label"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_16sdp"
@@ -112,7 +112,7 @@
 
         <!-- Password Input -->
         <EditText
-            android:id="@+id/node_422_1465"
+            android:id="@+id/et_group_password"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginTop="@dimen/_6sdp"
@@ -132,7 +132,7 @@
 
         <!-- Member Status Pill (Gộp View nền node_422_1467 và TextView node_422_1468 theo Rule B.4) -->
         <TextView
-            android:id="@+id/node_422_1468"
+            android:id="@+id/tv_group_member_status"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_24sdp"
             android:layout_marginTop="@dimen/_14sdp"
@@ -151,7 +151,7 @@
 
     <!-- Pinned CTA Button: Tham gia phòng (route node_422_1471 -> 422:1764) -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_1471"
+        android:id="@+id/btn_group_join_confirm"
         android:layout_width="0dp"
         android:layout_height="@dimen/_44sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -174,19 +174,19 @@
 
     <!-- Preserved IDs for 100% ID coverage -->
     <View
-        android:id="@+id/node_422_1467"
+        android:id="@+id/v_group_member_status_bg"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
 
     <View
-        android:id="@+id/node_422_1469"
+        android:id="@+id/v_group_join_btn_bg"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
 
     <View
-        android:id="@+id/node_422_1470"
+        android:id="@+id/v_group_join_btn_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />

@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_1423"
+    android:id="@+id/cl_group_members_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_1423"
@@ -13,7 +13,7 @@
 
     <!-- Fake status bar preserved for ID audit -->
     <View
-        android:id="@+id/node_422_1424"
+        android:id="@+id/v_group_status_bar"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone"
@@ -21,7 +21,7 @@
 
     <!-- Back button container (route node_422_1450 -> back) -->
     <FrameLayout
-        android:id="@+id/node_422_1450"
+        android:id="@+id/btn_group_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -33,7 +33,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/node_422_1425"
+            android:id="@+id/iv_group_back"
             android:layout_width="@dimen/_20sdp"
             android:layout_height="@dimen/_20sdp"
             android:layout_gravity="center"
@@ -45,7 +45,7 @@
 
     <!-- Header Title & Subtitle -->
     <TextView
-        android:id="@+id/node_422_1427"
+        android:id="@+id/tv_group_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
@@ -57,12 +57,12 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1427"
-        app:layout_constraintStart_toEndOf="@id/node_422_1450"
+        app:layout_constraintStart_toEndOf="@id/btn_group_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_1450" />
+        app:layout_constraintTop_toTopOf="@id/btn_group_back" />
 
     <TextView
-        android:id="@+id/node_422_1458"
+        android:id="@+id/tv_group_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_2sdp"
@@ -72,13 +72,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1458"
-        app:layout_constraintStart_toStartOf="@id/node_422_1427"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1427"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1427" />
+        app:layout_constraintStart_toStartOf="@id/tv_group_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_group_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_title" />
 
     <!-- Member count header (zero-data, outside scrollview) -->
     <TextView
-        android:id="@+id/node_422_1428"
+        android:id="@+id/tv_group_member_count"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -92,26 +92,26 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1428"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1458"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_subtitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Scrollable Member List (Below node_422_1428) -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/scroll_content"
+        android:id="@+id/nsv_group_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_10sdp"
         android:fillViewport="true"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1428"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_member_count"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
-            android:id="@+id/layout_member_list"
+            android:id="@+id/ll_group_members_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -127,20 +127,12 @@
                 android:orientation="vertical">
 
                 <include
-                    android:id="@+id/item_member_sample"
+                    android:id="@+id/cl_group_member_box_root"
                     layout="@layout/s05_group_member_box_fragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
 
             </LinearLayout>
-
-            <!-- Route view preservation for 422:1432 (Mở thêm quyền thành viên) -->
-            <View
-                android:id="@+id/node_422_1432"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone"
-                android:tag="422:1432" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

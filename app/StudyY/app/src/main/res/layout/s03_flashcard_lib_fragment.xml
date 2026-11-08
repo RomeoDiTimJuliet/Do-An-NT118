@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_774"
+    android:id="@+id/cl_flashcard_lib_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_774"
@@ -13,7 +13,7 @@
 
     <!-- Header: Title, Subtitle, and Avatar -->
     <TextView
-        android:id="@+id/node_422_778"
+        android:id="@+id/tv_flashcard_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -27,11 +27,11 @@
         android:includeFontPadding="false"
         android:tag="422:778"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/fl_avatar"
+        app:layout_constraintEnd_toStartOf="@id/fl_flashcard_avatar"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/node_422_779"
+        android:id="@+id/tv_flashcard_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
@@ -42,28 +42,28 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:779"
-        app:layout_constraintStart_toStartOf="@id/node_422_778"
-        app:layout_constraintEnd_toEndOf="@id/node_422_778"
-        app:layout_constraintTop_toBottomOf="@id/node_422_778" />
+        app:layout_constraintStart_toStartOf="@id/tv_flashcard_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_flashcard_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_title" />
 
     <FrameLayout
-        android:id="@+id/fl_avatar"
+        android:id="@+id/fl_flashcard_avatar"
         android:layout_width="@dimen/_34sdp"
         android:layout_height="@dimen/_34sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_778"
-        app:layout_constraintBottom_toBottomOf="@id/node_422_779">
+        app:layout_constraintTop_toTopOf="@id/tv_flashcard_title"
+        app:layout_constraintBottom_toBottomOf="@id/tv_flashcard_subtitle">
 
         <View
-            android:id="@+id/node_422_776"
+            android:id="@+id/v_flashcard_avatar_bg"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@drawable/bg_422_776"
             android:tag="422:776" />
 
         <TextView
-            android:id="@+id/node_422_777"
+            android:id="@+id/tv_flashcard_avatar_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -76,7 +76,7 @@
             android:tag="422:777" />
 
         <View
-            android:id="@+id/node_422_834"
+            android:id="@+id/btn_flashcard_avatar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clickable="true"
@@ -86,13 +86,13 @@
 
     <!-- Scrollable main content -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/scroll_content"
+        android:id="@+id/nsv_flashcard_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_14sdp"
         android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/node_422_779"
-        app:layout_constraintBottom_toTopOf="@id/node_422_781"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_subtitle"
+        app:layout_constraintBottom_toTopOf="@id/v_flashcard_bottom_divider"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -106,7 +106,7 @@
 
             <!-- Search input -->
             <EditText
-                android:id="@+id/node_422_803"
+                android:id="@+id/et_flashcard_search"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:background="@drawable/bg_422_803"
@@ -127,14 +127,14 @@
 
             <!-- Filter chips (Gộp FrameLayout bọc TextView theo B4) -->
             <LinearLayout
-                android:id="@+id/layout_filter_chips"
+                android:id="@+id/ll_flashcard_filter_chips"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/node_422_805"
+                    android:id="@+id/btn_flashcard_filter_all"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/_26sdp"
                     android:background="@drawable/bg_422_805"
@@ -150,7 +150,7 @@
                     android:tag="422:805" />
 
                 <TextView
-                    android:id="@+id/node_422_807"
+                    android:id="@+id/btn_flashcard_filter_mine"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -174,7 +174,7 @@
                 android:layout_marginTop="@dimen/_16sdp">
 
                 <TextView
-                    android:id="@+id/node_422_809"
+                    android:id="@+id/tv_flashcard_section_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentStart="true"
@@ -189,7 +189,7 @@
 
                 <!-- Nút "Sắp xếp" (route node_422_838 -> 422:2890, gộp FrameLayout và TextView theo B4 & A2) -->
                 <TextView
-                    android:id="@+id/node_422_838"
+                    android:id="@+id/btn_flashcard_sort"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
@@ -206,11 +206,11 @@
 
                 <!-- Sort menu dropdown (Inlined from s03_flashcard_sort_item, visibility gone by default) -->
                 <LinearLayout
-                    android:id="@+id/ll_sort_menu"
+                    android:id="@+id/ll_flashcard_sort_menu"
                     android:layout_width="wrap_content"
                     android:minWidth="@dimen/_150sdp"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/node_422_838"
+                    android:layout_below="@id/btn_flashcard_sort"
                     android:layout_alignParentEnd="true"
                     android:layout_marginTop="@dimen/_4sdp"
                     android:orientation="vertical"
@@ -223,7 +223,7 @@
 
                     <!-- Option 1: A->Z -->
                     <CheckBox
-                        android:id="@+id/cb_sort_az"
+                        android:id="@+id/cb_flashcard_sort_az"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_32sdp"
                         android:gravity="center_vertical"
@@ -241,7 +241,7 @@
 
                     <!-- Option 2: Z->A -->
                     <CheckBox
-                        android:id="@+id/cb_sort_za"
+                        android:id="@+id/cb_flashcard_sort_za"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_32sdp"
                         android:gravity="center_vertical"
@@ -258,7 +258,7 @@
 
                     <!-- Option 3: mới nhất->cũ nhất -->
                     <CheckBox
-                        android:id="@+id/cb_sort_newest"
+                        android:id="@+id/cb_flashcard_sort_newest"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_32sdp"
                         android:gravity="center_vertical"
@@ -275,7 +275,7 @@
 
                     <!-- Option 4: cũ nhất->mới nhất -->
                     <CheckBox
-                        android:id="@+id/cb_sort_oldest"
+                        android:id="@+id/cb_flashcard_sort_oldest"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/_32sdp"
                         android:gravity="center_vertical"
@@ -302,7 +302,7 @@
 
                 <!-- Flashcard set item (Base Case: empty text in flashcard_set_fragment) -->
                 <include
-                    android:id="@+id/node_422_830"
+                    android:id="@+id/cl_flashcard_set_root"
                     layout="@layout/s03_flashcard_set_fragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -310,7 +310,7 @@
 
             <!-- Nút "Tạo bộ flashcard" (route node_422_831 -> 422:840, gộp FrameLayout và View theo B4 & A2, cố định vị trí) -->
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/node_422_831"
+                android:id="@+id/btn_flashcard_create_set"
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:layout_marginTop="@dimen/_16sdp"
@@ -333,7 +333,7 @@
 
     <!-- Bottom navigation divider -->
     <View
-        android:id="@+id/node_422_781"
+        android:id="@+id/v_flashcard_bottom_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@drawable/bg_422_781"

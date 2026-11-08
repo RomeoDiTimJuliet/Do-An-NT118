@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/node_422_1508"
+    android:id="@+id/ll_state_member_state_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/_54sdp"
@@ -17,13 +17,13 @@
 
     <!-- Preserved routes for screen 422:1475 -->
     <View
-        android:id="@+id/node_422_1490"
+        android:id="@+id/v_state_route_first"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
 
     <View
-        android:id="@+id/node_422_1509"
+        android:id="@+id/v_state_route_second"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:visibility="gone" />
@@ -36,7 +36,7 @@
 
         <!-- User icon -->
         <ImageView
-            android:id="@+id/node_422_1510"
+            android:id="@+id/iv_state_user_icon"
             android:layout_width="@dimen/_18sdp"
             android:layout_height="@dimen/_18sdp"
             android:layout_gravity="center"
@@ -46,7 +46,7 @@
 
         <!-- Status badge -->
         <View
-            android:id="@+id/node_422_1522"
+            android:id="@+id/v_state_status_badge"
             android:layout_width="@dimen/_8sdp"
             android:layout_height="@dimen/_8sdp"
             android:layout_gravity="bottom|end"
@@ -64,7 +64,7 @@
 
         <!-- Tên thành viên (để trống) -->
         <TextView
-            android:id="@+id/node_422_1486"
+            android:id="@+id/tv_state_member_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text=""
@@ -76,7 +76,7 @@
 
         <!-- Mô tả dưới tên (để trống) -->
         <TextView
-            android:id="@+id/node_422_1487"
+            android:id="@+id/tv_state_member_description"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_2sdp"
@@ -89,7 +89,7 @@
 
     <!-- Chevron Right -->
     <ImageView
-        android:id="@+id/node_422_1488"
+        android:id="@+id/iv_state_chevron_right"
         android:layout_width="@dimen/_14sdp"
         android:layout_height="@dimen/_14sdp"
         android:src="@drawable/ic_chevron_right"

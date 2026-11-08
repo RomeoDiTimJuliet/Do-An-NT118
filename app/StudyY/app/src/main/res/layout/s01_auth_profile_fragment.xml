@@ -31,14 +31,14 @@
 
             <!-- Nút Back -->
             <ImageView
-                android:id="@+id/btn_auth_back"
+                android:id="@+id/btn_back"
                 android:layout_width="@dimen/_36sdp"
                 android:layout_height="@dimen/_36sdp"
                 android:padding="@dimen/_9sdp"
                 android:src="@drawable/ic_chevron_left"
                 android:clickable="true"
                 android:focusable="true"
-                android:contentDescription="@string/btn_auth_back"
+                android:contentDescription="@string/btn_back"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
@@ -57,7 +57,7 @@
                 app:layout_constraintVertical_chainStyle="packed"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@+id/tv_header_subtitle"
-                app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+                app:layout_constraintStart_toEndOf="@+id/btn_back"
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <TextView
@@ -73,7 +73,7 @@
                 android:includeFontPadding="false"
                 app:layout_constraintTop_toBottomOf="@+id/tv_header_title"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+                app:layout_constraintStart_toEndOf="@+id/btn_back"
                 app:layout_constraintEnd_toEndOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>

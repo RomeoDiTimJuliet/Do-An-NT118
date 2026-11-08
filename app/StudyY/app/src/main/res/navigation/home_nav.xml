@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/home_nav">
+    android:id="@+id/home_nav"
+    app:startDestination="@id/cl_home_root">
+
+    <fragment
+        android:id="@+id/cl_home_root"
+        android:name="com.doan.studyy.features.home.ui.HomeFragment" />
+
+    <fragment
+        android:id="@+id/cl_home_view_all_root"
+        android:name="com.doan.studyy.features.home.ui.AllFragment" />
+
 </navigation>

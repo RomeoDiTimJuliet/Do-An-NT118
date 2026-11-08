@@ -1,0 +1,52 @@
+[Unit]
+Description=StudyY Authentication API (Spring Boot)
+Documentation=https://github.com/duy-stdu/do-an-nt118
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=studyy
+Group=studyy
+WorkingDirectory=/opt/studyy/app
+
+EnvironmentFile=/opt/studyy/.env
+
+ExecStart=/usr/bin/java \
+    -Xms96m \
+    -Xmx384m \
+    -XX:MaxMetaspaceSize=192m \
+    -XX:+UseSerialGC \
+    -XX:+ExitOnOutOfMemoryError \
+    -Dfile.encoding=UTF-8 \
+    -Duser.timezone=UTC \
+    -jar /opt/studyy/app/current.jar \
+    --spring.config.additional-location=file:/opt/studyy/config/
+
+# Tu khoi dong lai neu crash, nhung khong lap vo han
+Restart=always
+RestartSec=5
+StartLimitBurst=10
+StartLimitIntervalSec=300
+
+# Gioi han tai nguyen de khong anh huong service khac tren VPS dung chung
+MemoryMax=800M
+CPUQuota=120%
+
+# Bao mat: chi cho ghi vao thu muc log
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/studyy/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=studyy-auth
+
+[Install]
+WantedBy=multi-user.target

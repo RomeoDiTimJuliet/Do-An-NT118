@@ -3,17 +3,19 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/node_422_1436"
+    android:id="@+id/cl_group_member_box_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/_48sdp"
     android:layout_marginBottom="@dimen/_8sdp"
     android:background="@drawable/bg_422_1436"
+    android:clickable="true"
+    android:focusable="true"
     android:padding="@dimen/_10sdp"
     android:tag="422:1436">
 
     <View
-        android:id="@+id/node_422_1437"
+        android:id="@+id/v_group_member_indicator"
         android:layout_width="@dimen/_3sdp"
         android:layout_height="@dimen/_26sdp"
         android:background="@drawable/bg_422_1437"
@@ -23,7 +25,7 @@
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
-        android:id="@+id/node_422_1438"
+        android:id="@+id/tv_group_member_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
@@ -35,13 +37,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1438"
-        app:layout_constraintStart_toEndOf="@id/node_422_1437"
-        app:layout_constraintEnd_toStartOf="@id/node_422_1439"
+        app:layout_constraintStart_toEndOf="@id/v_group_member_indicator"
+        app:layout_constraintEnd_toStartOf="@id/btn_group_member_more"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <ImageView
-        android:id="@+id/node_422_1439"
+        android:id="@+id/btn_group_member_more"
         android:layout_width="@dimen/_32sdp"
         android:layout_height="@dimen/_32sdp"
         android:padding="@dimen/_6sdp"

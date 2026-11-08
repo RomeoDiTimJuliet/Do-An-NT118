@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/studyout_nav">
+    android:id="@+id/studyout_nav"
+    app:startDestination="@id/cl_studyout_timing_root">
+
+    <fragment
+        android:id="@+id/cl_studyout_timing_root"
+        android:name="com.doan.studyy.features.study.ui.TimingFragment" />
+
+    <fragment
+        android:id="@+id/cl_studyout_studying_root"
+        android:name="com.doan.studyy.features.study.ui.StudyingFragment" />
+
+    <fragment
+        android:id="@+id/cl_studyout_pause_root"
+        android:name="com.doan.studyy.features.study.ui.PauseFragment" />
+
+    <fragment
+        android:id="@+id/cl_studyout_summary_root"
+        android:name="com.doan.studyy.features.study.ui.SummaryFragment" />
+
+    <fragment
+        android:id="@+id/cl_studyout_root"
+        android:name="com.doan.studyy.features.study.ui.WaitFragment" />
+
 </navigation>

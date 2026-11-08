@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_1526"
+    android:id="@+id/cl_state_member_info_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_1526"
@@ -13,7 +13,7 @@
 
     <!-- Back button (route node_422_1561 -> back) -->
     <ImageView
-        android:id="@+id/node_422_1561"
+        android:id="@+id/btn_state_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -30,7 +30,7 @@
 
     <!-- Header Title & Subtitle -->
     <TextView
-        android:id="@+id/node_422_1530"
+        android:id="@+id/tv_state_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
@@ -42,13 +42,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1530"
-        app:layout_constraintStart_toEndOf="@id/node_422_1561"
+        app:layout_constraintStart_toEndOf="@id/btn_state_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_1561" />
+        app:layout_constraintTop_toTopOf="@id/btn_state_back" />
 
     <!-- Subtitle (Start-aligned with Title per Rule B2) -->
     <TextView
-        android:id="@+id/node_422_1531"
+        android:id="@+id/tv_state_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
@@ -59,13 +59,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1531"
-        app:layout_constraintStart_toStartOf="@id/node_422_1530"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1530"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1530" />
+        app:layout_constraintStart_toStartOf="@id/tv_state_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_state_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_state_title" />
 
     <!-- Content Container -->
     <LinearLayout
-        android:id="@+id/scroll_content"
+        android:id="@+id/ll_state_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_12sdp"
@@ -73,14 +73,14 @@
         android:paddingStart="@dimen/_16sdp"
         android:paddingEnd="@dimen/_16sdp"
         android:paddingBottom="@dimen/_24sdp"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1531"
+        app:layout_constraintTop_toBottomOf="@id/tv_state_subtitle"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
             <!-- Student Profile Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1532"
+                android:id="@+id/cl_state_member_profile_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_96sdp"
@@ -90,7 +90,7 @@
 
                 <!-- Avatar Container -->
                 <FrameLayout
-                    android:id="@+id/fl_avatar"
+                    android:id="@+id/fl_state_avatar"
                     android:layout_width="@dimen/_54sdp"
                     android:layout_height="@dimen/_54sdp"
                     android:background="@drawable/ic_avatar_placeholder_circle"
@@ -101,7 +101,7 @@
 
                     <!-- ImageView for user avatar image (if uploaded) -->
                     <ImageView
-                        android:id="@+id/iv_avatar_image"
+                        android:id="@+id/iv_state_avatar_image"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:visibility="gone"
@@ -110,7 +110,7 @@
 
                     <!-- Initials Fallback -->
                     <TextView
-                        android:id="@+id/tv_avatar_initials"
+                        android:id="@+id/tv_state_avatar_initials"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
@@ -123,7 +123,7 @@
                 </FrameLayout>
 
                 <TextView
-                    android:id="@+id/node_422_1535"
+                    android:id="@+id/tv_state_member_name"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_14sdp"
@@ -135,14 +135,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1535"
-                    app:layout_constraintStart_toEndOf="@id/fl_avatar"
+                    app:layout_constraintStart_toEndOf="@id/fl_state_avatar"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="@id/fl_avatar"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1536"
+                    app:layout_constraintTop_toTopOf="@id/fl_state_avatar"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_status"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1536"
+                    android:id="@+id/tv_state_member_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_4sdp"
@@ -153,15 +153,15 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1536"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1535"
+                    app:layout_constraintStart_toStartOf="@id/tv_state_member_name"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1535"
-                    app:layout_constraintBottom_toBottomOf="@id/fl_avatar" />
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_name"
+                    app:layout_constraintBottom_toBottomOf="@id/fl_state_avatar" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Block Member Button (Merged TextView per Rule B4) -->
             <TextView
-                android:id="@+id/node_422_1537"
+                android:id="@+id/btn_state_block_member"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="@dimen/_12sdp"
@@ -179,7 +179,7 @@
 
             <!-- Section Title -->
             <TextView
-                android:id="@+id/node_422_1539"
+                android:id="@+id/tv_state_progress_section_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_16sdp"
@@ -193,7 +193,7 @@
 
             <!-- Progress Card 1: Thời gian hôm nay -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1540"
+                android:id="@+id/cl_state_today_time_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -203,7 +203,7 @@
                 android:tag="422:1540">
 
                 <ImageView
-                    android:id="@+id/node_422_1541"
+                    android:id="@+id/iv_state_today_time_icon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_422_1541"
@@ -217,7 +217,7 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1542"
+                    android:id="@+id/tv_state_today_time_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -229,14 +229,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1542"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1541"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1544"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1541"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1543"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_today_time_icon"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_today_time_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_today_time_icon"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_today_time_desc"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1543"
+                    android:id="@+id/tv_state_today_time_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -247,13 +247,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1543"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1542"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1542"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1542"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1541" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_today_time_title"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_today_time_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_today_time_title"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_today_time_icon" />
 
                 <ImageView
-                    android:id="@+id/node_422_1544"
+                    android:id="@+id/iv_state_today_time_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -267,7 +267,7 @@
 
             <!-- Progress Card 2: Hoạt động gần đây -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1549"
+                android:id="@+id/cl_state_recent_activity_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -277,7 +277,7 @@
                 android:tag="422:1549">
 
                 <ImageView
-                    android:id="@+id/node_422_1550"
+                    android:id="@+id/iv_state_recent_activity_icon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_422_1550"
@@ -291,7 +291,7 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1551"
+                    android:id="@+id/tv_state_recent_activity_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -303,14 +303,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1551"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1550"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1553"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1550"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1552"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_recent_activity_icon"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_recent_activity_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_recent_activity_icon"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_recent_activity_desc"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1552"
+                    android:id="@+id/tv_state_recent_activity_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -321,13 +321,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1552"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1551"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1551"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1551"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1550" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_recent_activity_title"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_recent_activity_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_recent_activity_title"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_recent_activity_icon" />
 
                 <ImageView
-                    android:id="@+id/node_422_1553"
+                    android:id="@+id/iv_state_recent_activity_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -341,7 +341,7 @@
 
             <!-- Progress Card 3: 7 ngày gần đây -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1558"
+                android:id="@+id/cl_state_week_history_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -351,7 +351,7 @@
                 android:tag="422:1558">
 
                 <ImageView
-                    android:id="@+id/node_422_1559"
+                    android:id="@+id/iv_state_week_history_icon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_422_1559"
@@ -365,7 +365,7 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1560"
+                    android:id="@+id/tv_state_week_history_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -377,14 +377,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1560"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1559"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1563"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1559"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1562"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_week_history_icon"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_week_history_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_week_history_icon"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_week_history_desc"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1562"
+                    android:id="@+id/tv_state_week_history_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -395,13 +395,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1562"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1560"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1560"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1560"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1559" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_week_history_title"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_week_history_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_week_history_title"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_week_history_icon" />
 
                 <ImageView
-                    android:id="@+id/node_422_1563"
+                    android:id="@+id/iv_state_week_history_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"

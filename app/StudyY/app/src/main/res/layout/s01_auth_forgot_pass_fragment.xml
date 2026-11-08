@@ -29,16 +29,16 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Nút Back (route btn_auth_back -> 422:511) -->
+            <!-- Nút Back (route btn_back -> 422:511) -->
             <ImageView
-                android:id="@+id/btn_auth_back"
+                android:id="@+id/btn_back"
                 android:layout_width="@dimen/_36sdp"
                 android:layout_height="@dimen/_36sdp"
                 android:padding="@dimen/_9sdp"
                 android:src="@drawable/ic_chevron_left"
                 android:clickable="true"
                 android:focusable="true"
-                android:contentDescription="@string/btn_auth_back"
+                android:contentDescription="@string/btn_back"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent" />
@@ -57,7 +57,7 @@
                 app:layout_constraintVertical_chainStyle="packed"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toTopOf="@+id/tv_auth_subtitle"
-                app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+                app:layout_constraintStart_toEndOf="@+id/btn_back"
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <TextView
@@ -73,7 +73,7 @@
                 android:includeFontPadding="false"
                 app:layout_constraintTop_toBottomOf="@+id/tv_auth_title"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+                app:layout_constraintStart_toEndOf="@+id/btn_back"
                 app:layout_constraintEnd_toEndOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -161,7 +161,6 @@
             android:paddingStart="@dimen/_12sdp"
             android:paddingEnd="@dimen/_12sdp"
             android:maxLines="1"
-            android:inputType="textEmailAddress"
             android:importantForAutofill="no"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
@@ -188,42 +187,6 @@
             app:layout_constraintTop_toBottomOf="@+id/et_auth_email_phone" />
 
         <!-- Secondary Link: Gửi lại mã (route btn_auth_resend_code -> 422:511) -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_auth_resend_code"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="@dimen/_36sdp"
-            android:layout_marginTop="@dimen/_14sdp"
-            android:background="@android:color/transparent"
-            android:stateListAnimator="@null"
-            android:gravity="center"
-            android:padding="@dimen/_8sdp"
-            android:text="@string/btn_auth_resend_code"
-            android:textAllCaps="false"
-            android:textSize="@dimen/_11ssp"
-            android:textColor="@color/study_purple"
-            android:fontFamily="@font/roboto"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintHorizontal_chainStyle="packed"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/tv_auth_resend_timer"
-            app:layout_constraintTop_toBottomOf="@+id/btn_auth_send_code"
-            app:layout_constraintBottom_toBottomOf="parent" />
-
-        <TextView
-            android:id="@+id/tv_auth_resend_timer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tv_auth_resend_timer"
-            android:textSize="@dimen/_11ssp"
-            android:textColor="@color/study_muted"
-            android:fontFamily="@font/roboto"
-            android:layout_marginStart="@dimen/_2sdp"
-            app:layout_constraintStart_toEndOf="@+id/btn_auth_resend_code"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/btn_auth_resend_code"
-            app:layout_constraintBottom_toBottomOf="@+id/btn_auth_resend_code" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

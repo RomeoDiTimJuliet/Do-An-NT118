@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_1475"
+    android:id="@+id/cl_state_members_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_1475"
@@ -13,7 +13,7 @@
 
     <!-- Back button (route node_422_1509 -> back) -->
     <ImageView
-        android:id="@+id/node_422_1509"
+        android:id="@+id/btn_state_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -30,7 +30,7 @@
 
     <!-- Header Title & Subtitle -->
     <TextView
-        android:id="@+id/node_422_1479"
+        android:id="@+id/tv_state_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
@@ -42,13 +42,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1479"
-        app:layout_constraintStart_toEndOf="@id/node_422_1509"
+        app:layout_constraintStart_toEndOf="@id/btn_state_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_1509" />
+        app:layout_constraintTop_toTopOf="@id/btn_state_back" />
 
     <!-- Subtitle (Start-aligned with Title per Rule B2) -->
     <TextView
-        android:id="@+id/node_422_1480"
+        android:id="@+id/tv_state_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
@@ -59,13 +59,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1480"
-        app:layout_constraintStart_toStartOf="@id/node_422_1479"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1479"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1479" />
+        app:layout_constraintStart_toStartOf="@id/tv_state_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_state_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_state_title" />
 
     <!-- Online Count Pill (Merged TextView per Rule B4, zero-data) -->
     <TextView
-        android:id="@+id/node_422_1482"
+        android:id="@+id/tv_state_online_count"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/_26sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -83,11 +83,11 @@
         android:includeFontPadding="false"
         android:tag="422:1482"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1480" />
+        app:layout_constraintTop_toBottomOf="@id/tv_state_subtitle" />
 
     <!-- Section Title -->
     <TextView
-        android:id="@+id/node_422_1483"
+        android:id="@+id/tv_state_section_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -102,11 +102,11 @@
         android:tag="422:1483"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1482" />
+        app:layout_constraintTop_toBottomOf="@id/tv_state_online_count" />
 
     <!-- Scrollable Member Status Cards -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/scroll_content"
+        android:id="@+id/nsv_state_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_8sdp"
@@ -114,7 +114,7 @@
         android:clipToPadding="false"
         android:overScrollMode="never"
         android:paddingBottom="@dimen/_24sdp"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1483"
+        app:layout_constraintTop_toBottomOf="@id/tv_state_section_title"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -129,7 +129,7 @@
 
             <!-- Member 1 Card (route node_422_1508 -> 422:1526) -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1508"
+                android:id="@+id/btn_state_member_1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -142,7 +142,7 @@
 
                 <!-- Thanh vạch trang trí dọc -->
                 <View
-                    android:id="@+id/node_422_1522"
+                    android:id="@+id/v_state_member_1_bar"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_422_1522"
@@ -153,7 +153,7 @@
 
                 <!-- Avatar icon (Simplified per Rule B4) -->
                 <ImageView
-                    android:id="@+id/node_422_1485"
+                    android:id="@+id/iv_state_member_1_avatar"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -163,12 +163,12 @@
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / user"
                     android:tag="422:1485"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1522"
+                    app:layout_constraintStart_toEndOf="@id/v_state_member_1_bar"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1486"
+                    android:id="@+id/tv_state_member_1_name"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -181,14 +181,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1486"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1485"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1488"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1485"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1487"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_member_1_avatar"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_1_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_member_1_avatar"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_1_status"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1487"
+                    android:id="@+id/tv_state_member_1_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -199,13 +199,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1487"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1486"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1486"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1486"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1485" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_member_1_name"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_1_name"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_1_name"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_1_avatar" />
 
                 <ImageView
-                    android:id="@+id/node_422_1488"
+                    android:id="@+id/iv_state_member_1_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -219,7 +219,7 @@
 
             <!-- Member 2 Card (route node_422_1490 -> 422:1526) -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1490"
+                android:id="@+id/btn_state_member_2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -232,7 +232,7 @@
 
                 <!-- Thanh vạch trang trí dọc -->
                 <View
-                    android:id="@+id/node_422_1523"
+                    android:id="@+id/v_state_member_2_bar"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_422_1523"
@@ -243,7 +243,7 @@
 
                 <!-- Avatar icon (Simplified per Rule B4) -->
                 <ImageView
-                    android:id="@+id/node_422_1491"
+                    android:id="@+id/iv_state_member_2_avatar"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -253,12 +253,12 @@
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / user"
                     android:tag="422:1491"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1523"
+                    app:layout_constraintStart_toEndOf="@id/v_state_member_2_bar"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1492"
+                    android:id="@+id/tv_state_member_2_name"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -271,14 +271,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1492"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1491"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1494"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1491"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1493"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_member_2_avatar"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_2_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_member_2_avatar"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_2_status"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1493"
+                    android:id="@+id/tv_state_member_2_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -289,13 +289,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1493"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1492"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1492"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1492"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1491" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_member_2_name"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_2_name"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_2_name"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_2_avatar" />
 
                 <ImageView
-                    android:id="@+id/node_422_1494"
+                    android:id="@+id/iv_state_member_2_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -309,7 +309,7 @@
 
             <!-- Member 3 Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1496"
+                android:id="@+id/btn_state_member_3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -322,7 +322,7 @@
 
                 <!-- Thanh vạch trang trí dọc -->
                 <View
-                    android:id="@+id/node_422_1524"
+                    android:id="@+id/v_state_member_3_bar"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_422_1524"
@@ -333,7 +333,7 @@
 
                 <!-- Avatar icon (Simplified per Rule B4) -->
                 <ImageView
-                    android:id="@+id/node_422_1497"
+                    android:id="@+id/iv_state_member_3_avatar"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -343,12 +343,12 @@
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / user"
                     android:tag="422:1497"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1524"
+                    app:layout_constraintStart_toEndOf="@id/v_state_member_3_bar"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1498"
+                    android:id="@+id/tv_state_member_3_name"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -361,14 +361,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1498"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1497"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1500"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1497"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1499"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_member_3_avatar"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_3_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_member_3_avatar"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_3_status"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1499"
+                    android:id="@+id/tv_state_member_3_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -379,13 +379,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1499"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1498"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1498"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1498"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1497" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_member_3_name"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_3_name"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_3_name"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_3_avatar" />
 
                 <ImageView
-                    android:id="@+id/node_422_1500"
+                    android:id="@+id/iv_state_member_3_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -399,7 +399,7 @@
 
             <!-- Member 4 Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1502"
+                android:id="@+id/btn_state_member_4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -412,7 +412,7 @@
 
                 <!-- Thanh vạch trang trí dọc -->
                 <View
-                    android:id="@+id/node_422_1525"
+                    android:id="@+id/v_state_member_4_bar"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_422_1525"
@@ -423,7 +423,7 @@
 
                 <!-- Avatar icon (Simplified per Rule B4) -->
                 <ImageView
-                    android:id="@+id/node_422_1503"
+                    android:id="@+id/iv_state_member_4_avatar"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -433,12 +433,12 @@
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / user"
                     android:tag="422:1503"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1525"
+                    app:layout_constraintStart_toEndOf="@id/v_state_member_4_bar"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_1504"
+                    android:id="@+id/tv_state_member_4_name"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -451,14 +451,14 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1504"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1503"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1506"
-                    app:layout_constraintTop_toTopOf="@id/node_422_1503"
-                    app:layout_constraintBottom_toTopOf="@id/node_422_1505"
+                    app:layout_constraintStart_toEndOf="@id/iv_state_member_4_avatar"
+                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_4_chevron"
+                    app:layout_constraintTop_toTopOf="@id/iv_state_member_4_avatar"
+                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_4_status"
                     app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
-                    android:id="@+id/node_422_1505"
+                    android:id="@+id/tv_state_member_4_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
@@ -469,13 +469,13 @@
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:tag="422:1505"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1504"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1504"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1504"
-                    app:layout_constraintBottom_toBottomOf="@id/node_422_1503" />
+                    app:layout_constraintStart_toStartOf="@id/tv_state_member_4_name"
+                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_4_name"
+                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_4_name"
+                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_4_avatar" />
 
                 <ImageView
-                    android:id="@+id/node_422_1506"
+                    android:id="@+id/iv_state_member_4_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"

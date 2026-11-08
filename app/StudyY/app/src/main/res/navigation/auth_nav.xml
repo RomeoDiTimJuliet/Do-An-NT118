@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/auth_nav">
+    android:id="@+id/auth_nav"
+    app:startDestination="@id/sv_auth_login_root">
+
+    <fragment
+        android:id="@+id/sv_auth_login_root"
+        android:name="com.doan.studyy.features.auth.ui.AuthFragment" />
+
+    <fragment
+        android:id="@+id/ll_auth_register_root"
+        android:name="com.doan.studyy.features.auth.ui.RegisterFragment" />
+
+    <fragment
+        android:id="@+id/sv_auth_forgot_pass_root"
+        android:name="com.doan.studyy.features.auth.ui.ForgotFragment" />
+
+    <fragment
+        android:id="@+id/sv_auth_otp_reset_root"
+        android:name="com.doan.studyy.features.auth.ui.OtpFragment" />
+
+    <fragment
+        android:id="@+id/sv_auth_profile_root"
+        android:name="com.doan.studyy.features.auth.ui.ProfileFragment" />
+
+    <fragment
+        android:id="@+id/cl_auth_terms_root"
+        android:name="com.doan.studyy.features.auth.ui.TermsFragment" />
+
+    <fragment
+        android:id="@+id/cl_auth_privacy_root"
+        android:name="com.doan.studyy.features.auth.ui.PrivacyFragment" />
+
 </navigation>

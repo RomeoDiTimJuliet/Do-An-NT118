@@ -6,6 +6,7 @@ import com.example.demo.dto.RegisterResponse;
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.LoginResponse;
 import com.example.demo.dto.RefreshRequest;
+import com.example.demo.dto.UserProfileResponse;
 
 import com.example.demo.service.AuthService;
 
@@ -15,8 +16,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -37,7 +36,7 @@ public class AuthController {
         ApiResponse<RegisterResponse> response =
                 new ApiResponse<>(
                         true,
-                        "Registration successful. Verification is required.",
+                        "Đăng ký thành công. Vui lòng xác minh bằng Google Authenticator.",
                         result
                 );
 
@@ -96,14 +95,17 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<ApiResponse<Map<String, String>>> me(
+    public ResponseEntity<ApiResponse<UserProfileResponse>> me(
             Authentication authentication
     ) {
+
+        Long userId = Long.parseLong(authentication.getName());
+
         return ResponseEntity.ok(
                 new ApiResponse<>(
                         true,
                         "Xác thực thành công",
-                        Map.of("userId", authentication.getName())
+                        authService.getProfile(userId)
                 )
         );
     }

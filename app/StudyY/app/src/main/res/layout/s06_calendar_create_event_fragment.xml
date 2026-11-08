@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screen_root_422_1698"
+    android:id="@+id/cl_calendar_create_event_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_1698"
@@ -23,7 +23,7 @@
 
             <!-- Header: Back button + Title & Subtitle gom vào LinearLayout ngang theo B4 -->
             <LinearLayout
-                android:id="@+id/ll_header"
+                android:id="@+id/ll_calendar_header"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_10sdp"
@@ -37,7 +37,7 @@
 
                 <!-- Nút Back (route node_422_1700 -> 422:1621) -->
                 <ImageView
-                    android:id="@+id/node_422_1700"
+                    android:id="@+id/btn_calendar_back"
                     android:layout_width="@dimen/_36sdp"
                     android:layout_height="@dimen/_36sdp"
                     android:padding="@dimen/_9sdp"
@@ -56,7 +56,7 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/node_422_1702"
+                        android:id="@+id/tv_calendar_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Tạo sự kiện/mục tiêu"
@@ -68,7 +68,7 @@
                         android:tag="422:1702" />
 
                     <TextView
-                        android:id="@+id/node_422_1737"
+                        android:id="@+id/tv_calendar_subtitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_3sdp"
@@ -83,7 +83,7 @@
 
             <!-- Field 1: Tên sự kiện/mục tiêu -->
             <TextView
-                android:id="@+id/node_422_1703"
+                android:id="@+id/tv_calendar_event_name_label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -95,10 +95,10 @@
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/ll_header" />
+                app:layout_constraintTop_toBottomOf="@+id/ll_calendar_header" />
 
             <EditText
-                android:id="@+id/node_422_1704"
+                android:id="@+id/et_calendar_event_name"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -117,11 +117,11 @@
                 android:importantForAutofill="no"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/node_422_1703" />
+                app:layout_constraintTop_toBottomOf="@+id/tv_calendar_event_name_label" />
 
             <!-- Field 2: Bắt đầu -->
             <TextView
-                android:id="@+id/node_422_1706"
+                android:id="@+id/tv_calendar_start_time_label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -133,10 +133,10 @@
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/node_422_1704" />
+                app:layout_constraintTop_toBottomOf="@+id/et_calendar_event_name" />
 
             <FrameLayout
-                android:id="@+id/fl_start_time"
+                android:id="@+id/fl_calendar_start_time"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -144,11 +144,11 @@
                 android:layout_marginTop="@dimen/_4sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/node_422_1706">
+                app:layout_constraintTop_toBottomOf="@+id/tv_calendar_start_time_label">
 
                 <!-- Clickable Background (route node_422_1707 -> 422:3044) -->
                 <View
-                    android:id="@+id/node_422_1707"
+                    android:id="@+id/btn_calendar_start_time"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_422_1707"
@@ -157,7 +157,7 @@
                     android:focusable="true" />
 
                 <TextView
-                    android:id="@+id/node_422_1710"
+                    android:id="@+id/tv_calendar_start_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -168,7 +168,7 @@
                     android:fontFamily="@font/roboto" />
 
                 <ImageView
-                    android:id="@+id/node_422_1708"
+                    android:id="@+id/iv_calendar_start_time_icon"
                     android:layout_width="@dimen/_18sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:layout_gravity="center_vertical|end"
@@ -180,7 +180,7 @@
 
             <!-- Field 3: Kết thúc -->
             <TextView
-                android:id="@+id/node_422_1711"
+                android:id="@+id/tv_calendar_end_time_label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -192,10 +192,10 @@
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/fl_start_time" />
+                app:layout_constraintTop_toBottomOf="@+id/fl_calendar_start_time" />
 
             <FrameLayout
-                android:id="@+id/fl_end_time"
+                android:id="@+id/fl_calendar_end_time"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -203,10 +203,10 @@
                 android:layout_marginTop="@dimen/_4sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/node_422_1711">
+                app:layout_constraintTop_toBottomOf="@+id/tv_calendar_end_time_label">
 
                 <View
-                    android:id="@+id/node_422_1712"
+                    android:id="@+id/btn_calendar_end_time"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_422_1712"
@@ -214,7 +214,7 @@
                     android:focusable="true" />
 
                 <TextView
-                    android:id="@+id/node_422_1715"
+                    android:id="@+id/tv_calendar_end_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -225,7 +225,7 @@
                     android:fontFamily="@font/roboto" />
 
                 <ImageView
-                    android:id="@+id/node_422_1713"
+                    android:id="@+id/iv_calendar_end_time_icon"
                     android:layout_width="@dimen/_18sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:layout_gravity="center_vertical|end"
@@ -237,7 +237,7 @@
 
             <!-- Card 1: Lặp lại sự kiện/mục tiêu -->
             <FrameLayout
-                android:id="@+id/fl_recurrence_card"
+                android:id="@+id/fl_calendar_recurrence_card"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_64sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -245,18 +245,18 @@
                 android:layout_marginTop="@dimen/_16sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/fl_end_time">
+                app:layout_constraintTop_toBottomOf="@+id/fl_calendar_end_time">
 
                 <!-- Card Background -->
                 <View
-                    android:id="@+id/node_422_1716"
+                    android:id="@+id/v_calendar_recurrence_card_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_422_1716" />
 
                 <!-- Icon Background Square -->
                 <View
-                    android:id="@+id/node_422_1718"
+                    android:id="@+id/v_calendar_recurrence_icon_bg"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_34sdp"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -265,7 +265,7 @@
 
                 <!-- Icon: Repeat -->
                 <ImageView
-                    android:id="@+id/node_422_1733"
+                    android:id="@+id/iv_calendar_recurrence_icon"
                     android:layout_width="@dimen/_18sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:layout_marginStart="@dimen/_17sdp"
@@ -284,7 +284,7 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/node_422_1719"
+                        android:id="@+id/tv_calendar_recurrence_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Lặp lại sự kiện/mục tiêu"
@@ -294,7 +294,7 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/node_422_1720"
+                        android:id="@+id/tv_calendar_recurrence_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
@@ -306,7 +306,7 @@
 
                 <!-- Chevron Right -->
                 <ImageView
-                    android:id="@+id/node_422_1721"
+                    android:id="@+id/iv_calendar_recurrence_arrow"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical|end"
@@ -317,7 +317,7 @@
 
                 <!-- Route Overlay (node_422_1717 -> 422:1738) -->
                 <View
-                    android:id="@+id/node_422_1717"
+                    android:id="@+id/btn_calendar_recurrence"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:tag="422:1717"
@@ -327,7 +327,7 @@
 
             <!-- Card 2: Nhắc lịch -->
             <FrameLayout
-                android:id="@+id/fl_reminder_card"
+                android:id="@+id/fl_calendar_reminder_card"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_64sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -335,18 +335,18 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/fl_recurrence_card">
+                app:layout_constraintTop_toBottomOf="@+id/fl_calendar_recurrence_card">
 
                 <!-- Card Background -->
                 <View
-                    android:id="@+id/node_422_1723"
+                    android:id="@+id/v_calendar_reminder_card_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_422_1723" />
 
                 <!-- Icon Background Square -->
                 <View
-                    android:id="@+id/node_422_1724"
+                    android:id="@+id/v_calendar_reminder_icon_bg"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_34sdp"
                     android:layout_marginStart="@dimen/_10sdp"
@@ -355,7 +355,7 @@
 
                 <!-- Icon: Bell -->
                 <ImageView
-                    android:id="@+id/node_422_1735"
+                    android:id="@+id/iv_calendar_reminder_icon"
                     android:layout_width="@dimen/_18sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:layout_marginStart="@dimen/_17sdp"
@@ -374,7 +374,7 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/node_422_1725"
+                        android:id="@+id/tv_calendar_reminder_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Nhắc lịch"
@@ -384,7 +384,7 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/node_422_1726"
+                        android:id="@+id/tv_calendar_reminder_value"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
@@ -396,7 +396,7 @@
 
                 <!-- Chevron Right -->
                 <ImageView
-                    android:id="@+id/node_422_1727"
+                    android:id="@+id/iv_calendar_reminder_arrow"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:layout_gravity="center_vertical|end"
@@ -408,7 +408,7 @@
 
             <!-- CTA Button: Lưu sự kiện/mục tiêu (route node_422_1729 -> 422:1621, gộp FrameLayout, View nền, TextView và View click theo B4/A2) -->
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/node_422_1729"
+                android:id="@+id/btn_calendar_save"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_42sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -429,12 +429,12 @@
                 android:tag="422:1729"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/fl_reminder_card"
+                app:layout_constraintTop_toBottomOf="@+id/fl_calendar_reminder_card"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
             <!-- Route views preserved for screen_registry audit & navigation integrity -->
             <View
-                android:id="@+id/node_422_1732"
+                android:id="@+id/v_calendar_save_label_placeholder"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:visibility="gone"
@@ -443,7 +443,7 @@
                 app:layout_constraintTop_toTopOf="parent" />
 
             <View
-                android:id="@+id/node_422_1730"
+                android:id="@+id/v_calendar_save_bg_placeholder"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
                 android:visibility="gone"

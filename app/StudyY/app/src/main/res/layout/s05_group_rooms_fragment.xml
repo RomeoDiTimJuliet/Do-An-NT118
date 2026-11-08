@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_1251"
+    android:id="@+id/cl_group_rooms_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_1251"
@@ -13,7 +13,7 @@
 
     <!-- Header: Title, Subtitle, and Avatar (Fixed Top) -->
     <TextView
-        android:id="@+id/node_422_1255"
+        android:id="@+id/tv_group_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -27,11 +27,11 @@
         android:includeFontPadding="false"
         android:tag="422:1255"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/node_422_1311"
+        app:layout_constraintEnd_toStartOf="@id/btn_group_avatar"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
-        android:id="@+id/node_422_1256"
+        android:id="@+id/tv_group_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
@@ -42,13 +42,13 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:tag="422:1256"
-        app:layout_constraintStart_toStartOf="@id/node_422_1255"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1255"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1255" />
+        app:layout_constraintStart_toStartOf="@id/tv_group_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_group_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_title" />
 
     <!-- Avatar Initial Button (merged node_422_1253 & node_422_1254 into node_422_1311 route -> 422:622) -->
     <TextView
-        android:id="@+id/node_422_1311"
+        android:id="@+id/btn_group_avatar"
         android:layout_width="@dimen/_34sdp"
         android:layout_height="@dimen/_34sdp"
         android:layout_marginEnd="@dimen/_16sdp"
@@ -65,12 +65,12 @@
         android:focusable="true"
         android:tag="422:1311"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_1255"
-        app:layout_constraintBottom_toBottomOf="@id/node_422_1256" />
+        app:layout_constraintTop_toTopOf="@id/tv_group_title"
+        app:layout_constraintBottom_toBottomOf="@id/tv_group_subtitle" />
 
     <!-- Search input (Fixed Top) -->
     <EditText
-        android:id="@+id/node_422_1280"
+        android:id="@+id/et_group_search"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -89,26 +89,26 @@
         android:includeFontPadding="false"
         android:importantForAutofill="no"
         android:tag="422:1280"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1256"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_subtitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Filter chips (Fixed Top, merged FrameLayout + TextView) -->
     <LinearLayout
-        android:id="@+id/layout_filter_chips"
+        android:id="@+id/ll_group_filter_chips"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_10sdp"
         android:orientation="horizontal"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1280"
+        app:layout_constraintTop_toBottomOf="@id/et_group_search"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Tab 1: Phòng của tôi (route node_422_1282 -> 422:1459, merged node_422_1283) -->
         <TextView
-            android:id="@+id/node_422_1282"
+            android:id="@+id/btn_group_filter_my_rooms"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_26sdp"
             android:background="@drawable/bg_422_1282"
@@ -127,7 +127,7 @@
 
         <!-- Tab 2: Khám phá (merged node_422_1284 & node_422_1285) -->
         <TextView
-            android:id="@+id/node_422_1284"
+            android:id="@+id/btn_group_filter_explore"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_26sdp"
             android:layout_marginStart="@dimen/_8sdp"
@@ -147,18 +147,18 @@
 
     <!-- Section title & Sort action (Fixed Top) -->
     <RelativeLayout
-        android:id="@+id/layout_section_title"
+        android:id="@+id/rl_group_section_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_14sdp"
-        app:layout_constraintTop_toBottomOf="@id/layout_filter_chips"
+        app:layout_constraintTop_toBottomOf="@id/ll_group_filter_chips"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            android:id="@+id/node_422_1286"
+            android:id="@+id/tv_group_section_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
@@ -172,7 +172,7 @@
 
         <!-- Sort button -->
         <TextView
-            android:id="@+id/node_422_1315"
+            android:id="@+id/btn_group_sort"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_28sdp"
             android:paddingStart="@dimen/_8sdp"
@@ -191,11 +191,11 @@
 
         <!-- Sort menu dropdown (Inlined from s05_group_sort_item, visibility gone by default) -->
         <LinearLayout
-            android:id="@+id/ll_sort_menu"
+            android:id="@+id/ll_group_sort_menu"
             android:layout_width="wrap_content"
             android:minWidth="@dimen/_150sdp"
             android:layout_height="wrap_content"
-            android:layout_below="@id/node_422_1315"
+            android:layout_below="@id/btn_group_sort"
             android:layout_alignParentEnd="true"
             android:layout_marginTop="@dimen/_4sdp"
             android:orientation="vertical"
@@ -208,7 +208,7 @@
 
             <!-- Option 1: A->Z -->
             <CheckBox
-                android:id="@+id/cb_sort_az"
+                android:id="@+id/cb_group_sort_az"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:gravity="center_vertical"
@@ -226,7 +226,7 @@
 
             <!-- Option 2: Z->A -->
             <CheckBox
-                android:id="@+id/cb_sort_za"
+                android:id="@+id/cb_group_sort_za"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:gravity="center_vertical"
@@ -243,7 +243,7 @@
 
             <!-- Option 3: mới nhất->cũ nhất -->
             <CheckBox
-                android:id="@+id/cb_sort_newest"
+                android:id="@+id/cb_group_sort_newest"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:gravity="center_vertical"
@@ -260,7 +260,7 @@
 
             <!-- Option 4: cũ nhất->mới nhất -->
             <CheckBox
-                android:id="@+id/cb_sort_oldest"
+                android:id="@+id/cb_group_sort_oldest"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:gravity="center_vertical"
@@ -277,7 +277,7 @@
 
             <!-- Option 5: nhiều nhất->ít nhất -->
             <CheckBox
-                android:id="@+id/cb_sort_most"
+                android:id="@+id/cb_group_sort_most"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:gravity="center_vertical"
@@ -294,7 +294,7 @@
 
             <!-- Option 6: ít nhất->nhiều nhất -->
             <CheckBox
-                android:id="@+id/cb_sort_least"
+                android:id="@+id/cb_group_sort_least"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_32sdp"
                 android:gravity="center_vertical"
@@ -313,7 +313,7 @@
 
     <!-- Scrollable main content -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/scroll_content"
+        android:id="@+id/nsv_group_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_6sdp"
@@ -321,8 +321,8 @@
         android:fillViewport="true"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        app:layout_constraintTop_toBottomOf="@id/layout_section_title"
-        app:layout_constraintBottom_toTopOf="@id/node_422_1308"
+        app:layout_constraintTop_toBottomOf="@id/rl_group_section_title"
+        app:layout_constraintBottom_toTopOf="@id/btn_group_create_room"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -343,6 +343,7 @@
                 android:orientation="vertical">
 
                 <include
+                    android:id="@+id/cl_group_set_root"
                     layout="@layout/s05_group_set_fragment"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
@@ -351,7 +352,7 @@
 
             <!-- Empty state (hidden in Base Case, toggled when list is empty) -->
             <TextView
-                android:id="@+id/tv_empty_group_list"
+                android:id="@+id/tv_group_empty_list"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -369,7 +370,7 @@
 
     <!-- Create group CTA button (Fixed Bottom above nav bar: route node_422_1308 -> 422:1341, merged node_422_1305 & node_422_1306) -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_1308"
+        android:id="@+id/btn_group_create_room"
         android:layout_width="0dp"
         android:layout_height="@dimen/_44sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -387,13 +388,13 @@
         android:clickable="true"
         android:focusable="true"
         android:tag="422:1308"
-        app:layout_constraintBottom_toTopOf="@id/node_422_1258"
+        app:layout_constraintBottom_toTopOf="@id/v_group_bottom_divider"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Bottom navigation divider -->
     <View
-        android:id="@+id/node_422_1258"
+        android:id="@+id/v_group_bottom_divider"
         android:layout_width="0dp"
         android:layout_height="1dp"
         android:background="@drawable/bg_422_1258"

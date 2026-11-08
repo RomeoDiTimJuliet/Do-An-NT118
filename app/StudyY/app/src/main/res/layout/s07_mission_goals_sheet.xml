@@ -3,13 +3,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_4205"
+    android:id="@+id/rl_mission_goals_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_4292">
 
     <LinearLayout
-        android:id="@+id/top_content"
+        android:id="@+id/ll_mission_top_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
@@ -19,7 +19,7 @@
         android:paddingTop="@dimen/_8sdp">
 
         <View
-            android:id="@+id/node_422_4293"
+            android:id="@+id/btn_mission_drag_handle"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_4sdp"
             android:layout_gravity="center_horizontal"
@@ -36,6 +36,7 @@
             android:layout_marginTop="@dimen/_12sdp">
 
             <TextView
+                android:id="@+id/btn_mission_month"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
@@ -56,7 +57,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/node_422_4338"
+                    android:id="@+id/btn_mission_period_daily"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="@dimen/_26sdp"
@@ -69,7 +70,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4340"
+                    android:id="@+id/btn_mission_period_weekly"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:layout_height="@dimen/_26sdp"
@@ -90,7 +91,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/node_422_4324"
+                    android:id="@+id/btn_mission_day_mon"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -103,7 +104,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4326"
+                    android:id="@+id/btn_mission_day_tue"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -117,7 +118,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4328"
+                    android:id="@+id/btn_mission_day_wed"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -131,7 +132,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4330"
+                    android:id="@+id/btn_mission_day_thu"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -145,7 +146,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4332"
+                    android:id="@+id/btn_mission_day_fri"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -159,7 +160,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4334"
+                    android:id="@+id/btn_mission_day_sat"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -173,7 +174,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4336"
+                    android:id="@+id/btn_mission_day_sun"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
@@ -194,7 +195,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/node_422_4341"
+                android:id="@+id/tv_mission_daily_target_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_14sdp"
@@ -206,7 +207,7 @@
                 android:includeFontPadding="false" />
 
             <LinearLayout
-                android:id="@+id/node_422_4296"
+                android:id="@+id/ll_mission_daily_target_container"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_46sdp"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -217,7 +218,7 @@
                 android:paddingEnd="@dimen/_12sdp">
 
                 <FrameLayout
-                    android:id="@+id/node_422_4297"
+                    android:id="@+id/btn_mission_decrease_time"
                     android:layout_width="@dimen/_28sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_422_4297"
@@ -225,7 +226,7 @@
                     android:focusable="true">
 
                     <View
-                        android:id="@+id/node_422_4298"
+                        android:id="@+id/v_mission_decrease_icon"
                         android:layout_width="@dimen/_12sdp"
                         android:layout_height="@dimen/_2sdp"
                         android:layout_gravity="center"
@@ -233,7 +234,7 @@
                 </FrameLayout>
 
                 <TextView
-                    android:id="@+id/node_422_4299"
+                    android:id="@+id/tv_mission_target_time"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -247,7 +248,7 @@
                     android:includeFontPadding="false" />
 
                 <FrameLayout
-                    android:id="@+id/node_422_4300"
+                    android:id="@+id/btn_mission_increase_time"
                     android:layout_width="@dimen/_28sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_422_4300"
@@ -255,14 +256,14 @@
                     android:focusable="true">
 
                     <View
-                        android:id="@+id/node_422_4301"
+                        android:id="@+id/v_mission_increase_icon_horizontal"
                         android:layout_width="@dimen/_12sdp"
                         android:layout_height="@dimen/_2sdp"
                         android:layout_gravity="center"
                         android:background="@drawable/bg_422_4301" />
 
                     <View
-                        android:id="@+id/node_422_4302"
+                        android:id="@+id/v_mission_increase_icon_vertical"
                         android:layout_width="@dimen/_2sdp"
                         android:layout_height="@dimen/_12sdp"
                         android:layout_gravity="center"
@@ -277,7 +278,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/node_422_4304"
+                    android:id="@+id/btn_mission_preset_1h"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
@@ -290,7 +291,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4306"
+                    android:id="@+id/btn_mission_preset_2h"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
@@ -304,7 +305,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4308"
+                    android:id="@+id/btn_mission_preset_3h"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
@@ -318,7 +319,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4310"
+                    android:id="@+id/btn_mission_preset_4h"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
@@ -332,7 +333,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4312"
+                    android:id="@+id/btn_mission_preset_5h"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
@@ -346,7 +347,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_4314"
+                    android:id="@+id/btn_mission_preset_6h"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
@@ -369,7 +370,7 @@
             android:gravity="center_vertical">
 
             <TextView
-                android:id="@+id/node_422_4344"
+                android:id="@+id/tv_mission_repeat_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Cho phép lặp lại trong ngày"
@@ -379,7 +380,7 @@
                 android:includeFontPadding="false" />
 
             <ImageView
-                android:id="@+id/node_422_4346"
+                android:id="@+id/btn_mission_repeat_help"
                 android:layout_width="@dimen/_16sdp"
                 android:layout_height="@dimen/_16sdp"
                 android:layout_marginStart="@dimen/_1sdp"
@@ -394,7 +395,7 @@
                 android:layout_weight="1" />
 
             <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/node_422_4349"
+                android:id="@+id/sw_mission_repeat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="false"
@@ -406,7 +407,7 @@
         </LinearLayout>
 
         <TextView
-            android:id="@+id/node_422_4315"
+            android:id="@+id/tv_mission_goal_list_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_14sdp"
@@ -421,7 +422,7 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/top_content"
+        android:layout_below="@id/ll_mission_top_content"
         android:layout_alignParentBottom="true"
         android:fillViewport="true">
 
@@ -434,7 +435,7 @@
             android:orientation="vertical">
 
             <LinearLayout
-                android:id="@+id/node_422_4316"
+                android:id="@+id/btn_mission_empty_state"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
                 android:layout_marginTop="@dimen/_8sdp"
@@ -446,7 +447,7 @@
                 android:focusable="true">
 
                 <ImageView
-                    android:id="@+id/node_422_4317"
+                    android:id="@+id/iv_mission_empty_icon"
                     android:layout_width="@dimen/_18sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:layout_marginEnd="@dimen/_6sdp"
@@ -454,7 +455,7 @@
                     android:scaleType="fitCenter" />
 
                 <TextView
-                    android:id="@+id/node_422_4319"
+                    android:id="@+id/tv_mission_empty_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Hiện tại chưa có mục tiêu trong ngày"
@@ -468,7 +469,7 @@
     </androidx.core.widget.NestedScrollView>
 
     <LinearLayout
-        android:id="@+id/bottom_action_bar"
+        android:id="@+id/ll_mission_bottom_action_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
@@ -480,7 +481,7 @@
         android:gravity="end|center_vertical">
 
         <TextView
-            android:id="@+id/node_422_4354"
+            android:id="@+id/btn_mission_save"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:layout_marginEnd="@dimen/_10sdp"
@@ -496,7 +497,7 @@
             android:focusable="true" />
 
         <TextView
-            android:id="@+id/node_422_4351"
+            android:id="@+id/btn_mission_add_goal"
             android:layout_width="@dimen/_40sdp"
             android:layout_height="@dimen/_40sdp"
             android:background="@drawable/ic_status_dot_inactive"

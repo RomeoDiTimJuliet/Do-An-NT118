@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/screen_root_422_906"
+    android:id="@+id/cl_flashcard_import_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_422_906"
@@ -21,9 +21,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Header: Back Button (route node_422_923 -> back, gộp FrameLayout và View theo B4 & A2) -->
+            <!-- Header: Back Button -->
             <ImageView
-                android:id="@+id/node_422_923"
+                android:id="@+id/btn_flashcard_back"
                 android:layout_width="@dimen/_36sdp"
                 android:layout_height="@dimen/_36sdp"
                 android:padding="@dimen/_9sdp"
@@ -40,7 +40,7 @@
 
             <!-- Header: Title -->
             <TextView
-                android:id="@+id/node_422_910"
+                android:id="@+id/tv_flashcard_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_8sdp"
@@ -53,14 +53,14 @@
                 android:textStyle="bold"
                 android:includeFontPadding="false"
                 android:tag="422:910"
-                app:layout_constraintStart_toEndOf="@id/node_422_923"
-                app:layout_constraintTop_toTopOf="@id/node_422_923"
-                app:layout_constraintBottom_toBottomOf="@id/node_422_923"
+                app:layout_constraintStart_toEndOf="@id/btn_flashcard_back"
+                app:layout_constraintTop_toTopOf="@id/btn_flashcard_back"
+                app:layout_constraintBottom_toBottomOf="@id/btn_flashcard_back"
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <!-- Upload Card Section -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_911"
+                android:id="@+id/cl_flashcard_upload_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
@@ -72,12 +72,12 @@
                 android:paddingTop="@dimen/_20sdp"
                 android:paddingBottom="@dimen/_20sdp"
                 android:tag="422:911"
-                app:layout_constraintTop_toBottomOf="@id/node_422_923"
+                app:layout_constraintTop_toBottomOf="@id/btn_flashcard_back"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <ImageView
-                    android:id="@+id/node_422_928"
+                    android:id="@+id/iv_flashcard_upload_icon"
                     android:layout_width="@dimen/_48sdp"
                     android:layout_height="@dimen/_48sdp"
                     android:src="@drawable/ic_folder_import"
@@ -89,7 +89,7 @@
                     app:layout_constraintEnd_toEndOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_912"
+                    android:id="@+id/tv_flashcard_upload_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_12sdp"
@@ -101,12 +101,12 @@
                     android:textStyle="bold"
                     android:includeFontPadding="false"
                     android:tag="422:912"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_928"
+                    app:layout_constraintTop_toBottomOf="@id/iv_flashcard_upload_icon"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_913"
+                    android:id="@+id/tv_flashcard_supported_formats"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_4sdp"
@@ -117,13 +117,13 @@
                     android:textSize="@dimen/_10ssp"
                     android:includeFontPadding="false"
                     android:tag="422:913"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_912"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_upload_title"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 
-                <!-- Nút "Chọn tệp từ thiết bị" (gộp FrameLayout và TextView theo B4/B2) -->
+                <!-- Nút "Chọn tệp từ thiết bị" -->
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/node_422_914"
+                    android:id="@+id/btn_flashcard_choose_file"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/_36sdp"
                     android:layout_marginTop="@dimen/_14sdp"
@@ -142,14 +142,14 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:tag="422:914"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_913"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_supported_formats"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Section 2: Cách nhận dạng dữ liệu -->
             <TextView
-                android:id="@+id/node_422_916"
+                android:id="@+id/tv_flashcard_guide_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
@@ -163,13 +163,13 @@
                 android:textStyle="bold"
                 android:includeFontPadding="false"
                 android:tag="422:916"
-                app:layout_constraintTop_toBottomOf="@id/node_422_911"
+                app:layout_constraintTop_toBottomOf="@id/cl_flashcard_upload_card"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <!-- Row 1: TXT / MD -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_917"
+                android:id="@+id/cl_flashcard_guide_txt_md"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
@@ -178,12 +178,12 @@
                 android:background="@drawable/bg_422_917"
                 android:padding="@dimen/_10sdp"
                 android:tag="422:917"
-                app:layout_constraintTop_toBottomOf="@id/node_422_916"
+                app:layout_constraintTop_toBottomOf="@id/tv_flashcard_guide_title"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <View
-                    android:id="@+id/node_422_918"
+                    android:id="@+id/v_flashcard_txt_md_indicator"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_422_918"
@@ -193,7 +193,7 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_919"
+                    android:id="@+id/tv_flashcard_txt_md_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -206,12 +206,12 @@
                     android:textStyle="bold"
                     android:includeFontPadding="false"
                     android:tag="422:919"
-                    app:layout_constraintStart_toEndOf="@id/node_422_918"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_921"
+                    app:layout_constraintStart_toEndOf="@id/v_flashcard_txt_md_indicator"
+                    app:layout_constraintEnd_toStartOf="@id/iv_flashcard_txt_md_chevron"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_920"
+                    android:id="@+id/tv_flashcard_txt_md_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="0dp"
@@ -224,13 +224,13 @@
                     android:textSize="@dimen/_10ssp"
                     android:includeFontPadding="false"
                     android:tag="422:920"
-                    app:layout_constraintStart_toStartOf="@id/node_422_919"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_921"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_919"
+                    app:layout_constraintStart_toStartOf="@id/tv_flashcard_txt_md_title"
+                    app:layout_constraintEnd_toStartOf="@id/iv_flashcard_txt_md_chevron"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_txt_md_title"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <ImageView
-                    android:id="@+id/node_422_921"
+                    android:id="@+id/iv_flashcard_txt_md_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -244,7 +244,7 @@
 
             <!-- Row 2: CSV / XLSX -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_924"
+                android:id="@+id/cl_flashcard_guide_csv_xlsx"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
@@ -253,12 +253,12 @@
                 android:background="@drawable/bg_422_924"
                 android:padding="@dimen/_10sdp"
                 android:tag="422:924"
-                app:layout_constraintTop_toBottomOf="@id/node_422_917"
+                app:layout_constraintTop_toBottomOf="@id/cl_flashcard_guide_txt_md"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <View
-                    android:id="@+id/node_422_925"
+                    android:id="@+id/v_flashcard_csv_xlsx_indicator"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_422_925"
@@ -268,7 +268,7 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_926"
+                    android:id="@+id/tv_flashcard_csv_xlsx_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -281,12 +281,12 @@
                     android:textStyle="bold"
                     android:includeFontPadding="false"
                     android:tag="422:926"
-                    app:layout_constraintStart_toEndOf="@id/node_422_925"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_930"
+                    app:layout_constraintStart_toEndOf="@id/v_flashcard_csv_xlsx_indicator"
+                    app:layout_constraintEnd_toStartOf="@id/iv_flashcard_csv_xlsx_chevron"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_927"
+                    android:id="@+id/tv_flashcard_csv_xlsx_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_3sdp"
@@ -298,13 +298,13 @@
                     android:textSize="@dimen/_10ssp"
                     android:includeFontPadding="false"
                     android:tag="422:927"
-                    app:layout_constraintStart_toStartOf="@id/node_422_926"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_930"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_926"
+                    app:layout_constraintStart_toStartOf="@id/tv_flashcard_csv_xlsx_title"
+                    app:layout_constraintEnd_toStartOf="@id/iv_flashcard_csv_xlsx_chevron"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_csv_xlsx_title"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <ImageView
-                    android:id="@+id/node_422_930"
+                    android:id="@+id/iv_flashcard_csv_xlsx_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -318,7 +318,7 @@
 
             <!-- Row 3: Ảnh flashcard -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_932"
+                android:id="@+id/cl_flashcard_guide_image"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
@@ -327,12 +327,12 @@
                 android:background="@drawable/bg_422_932"
                 android:padding="@dimen/_10sdp"
                 android:tag="422:932"
-                app:layout_constraintTop_toBottomOf="@id/node_422_924"
+                app:layout_constraintTop_toBottomOf="@id/cl_flashcard_guide_csv_xlsx"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <View
-                    android:id="@+id/node_422_933"
+                    android:id="@+id/v_flashcard_image_indicator"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_422_933"
@@ -342,7 +342,7 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_934"
+                    android:id="@+id/tv_flashcard_image_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_8sdp"
@@ -355,12 +355,12 @@
                     android:textStyle="bold"
                     android:includeFontPadding="false"
                     android:tag="422:934"
-                    app:layout_constraintStart_toEndOf="@id/node_422_933"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_936"
+                    app:layout_constraintStart_toEndOf="@id/v_flashcard_image_indicator"
+                    app:layout_constraintEnd_toStartOf="@id/iv_flashcard_image_chevron"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/node_422_935"
+                    android:id="@+id/tv_flashcard_image_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_3sdp"
@@ -372,13 +372,13 @@
                     android:textSize="@dimen/_10ssp"
                     android:includeFontPadding="false"
                     android:tag="422:935"
-                    app:layout_constraintStart_toStartOf="@id/node_422_934"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_936"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_934"
+                    app:layout_constraintStart_toStartOf="@id/tv_flashcard_image_title"
+                    app:layout_constraintEnd_toStartOf="@id/iv_flashcard_image_chevron"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_image_title"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <ImageView
-                    android:id="@+id/node_422_936"
+                    android:id="@+id/iv_flashcard_image_chevron"
                     android:layout_width="@dimen/_16sdp"
                     android:layout_height="@dimen/_16sdp"
                     android:src="@drawable/ic_chevron_right"
@@ -390,9 +390,9 @@
                     app:layout_constraintBottom_toBottomOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Section 3: Ví dụ định dạng (chuyển sang LinearLayout dọc theo B4, neo đáy theo C1) -->
+            <!-- Section 3: Ví dụ định dạng -->
             <LinearLayout
-                android:id="@+id/node_422_938"
+                android:id="@+id/ll_flashcard_example_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -403,13 +403,13 @@
                 android:background="@drawable/bg_422_938"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:938"
-                app:layout_constraintTop_toBottomOf="@id/node_422_932"
+                app:layout_constraintTop_toBottomOf="@id/cl_flashcard_guide_image"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
                 <TextView
-                    android:id="@+id/node_422_939"
+                    android:id="@+id/tv_flashcard_example_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/roboto"
@@ -422,7 +422,7 @@
                     android:tag="422:939" />
 
                 <TextView
-                    android:id="@+id/node_422_940"
+                    android:id="@+id/tv_flashcard_example_desc"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_6sdp"

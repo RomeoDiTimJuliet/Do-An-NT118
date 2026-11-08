@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/ll_auth_root"
+    android:id="@+id/ll_auth_register_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -19,9 +19,9 @@
         android:layout_marginTop="@dimen/_24sdp"
         android:layout_marginEnd="@dimen/_16sdp">
 
-        <!-- Nút Back (route btn_auth_back -> 422:511) - Chuẩn hóa ic_chevron_left -->
+        <!-- Nút Back (route btn_back -> 422:511) - Chuẩn hóa ic_chevron_left -->
         <ImageView
-            android:id="@+id/btn_auth_back"
+            android:id="@+id/btn_back"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
             android:padding="@dimen/_9sdp"
@@ -47,7 +47,7 @@
             app:layout_constraintVertical_chainStyle="packed"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/tv_auth_subtitle"
-            app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+            app:layout_constraintStart_toEndOf="@+id/btn_back"
             app:layout_constraintEnd_toEndOf="parent" />
 
         <TextView
@@ -63,7 +63,7 @@
             android:includeFontPadding="false"
             app:layout_constraintTop_toBottomOf="@+id/tv_auth_title"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/btn_auth_back"
+            app:layout_constraintStart_toEndOf="@+id/btn_back"
             app:layout_constraintEnd_toEndOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

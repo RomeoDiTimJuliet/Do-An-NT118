@@ -4,6 +4,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
+/**
+ * Dat lai mat khau bang ma TOTP (6 so) hoac ma khoi phuc (XXXXX-XXXXX).
+ */
 public record ResetPasswordRequest(
 
         @NotBlank(message = "Số điện thoại không được để trống")
@@ -13,12 +16,13 @@ public record ResetPasswordRequest(
         )
         String phoneNumber,
 
-        @NotBlank(message = "Mã OTP không được để trống")
-        @Pattern(
-                regexp = "\\d{6}",
-                message = "Mã OTP phải gồm đúng 6 chữ số"
+        @NotBlank(message = "Mã xác thực không được để trống")
+        @Size(
+                min = 6,
+                max = 15,
+                message = "Mã xác thực không hợp lệ"
         )
-        String otp,
+        String code,
 
         @NotBlank(message = "Mật khẩu mới không được để trống")
         @Size(
@@ -31,4 +35,5 @@ public record ResetPasswordRequest(
         @NotBlank(message = "Xác nhận mật khẩu không được để trống")
         String confirmPassword
 
-) {}
+) {
+}

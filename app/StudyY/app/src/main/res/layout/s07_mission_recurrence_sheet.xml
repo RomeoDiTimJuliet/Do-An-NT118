@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/box_recurrence_explanation"
+    android:id="@+id/ll_mission_recurrence_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_422_4504"
@@ -9,7 +9,7 @@
     android:padding="@dimen/_10sdp">
 
     <TextView
-        android:id="@+id/node_422_4505"
+        android:id="@+id/tv_mission_recurrence_explanation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Khi bật: Thiết bị sẽ gửi thông báo mỗi khi bạn đạt thời gian mục tiêu, đồng thời tự động đặt lại chu kỳ đếm mới cho lần mở ứng dụng tiếp theo."
@@ -20,7 +20,7 @@
         android:lineSpacingExtra="@dimen/_2sdp" />
 
     <TextView
-        android:id="@+id/node_422_4506"
+        android:id="@+id/tv_mission_recurrence_note"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"

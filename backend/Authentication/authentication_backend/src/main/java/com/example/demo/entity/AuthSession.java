@@ -17,7 +17,6 @@ public class AuthSession {
 
     @Column(name = "created_at",
             nullable = false,
-            insertable = false,
             updatable = false)
     private OffsetDateTime createdAt;
 
@@ -28,6 +27,13 @@ public class AuthSession {
     private OffsetDateTime revokedAt;
 
     public AuthSession() {
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        if (createdAt == null) {
+            createdAt = OffsetDateTime.now(java.time.ZoneOffset.UTC);
+        }
     }
 
     public Long getId() {

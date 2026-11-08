@@ -38,18 +38,219 @@ Một luồng sử dụng tiêu biểu:
 
 ## Trạng thái repository
 
-Repository hiện có web prototype để thử nghiệm trải nghiệm người dùng. Ứng dụng Android và backend thật vẫn chưa được triển khai:
+Ứng dụng Android và backend xác thực đã có source code trong repository và đang chạy thật trên VPS:
 
 | Hạng mục | Trạng thái |
 | --- | --- |
 | Đặc tả chức năng | Đã có trong file XLSX |
 | Web prototype | Có tại [`web/`](web) |
-| Source code Android | Chưa có trong repository |
-| Source code backend | Chưa có trong repository |
-| Cấu hình Android/backend | Chưa có |
+| Source code Android | Có tại [`app/StudyY`](app/StudyY) |
+| Source code backend | Có tại [`backend/Authentication/authentication_backend`](backend/Authentication/authentication_backend) |
+| Cấu hình Android/backend | `app/StudyY/app/build.gradle.kts`, `application-prod.properties` |
 | Roadmap triển khai | Xem [PHASE.md](PHASE.md) |
 
-Web prototype chạy bằng dữ liệu mock để kiểm tra UI/UX; chưa có đăng nhập, database, API hoặc realtime. Các lệnh Android/backend sẽ được bổ sung khi source code tương ứng được đưa vào repo.
+Web prototype chạy bằng dữ liệu mock để kiểm tra UI/UX.
+
+**Backend xác thực** đã hoàn chỉnh và chạy thật: đăng ký, đăng nhập, Google Authenticator (TOTP), quên/đổi mật khẩu, đăng nhập bằng Google, xóa tài khoản và trang quản trị web. Tài liệu từng endpoint ở [`docs/API.md`](docs/API.md).
+
+**Ứng dụng Android** đang được nhóm hoàn thiện song song. Hiện app đã có bộ khung giao diện theo thiết kế Figma và đang được nối dần vào backend thật; các module ngoài phần xác thực vẫn dùng dữ liệu mẫu.
+
+### Xác thực: đăng ký và quên mật khẩu dùng Google Authenticator (TOTP)
+
+Backend không gửi SMS/email OTP. Khi đăng ký, hệ thống trả về một secret TOTP và URI `otpauth://`, ứng dụng hiển thị mã QR để thêm vào Google Authenticator. Tài khoản chỉ được kích hoạt sau khi người dùng nhập đúng mã 6 số (`POST /api/v1/auth/totp/confirm`), và hệ thống trả về 10 mã khôi phục dùng một lần.
+
+Đăng nhập vẫn là số điện thoại + mật khẩu, không yêu cầu 2FA. Mã TOTP chỉ dùng cho đăng ký và quên mật khẩu. Mã khôi phục dùng thay mã TOTP khi mất điện thoại.
+
+### Đăng nhập bằng Google (Flow A — ID token)
+
+Backend nhận **Google ID token** tại `POST /api/v1/auth/oauth/google` và tự xác minh
+chữ ký RS256 bằng bộ khóa công khai của Google (`GoogleTokenVerifier` +
+`GoogleJwksProvider`, cache JWKS 1 giờ, tự nạp lại khi gặp `kid` lạ) nên **không cần
+client secret** và không mở trình duyệt.
+
+Chọn Flow A thay vì Flow B (authorization code + redirect) vì:
+
+- Không phải giữ client secret trong app — thứ không thể bảo vệ được trong APK.
+- Không cần Custom Tab/App Link, không phụ thuộc `redirect_uri`.
+- Backend chỉ cần xác minh một JWT bằng JJWT đã có sẵn, không thêm dependency.
+
+Phía app, ID token này do **Credential Manager** của Android cấp (thư viện
+`androidx.credentials` + `googleid`), cấu hình bằng Web client ID.
+
+Vì StudyY dùng **số điện thoại làm tên đăng nhập**, tài khoản Google mới phải trải
+qua luồng 3 bước trước khi có phiên thật:
+
+| Bước | Endpoint | Kết quả |
+| --- | --- | --- |
+| 1 | `POST /auth/oauth/google` | `session` nếu đã hoàn tất, ngược lại `linkToken` (15 phút) + `nextStep` |
+| 2 | `POST /auth/oauth/google/phone` | Gắn số điện thoại, trả secret TOTP để vẽ QR |
+| 2b | `POST /auth/oauth/google/phone/resume` | Người dùng thoát giữa lúc quét QR → lấy lại QR |
+| 3 | `POST /auth/oauth/google/phone/confirm` | Kích hoạt tài khoản, trả session + 10 mã khôi phục |
+
+Điểm thiết kế quan trọng:
+
+- `linkToken` là JWT `type=phone_link` sống 15 phút, **không phải** access token.
+  Khi `onboardingRequired = true` thì `session = null`, nên tài khoản chưa liên kết
+  không thể gọi bất kỳ API cần xác thực nào.
+- Cột `users.phone_number` cho phép `NULL` để chứa tài khoản Google trong lúc chờ
+  liên kết; ràng buộc `chk_user_has_identity` bảo đảm mọi tài khoản luôn có ít nhất
+  một định danh đăng nhập (`phone_number` hoặc `google_sub`).
+- **Email không phải khóa duy nhất** và email Google **không** được tự động gộp vào
+  tài khoản trùng email. Nếu gộp, kẻ kiểm soát một email Google sẽ chiếm được tài
+  khoản số điện thoại của người khác.
+- Tài khoản Google có `password_hash = NULL`; đăng nhập bằng mật khẩu trả `401`,
+  còn `/auth/password/change` coi lần đặt đầu tiên là "đặt mật khẩu"
+  (`currentPassword` được bỏ trống).
+
+## Chạy backend
+
+Yêu cầu: JDK 21 và PostgreSQL (khi chạy profile `prod`). Chạy test không cần database vì profile `test` dùng H2 in-memory.
+
+```bash
+cd backend/Authentication/authentication_backend
+./mvnw test                 # 75 test, không cần PostgreSQL
+./mvnw spring-boot:run      # chạy local, profile dev
+```
+
+Cấu hình production nằm ở `src/main/resources/application-prod.properties`; mật khẩu database và JWT secret đọc từ biến môi trường (`STUDYY_DB_PASSWORD`, `STUDYY_JWT_SECRET`, ...). Không đặt `spring.profiles.active` trong file properties, hãy truyền qua biến môi trường.
+
+### API chính
+
+| Method | Đường dẫn | Mô tả |
+| --- | --- | --- |
+| POST | `/api/v1/auth/register` | Tạo tài khoản, trả về secret TOTP + URI QR |
+| POST | `/api/v1/auth/totp/confirm` | Kích hoạt tài khoản, trả về 10 mã khôi phục |
+| POST | `/api/v1/auth/totp/setup` | Cấp lại secret TOTP khi chưa kích hoạt |
+| POST | `/api/v1/auth/login` | Đăng nhập, trả access token + refresh token |
+| POST | `/api/v1/auth/refresh` | Cấp access token mới |
+| POST | `/api/v1/auth/logout` | Thu hồi refresh token |
+| GET | `/api/v1/auth/me` | Thông tin người dùng hiện tại |
+| POST | `/api/v1/auth/password/forgot` | Bước 1 quên mật khẩu (luôn trả lời trung tính) |
+| POST | `/api/v1/auth/password/reset` | Đặt lại mật khẩu bằng mã TOTP hoặc mã khôi phục |
+| POST | `/api/v1/auth/password/change` | Đổi mật khẩu khi đã đăng nhập (hoặc đặt mật khẩu lần đầu) |
+| POST | `/api/v1/auth/oauth/google` | Đăng nhập bằng Google ID token |
+| POST | `/api/v1/auth/oauth/google/phone` | Liên kết số điện thoại cho tài khoản Google mới |
+| POST | `/api/v1/auth/oauth/google/phone/resume` | Lấy lại mã QR TOTP khi thoát giữa lúc quét |
+| POST | `/api/v1/auth/oauth/google/phone/confirm` | Kích hoạt tài khoản Google, cấp session + mã khôi phục |
+| DELETE | `/api/v1/users/me` | Xóa vĩnh viễn tài khoản của chính mình |
+| GET | `/api/v1/health` | Kiểm tra API còn sống |
+
+Mọi response dùng envelope `{success, message, data}`. Tài liệu đầy đủ từng tham số
+và ví dụ nằm ở [`docs/API.md`](docs/API.md).
+
+## Trang quản trị (`/admin/`)
+
+Backend phục vụ luôn giao diện quản trị tĩnh tại `https://studxy-api.finnvnoi.top/admin/`
+(không cần build frontend, không cần server riêng). Giao diện cho phép:
+
+- Xem số liệu tổng quan: tổng tài khoản, đã/chưa xác minh, đang bị khóa, số phiên.
+- Tìm kiếm, lọc, sắp xếp và phân trang danh sách người dùng.
+- Khóa / mở khóa tài khoản kèm lý do (tự động đăng xuất mọi thiết bị).
+- Thu hồi phiên đăng nhập, đặt lại TOTP khi người dùng mất thiết bị.
+- Xóa vĩnh viễn tài khoản (bắt buộc nhập lại số điện thoại để xác nhận).
+- Xem nhật ký thao tác quản trị (ai làm gì, lúc nào).
+
+Tài khoản quản trị **không** nằm trong database mà đọc từ biến môi trường:
+
+```bash
+# /opt/studyy/.env
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=mat-khau-rat-dai        # hoặc hash BCrypt bắt đầu bằng $2
+```
+
+Nếu để trống, trang quản trị trả `503 Chưa cấu hình tài khoản quản trị`.
+Admin token sống 8 giờ và tách hoàn toàn với token người dùng.
+
+## Ứng dụng Android
+
+Phần app đang được nhóm phát triển song song; tài liệu dưới đây mô tả cấu hình cần thiết để nối app vào backend ở trên.
+
+Mở thư mục `app/StudyY` bằng Android Studio, hoặc build bằng command line:
+
+```powershell
+cd app/StudyY
+.\tools\build.ps1 -Tasks @('assembleDebug')
+```
+
+APK nằm ở `app/build/outputs/apk/debug/app-debug.apk`.
+
+Địa chỉ backend mặc định là `https://studxy-api.finnvnoi.top/api/v1/`. Khi cần trỏ sang môi trường khác:
+
+```powershell
+.\tools\build.ps1 -Tasks @('assembleDebug') -GradleArgs @('-PstudyyApiBaseUrl=http://127.0.0.1:8081/api/v1/')
+```
+
+Đăng nhập Google dùng **Web client ID**, không phải Android client ID — có thể ghi đè khi build:
+
+```powershell
+.\tools\build.ps1 -Tasks @('assembleDebug') -GradleArgs @('-PstudyyGoogleWebClientId=xxx.apps.googleusercontent.com')
+```
+
+Phía Google Cloud Console cần:
+
+1. OAuth consent screen đã cấu hình.
+2. **Web application** client — dùng chung cho `GOOGLE_WEB_CLIENT_ID` ở backend và app.
+3. **Android** client với package `com.doan.studyy` và SHA-1 của keystore dùng để ký
+   APK (debug hoặc release). Thiếu SHA-1 đúng thì bảng chọn tài khoản sẽ báo lỗi
+   `DEVELOPER_ERROR`.
+
+Bản debug cho phép HTTP thường để test qua SSH tunnel; bản release chỉ dùng HTTPS.
+
+## Triển khai backend lên VPS
+
+Backend xác thực đang chạy tại `https://studxy-api.finnvnoi.top`, phục vụ bởi Cloudflare Tunnel nên không cần mở port ra Internet và không cần chứng chỉ riêng trên máy chủ.
+
+| Hạng mục | Giá trị |
+| --- | --- |
+| Thư mục cài đặt | `/opt/studyy` |
+| Tiến trình | systemd unit `studyy-auth.service` |
+| Cổng lắng nghe | `127.0.0.1:8081` (chỉ nội bộ) |
+| Cấu hình | `/opt/studyy/.env`, `/opt/studyy/config/application.properties` |
+| JAR đang chạy | `/opt/studyy/app/current.jar` (symlink, giữ 3 bản gần nhất) |
+| Sao lưu database | cron `/etc/cron.d/studyy-auth` |
+| Định tuyến HTTPS | Cloudflare Tunnel `chatgpt2api-vps10` → `http://127.0.0.1:8081` |
+
+Nâng cấp phiên bản mới (script tự kiểm tra health check và rollback nếu lỗi):
+
+```bash
+scp target/demo-0.0.1-SNAPSHOT.jar root@<vps>:/root/studyy-auth-new.jar
+ssh root@<vps> 'bash /opt/studyy/scripts/deploy.sh /root/studyy-auth-new.jar'
+```
+
+### Cấu hình Google Sign-In trên máy chủ
+
+Phải có trong **cả** `/opt/studyy/.env` và `/opt/studyy/config/application.properties`:
+
+```bash
+GOOGLE_WEB_CLIENT_ID=130966022738-....apps.googleusercontent.com
+# app.google.client-id=130966022738-....apps.googleusercontent.com
+```
+
+Thiếu biến này, `/auth/oauth/google` trả `503 Máy chủ chưa cấu hình đăng nhập Google`
+trong khi các luồng đăng nhập khác vẫn hoạt động bình thường.
+
+### Chạy migration
+
+Các file trong `backend/Authentication/authentication_backend/database/` phải chạy
+**bằng role `studyy_app`, không phải `postgres`** — nếu chạy bằng `postgres`, các
+bảng mới thuộc sở hữu của `postgres` và ứng dụng sẽ nhận
+`permission denied for table ...`:
+
+```bash
+su - postgres -c "psql -d studyy_dtb -f /root/migrate_v4_google.sql"   # SAI
+psql -U studyy_app -d studyy_dtb -f /root/migrate_v4_google.sql        # ĐÚNG
+```
+
+`migrate_v4_google.sql` làm `users.phone_number` cho phép `NULL`, thêm
+`google_sub`/`email`/`avatar_url`, unique index bộ phận trên `google_sub` và ràng
+buộc `chk_user_has_identity`.
+
+Xem log và trạng thái:
+
+```bash
+systemctl status studyy-auth.service
+journalctl -u studyy-auth.service -f
+```
 
 ## Chạy web prototype
 
@@ -90,7 +291,7 @@ Prototype hiện minh họa dashboard, timer phiên học, flashcard và study c
 
 | API / module | Mục đích | Chức năng chính |
 | --- | --- | --- |
-| `UserAPI` | Tài khoản và hồ sơ | Đăng ký bằng Google hoặc số điện thoại, đăng nhập, access/refresh token, xác thực OTP, quên/đổi mật khẩu, hồ sơ, đăng xuất và xóa tài khoản |
+| `UserAPI` | Tài khoản và hồ sơ | Đăng ký bằng Google hoặc số điện thoại, đăng nhập, access/refresh token, xác thực TOTP, quên/đổi mật khẩu, hồ sơ, đăng xuất và xóa tài khoản |
 | `StudySessionAPI` | Phiên học | Bắt đầu, tạm dừng, tiếp tục, kết thúc, khôi phục và đồng bộ phiên học; cập nhật trạng thái qua heartbeat |
 | `FlashCardAPI` | Flashcard và ôn tập | Quản lý bộ thẻ, thẻ, thư mục; nhập dữ liệu; lưu bài dở dang; cập nhật tiến độ; tìm kiếm và sắp xếp |
 | `TestAPI` | Bộ kiểm tra | Tạo và chỉnh sửa bộ kiểm tra; quản lý câu hỏi trắc nghiệm/tự luận; nộp bài; tổng hợp câu đúng/sai; xem lại hoặc làm lại bài |
@@ -106,19 +307,20 @@ Prototype hiện minh họa dashboard, timer phiên học, flashcard và study c
 
 ## Kiến trúc dự kiến
 
-Đặc tả hiện tại mô tả kiến trúc ở mức chức năng, chưa chứa source code hoặc sơ đồ triển khai hoàn chỉnh:
+Đặc tả mô tả kiến trúc ở mức chức năng. Phần **xác thực** đã có source code và đang chạy thật; các module còn lại mới ở mức đặc tả:
 
 ```text
 Android app (Java + XML, MVVM)
         |
-        | REST API (Spring Boot) + Retrofit 2 / heartbeat
+        | REST API (Spring Boot) + OkHttp
         v
 Backend services (Spring Boot)
-  |-- User, Study Session, Flashcard, Test, Group, Schedule, Statistic
-  |-- Message, Notification, Map, Place Review
-  `-- WebRTC / LiveKit cho cuộc gọi
+  |-- [đã có] Xác thực: tài khoản, TOTP, Google Sign-In, quản trị
+  |-- [đặc tả] Study Session, Flashcard, Test, Group, Schedule, Statistic
+  |-- [đặc tả] Message, Notification, Map, Place Review
+  `-- [đặc tả] WebRTC / LiveKit cho cuộc gọi
         |
-  `-- Dịch vụ bên ngoài: Google, OTP, MapBox, Google Map,
+  `-- Dịch vụ bên ngoài: Google Identity (JWKS), MapBox, Google Map,
       Google Calendar ICS, Firebase Cloud Messaging, LiveKit
 ```
 
@@ -129,7 +331,7 @@ Các phần mềm và dịch vụ được ghi trong file đặc tả:
 | Thành phần | Công nghệ / dịch vụ |
 | --- | --- |
 | Ứng dụng Android | Android Studio, Java, XML, MVVM |
-| Xác thực | OAuth / Google Sign-In, OTP số điện thoại |
+| Xác thực | Google Sign-In (Credential Manager, ID token) và TOTP (RFC 6238) |
 | Giao diện | Material Design Components, Figma, Lottie |
 | API và kiểm thử API | REST API, Spring Boot, Retrofit 2, Postman |
 | Cơ sở dữ liệu | PostgreSQL, SQLite |
@@ -154,6 +356,12 @@ File [Dac-ta-do-an.csv](Dac-ta-do-an.csv) là nguồn đặc tả chức năng v
 
 ```text
 .
+├── app/StudyY/                # Ứng dụng Android (Android Studio / Gradle)
+├── backend/                   # Backend xác thực (Spring Boot + PostgreSQL)
+│   └── Authentication/authentication_backend/
+├── docs/
+│   └── API.md                 # Tài liệu API tiếng Việt cho lập trình viên
+├── web/                       # Web prototype cho UX/UI
 ├── Dac-ta-do-an.xlsx          # File đặc tả chức năng
 ├── Dac-ta-do-an.csv           # Bản sao nhị phân của file XLSX, cần chuẩn hóa
 ├── PHASE.md                   # Roadmap triển khai

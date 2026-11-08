@@ -21,7 +21,6 @@ public class RefreshToken {
 
     @Column(name = "created_at",
             nullable = false,
-            insertable = false,
             updatable = false)
     private OffsetDateTime createdAt;
 
@@ -32,6 +31,13 @@ public class RefreshToken {
     private OffsetDateTime revokedAt;
 
     public RefreshToken() {
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        if (createdAt == null) {
+            createdAt = OffsetDateTime.now(java.time.ZoneOffset.UTC);
+        }
     }
 
     public Long getId() {

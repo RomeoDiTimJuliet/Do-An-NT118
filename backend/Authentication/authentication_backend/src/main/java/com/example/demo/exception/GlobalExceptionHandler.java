@@ -91,5 +91,102 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    // 409 - TOTP da duoc bat truoc do
+    @ExceptionHandler(TotpAlreadyEnabledException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTotpAlreadyEnabled(
+            TotpAlreadyEnabledException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 403 - Tài khoản bị quản trị viên khóa
+    @ExceptionHandler(AccountLockedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAccountLocked(
+            AccountLockedException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 404 - Không tìm thấy tài nguyên
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleNotFound(
+            NotFoundException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 429 - Quá nhiều lần thử
+    @ExceptionHandler(TooManyAttemptsException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTooManyAttempts(
+            TooManyAttemptsException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.TOO_MANY_REQUESTS)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 503 - Chưa cấu hình tài khoản quản trị
+    @ExceptionHandler(AdminNotConfiguredException.class)
+    public ResponseEntity<ApiResponse<Void>> handleAdminNotConfigured(
+            AdminNotConfiguredException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 401 - Google ID token không hợp lệ / hết hạn / sai audience
+    @ExceptionHandler(InvalidGoogleTokenException.class)
+    public ResponseEntity<ApiResponse<Void>> handleInvalidGoogleToken(
+            InvalidGoogleTokenException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 503 - Máy chủ chưa đặt app.google.client-id
+    @ExceptionHandler(GoogleNotConfiguredException.class)
+    public ResponseEntity<ApiResponse<Void>> handleGoogleNotConfigured(
+            GoogleNotConfiguredException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
 
 }

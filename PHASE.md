@@ -14,7 +14,7 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 | --- | --- | :---: |
 | 0 | Chốt phạm vi, kiến trúc và tài liệu | `[~]` |
 | 0.5 | Web prototype cho UX và luồng MVP | `[~]` |
-| 1 | Nền tảng hệ thống, tài khoản và hồ sơ | `[ ]` |
+| 1 | Nền tảng hệ thống, tài khoản và hồ sơ | `[~]` |
 | 2 | Phiên học và trạng thái hoạt động | `[ ]` |
 | 3 | Flashcard và bài kiểm tra từ flashcard | `[ ]` |
 | 4 | Bộ kiểm tra do người dùng tự tạo | `[ ]` |
@@ -87,6 +87,12 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 **Tiêu chí hoàn thành:** người dùng mới có thể đăng ký, đăng nhập, duy trì phiên, chỉnh sửa hồ sơ và đăng xuất trên một môi trường backend được cấu hình.
 
 **Phụ thuộc:** Phase 0.
+
+**Tiến độ hiện tại:**
+
+- Đã xong (backend): đăng ký bằng số điện thoại + Google Authenticator (TOTP), kích hoạt tài khoản, đăng nhập, refresh token, đăng xuất, quên mật khẩu bằng TOTP hoặc mã khôi phục, đổi mật khẩu, xem hồ sơ hiện tại, xóa tài khoản, đăng nhập bằng Google (Flow A — ID token) và trang quản trị web.
+- Đã triển khai thật: `https://studxy-api.finnvnoi.top` (Spring Boot + PostgreSQL trên VPS, qua Cloudflare Tunnel), tài liệu API tiếng Việt tại [`docs/API.md`](docs/API.md).
+- Còn lại: giao diện Android cho chỉnh sửa hồ sơ, tải ảnh đại diện, xóa tài khoản, xem hồ sơ người dùng khác; phần đăng nhập Google trên app đang được hoàn thiện song song.
 
 ## Phase 2 — Phiên học và trạng thái hoạt động
 

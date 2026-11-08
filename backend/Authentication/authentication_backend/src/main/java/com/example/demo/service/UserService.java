@@ -2,6 +2,9 @@ package com.example.demo.service;
 
 import com.example.demo.dto.DeleteAccountRequest;
 import com.example.demo.entity.User;
+import com.example.demo.repository.AuthSessionRepository;
+import com.example.demo.repository.RecoveryCodeRepository;
+import com.example.demo.repository.RefreshTokenRepository;
 import com.example.demo.repository.UserRepository;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -12,12 +15,23 @@ import org.springframework.transaction.annotation.Transactional;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final AuthSessionRepository authSessionRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final RecoveryCodeRepository recoveryCodeRepository;
 
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
 
-    public UserService(UserRepository userRepository) {
+    public UserService(
+            UserRepository userRepository,
+            AuthSessionRepository authSessionRepository,
+            RefreshTokenRepository refreshTokenRepository,
+            RecoveryCodeRepository recoveryCodeRepository
+    ) {
         this.userRepository = userRepository;
+        this.authSessionRepository = authSessionRepository;
+        this.refreshTokenRepository = refreshTokenRepository;
+        this.recoveryCodeRepository = recoveryCodeRepository;
     }
 
     @Transactional
@@ -35,14 +49,25 @@ public class UserService {
                         )
                 );
 
-        if (!passwordEncoder.matches(
-                request.password(),
-                user.getPasswordHash()
-        )) {
+        // Tai khoan tao bang Google co the chua dat mat khau
+        // (password_hash = NULL). Khi do khong co gi de doi chieu va
+        // phien hien tai da du tham quyen (giong buoc dat mat khau lan
+        // dau o /auth/password/change).
+        if (user.getPasswordHash() != null
+                && !passwordEncoder.matches(
+                        request.password(),
+                        user.getPasswordHash()
+                )) {
             throw new IllegalArgumentException(
                     "Mật khẩu xác nhận không chính xác"
             );
         }
+
+        // Xóa tường minh theo thứ tự phụ thuộc để không phụ thuộc
+        // vào ON DELETE CASCADE của từng loại database.
+        refreshTokenRepository.deleteAllByUserId(userId);
+        authSessionRepository.deleteAllByUserId(userId);
+        recoveryCodeRepository.deleteAllByUser_Id(userId);
 
         userRepository.delete(user);
 

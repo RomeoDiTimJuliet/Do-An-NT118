@@ -2,8 +2,10 @@ package com.example.demo.config;
 
 import com.example.demo.repository.AuthSessionRepository;
 import com.example.demo.service.JwtService;
+import com.example.demo.security.AdminJwtAuthenticationFilter;
 import com.example.demo.security.JwtAuthenticationFilter;
 
+import org.springframework.core.annotation.Order;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,7 +23,132 @@ import jakarta.servlet.http.HttpServletResponse;
 @EnableWebSecurity
 public class SecurityConfig {
 
+    // ==================================================================
+    // 0. Xu ly /error
+    //
+    //    Khi mot request nem loi khong luong truoc duoc, container
+    //    chuyen sang /error. Neu /error bi chan, client nhan 401
+    //    "Chua duoc xac thuc" thay vi loi that -> cuc kho debug.
+    //    Chuoi nay cho phep /error va khong dung session.
+    // ==================================================================
     @Bean
+    @Order(0)
+    public SecurityFilterChain errorSecurityFilterChain(
+            HttpSecurity http
+    ) throws Exception {
+
+        http
+                .securityMatcher("/error")
+
+                .csrf(AbstractHttpConfigurer::disable)
+                .requestCache(AbstractHttpConfigurer::disable)
+
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+
+                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
+
+        return http.build();
+    }
+
+    // ==================================================================
+    // 1. Chuoi rieng cho trang quan tri (/api/v1/admin/** + /admin/**)
+    //
+    //    Dung token "admin" (8 gio) thay cho session nguoi dung, va
+    //    khong dung chung SecurityContext voi API nguoi dung.
+    // ==================================================================
+    @Bean
+    @Order(1)
+    public SecurityFilterChain adminSecurityFilterChain(
+            HttpSecurity http,
+            JwtService jwtService
+    ) throws Exception {
+
+        http
+                .securityMatcher(
+                        "/api/v1/admin/**",
+                        "/admin/**",
+                        "/admin",
+                        "/favicon.ico",
+                        "/",
+                        "/index.html"
+                )
+
+                .csrf(AbstractHttpConfigurer::disable)
+
+                .sessionManagement(session ->
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
+
+                .formLogin(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+
+                .authorizeHttpRequests(auth -> auth
+
+                        // Dang nhap quan tri
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/v1/admin/auth/login"
+                        ).permitAll()
+
+                        // Giao dien tinh: ai cung tai duoc, du lieu
+                        // van phai qua API co token.
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/admin/**",
+                                "/admin",
+                                "/",
+                                "/index.html",
+                                "/favicon.ico"
+                        ).permitAll()
+
+                        .anyRequest().hasRole("ADMIN")
+                )
+
+                .exceptionHandling(exception -> exception
+
+                        .authenticationEntryPoint(
+                                (request, response, authException) ->
+                                        writeJson(
+                                                response,
+                                                HttpServletResponse
+                                                        .SC_UNAUTHORIZED,
+                                                "Phiên quản trị không hợp lệ hoặc đã hết hạn"
+                                        )
+                        )
+
+                        .accessDeniedHandler(
+                                (request, response, deniedException) ->
+                                        writeJson(
+                                                response,
+                                                HttpServletResponse
+                                                        .SC_FORBIDDEN,
+                                                "Bạn không có quyền truy cập"
+                                        )
+                        )
+                )
+
+                .addFilterBefore(
+                        new AdminJwtAuthenticationFilter(jwtService),
+                        UsernamePasswordAuthenticationFilter.class
+                );
+
+        return http.build();
+    }
+
+    // ==================================================================
+    // 2. Chuoi cho API nguoi dung (app Android)
+    // ==================================================================
+    @Bean
+    @Order(2)
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             JwtService jwtService,
@@ -54,10 +181,20 @@ public class SecurityConfig {
                                 "/api/v1/auth/login",
                                 "/api/v1/auth/refresh",
                                 "/api/v1/auth/logout",
-                                "/api/v1/auth/otp/send",
-                                "/api/v1/auth/otp/verify",
+                                "/api/v1/auth/totp/setup",
+                                "/api/v1/auth/totp/confirm",
                                 "/api/v1/auth/password/forgot",
-                                "/api/v1/auth/password/reset"
+                                "/api/v1/auth/password/reset",
+                                "/api/v1/auth/oauth/google",
+                                "/api/v1/auth/oauth/google/phone",
+                                "/api/v1/auth/oauth/google/phone/resume",
+                                "/api/v1/auth/oauth/google/phone/confirm"
+                        ).permitAll()
+
+                        // Thong tin suc khoe don gian (khong lo du lieu)
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/v1/health"
                         ).permitAll()
 
                         // Cac endpoint khac phai duoc xac thuc
@@ -95,5 +232,21 @@ public class SecurityConfig {
         );
 
         return http.build();
+    }
+
+    private static void writeJson(
+            HttpServletResponse response,
+            int status,
+            String message
+    ) throws java.io.IOException {
+
+        response.setStatus(status);
+        response.setContentType("application/json;charset=UTF-8");
+
+        response.getWriter().write(
+                "{\"success\":false,\"message\":\""
+                        + message
+                        + "\",\"data\":null}"
+        );
     }
 }

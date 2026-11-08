@@ -36,7 +36,7 @@ public class PasswordController {
         return ResponseEntity.ok(
                 new ApiResponse<>(
                         true,
-                        "Nếu tài khoản hợp lệ, mã xác minh sẽ được gửi",
+                        "Nếu tài khoản hợp lệ, hãy nhập mã từ Google Authenticator",
                         null
                 )
         );
@@ -59,19 +59,15 @@ public class PasswordController {
                     )
             );
 
-            case INVALID_OTP -> error(
+            case INVALID_CODE -> error(
                     HttpStatus.BAD_REQUEST,
-                    "Mã OTP không hợp lệ"
-            );
-
-            case EXPIRED_OTP -> error(
-                    HttpStatus.BAD_REQUEST,
-                    "Mã OTP đã hết hạn"
+                    "Mã xác thực không đúng hoặc đã hết hiệu lực"
             );
 
             case TOO_MANY_ATTEMPTS -> error(
                     HttpStatus.TOO_MANY_REQUESTS,
-                    "Bạn đã nhập sai OTP quá số lần cho phép"
+                    "Bạn đã nhập sai quá số lần cho phép. "
+                            + "Vui lòng thử lại sau 15 phút"
             );
 
             case SAME_PASSWORD -> error(

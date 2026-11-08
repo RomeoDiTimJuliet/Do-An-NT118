@@ -5,6 +5,7 @@ import com.example.demo.dto.RegisterResponse;
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.LoginResponse;
 import com.example.demo.dto.RefreshRequest;
+import com.example.demo.dto.UserProfileResponse;
 
 import com.example.demo.entity.AuthSession;
 import com.example.demo.entity.RefreshToken;
@@ -15,6 +16,7 @@ import com.example.demo.repository.UserRepository;
 import com.example.demo.repository.AuthSessionRepository;
 import com.example.demo.repository.RefreshTokenRepository;
 
+import com.example.demo.exception.AccountLockedException;
 import com.example.demo.exception.InvalidCredentialsException;
 import com.example.demo.exception.PhoneNotVerifiedException;
 import com.example.demo.exception.InvalidRefreshTokenException;
@@ -37,13 +39,17 @@ public class AuthService {
     private final AuthSessionRepository authSessionRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final RefreshTokenService refreshTokenService;
+    private final TotpService totpService;
+    private final TotpEnrollmentService totpEnrollmentService;
 
     public AuthService(
             UserRepository userRepository,
             JwtService jwtService,
             AuthSessionRepository authSessionRepository,
             RefreshTokenRepository refreshTokenRepository,
-            RefreshTokenService refreshTokenService
+            RefreshTokenService refreshTokenService,
+            TotpService totpService,
+            TotpEnrollmentService totpEnrollmentService
     ) {
         this.userRepository = userRepository;
         this.jwtService = jwtService;
@@ -51,6 +57,8 @@ public class AuthService {
         this.authSessionRepository = authSessionRepository;
         this.refreshTokenRepository = refreshTokenRepository;
         this.refreshTokenService = refreshTokenService;
+        this.totpService = totpService;
+        this.totpEnrollmentService = totpEnrollmentService;
 
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
@@ -98,6 +106,13 @@ public class AuthService {
 
         user.setPasswordHash(hashedPassword);
 
+        // Sinh secret TOTP ngay khi dang ky de app quet QR.
+        // Tai khoan chi duoc coi la da xac minh sau khi
+        // POST /auth/totp/confirm thanh cong.
+        String totpSecret = totpService.generateSecret();
+        user.setTotpSecret(totpSecret);
+        user.setTotpEnabled(false);
+
         // Lưu tài khoản vào PostgreSQL
         User savedUser = userRepository.save(user);
 
@@ -105,7 +120,11 @@ public class AuthService {
                 savedUser.getId(),
                 savedUser.getPhoneNumber(),
                 savedUser.isPhoneVerified(),
-                true
+                true,
+                totpEnrollmentService.toSetupResponse(
+                        savedUser,
+                        totpSecret
+                )
         );
     }
 
@@ -115,6 +134,16 @@ public class AuthService {
 
         // Xác thực thông tin đăng nhập
         User user = validateLoginCredentials(request);
+
+        return createSession(user);
+    }
+
+    /**
+     * Tao phien dang nhap + cap token cho mot tai khoan da duoc
+     * xac thuc bang bat ky cach nao (mat khau hoac Google).
+     */
+    @Transactional
+    public LoginResponse createSession(User user) {
 
         OffsetDateTime now =
                 OffsetDateTime.now(ZoneOffset.UTC);
@@ -174,12 +203,22 @@ public class AuthService {
             );
         }
 
-        if (!passwordEncoder.matches(
-                request.password(),
-                user.getPasswordHash()
-        )) {
+        // Tai khoan tao bang Google co the chua dat mat khau.
+        // Khong duoc de BCrypt nem IllegalArgumentException (-> 500),
+        // va cung khong duoc tiet lo tai khoan do co ton tai hay khong.
+        if (user.getPasswordHash() == null
+                || !passwordEncoder.matches(
+                        request.password(),
+                        user.getPasswordHash()
+                )) {
             throw new InvalidCredentialsException(
                     "Số điện thoại hoặc mật khẩu không chính xác"
+            );
+        }
+
+        if (user.isLocked()) {
+            throw new AccountLockedException(
+                    "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
 
@@ -218,6 +257,12 @@ public class AuthService {
 
             throw new InvalidRefreshTokenException(
                     "Refresh Token không hợp lệ hoặc đã hết hạn"
+            );
+        }
+
+        if (session.getUser().isLocked()) {
+            throw new AccountLockedException(
+                    "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
 
@@ -288,6 +333,30 @@ public class AuthService {
 
         // Thu hồi phiên đăng nhập
         session.setRevokedAt(now);
+    }
+
+    /**
+     * Thong tin ho so cho man hinh Profile cua app.
+     */
+    @Transactional(readOnly = true)
+    public UserProfileResponse getProfile(Long userId) {
+
+        User user = userRepository
+                .findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Tài khoản không hợp lệ"
+                ));
+
+        return new UserProfileResponse(
+                user.getId(),
+                user.getPhoneNumber(),
+                user.getEmail(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.isPhoneVerified(),
+                user.isTotpEnabled(),
+                user.getPasswordHash() != null
+        );
     }
 
 

@@ -20,6 +20,9 @@ import com.example.demo.exception.AccountLockedException;
 import com.example.demo.exception.InvalidCredentialsException;
 import com.example.demo.exception.PhoneNotVerifiedException;
 import com.example.demo.exception.InvalidRefreshTokenException;
+import com.example.demo.util.Emails;
+
+import org.springframework.dao.DataIntegrityViolationException;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -28,6 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
+import java.util.Optional;
 
 @Service
 public class AuthService {
@@ -88,6 +92,19 @@ public class AuthService {
                     "Mật khẩu vượt quá 72 byte"
             );
         }
+
+        String email = Emails.normalize(request.email());
+
+        if (!Emails.isValid(email)) {
+            throw new IllegalArgumentException("Email không hợp lệ");
+        }
+
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new IllegalArgumentException(
+                    "Email đã được đăng ký"
+            );
+        }
+
         if (userRepository.existsByPhoneNumber(request.phoneNumber())) {
             throw new IllegalArgumentException(
                     "Số điện thoại đã được đăng ký"
@@ -99,6 +116,7 @@ public class AuthService {
         user.setLastName(request.lastName());
         user.setFirstName(request.firstName());
         user.setPhoneNumber(request.phoneNumber());
+        user.setEmail(email);
         user.setPhoneVerified(false);
 
         String hashedPassword =
@@ -113,12 +131,24 @@ public class AuthService {
         user.setTotpSecret(totpSecret);
         user.setTotpEnabled(false);
 
-        // Lưu tài khoản vào PostgreSQL
-        User savedUser = userRepository.save(user);
+        // saveAndFlush de rang buoc UNIQUE (phone_number, lower(email))
+        // duoc kiem tra ngay trong transaction nay, thay vi luc commit.
+        User savedUser;
+
+        try {
+            savedUser = userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException ex) {
+            // Hai request dong thoi cung email / so dien thoai: request
+            // den sau bi rang buoc DB tu choi. Tra 400 thay vi 500.
+            throw new IllegalArgumentException(
+                    "Email hoặc số điện thoại đã được đăng ký"
+            );
+        }
 
         return new RegisterResponse(
                 savedUser.getId(),
                 savedUser.getPhoneNumber(),
+                savedUser.getEmail(),
                 savedUser.isPhoneVerified(),
                 true,
                 totpEnrollmentService.toSetupResponse(
@@ -190,16 +220,35 @@ public class AuthService {
 
     private User validateLoginCredentials(LoginRequest request) {
 
-        User user = userRepository
-                .findByPhoneNumber(request.phoneNumber())
-                .orElseThrow(() -> new InvalidCredentialsException(
-                        "Số điện thoại hoặc mật khẩu không chính xác"
-                ));
+        String identifier = Emails.normalize(request.resolvedIdentifier());
+
+        if (identifier == null || identifier.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Vui lòng nhập số điện thoại hoặc email"
+            );
+        }
+
+        // Phan giai dinh danh: co '@' -> email, nguoc lai -> so dien thoai.
+        // Chi tiet nao sai deu tra cung mot thong bao de khong lo
+        // tai khoan nao co ton tai.
+        Optional<User> found;
+
+        if (Emails.looksLikeEmail(identifier)) {
+            found = userRepository.findByEmailIgnoreCase(identifier);
+        } else {
+            found = userRepository.findByPhoneNumber(identifier);
+        }
+
+        User user = found.orElseThrow(() ->
+                new InvalidCredentialsException(
+                        "Số điện thoại/email hoặc mật khẩu không chính xác"
+                )
+        );
 
         if (request.password()
                 .getBytes(StandardCharsets.UTF_8).length > 72) {
             throw new InvalidCredentialsException(
-                    "Số điện thoại hoặc mật khẩu không chính xác"
+                    "Số điện thoại/email hoặc mật khẩu không chính xác"
             );
         }
 
@@ -212,7 +261,7 @@ public class AuthService {
                         user.getPasswordHash()
                 )) {
             throw new InvalidCredentialsException(
-                    "Số điện thoại hoặc mật khẩu không chính xác"
+                    "Số điện thoại/email hoặc mật khẩu không chính xác"
             );
         }
 

@@ -37,6 +37,7 @@ class AuthFlowIntegrationTest {
 
     private static final String PHONE = "0912345678";
     private static final String PASSWORD = "MatKhau123";
+    private static final String EMAIL = "an.nguyen@example.com";
 
     @Autowired
     private MockMvc mockMvc;
@@ -63,15 +64,17 @@ class AuthFlowIntegrationTest {
                   "lastName": "Nguyen",
                   "firstName": "An",
                   "phoneNumber": "%s",
+                  "email": "%s",
                   "password": "%s",
                   "confirmPassword": "%s",
                   "acceptedTerms": true
                 }
-                """.formatted(PHONE, PASSWORD, PASSWORD),
+                """.formatted(PHONE, EMAIL, PASSWORD, PASSWORD),
                 201
         );
 
         assertEquals(PHONE, data.get("phoneNumber").asText());
+        assertEquals(EMAIL, data.get("email").asText());
         assertFalse(data.get("phoneVerified").asBoolean());
         assertTrue(data.get("verificationRequired").asBoolean());
 
@@ -107,11 +110,75 @@ class AuthFlowIntegrationTest {
                   "lastName": "Tran",
                   "firstName": "Binh",
                   "phoneNumber": "%s",
+                  "email": "binh.tran@example.com",
                   "password": "%s",
                   "confirmPassword": "%s",
                   "acceptedTerms": true
                 }
                 """.formatted(PHONE, PASSWORD, PASSWORD),
+                400
+        );
+    }
+
+    @Test
+    @Order(3)
+    void duplicateEmailIsRejectedRegardlessOfCase() throws Exception {
+
+        // Email da dung o buoc dang ky dau tien, chi doi hoa/thuong
+        postJson(
+                "/api/v1/auth/register",
+                """
+                {
+                  "lastName": "Tran",
+                  "firstName": "Binh",
+                  "phoneNumber": "0905550001",
+                  "email": "%s",
+                  "password": "%s",
+                  "confirmPassword": "%s",
+                  "acceptedTerms": true
+                }
+                """.formatted(EMAIL.toUpperCase(), PASSWORD, PASSWORD),
+                400
+        );
+    }
+
+    @Test
+    @Order(3)
+    void registerWithoutEmailIsRejected() throws Exception {
+
+        postJson(
+                "/api/v1/auth/register",
+                """
+                {
+                  "lastName": "Tran",
+                  "firstName": "Binh",
+                  "phoneNumber": "0905550002",
+                  "password": "%s",
+                  "confirmPassword": "%s",
+                  "acceptedTerms": true
+                }
+                """.formatted(PASSWORD, PASSWORD),
+                400
+        );
+    }
+
+    @Test
+    @Order(3)
+    void registerWithMalformedEmailIsRejected() throws Exception {
+
+        postJson(
+                "/api/v1/auth/register",
+                """
+                {
+                  "lastName": "Tran",
+                  "firstName": "Binh",
+                  "phoneNumber": "0905550003",
+                  "email": "khong-phai-email",
+                  "password": "%s",
+                  "confirmPassword": "%s",
+                  "acceptedTerms": true
+                }
+                """.formatted(PASSWORD, PASSWORD),
                 400
         );
     }
@@ -192,8 +259,52 @@ class AuthFlowIntegrationTest {
         JsonNode data = readData(result);
 
         assertEquals(PHONE, data.get("phoneNumber").asText());
+        assertEquals(EMAIL, data.get("email").asText());
         assertEquals("An", data.get("firstName").asText());
         assertTrue(data.get("totpEnabled").asBoolean());
+    }
+
+    @Test
+    @Order(7)
+    void loginWithEmailWorksAndIsCaseInsensitive() throws Exception {
+
+        // Email da luu o dang chu thuong; nguoi dung go hoa/thuong lan lon
+        JsonNode data = postJson(
+                "/api/v1/auth/login",
+                """
+                {"email": "%s", "password": "%s"}
+                """.formatted(EMAIL.toUpperCase(), PASSWORD),
+                200
+        );
+
+        assertFalse(data.get("accessToken").asText().isBlank());
+        assertFalse(data.get("refreshToken").asText().isBlank());
+    }
+
+    @Test
+    @Order(7)
+    void loginWithWrongPasswordForEmailIsRejected() throws Exception {
+
+        postJson(
+                "/api/v1/auth/login",
+                """
+                {"email": "%s", "password": "SaiMatKhau123"}
+                """.formatted(EMAIL),
+                401
+        );
+    }
+
+    @Test
+    @Order(7)
+    void loginWithoutIdentifierIsRejected() throws Exception {
+
+        postJson(
+                "/api/v1/auth/login",
+                """
+                {"password": "%s"}
+                """.formatted(PASSWORD),
+                400
+        );
     }
 
     @Test
@@ -449,6 +560,7 @@ class AuthFlowIntegrationTest {
                   "lastName": "Le",
                   "firstName": "Chi",
                   "phoneNumber": "12345",
+                  "email": "chi.le@example.com",
                   "password": "abc",
                   "confirmPassword": "abc",
                   "acceptedTerms": true
@@ -464,6 +576,7 @@ class AuthFlowIntegrationTest {
                   "lastName": "Le",
                   "firstName": "Chi",
                   "phoneNumber": "0934567890",
+                  "email": "chi.le@example.com",
                   "password": "MatKhau123",
                   "confirmPassword": "MatKhau123",
                   "acceptedTerms": false
@@ -486,6 +599,7 @@ class AuthFlowIntegrationTest {
                   "lastName": "Le",
                   "firstName": "Chi",
                   "phoneNumber": "%s",
+                  "email": "chi.le@example.com",
                   "password": "MatKhau123",
                   "confirmPassword": "MatKhau123",
                   "acceptedTerms": true
@@ -542,6 +656,7 @@ class AuthFlowIntegrationTest {
                   "lastName": "Pham",
                   "firstName": "Dung",
                   "phoneNumber": "%s",
+                  "email": "dung.pham@example.com",
                   "password": "%s",
                   "confirmPassword": "%s",
                   "acceptedTerms": true

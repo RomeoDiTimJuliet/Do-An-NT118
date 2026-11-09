@@ -55,6 +55,7 @@ class GoogleAuthIntegrationTest {
     /** So dien thoai da bi tai khoan khac (dang ky thuong) chiem. */
     private static final String TAKEN_PHONE = "0900000002";
     private static final String TAKEN_PHONE_PASSWORD = "MatKhau123";
+    private static final String TAKEN_EMAIL = "chi.le@example.com";
 
     private static final String SUB = "google-sub-1001";
     private static final String OTHER_SUB = "google-sub-2002";
@@ -127,12 +128,14 @@ class GoogleAuthIntegrationTest {
                   "lastName": "Le",
                   "firstName": "Chi",
                   "phoneNumber": "%s",
+                  "email": "%s",
                   "password": "%s",
                   "confirmPassword": "%s",
                   "acceptedTerms": true
                 }
                 """.formatted(
                         TAKEN_PHONE,
+                        TAKEN_EMAIL,
                         TAKEN_PHONE_PASSWORD,
                         TAKEN_PHONE_PASSWORD
                 ),
@@ -427,6 +430,32 @@ class GoogleAuthIntegrationTest {
                 {"linkToken": "%s", "phoneNumber": "%s"}
                 """.formatted(otherLinkToken, PHONE),
                 400
+        );
+    }
+
+    @Test
+    @Order(13)
+    void googleAccountCannotTakeEmailOfPasswordAccount() throws Exception {
+
+        // Email nay da thuoc tai khoan dang ky bang so dien thoai.
+        // Chinh sach: khong tu dong gop tai khoan -> 409, khong tao trung.
+        when(googleTokenVerifier.verify("taken-email-token")).thenReturn(
+                new GoogleTokenVerifier.GoogleIdentity(
+                        "google-sub-9009",
+                        TAKEN_EMAIL,
+                        true,
+                        "Chi",
+                        "Le",
+                        null
+                )
+        );
+
+        postJson(
+                "/api/v1/auth/oauth/google",
+                """
+                {"idToken": "taken-email-token"}
+                """,
+                409
         );
     }
 

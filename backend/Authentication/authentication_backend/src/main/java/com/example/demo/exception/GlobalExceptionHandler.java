@@ -1,6 +1,7 @@
 package com.example.demo.exception;
 
 import com.example.demo.dto.ApiResponse;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -185,6 +186,37 @@ public class GlobalExceptionHandler {
                 .body(new ApiResponse<>(
                         false,
                         ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 409 - Email đã thuộc một tài khoản khác (không tự động gộp)
+    @ExceptionHandler(EmailAlreadyUsedException.class)
+    public ResponseEntity<ApiResponse<Void>> handleEmailAlreadyUsed(
+            EmailAlreadyUsedException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
+    // 400 - Vi phạm ràng buộc duy nhất ở tầng DB.
+    // Xảy ra khi hai request đồng thời đăng ký cùng email/số điện thoại:
+    // kiểm tra ở service đã qua nhưng một request đến sau bị DB từ chối.
+    // Không để rò rỉ 500 và stack trace ra ngoài.
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(
+            DataIntegrityViolationException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(new ApiResponse<>(
+                        false,
+                        "Email hoặc số điện thoại đã được đăng ký",
                         null
                 ));
     }

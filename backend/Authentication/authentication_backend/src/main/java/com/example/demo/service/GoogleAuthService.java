@@ -8,13 +8,16 @@ import com.example.demo.dto.LoginResponse;
 import com.example.demo.dto.TotpSetupResponse;
 import com.example.demo.entity.User;
 import com.example.demo.exception.AccountLockedException;
+import com.example.demo.exception.EmailAlreadyUsedException;
 import com.example.demo.exception.InvalidGoogleTokenException;
 import com.example.demo.exception.NotFoundException;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.util.Emails;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -92,15 +95,22 @@ public class GoogleAuthService {
         GoogleTokenVerifier.GoogleIdentity identity =
                 tokenVerifier.verify(idToken);
 
+        String googleEmail = Emails.normalize(identity.email());
+
         User user = userRepository
                 .findByGoogleSub(identity.subject())
-                .orElseGet(() -> createPendingUser(identity));
+                .orElseGet(() -> createPendingUser(identity, googleEmail));
 
         // Thong tin Google co the doi (doi ten, doi anh, doi email).
-        // Cap nhat lai de trang ho so luon dung, nhung khong ghi de
-        // ten ma nguoi dung da tu sua sau khi lien ket so dien thoai.
+        // Cap nhat lai de trang ho so luon dung, nhung:
+        //  - khong ghi de ten ma nguoi dung da tu sua sau khi lien ket SDT;
+        //  - khong ghi de email neu email moi da thuoc tai khoan khac
+        //    (email la dinh danh dang nhap nen phai duy nhat).
         if (user.getPhoneNumber() == null) {
-            user.setEmail(identity.email());
+            if (googleEmail != null
+                    && !emailTakenByOther(googleEmail, user.getId())) {
+                user.setEmail(googleEmail);
+            }
             user.setAvatarUrl(identity.pictureUrl());
         }
 
@@ -306,8 +316,19 @@ public class GoogleAuthService {
     // ==================================================================
 
     private User createPendingUser(
-            GoogleTokenVerifier.GoogleIdentity identity
+            GoogleTokenVerifier.GoogleIdentity identity,
+            String email
     ) {
+
+        // Email la dinh danh dang nhap: khong duoc trung voi bat ky tai
+        // khoan nao. Chinh sach la KHONG tu dong gop tai khoan, nen bao
+        // ro de nguoi dung dang nhap bang so dien thoai + mat khau.
+        if (email != null && userRepository.existsByEmailIgnoreCase(email)) {
+            throw new EmailAlreadyUsedException(
+                    "Email này đã được đăng ký bằng số điện thoại. "
+                            + "Vui lòng đăng nhập bằng số điện thoại và mật khẩu."
+            );
+        }
 
         User user = new User();
 
@@ -316,20 +337,35 @@ public class GoogleAuthService {
         user.setPasswordHash(null);
 
         user.setGoogleSub(identity.subject());
-        user.setEmail(identity.email());
+        user.setEmail(email);
         user.setAvatarUrl(identity.pictureUrl());
 
         user.setLastName(orDefault(identity.familyName(), ""));
         user.setFirstName(orDefault(
                 identity.givenName(),
-                nameFromEmail(identity.email())
+                nameFromEmail(email)
         ));
 
         user.setPhoneNumber(null);
         user.setPhoneVerified(false);
         user.setTotpEnabled(false);
 
-        return userRepository.saveAndFlush(user);
+        try {
+            return userRepository.saveAndFlush(user);
+        } catch (DataIntegrityViolationException ex) {
+            // Hai lan dang nhap Google dong thoi cho cung sub/email.
+            throw new EmailAlreadyUsedException(
+                    "Email này đã được đăng ký bằng số điện thoại. "
+                            + "Vui lòng đăng nhập bằng số điện thoại và mật khẩu."
+            );
+        }
+    }
+
+    /** True neu email da thuoc mot tai khoan khac (khac userId). */
+    private boolean emailTakenByOther(String email, Long userId) {
+        return userRepository.findByEmailIgnoreCase(email)
+                .filter(other -> !other.getId().equals(userId))
+                .isPresent();
     }
 
     /**

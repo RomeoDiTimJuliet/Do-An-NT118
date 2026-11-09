@@ -22,6 +22,23 @@ public interface UserRepository
 
     Optional<User> findByPhoneNumber(String phoneNumber);
 
+    /**
+     * Email duoc luu o dang chu thuong nen so sanh truc tiep la du.
+     * Ten ham giu hau to IgnoreCase de nguoi doc hieu ngu nghia.
+     */
+    boolean existsByEmailIgnoreCase(String email);
+
+    Optional<User> findByEmailIgnoreCase(String email);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+    SELECT u FROM User u
+    WHERE lower(u.email) = lower(:email)
+    """)
+    Optional<User> findByEmailIgnoreCaseForUpdate(
+            @Param("email") String email
+    );
+
     Optional<User> findByGoogleSub(String googleSub);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

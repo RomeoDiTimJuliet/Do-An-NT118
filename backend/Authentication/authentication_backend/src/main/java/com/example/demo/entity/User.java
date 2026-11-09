@@ -26,7 +26,11 @@ public class User {
     @Column(name = "google_sub", length = 255)
     private String googleSub;
 
-    /** Email Google da xac minh. NULL voi tai khoan dang ky thuong. */
+    /**
+     * Email Google da xac minh, hoac email nguoi dung nhap khi dang ky.
+     * Tu v5 day la dinh danh dang nhap thu hai (unique, khong phan biet
+     * hoa/thuong); xem migrate_v5_email.sql.
+     */
     @Column(name = "email", length = 255)
     private String email;
 

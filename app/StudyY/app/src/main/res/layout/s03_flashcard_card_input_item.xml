@@ -9,7 +9,7 @@
     android:layout_marginStart="@dimen/_16sdp"
     android:layout_marginTop="@dimen/_12sdp"
     android:layout_marginEnd="@dimen/_16sdp"
-    android:background="@drawable/bg_422_851"
+    android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_light"
     android:padding="@dimen/_12sdp">
 
     <!-- Card Header: Title & Trash -->
@@ -85,7 +85,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@drawable/bg_422_856"
+            android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_light"
             android:backgroundTint="@null"
             android:fontFamily="@font/roboto"
             android:gravity="center_vertical"
@@ -105,7 +105,7 @@
             android:layout_width="@dimen/_32sdp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_6sdp"
-            android:background="@drawable/bg_422_858"
+            android:background="@drawable/bg_rectangle_8radius_blue_tint_stroke_blue_tint"
             android:clickable="true"
             android:focusable="true">
 
@@ -162,7 +162,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@drawable/bg_422_864"
+            android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_light"
             android:backgroundTint="@null"
             android:fontFamily="@font/roboto"
             android:gravity="center_vertical"
@@ -182,7 +182,7 @@
             android:layout_width="@dimen/_32sdp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_6sdp"
-            android:background="@drawable/bg_422_866"
+            android:background="@drawable/bg_rectangle_8radius_blue_tint_stroke_blue_tint"
             android:clickable="true"
             android:focusable="true">
 

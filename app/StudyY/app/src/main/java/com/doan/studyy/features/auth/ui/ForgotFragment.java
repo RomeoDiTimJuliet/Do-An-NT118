@@ -1,19 +1,21 @@
 package com.doan.studyy.features.auth.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S01AuthForgotPassFragmentBinding;
-
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
 
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
-public final class ForgotFragment extends BaseScreenFragment {
+import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S01AuthForgotPassFragmentBinding;
+import com.doan.studyy.features.auth.viewmodel.ForgotViewModel;
+
+public final class ForgotFragment extends AuthFragment {
+
+    private S01AuthForgotPassFragmentBinding binding;
+    private ForgotViewModel forgotViewModel;
 
     public ForgotFragment() {
     }
@@ -21,5 +23,24 @@ public final class ForgotFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
+        binding = S01AuthForgotPassFragmentBinding.bind(view);
+        forgotViewModel = new ViewModelProvider(this).get(ForgotViewModel.class);
+
+        forgotViewModel.getUsernameFormatValid().observe(getViewLifecycleOwner(), isValid ->
+                binding.etAuthEmailPhone.setError(Boolean.FALSE.equals(isValid) ? "Sai định dạng" : null)
+        );
+
+        binding.btnAuthSendCode.setOnClickListener(v -> {
+            String input = getText(binding.etAuthEmailPhone);
+            forgotViewModel.validateAccount(input);
+        });
+    }
+
+    // Giải phóng binding khi view bị hủy
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

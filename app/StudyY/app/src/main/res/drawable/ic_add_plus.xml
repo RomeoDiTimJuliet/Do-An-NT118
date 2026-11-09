@@ -4,7 +4,7 @@
     android:viewportWidth="20"
     android:viewportHeight="20">
     <path
-        android:strokeColor="#FF635BFF"
+        android:strokeColor="@color/study_blue"
         android:strokeWidth="2"
         android:strokeLineCap="round"
         android:pathData="M4.17 10H10M10 10H15.83M10 10V4.17M10 10V15.83"/>

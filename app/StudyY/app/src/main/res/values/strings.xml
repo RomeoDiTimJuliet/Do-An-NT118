@@ -32,6 +32,7 @@
             <string name="tv_auth_enter_email"></string>
             <string name="hint_auth_enter_email">Nhập vào email</string>
             <string name="tv_auth_edit_profile_btn">Sửa hồ sơ</string>
+            <string name="btn_auth_save_profile">Lưu</string>
             <string name="tv_auth_clear_icon">✕</string>
             <string name="btn_back">Quay lại</string>
 
@@ -62,8 +63,9 @@
             <string name="btn_auth_forgot_password">Quên mật khẩu?</string>
             <string name="tv_auth_false_case"></string>
             <string name="btn_auth_login">Đăng nhập</string>
-            <string name="btn_auth_login_google">G  Tiếp tục với Google</string>
-            <string name="tv_auth_no_account">Chưa có tài khoản? </string>
+            <string name="btn_auth_login_google">Tiếp tục với Google</string>
+            <string name="tv_auth_or_login_with">Hoặc đăng nhập với</string>
+            <string name="tv_auth_no_account">Chưa có tài khoản?</string>
             <string name="btn_auth_register_now">Đăng ký ngay</string>
 
         <!--s01_auth_otp_reset_fragment.xml-->
@@ -85,20 +87,14 @@
             <string name="tv_auth_register_title">Đăng ký tài khoản</string>
             <string name="tv_auth_create_new_account">Tạo tài khoản mới</string>
             <string name="tv_auth_last_name_label">Họ</string>
-            <string name="et_auth_last_name"></string>
             <string name="hint_auth_enter_last_name">Nhập họ</string>
             <string name="tv_auth_first_name_label">Tên đệm và tên</string>
-            <string name="et_auth_first_name"></string>
             <string name="hint_auth_enter_first_name">Nhập tên đệm và tên</string>
             <string name="tv_auth_email_label">Email</string>
-            <string name="et_auth_email"></string>
             <string name="hint_auth_email_example">email@example.com</string>
             <string name="tv_auth_phone_label">Số điện thoại</string>
-            <string name="et_auth_phone"></string>
-            <string name="hint_auth_phone_example">(+84) 9xx xxx xxx</string>
+            <string name="hint_auth_phone_example">09xx xxx xxx</string>
             <string name="tv_auth_reenter_password_label">Nhập lại mật khẩu</string>
-            <string name="et_auth_password"></string>
-            <string name="et_auth_reenter_password"></string>
             <string name="hint_auth_reenter_password">Nhập lại mật khẩu</string>
             <string name="tv_auth_agree_terms_prefix">"Tôi đồng ý với "</string>
             <string name="btn_auth_terms_of_use">Điều khoản sử dụng</string>
@@ -107,6 +103,7 @@
             <string name="tv_auth_terms_error">Vui lòng đồng ý với điều khoản sử dụng và chính sách bảo mật</string>
             <string name="btn_auth_create_account">Tạo tài khoản</string>
             <string name="btn_auth_already_have_account">Đã có tài khoản? Đăng nhập</string>
+            <string name="tv_auth_already_have_account">Đã có tài khoản?</string>
 
         <!--s01_auth_terms_fragment.xml & s01_auth_privacy_fragment.xml-->
             <string name="tv_auth_terms_title">Điều khoản sử dụng</string>
@@ -527,4 +524,8 @@
             <string name="tv_statistics_outside_time"></string>
 
     <!--s0n_...-->
+    <!-- Splash Screen -->
+    <string name="tv_splash_title">StudyY</string>
+    <string name="tv_splash_tagline">Học tập hiệu quả • Nâng tầm tri thức</string>
+    <string name="tv_splash_footer">StudyY Platform • Smart Learning</string>
 </resources>

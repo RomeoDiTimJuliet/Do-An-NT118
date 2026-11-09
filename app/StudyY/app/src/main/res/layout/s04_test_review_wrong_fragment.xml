@@ -6,7 +6,7 @@
     android:id="@+id/screen_root_422_1196"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_1196"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
     android:clipChildren="true"
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
@@ -72,7 +72,7 @@
         android:layout_height="@dimen/_24sdp"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_16sdp"
-        android:background="@drawable/bg_422_1202"
+        android:background="@drawable/bg_rectangle_13radius_pink_light"
         android:paddingStart="@dimen/_12sdp"
         android:paddingEnd="@dimen/_12sdp"
         android:gravity="center"
@@ -134,7 +134,7 @@
                 android:id="@+id/node_422_1205"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_422_1205"
+                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:1205">
 
@@ -142,7 +142,7 @@
                     android:id="@+id/node_422_1206"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_422_1206"
+                    android:background="@drawable/bg_rectangle_2radius_pink_red"
                     android:tag="422:1206"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -192,7 +192,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_1209"
+                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:1209">
 
@@ -200,7 +200,7 @@
                     android:id="@+id/node_422_1210"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_422_1210"
+                    android:background="@drawable/bg_rectangle_2radius_pink_red"
                     android:tag="422:1210"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -250,7 +250,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_1213"
+                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:1213">
 
@@ -258,7 +258,7 @@
                     android:id="@+id/node_422_1214"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_422_1214"
+                    android:background="@drawable/bg_rectangle_2radius_pink_red"
                     android:tag="422:1214"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -312,7 +312,7 @@
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
-        android:background="@drawable/bg_422_1217"
+        android:background="@drawable/bg_rectangle_14radius_blue"
         android:text="Làm lại các câu sai"
         android:textColor="#ffffffff"
         android:textSize="@dimen/_12ssp"

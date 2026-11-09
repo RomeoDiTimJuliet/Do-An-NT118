@@ -12,7 +12,7 @@
     android:paddingTop="@dimen/_10sdp"
     android:paddingBottom="@dimen/_10sdp"
     android:layout_marginBottom="@dimen/_8sdp"
-    android:background="@drawable/bg_422_3420">
+    android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_200">
 
     <!-- Dải màu đại diện (tương ứng lát cắt donut chart) -->
     <View
@@ -20,7 +20,7 @@
         android:layout_width="@dimen/_4sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginEnd="@dimen/_10sdp"
-        android:background="@drawable/bg_422_3421" />
+        android:background="@drawable/bg_rectangle_2radius_blue_primary" />
 
     <!-- Tên bộ thẻ và phụ đề tiến trình -->
     <LinearLayout
@@ -61,7 +61,7 @@
         android:text="@string/tv_statistics_flashcard_item_duration"
         tools:text="35 phút"
         android:textSize="@dimen/_12ssp"
-        android:textColor="#ff635bff"
+        android:textColor="@color/study_blue"
         android:textStyle="bold"
         android:fontFamily="@font/roboto" />
 

@@ -6,7 +6,7 @@
     android:minWidth="@dimen/_130sdp"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@drawable/bg_422_293"
+    android:background="@drawable/bg_rectangle_10radius_navy_charcoal_stroke_navy_blue"
     android:paddingTop="@dimen/_4sdp"
     android:paddingBottom="@dimen/_4sdp">
 
@@ -44,7 +44,7 @@
         android:id="@+id/node_422_294"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@drawable/bg_422_294" />
+        android:background="@drawable/bg_rectangle_navy_blue" />
 
     <!-- Option 2: Thiết bị (route node_422_297 -> 422:1992) -->
     <TextView

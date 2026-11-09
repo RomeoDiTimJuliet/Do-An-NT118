@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/_64sdp"
-    android:background="@drawable/bg_422_1287"
+    android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
     android:clickable="true"
     android:focusable="true"
     android:paddingStart="@dimen/_12sdp"
@@ -19,7 +19,7 @@
         android:id="@+id/v_group_set_indicator"
         android:layout_width="@dimen/_3sdp"
         android:layout_height="@dimen/_36sdp"
-        android:background="@drawable/bg_422_1288"
+        android:background="@drawable/bg_rectangle_2radius_blue"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

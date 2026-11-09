@@ -1,8 +1,6 @@
 package com.doan.studyy.features.auth.ui;
 
 import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-
 import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
 import android.view.View;
@@ -13,7 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.core.text.HtmlCompat;
 import androidx.navigation.fragment.NavHostFragment;
 
-public final class TermsFragment extends BaseScreenFragment {
+public final class TermsFragment extends AuthFragment {
 
     public TermsFragment() {
     }

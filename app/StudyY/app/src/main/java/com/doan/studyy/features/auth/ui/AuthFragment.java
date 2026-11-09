@@ -1,96 +1,50 @@
 package com.doan.studyy.features.auth.ui;
 
+import android.graphics.Typeface;
+import android.text.Editable;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.widget.EditText;
+import android.widget.ImageView;
+
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S01AuthLoginFragmentBinding;
 
-import android.os.Bundle;
-import android.text.InputType;
-import android.view.View;
-import android.content.Intent;
+import java.util.function.Consumer;
 
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+public abstract class AuthFragment extends BaseScreenFragment {
 
-public final class AuthFragment extends BaseScreenFragment {
-
-    private S01AuthLoginFragmentBinding binding;
-    private boolean isPasswordVisible = false;
-
-    public AuthFragment() {
-    }
-
-    @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-
-        binding = S01AuthLoginFragmentBinding.bind(view);
-
-        //load initial data from ViewModel (template method)
-        getData();
-
-        //handle toggle password visibility when clicking the eye icon
-        //change the src of the eye icon and the inputType of the password field
-        binding.btnAuthTogglePassword.setOnClickListener( v -> {
-            isPasswordVisible = !isPasswordVisible;
-            // Save the current typeface to prevent font reset after changing inputType
-            android.graphics.Typeface currentTypeface = binding.etAuthPassword.getTypeface();
-            if(isPasswordVisible) {
-                binding.btnAuthTogglePassword.setImageResource(R.drawable.ic_eye_toggle_open);
-                binding.etAuthPassword.setInputType(
-                        InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                );
-            }
-            else {
-                binding.btnAuthTogglePassword.setImageResource(R.drawable.ic_eye_toggle_closed);
-                binding.etAuthPassword.setInputType(
-                        InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD
-                );
-            }
-            // Restore the typeface
-            binding.etAuthPassword.setTypeface(currentTypeface);
-            //keep cursor at the end of the password input after changing inputType
-            binding.etAuthPassword.setSelection(binding.etAuthPassword.getText().length());
-        });
-
-        //handle if the username and password is true
-        //get the boolean value checking the authentication is true or not from the Viewmodel
-        //this state is not taking from the viewmodel yet, just demo
-        binding.btnAuthLogin.setOnClickListener( v -> {
-            boolean isLoggedIn = checkLoginStatus();
-            String username = binding.etAuthEmailPhone.getText().toString().trim();
-            String password = binding.etAuthPassword.getText().toString().trim();
-            if(isLoggedIn) {
-                NavOptions options = new NavOptions.Builder()
-                        .setPopUpTo(R.id.auth_nav, true)
-                        .setLaunchSingleTop(true)
-                        .build();
-
-                NavHostFragment.findNavController(this).navigate(R.id.home_nav, null, options);
-            }
-            else if(username.isEmpty()) {
-                binding.etAuthEmailPhone.setError("Vui lòng nhập số điện thoại hoặc địa chỉ gmail");
-            }
-            else if(password.isEmpty()) {
-                binding.etAuthPassword.setError("Vui lòng nhập mật khẩu");
-            }
-            else {
-                binding.tvAuthFalseCase.setText("Thông tin đăng nhập không chính xác");
+    // Template hàm tiện ích TextWatcher dùng chung cho toàn bộ các màn Auth (Register, Login, OTP...)
+    // Tối giản TextWatcher mặc định, chỉ lắng nghe sự kiện sau khi người dùng nhập (afterTextChanged)
+    protected void watchText(EditText et, Consumer<String> onAfterChanged) {
+        if (et == null || onAfterChanged == null) return;
+        et.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
+                onAfterChanged.accept(s != null ? s.toString() : "");
             }
         });
     }
 
-    //template method to get dynamic data from ViewModel
-    //TODO: connect to ViewModel to observe or fetch saved login state/credentials
-    private void getData() {
-        //this state is not taking from the viewmodel yet, just demo
+    // Hàm tiện ích: Đổi trạng thái hiển thị (chữ thường/chấm tròn) và đổi hình icon con mắt
+    // Được sử dụng chung cho tất cả các Fragment liên quan đến xác thực (Login, Register, OTP...)
+    protected void togglePassword(EditText et, ImageView btn, boolean isVisible) {
+        Typeface tf = et.getTypeface();
+        // Đổi hình icon con mắt (mở hoặc đóng)
+        btn.setImageResource(isVisible ? R.drawable.ic_eye_toggle_open : R.drawable.ic_eye_toggle_closed);
+        // Đổi InputType để hiện chữ thường hoặc chuyển thành dấu chấm bảo mật
+        et.setInputType(InputType.TYPE_CLASS_TEXT | (isVisible
+                ? InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                : InputType.TYPE_TEXT_VARIATION_PASSWORD));
+        et.setTypeface(tf);
+        // Đưa con trỏ chuột (cursor) về cuối đoạn text
+        if (et.getText() != null) et.setSelection(et.getText().length());
     }
 
-    //helper method to check authentication result from ViewModel
-    //TODO: replace demo value with actual login check from ViewModel
-    private boolean checkLoginStatus() {
-        return true;
+    // Hàm tiện ích: Lấy chuỗi văn bản đã cắt khoảng trắng 2 đầu từ EditText
+    // Dùng chung cho tất cả các Fragment khi cần lấy dữ liệu nhập
+    protected String getText(EditText et) {
+        return (et != null && et.getText() != null) ? et.getText().toString().trim() : "";
     }
 }

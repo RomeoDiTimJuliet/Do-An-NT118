@@ -7,7 +7,7 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:background="@drawable/bg_422_2361"
+    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
     android:paddingStart="@dimen/_12sdp"
     android:paddingEnd="@dimen/_12sdp"
     android:paddingTop="@dimen/_10sdp"
@@ -21,7 +21,7 @@
         android:id="@+id/fl_notification_icon_bg"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
-        android:background="@drawable/bg_422_2362">
+        android:background="@drawable/bg_rectangle_12radius_mint_light">
 
         <ImageView
             android:id="@+id/iv_notification_icon"
@@ -85,7 +85,7 @@
         android:layout_width="@dimen/_8sdp"
         android:layout_height="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_6sdp"
-        android:background="@drawable/bg_422_1253" />
+        android:background="@drawable/bg_rectangle_20radius_blue_light" />
 
     <!-- Mũi tên chuyển tiếp -->
     <ImageView

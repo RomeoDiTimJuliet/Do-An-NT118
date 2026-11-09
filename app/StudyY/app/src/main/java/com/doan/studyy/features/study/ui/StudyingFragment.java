@@ -13,7 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public final class StudyingFragment extends BaseScreenFragment {
+public final class StudyingFragment extends StudyFragment {
 
     private S08StudyoutStudyingFragmentBinding binding;
 

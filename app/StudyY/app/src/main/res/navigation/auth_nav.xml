@@ -6,7 +6,7 @@
 
     <fragment
         android:id="@+id/sv_auth_login_root"
-        android:name="com.doan.studyy.features.auth.ui.AuthFragment" />
+        android:name="com.doan.studyy.features.auth.ui.LoginFragment" />
 
     <fragment
         android:id="@+id/ll_auth_register_root"

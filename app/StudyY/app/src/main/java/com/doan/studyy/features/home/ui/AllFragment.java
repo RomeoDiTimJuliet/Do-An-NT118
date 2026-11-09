@@ -13,7 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public final class AllFragment extends BaseScreenFragment {
+public final class AllFragment extends HomeFragment {
 
     public AllFragment() {
     }

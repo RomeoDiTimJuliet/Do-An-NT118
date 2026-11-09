@@ -6,7 +6,7 @@
     android:id="@+id/cl_state_member_info_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_1526"
+    android:background="@drawable/bg_rectangle_27radius_app_bg_light"
     android:clipChildren="true"
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_96sdp"
-                android:background="@drawable/bg_422_1532"
+                android:background="@drawable/bg_rectangle_19radius_white_stroke_gray_e4"
                 android:padding="@dimen/_14sdp"
                 android:tag="422:1532">
 
@@ -117,7 +117,7 @@
                         tools:text="TA"
                         android:textSize="@dimen/_14ssp"
                         android:visibility="visible"
-                        android:textColor="#ff6158ef"
+                        android:textColor="@color/study_blue"
                         android:fontFamily="@font/roboto"
                         android:textStyle="bold" />
                 </FrameLayout>
@@ -165,7 +165,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="@dimen/_12sdp"
-                android:background="@drawable/bg_422_1537"
+                android:background="@drawable/bg_rectangle_16radius_white_rose_stroke_red_pale"
                 android:gravity="center"
                 android:text="Chặn thành viên"
                 android:textSize="@dimen/_12ssp"
@@ -198,7 +198,7 @@
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_1540"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:1540">
 
@@ -206,7 +206,7 @@
                     android:id="@+id/iv_state_today_time_icon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_422_1541"
+                    android:background="@drawable/bg_rectangle_12radius_blue_light"
                     android:padding="@dimen/_7sdp"
                     android:src="@drawable/ic_clock_time"
                     android:scaleType="fitCenter"
@@ -272,7 +272,7 @@
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_1549"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:1549">
 
@@ -280,7 +280,7 @@
                     android:id="@+id/iv_state_recent_activity_icon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_422_1550"
+                    android:background="@drawable/bg_rectangle_12radius_blue_light"
                     android:padding="@dimen/_7sdp"
                     android:src="@drawable/ic_history_clock"
                     android:scaleType="fitCenter"
@@ -346,7 +346,7 @@
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_1558"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:padding="@dimen/_12sdp"
                 android:tag="422:1558">
 
@@ -354,7 +354,7 @@
                     android:id="@+id/iv_state_week_history_icon"
                     android:layout_width="@dimen/_32sdp"
                     android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_422_1559"
+                    android:background="@drawable/bg_rectangle_12radius_blue_light"
                     android:padding="@dimen/_7sdp"
                     android:src="@drawable/ic_calendar_item"
                     android:scaleType="fitCenter"

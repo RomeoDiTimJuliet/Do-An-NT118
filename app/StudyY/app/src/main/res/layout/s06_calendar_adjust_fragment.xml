@@ -5,7 +5,7 @@
     android:id="@+id/cl_calendar_adjust_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_4975"
+    android:background="@drawable/bg_rectangle_27radius_app_bg_light"
     android:clipChildren="true"
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
@@ -104,7 +104,7 @@
                 android:layout_marginStart="@dimen/_18sdp"
                 android:layout_marginEnd="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_4sdp"
-                android:background="@drawable/bg_422_4981"
+                android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
                 android:hint="Họp nhóm NT118"
                 android:textColor="#ff18233c"
                 android:textColorHint="#ff5f6b84"
@@ -151,7 +151,7 @@
                     android:id="@+id/btn_calendar_start_time"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_422_4984"
+                    android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
                     android:tag="422:4984"
                     android:clickable="true"
                     android:focusable="true" />
@@ -209,7 +209,7 @@
                     android:id="@+id/btn_calendar_end_time"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_422_4989"
+                    android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
                     android:clickable="true"
                     android:focusable="true" />
 
@@ -252,7 +252,7 @@
                     android:id="@+id/v_calendar_recurrence_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_422_4993" />
+                    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4" />
 
                 <!-- Icon Background Square -->
                 <View
@@ -261,7 +261,7 @@
                     android:layout_height="@dimen/_34sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_gravity="center_vertical"
-                    android:background="@drawable/bg_422_4994" />
+                    android:background="@drawable/bg_rectangle_12radius_blue_light" />
 
                 <!-- Icon: Repeat -->
                 <ImageView
@@ -342,7 +342,7 @@
                     android:id="@+id/v_calendar_reminder_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_422_4999" />
+                    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4" />
 
                 <!-- Icon Background Square -->
                 <View
@@ -351,7 +351,7 @@
                     android:layout_height="@dimen/_34sdp"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_gravity="center_vertical"
-                    android:background="@drawable/bg_422_5000" />
+                    android:background="@drawable/bg_rectangle_12radius_blue_light" />
 
                 <!-- Icon: Bell -->
                 <ImageView
@@ -426,7 +426,7 @@
                     android:id="@+id/btn_calendar_save"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_42sdp"
-                    android:background="@drawable/bg_422_5005"
+                    android:background="@drawable/bg_rectangle_14radius_blue"
                     android:stateListAnimator="@null"
                     android:gravity="center"
                     android:text="Lưu sự kiện/mục tiêu"
@@ -445,7 +445,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_42sdp"
                     android:layout_marginTop="@dimen/_10sdp"
-                    android:background="@drawable/bg_422_5015"
+                    android:background="@drawable/bg_rectangle_14radius_red_pure"
                     android:stateListAnimator="@null"
                     android:gravity="center"
                     android:text="Xóa sự kiện/mục tiêu"

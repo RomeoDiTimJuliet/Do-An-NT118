@@ -1,9 +1,72 @@
 package com.doan.studyy.features.auth.viewmodel;
 
-import com.doan.studyy.core.base.BaseViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
-public class RegisterViewModel extends BaseViewModel {
-    public RegisterViewModel() {
+import com.doan.studyy.core.network.Resource;
+import com.doan.studyy.core.utils.ValidationUtils;
+import com.doan.studyy.data.model.RegisterResult;
+import com.doan.studyy.features.auth.data.RegisterRepository;
 
+// ViewModel xử lý kiểm tra định dạng và gửi dữ liệu đăng ký tài khoản
+public class RegisterViewModel extends AuthViewModel {
+
+    private final RegisterRepository registerRepository = new RegisterRepository();
+
+    private final MutableLiveData<Boolean> emailFormatValid = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> phoneFormatValid = new MutableLiveData<>();
+    
+    // LiveData lắng nghe trạng thái call API đăng ký
+    private final MutableLiveData<Resource<RegisterResult>> registerState = new MutableLiveData<>();
+
+    // Lấy trạng thái hợp lệ của định dạng Gmail
+    public LiveData<Boolean> getEmailFormatValid() {
+        return emailFormatValid;
+    }
+
+    // Lấy trạng thái hợp lệ của định dạng số điện thoại
+    public LiveData<Boolean> getPhoneFormatValid() {
+        return phoneFormatValid;
+    }
+
+    // Lấy kết quả gọi API Đăng ký
+    public LiveData<Resource<RegisterResult>> getRegisterState() {
+        return registerState;
+    }
+
+    // Kiểm tra định dạng địa chỉ Gmail hợp lệ
+    public boolean checkGmailFormat(String email) {
+        boolean isValid = email != null && ValidationUtils.isValidGmail(email.trim());
+        emailFormatValid.setValue(isValid);
+        return isValid;
+    }
+
+    // Kiểm tra định dạng số điện thoại Việt Nam hợp lệ
+    public boolean checkPhoneFormat(String phone) {
+        boolean isValid = phone != null && ValidationUtils.isValidVietnamesePhoneNumber(phone.trim());
+        phoneFormatValid.setValue(isValid);
+        return isValid;
+    }
+
+    // Kiểm tra thông tin và gửi dữ liệu đăng ký tài khoản (Gọi API)
+    public void register(String lastName, String firstName, String email, String phone, String password, String confirmPassword, boolean acceptedTerms) {
+        boolean isPhoneValid = checkPhoneFormat(phone);
+        boolean isEmailValid = checkGmailFormat(email);
+
+        if (!isPhoneValid || !isEmailValid) {
+            return;
+        }
+
+        execute(
+                registerRepository.register(
+                        lastName.trim(),
+                        firstName.trim(),
+                        phone.trim(),
+                        password,
+                        confirmPassword,
+                        acceptedTerms
+                ),
+                registerState
+        );
     }
 }

@@ -4,11 +4,11 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:strokeColor="#FF635BFF"
+        android:strokeColor="@color/study_blue"
         android:strokeWidth="1.8"
         android:pathData="M16 8C16 10.21 14.21 12 12 12 9.79 12 8 10.21 8 8 8 5.79 9.79 4 12 4 14.21 4 16 5.79 16 8Z"/>
     <path
-        android:strokeColor="#FF635BFF"
+        android:strokeColor="@color/study_blue"
         android:strokeWidth="1.8"
         android:strokeLineCap="round"
         android:pathData="M4 21C4 18.88 4.84 16.84 6.34 15.34 7.84 13.84 9.88 13 12 13 14.12 13 16.16 13.84 17.66 15.34 19.16 16.84 20 18.88 20 21"/>

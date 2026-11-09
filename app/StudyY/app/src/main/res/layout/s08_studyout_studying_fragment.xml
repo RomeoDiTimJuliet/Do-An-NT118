@@ -6,7 +6,7 @@
     android:id="@+id/cl_studyout_studying_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_730"
+    android:background="@drawable/bg_rectangle_28radius_navy_black"
     android:clipChildren="true"
     android:clipToPadding="true"
     android:focusableInTouchMode="true">

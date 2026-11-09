@@ -6,7 +6,7 @@
     android:id="@+id/screen_root_422_2351"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_2351"
+    android:background="@drawable/bg_rectangle_27radius_app_bg_light"
     android:clipChildren="true"
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
@@ -94,10 +94,10 @@
             android:gravity="center"
             android:paddingStart="@dimen/_14sdp"
             android:paddingEnd="@dimen/_14sdp"
-            android:background="@drawable/bg_422_2357"
+            android:background="@drawable/bg_rectangle_13radius_blue_light"
             android:text="Tất cả"
             android:textSize="@dimen/_10ssp"
-            android:textColor="#ff6158ef"
+            android:textColor="@color/study_blue"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
@@ -114,7 +114,7 @@
             android:gravity="center"
             android:paddingStart="@dimen/_14sdp"
             android:paddingEnd="@dimen/_14sdp"
-            android:background="@drawable/bg_422_2359"
+            android:background="@drawable/bg_rectangle_13radius_white"
             android:text="Chưa đọc"
             android:textSize="@dimen/_10ssp"
             android:textColor="#ff5f6b84"
@@ -153,7 +153,7 @@
                 android:id="@+id/node_422_2404"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_422_2361"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_12sdp"
@@ -169,7 +169,7 @@
                     android:id="@+id/node_422_2362"
                     android:layout_width="@dimen/_36sdp"
                     android:layout_height="@dimen/_36sdp"
-                    android:background="@drawable/bg_422_2362">
+                    android:background="@drawable/bg_rectangle_12radius_mint_light">
 
                     <ImageView
                         android:id="@+id/node_422_2363"
@@ -232,7 +232,7 @@
                 android:id="@+id/card_notification_study_reminder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_422_2369"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_12sdp"
@@ -247,7 +247,7 @@
                     android:id="@+id/node_422_2370"
                     android:layout_width="@dimen/_36sdp"
                     android:layout_height="@dimen/_36sdp"
-                    android:background="@drawable/bg_422_2370">
+                    android:background="@drawable/bg_rectangle_12radius_blue_light">
 
                     <ImageView
                         android:id="@+id/node_422_2371"
@@ -310,7 +310,7 @@
                 android:id="@+id/card_notification_test_result"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_422_2383"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_12sdp"
@@ -325,7 +325,7 @@
                     android:id="@+id/node_422_2384"
                     android:layout_width="@dimen/_36sdp"
                     android:layout_height="@dimen/_36sdp"
-                    android:background="@drawable/bg_422_2384">
+                    android:background="@drawable/bg_rectangle_12radius_blue_light">
 
                     <ImageView
                         android:id="@+id/node_422_2386"
@@ -388,7 +388,7 @@
                 android:id="@+id/card_notification_message"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_422_2394"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_12sdp"
@@ -403,7 +403,7 @@
                     android:id="@+id/node_422_2395"
                     android:layout_width="@dimen/_36sdp"
                     android:layout_height="@dimen/_36sdp"
-                    android:background="@drawable/bg_422_2395">
+                    android:background="@drawable/bg_rectangle_12radius_blue_light">
 
                     <ImageView
                         android:id="@+id/node_422_2397"

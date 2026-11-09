@@ -4,7 +4,7 @@
     android:id="@+id/ll_calendar_event_item_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_422_1667"
+    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
     android:orientation="vertical"
     android:paddingStart="@dimen/_14sdp"
     android:paddingEnd="@dimen/_14sdp"

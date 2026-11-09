@@ -2,7 +2,6 @@ package com.doan.studyy;
 
 import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,11 +15,14 @@ import androidx.navigation.NavInflater;
 
 import com.doan.studyy.core.navigation.ScreenNavigator;
 import com.doan.studyy.core.navigation.ScreenRegistry;
+import com.doan.studyy.features.splash.SplashScreenController;
 
 public class MainActivity extends AppCompatActivity {
 
     private static ScreenRegistry registry;
     private static ScreenNavigator navigator;
+
+    private SplashScreenController splashScreenController;
 
     @SuppressLint("ResourceType")
     @Override
@@ -28,14 +30,21 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        // Include and initialize the splash screen controller
+        splashScreenController = new SplashScreenController(this);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            if (splashScreenController != null) {
+                splashScreenController.onApplyWindowInsets(systemBars);
+            }
             return insets;
         });
 
-        //handle to show the navigation bar at specific screens.
-        View bottomNav = findViewById(R.id.bottom_navigation);
+        // Setup and start splash screen animation
+        splashScreenController.setup(savedInstanceState);
 
         //load the screen registry first so we can take
         //all of the information about the whole screens which is called spec
@@ -48,16 +57,6 @@ public class MainActivity extends AppCompatActivity {
         //we would create a navcontroller on this class directly
         if(host != null) {
             NavController mainNav = host.getNavController();
-
-            mainNav.addOnDestinationChangedListener((controller, destination, arguments) -> {
-                int id = destination.getId();
-                if (id == R.id.cl_home_root || id == R.id.cl_flashcard_lib_root
-                        || id == R.id.screen_root_422_983 || id == R.id.cl_group_rooms_root) {
-                    bottomNav.setVisibility(View.VISIBLE);
-                } else {
-                    bottomNav.setVisibility(View.GONE);
-                }
-            });
 
             if(savedInstanceState == null) {
                 NavInflater inflater = mainNav.getNavInflater();
@@ -80,5 +79,13 @@ public class MainActivity extends AppCompatActivity {
                     "NavHostFragment not found"
             );
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (splashScreenController != null) {
+            splashScreenController.destroy();
+        }
+        super.onDestroy();
     }
 }

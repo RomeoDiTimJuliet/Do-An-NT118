@@ -5,7 +5,7 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@color/study_bg</item>
         <item name="android:navigationBarColor">@color/study_bg</item>
-        <item name="android:colorAccent">@color/study_purple</item>
+        <item name="android:colorAccent">@color/study_blue</item>
     </style>
 
     <style name="Theme.StudyY" parent="Base.Theme.StudyY" />

@@ -5,7 +5,7 @@
     android:id="@+id/sv_auth_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_511"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
     android:fillViewport="true"
     android:clipToPadding="false"
     android:scrollbars="none"
@@ -68,7 +68,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_18sdp"
             android:orientation="vertical"
-            android:background="@drawable/bg_422_515"
+            android:background="@drawable/bg_rectangle_blue"
             android:paddingStart="@dimen/_22sdp"
             android:paddingEnd="@dimen/_22sdp"
             android:paddingTop="@dimen/_26sdp"
@@ -122,7 +122,7 @@
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginEnd="@dimen/_18sdp"
             android:layout_marginTop="@dimen/_5sdp"
-            android:background="@drawable/bg_422_519"
+            android:background="@drawable/bg_rectangle_13radius_white_stroke_gray_border_light"
             android:text="@string/et_auth_login_email_phone"
             android:hint="@string/hint_auth_enter_email_phone"
             android:textColorHint="@color/study_muted"
@@ -170,7 +170,7 @@
                 android:id="@+id/et_auth_password"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/bg_422_522"
+                android:background="@drawable/bg_rectangle_13radius_white_stroke_gray_border_light"
                 android:text="@string/et_auth_login_password"
                 android:hint="@string/hint_auth_enter_password"
                 android:textColorHint="@color/study_muted"
@@ -190,7 +190,7 @@
                 android:layout_height="@dimen/_36sdp"
                 android:layout_gravity="center_vertical|end"
                 android:layout_marginEnd="@dimen/_2sdp"
-                android:padding="@dimen/_8sdp"
+                android:padding="@dimen/_10sdp"
                 android:src="@drawable/ic_eye_toggle_closed"
                 android:scaleType="fitCenter"
                 android:contentDescription="@string/desc_auth_show_password"
@@ -209,7 +209,7 @@
             android:paddingBottom="@dimen/_4sdp"
             android:text="@string/btn_auth_forgot_password"
             android:textSize="@dimen/_10ssp"
-            android:textColor="@color/study_purple"
+            android:textColor="@color/study_blue"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:clickable="true"
@@ -234,15 +234,15 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/fl_auth_password_container" />
 
-        <!-- Primary CTA: Đăng nhập (route btn_auth_login -> 422:635) -->
+        <!-- Primary CTA: Đăng nhập -->
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_auth_login"
             android:layout_width="0dp"
             android:layout_height="@dimen/_42sdp"
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginEnd="@dimen/_18sdp"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:background="@drawable/bg_422_526"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:background="@drawable/bg_rectangle_14radius_blue"
             android:stateListAnimator="@null"
             android:gravity="center"
             android:text="@string/btn_auth_login"
@@ -255,28 +255,71 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <!-- Divider -->
+        <LinearLayout
+            android:id="@+id/ll_auth_divider"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintTop_toBottomOf="@+id/btn_auth_login"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#E2E8F0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_12sdp"
+                android:layout_marginEnd="@dimen/_12sdp"
+                android:text="@string/tv_auth_or_login_with"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="#E2E8F0" />
+        </LinearLayout>
+
         <!-- Secondary CTA: Tiếp tục với Google -->
-        <androidx.appcompat.widget.AppCompatButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_auth_login_google"
             android:layout_width="0dp"
             android:layout_height="@dimen/_42sdp"
             android:layout_marginStart="@dimen/_18sdp"
             android:layout_marginEnd="@dimen/_18sdp"
-            android:layout_marginTop="@dimen/_10sdp"
-            android:background="@drawable/bg_422_528"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:backgroundTint="@color/white"
+            app:strokeColor="#CBD5E1"
+            app:strokeWidth="1dp"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_google"
+            app:iconGravity="textStart"
+            app:iconPadding="@dimen/_8sdp"
+            app:iconTint="@null"
             android:stateListAnimator="@null"
-            android:gravity="center"
             android:text="@string/btn_auth_login_google"
             android:textColor="@color/study_navy"
             android:textSize="@dimen/_12ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:textAllCaps="false"
-            app:layout_constraintTop_toBottomOf="@+id/btn_auth_login"
+            app:layout_constraintTop_toBottomOf="@+id/ll_auth_divider"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Register Prompt Row (route btn_auth_register -> 422:535) -->
+        <!-- Register Prompt Row -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -299,11 +342,12 @@
                 android:id="@+id/btn_auth_register"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_4sdp"
                 android:paddingTop="@dimen/_4sdp"
                 android:paddingBottom="@dimen/_4sdp"
                 android:text="@string/btn_auth_register_now"
                 android:textSize="@dimen/_11ssp"
-                android:textColor="@color/study_purple"
+                android:textColor="@color/study_blue"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:clickable="true"

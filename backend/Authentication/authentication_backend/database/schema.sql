@@ -13,6 +13,11 @@
 -- Google phai lien ket so dien thoai sau khi dang nhap lan dau),
 -- them google_sub / email / avatar_url.
 --
+-- v5 email tro thanh dinh danh dang nhap: dang nhap duoc bang email
+-- hoac so dien thoai, nen email phai duy nhat (khong phan biet
+-- hoa/thuong). Cot van cho phep NULL vi tai khoan cu va tai khoan
+-- Google chua lien ket co the chua co email.
+--
 -- Chay: psql -U studyy_app -d studyy_dtb -f schema.sql
 -- ==============================================================
 
@@ -82,8 +87,10 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_users_google_sub
     ON users (google_sub)
     WHERE google_sub IS NOT NULL;
 
--- Email chi de hien thi/tim kiem, khong dat UNIQUE (xem migrate_v4_google.sql)
-CREATE INDEX IF NOT EXISTS idx_users_email_lower
+-- Email la dinh danh dang nhap (tu v5): phai duy nhat, khong phan biet
+-- hoa/thuong. Van cho phep NULL cho tai khoan cu / tai khoan Google chua
+-- co email.
+CREATE UNIQUE INDEX IF NOT EXISTS uq_users_email_lower
     ON users (lower(email))
     WHERE email IS NOT NULL;
 

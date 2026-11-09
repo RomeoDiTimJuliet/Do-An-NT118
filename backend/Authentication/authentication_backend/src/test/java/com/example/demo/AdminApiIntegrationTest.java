@@ -119,6 +119,7 @@ class AdminApiIntegrationTest {
                   "lastName": "Vo",
                   "firstName": "Em",
                   "phoneNumber": "%s",
+                  "email": "vo.em@example.com",
                   "password": "%s",
                   "confirmPassword": "%s",
                   "acceptedTerms": true

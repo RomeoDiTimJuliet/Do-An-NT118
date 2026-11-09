@@ -60,14 +60,19 @@ Mọi endpoint — thành công hay thất bại — đều trả về **cùng m
 Điểm quan trọng: **hệ thống không gửi SMS/email OTP**. Việc xác minh dùng TOTP
 (mã 6 số đổi mỗi 30 giây) theo chuẩn RFC 6238.
 
+**Email là bắt buộc khi đăng ký** và là định danh đăng nhập thứ hai (cạnh số điện
+thoại). Email được lưu ở dạng chữ thường, **duy nhất** trên toàn hệ thống, nhưng
+**không được xác minh** bằng OTP (chưa cấu hình SMTP) — vì vậy đặt lại mật khẩu
+vẫn phải dùng TOTP / mã khôi phục, không thể chỉ dựa vào email.
+
 ```
-1. POST /auth/register
+1. POST /auth/register  { lastName, firstName, phoneNumber, email, password, confirmPassword, acceptedTerms }
    -> nhận data.totp.secret và data.totp.otpauthUri
 2. App vẽ QR từ otpauthUri, người dùng quét bằng Google Authenticator
 3. POST /auth/totp/confirm  { phoneNumber, code }
    -> tài khoản được kích hoạt (phoneVerified = true)
    -> nhận 10 mã khôi phục, CHỈ HIỆN MỘT LẦN
-4. POST /auth/login  { phoneNumber, password }
+4. POST /auth/login  { phoneNumber | email, password }
    -> nhận accessToken + refreshToken
 ```
 
@@ -75,7 +80,7 @@ Thứ tự này là bắt buộc: **chưa gọi `/auth/totp/confirm` thì `/auth
 
 ### 2.2. Đăng nhập và gia hạn phiên
 
-- `/auth/login` trả về cặp token.
+- `/auth/login` nhận **số điện thoại hoặc email** + mật khẩu, trả về cặp token.
 - Access token hết hạn sau 15 phút; app gọi `/auth/refresh` để lấy cặp mới.
 - Mỗi lần refresh, refresh token cũ bị thu hồi và trả về refresh token mới
   (rotate token — chống đánh cắp token).
@@ -134,7 +139,9 @@ Những điểm cần nhớ khi viết app:
 - Tài khoản Google vẫn phải qua bước TOTP y như đăng ký thường, nên lần đăng nhập
   Google đầu tiên kết thúc bằng màn hình **mã khôi phục**.
 - Email Google **không được tự động gộp** vào tài khoản có cùng email. Đây là chủ
-  đích: tránh việc kẻ tấn công chiếm tài khoản chỉ vì trùng email.
+  đích: tránh việc kẻ tấn công chiếm tài khoản chỉ vì trùng email. Nếu email đã
+  thuộc một tài khoản đăng ký thường, bước 1 trả `409` và app phải hướng dẫn
+  người dùng đăng nhập bằng số điện thoại + mật khẩu.
 - Nếu người dùng hủy bảng chọn tài khoản Google, app **không hiện lỗi** — đó là
   thao tác bình thường.
 
@@ -149,7 +156,7 @@ Những điểm cần nhớ khi viết app:
 | 1 | POST | `/auth/register` | Tạo tài khoản mới và trả về secret TOTP | Không |
 | 2 | POST | `/auth/totp/confirm` | Xác nhận mã 6 số, kích hoạt tài khoản, cấp mã khôi phục | Không |
 | 3 | POST | `/auth/totp/setup` | Cấp lại secret TOTP khi chưa xác nhận (hoặc sau khi admin reset) | Không |
-| 4 | POST | `/auth/login` | Đăng nhập bằng số điện thoại + mật khẩu | Không |
+| 4 | POST | `/auth/login` | Đăng nhập bằng số điện thoại **hoặc email** + mật khẩu | Không |
 | 5 | POST | `/auth/refresh` | Đổi refresh token lấy cặp token mới | Không |
 | 6 | POST | `/auth/logout` | Thu hồi phiên hiện tại | Không |
 | 7 | GET | `/auth/me` | Lấy hồ sơ người dùng đang đăng nhập | Có |
@@ -178,6 +185,7 @@ gọi `/auth/totp/confirm`.
   "lastName": "Nguyễn",
   "firstName": "An",
   "phoneNumber": "0901234567",
+  "email": "an.nguyen@example.com",
   "password": "MatKhau123",
   "confirmPassword": "MatKhau123",
   "acceptedTerms": true
@@ -189,6 +197,7 @@ gọi `/auth/totp/confirm`.
 | `lastName` | Có | Tối đa 100 ký tự |
 | `firstName` | Có | Tối đa 100 ký tự |
 | `phoneNumber` | Có | Đúng 10 số, bắt đầu bằng `03/05/07/08/09` |
+| `email` | Có | Định dạng email hợp lệ, tối đa 255 ký tự, **duy nhất** (không phân biệt hoa/thường) |
 | `password` | Có | 8–72 ký tự, tối đa 72 **byte** UTF-8 |
 | `confirmPassword` | Có | Phải trùng `password` |
 | `acceptedTerms` | Có | Phải là `true` |
@@ -202,6 +211,7 @@ gọi `/auth/totp/confirm`.
   "data": {
     "userId": 12,
     "phoneNumber": "0901234567",
+    "email": "an.nguyen@example.com",
     "phoneVerified": false,
     "verificationRequired": true,
     "totp": {
@@ -222,6 +232,9 @@ gọi `/auth/totp/confirm`.
 
 | Mã | message |
 |---|---|
+| 400 | `Email không được để trống` |
+| 400 | `Email không hợp lệ` |
+| 400 | `Email đã được đăng ký` |
 | 400 | `Số điện thoại đã được đăng ký` |
 | 400 | `Mật khẩu xác nhận không khớp` |
 | 400 | `Bạn chưa chấp nhận điều khoản sử dụng` |
@@ -284,23 +297,37 @@ hoặc sau khi quản trị viên đặt lại TOTP cho tài khoản.
 
 | Mã | message |
 |---|---|
-| 401 | `Số điện thoại hoặc mật khẩu không chính xác` |
+| 401 | `Số điện thoại/email hoặc mật khẩu không chính xác` |
 | 409 | `Tài khoản đã bật xác thực hai lớp` |
 
 ---
 
 #### 4. `POST /auth/login` — Đăng nhập
 
-**Dùng để:** đổi số điện thoại + mật khẩu thành cặp token.
+**Dùng để:** đổi **số điện thoại hoặc email** + mật khẩu thành cặp token.
 
 Không có bước nhập mã TOTP khi đăng nhập — TOTP chỉ dùng cho đăng ký và
 quên mật khẩu.
 
-**Request**
+**Request** — dùng `phoneNumber`:
 
 ```json
 { "phoneNumber": "0901234567", "password": "MatKhau123" }
 ```
+
+**Request** — dùng `email`:
+
+```json
+{ "email": "an.nguyen@example.com", "password": "MatKhau123" }
+```
+
+| Trường | Bắt buộc | Ghi chú |
+|---|---|---|
+| `phoneNumber` | Một trong hai | Số điện thoại đã đăng ký |
+| `email` | Một trong hai | Không phân biệt hoa/thường |
+| `password` | Có | Mật khẩu |
+
+Nếu gửi cả hai, `email` được ưu tiên. Thiếu cả hai → `400`.
 
 **Response `200`**
 
@@ -317,11 +344,18 @@ quên mật khẩu.
 }
 ```
 
+| Mã | message |
+|---|---|
+| 400 | `Vui lòng nhập số điện thoại hoặc email` |
+| 401 | `Số điện thoại/email hoặc mật khẩu không chính xác` |
+| 403 | `Số điện thoại chưa được xác minh` |
+| 403 | `Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.` |
+
 **Lỗi thường gặp**
 
 | Mã | message | Cách xử lý trên app |
 |---|---|---|
-| 401 | `Số điện thoại hoặc mật khẩu không chính xác` | Báo sai thông tin đăng nhập |
+| 401 | `Số điện thoại/email hoặc mật khẩu không chính xác` | Báo sai thông tin đăng nhập |
 | 403 | `Số điện thoại chưa được xác minh` | Chuyển sang màn hình nhập mã TOTP |
 | 403 | `Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.` | Hiển thị thông báo khóa |
 
@@ -382,7 +416,7 @@ refresh token cũ bị vô hiệu hóa và trả về refresh token mới.
   "data": {
     "id": 12,
     "phoneNumber": "0901234567",
-    "email": null,
+    "email": "an.nguyen@example.com",
     "firstName": "An",
     "lastName": "Nguyễn",
     "phoneVerified": true,
@@ -395,7 +429,7 @@ refresh token cũ bị vô hiệu hóa và trả về refresh token mới.
 | Trường | Ý nghĩa |
 |---|---|
 | `phoneNumber` | Có thể `null` với tài khoản Google chưa liên kết số điện thoại |
-| `email` | Email Google nếu đăng nhập bằng Google, ngược lại `null` |
+| `email` | Email nhập lúc đăng ký, hoặc email Google. `null` với tài khoản tạo trước phiên bản có email |
 | `hasPassword` | `false` với tài khoản Google chưa đặt mật khẩu → app hiện **Đặt mật khẩu** thay vì **Đổi mật khẩu** |
 
 | Mã | message |
@@ -1089,12 +1123,18 @@ BASE=https://studxy-api.finnvnoi.top/api/v1
 curl -X POST "$BASE/auth/register" \
   -H 'Content-Type: application/json' \
   -d '{"lastName":"Nguyễn","firstName":"An","phoneNumber":"0901234567",
+       "email":"an.nguyen@example.com",
        "password":"MatKhau123","confirmPassword":"MatKhau123","acceptedTerms":true}'
 
-# Đăng nhập
+# Đăng nhập bằng số điện thoại
 curl -X POST "$BASE/auth/login" \
   -H 'Content-Type: application/json' \
   -d '{"phoneNumber":"0901234567","password":"MatKhau123"}'
+
+# Đăng nhập bằng email
+curl -X POST "$BASE/auth/login" \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"an.nguyen@example.com","password":"MatKhau123"}'
 
 # Đăng nhập bằng Google: đổi ID token lấy phiên StudyY
 curl -X POST "$BASE/auth/oauth/google" \
@@ -1132,9 +1172,11 @@ curl "$BASE/admin/users?q=090&status=all&page=0&size=20" \
 | Tính năng | Trạng thái |
 |---|---|
 | Đăng nhập bằng Google | **Đã có** (Flow A — ID token qua Credential Manager). Xem mục 2.5. |
+| Đăng nhập bằng email | **Đã có** — `POST /auth/login` nhận `email` hoặc `phoneNumber`. |
 | Gửi SMS/email OTP | Đã loại bỏ — thay bằng TOTP. |
+| Xác minh địa chỉ email | **Chưa có** — email chỉ dùng để đăng nhập/hiển thị, không xác minh qua SMTP. |
 | Đăng nhập bằng mật khẩu một lần | Chưa có. |
-| Quản lý hồ sơ (ảnh, email) | Chưa có màn hình sửa hồ sơ; dữ liệu `email`/`avatarUrl` do Google cung cấp ở chế độ chỉ đọc. |
+| Quản lý hồ sơ (ảnh, email) | Chưa có màn hình sửa hồ sơ. `email` nhập lúc đăng ký; `avatarUrl` do Google cung cấp ở chế độ chỉ đọc. |
 | Phân quyền nhiều mức quản trị | Chưa có; hiện chỉ một vai trò `ROLE_ADMIN`. |
 
 ---

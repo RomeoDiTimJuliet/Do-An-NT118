@@ -11,6 +11,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
@@ -49,26 +50,19 @@ public abstract class StudyFragment extends BaseScreenFragment {
                         ? R.id.studyout_nav
                         : controller.getCurrentDestination().getId(), true)
                 .build();
-        controller.navigate(destinationId, null, options);
+        NavRoutes.navigate(controller, destinationId, options);
     }
 
     /**
      * Thoat han khoi luong hoc ngoai app, ve trang chu.
      *
-     * <p>Pop ve {@code cl_home_root} **khong bao gom** (inclusive = false) de
-     * trang chu con nguyen tren back stack; navigate den chinh no voi
-     * {@code launchSingleTop} nen khong sinh ban sao thu hai.
-     *
-     * <p>Khi trang chu khong co tren back stack (vi du mo app thang vao luong
-     * hoc ngoai app), {@code popUpTo} khong tim thay dich den va Navigation bo
-     * qua buoc pop — van navigate duoc.
+     * <p>Phai bo **ca** {@code studyout_nav} khoi back stack: neu chi navigate
+     * toi {@code cl_home_root} thi Back tu trang chu se quay lai man hinh dang
+     * hoc. {@link NavRoutes#exitTo} lo ca hai truong hop (trang chu con duoi
+     * stack, hoac mo app thang vao luong nay).
      */
     protected void exitToHome() {
-        NavOptions options = new NavOptions.Builder()
-                .setPopUpTo(R.id.cl_home_root, false)
-                .setLaunchSingleTop(true)
-                .build();
-        nav().navigate(R.id.cl_home_root, null, options);
+        NavRoutes.exitTo(nav(), R.id.cl_home_root, R.id.studyout_nav);
     }
 
     /** Gan listener, bo qua neu view khong ton tai (layout co the thieu nut). */

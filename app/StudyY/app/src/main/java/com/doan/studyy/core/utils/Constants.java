@@ -18,6 +18,12 @@ public final class Constants {
     /** Dia chi backend, luon ket thuc bang '/'. */
     public static final String BASE_URL = BuildConfig.API_BASE_URL;
 
+    /**
+     * Google Web Client ID (audience cua ID token). De trong khi chua cau hinh
+     * — nut Google se bao ro thay vi gui request chac chan bi tu choi.
+     */
+    public static final String GOOGLE_WEB_CLIENT_ID = BuildConfig.GOOGLE_WEB_CLIENT_ID;
+
     // ---------------------------------------------------------------- timeouts
 
     public static final long CONNECT_TIMEOUT_SECONDS = 15L;

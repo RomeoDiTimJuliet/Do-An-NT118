@@ -8,6 +8,17 @@ val studyyApiBaseUrl: String = (providers.gradleProperty("studyyApiBaseUrl").orN
         ?: "https://studxy-api.finnvnoi.top/api/v1/")
     .let { if (it.endsWith("/")) it else "$it/" }
 
+// Google Web Client ID. Override at build time with:
+//   -PstudyyGoogleClientId=xxxx.apps.googleusercontent.com
+//
+// Day la Client ID dang "Web application" (khong phai Android client). Server
+// dung chinh gia tri nay lam audience khi kiem tra ID token, va Credential
+// Manager dung no lam serverClientId de xin ID token co audience dung.
+//
+// Khong phai secret: no nam trong APK va duoc gui kem moi request dang nhap
+// Google duoi dang audience cua JWT. De trong -> nut Google bao chua cau hinh.
+val studyyGoogleClientId: String = providers.gradleProperty("studyyGoogleClientId").orNull ?: ""
+
 android {
     namespace = "com.doan.studyy"
     compileSdk {
@@ -24,6 +35,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_BASE_URL", "\"$studyyApiBaseUrl\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$studyyGoogleClientId\"")
     }
 
     buildFeatures {
@@ -69,6 +81,10 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.gson)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play.services.auth)
+    implementation(libs.googleid)
+    implementation(libs.zxing)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
     testImplementation(libs.junit)

@@ -1,10 +1,13 @@
 package com.doan.studyy.features.auth.viewmodel;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.AuthSession;
+import com.doan.studyy.data.model.GoogleLoginResult;
+import com.doan.studyy.data.repository.AuthRepository;
 import com.doan.studyy.features.auth.data.LoginRepository;
 
 public class LoginViewModel extends AuthViewModel {
@@ -38,5 +41,26 @@ public class LoginViewModel extends AuthViewModel {
 
         // Gọi xuống Repository để xử lý đăng nhập trên luồng nền
         execute(loginRepository.login(username, password), loginState);
+    }
+
+    // ------------------------------------------------------------------ google
+
+    /** Trang thai dung chung cho ca dang nhap thuong va dang nhap Google. */
+    private final MutableLiveData<Resource<GoogleLoginResult>> googleState =
+            new MutableLiveData<>();
+
+    @NonNull
+    public LiveData<Resource<GoogleLoginResult>> getGoogleState() {
+        return googleState;
+    }
+
+    /**
+     * Doi Google ID token thanh phien StudyY.
+     *
+     * <p>Ket qua co the la: co phien (vao thang trang chu), hoac linkToken +
+     * nextStep (phai qua man hinh hoan tat).
+     */
+    public void loginWithGoogle(@NonNull String idToken) {
+        execute(AuthRepository.get().loginWithGoogle(idToken), googleState);
     }
 }

@@ -24,6 +24,11 @@
         android:id="@+id/sv_auth_profile_root"
         android:name="com.doan.studyy.features.auth.ui.ProfileFragment" />
 
+    <!-- Hoan tat tai khoan Google moi (gan so + kich hoat TOTP). -->
+    <fragment
+        android:id="@+id/cl_auth_google_onboarding_root"
+        android:name="com.doan.studyy.features.auth.ui.GoogleOnboardingFragment" />
+
     <fragment
         android:id="@+id/cl_auth_terms_root"
         android:name="com.doan.studyy.features.auth.ui.TermsFragment" />

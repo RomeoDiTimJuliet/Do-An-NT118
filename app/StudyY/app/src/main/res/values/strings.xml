@@ -68,6 +68,18 @@
             <string name="tv_auth_no_account">Chưa có tài khoản?</string>
             <string name="btn_auth_register_now">Đăng ký ngay</string>
 
+        <!--s01_auth_google_onboarding_fragment.xml-->
+            <string name="tv_google_onboarding_title">Hoàn tất tài khoản</string>
+            <string name="tv_google_onboarding_subtitle">Chỉ còn hai bước để dùng StudyY</string>
+            <string name="tv_google_phone_label">Số điện thoại</string>
+            <string name="hint_google_phone">09xx xxx xxx</string>
+            <string name="btn_google_phone_continue">Tiếp tục</string>
+            <string name="tv_google_totp_instruction">Mở Google Authenticator, quét mã dưới đây rồi nhập mã 6 số hiện trên ứng dụng.</string>
+            <string name="desc_google_totp_qr">Mã QR để thêm StudyY vào Google Authenticator</string>
+            <string name="tv_google_totp_code_label">Mã xác thực</string>
+            <string name="hint_google_totp_code">000000</string>
+            <string name="btn_google_totp_confirm">Xác nhận và đăng nhập</string>
+
         <!--s01_auth_otp_reset_fragment.xml-->
             <string name="tv_auth_otp_reset_title">Mã OTP &amp; đặt lại</string>
             <string name="tv_auth_recover_security">Khôi phục bảo mật tài khoản</string>

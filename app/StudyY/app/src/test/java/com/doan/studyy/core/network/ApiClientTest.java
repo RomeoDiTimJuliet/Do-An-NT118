@@ -2,7 +2,6 @@ package com.doan.studyy.core.network;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -10,9 +9,10 @@ import static org.junit.Assert.fail;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.doan.studyy.core.network.body.LoginBody;
 import com.doan.studyy.data.model.AuthSession;
+import com.doan.studyy.data.model.User;
 
-import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -30,8 +30,9 @@ import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
 
 /**
- * Kiem thu {@link ApiClient} bang {@link MockWebServer}: khong can emulator,
- * khong goi mang that, va kiem tra duoc ca phan refresh token.
+ * Kiem thu {@link ApiClient} (Retrofit + Gson) bang {@link MockWebServer}:
+ * khong can emulator, khong goi mang that, va kiem tra duoc ca phan refresh
+ * token — phan de sai nhat cua tang network.
  */
 public class ApiClientTest {
 
@@ -50,13 +51,13 @@ public class ApiClientTest {
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         ApiClient.setInstanceForTest(null);
         try {
             server.shutdown();
         } catch (IOException ignored) {
-            // MockWebServer có thể không đóng được khi test timeout cố ý để
-            // body delay treo kết nối. Không ảnh hưởng kết quả test.
+            // MockWebServer co the khong dong duoc khi test timeout co y de
+            // body delay treo ket noi. Khong anh huong ket qua test.
         }
     }
 
@@ -64,15 +65,13 @@ public class ApiClientTest {
 
     @Test
     public void successfulCallParsesEnvelope() throws Exception {
-        server.enqueue(new MockResponse()
-                .setResponseCode(200)
-                .setBody("{\"success\":true,\"message\":\"Xác thực thành công\","
-                        + "\"data\":{\"id\":12,\"phoneNumber\":\"0901234567\",\"hasPassword\":true}}"));
+        server.enqueue(ok("{\"id\":12,\"phoneNumber\":\"0901234567\",\"hasPassword\":true}"));
 
-        String value = client.execute(new ApiCall<>("GET", "auth/me", null,
-                data -> data.getString("phoneNumber"), true));
+        User user = client.execute(callMe());
 
-        assertEquals("0901234567", value);
+        assertEquals(12L, user.getId());
+        assertEquals("0901234567", user.getPhoneNumber());
+
         RecordedRequest request = server.takeRequest();
         assertEquals("/api/v1/auth/me", request.getPath());
         assertEquals("GET", request.getMethod());
@@ -80,38 +79,35 @@ public class ApiClientTest {
 
     @Test
     public void sendsJsonContentTypeAndUserAgent() throws Exception {
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"ok\":1}}"));
+        server.enqueue(ok("{\"accessToken\":\"a\",\"refreshToken\":\"b\"}"));
 
-        client.execute(new ApiCall<>("POST", "auth/login", new JSONObject().put("phoneNumber", "0901234567"),
-                data -> data.getInt("ok"), false));
+        client.execute(call("auth/login", false, true,
+                () -> client.rawApi().login(LoginBody.byPhone("0901234567", "x"))));
 
         RecordedRequest request = server.takeRequest();
         assertTrue(request.getHeader("Content-Type").startsWith("application/json"));
         assertEquals("StudyY-Android", request.getHeader("User-Agent"));
         assertEquals("application/json", request.getHeader("Accept"));
+        assertEquals("POST", request.getMethod());
     }
 
     @Test
     public void sendsBearerTokenOnAuthenticatedEndpoint() throws Exception {
         tokenStore.accessToken = "abc123";
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"id\":1}}"));
+        server.enqueue(ok("{\"id\":1}"));
 
-        client.execute(new ApiCall<>("GET", "auth/me", null, data -> data.getInt("id"), true));
+        client.execute(callMe());
 
-        RecordedRequest request = server.takeRequest();
-        assertEquals("Bearer abc123", request.getHeader("Authorization"));
+        assertEquals("Bearer abc123", server.takeRequest().getHeader("Authorization"));
     }
 
     @Test
     public void doesNotSendAuthorizationOnPublicEndpointEvenWhenLoggedIn() throws Exception {
         tokenStore.accessToken = "abc123";
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"id\":1}}"));
+        server.enqueue(ok("{\"accessToken\":\"a\",\"refreshToken\":\"b\"}"));
 
-        client.execute(new ApiCall<>("POST", "auth/login", new JSONObject(),
-                data -> data.getInt("id"), false));
+        client.execute(call("auth/login", false, true,
+                () -> client.rawApi().login(LoginBody.byPhone("0901234567", "x"))));
 
         assertNull(server.takeRequest().getHeader("Authorization"));
     }
@@ -121,14 +117,18 @@ public class ApiClientTest {
         server.enqueue(new MockResponse().setResponseCode(200)
                 .setBody("{\"success\":true,\"message\":\"Đăng xuất thành công\",\"data\":null}"));
 
-        assertNull(client.execute(new ApiCall<>("POST", "auth/logout", new JSONObject(), null, true)));
+        assertNull(client.execute(call("auth/logout", false, false,
+                () -> client.rawApi().logout(
+                        new com.doan.studyy.core.network.body.RefreshTokenBody("r1")))));
     }
 
     @Test
     public void emptyBodyIsAcceptedForVoidEndpoint() throws Exception {
         server.enqueue(new MockResponse().setResponseCode(204));
 
-        assertNull(client.execute(new ApiCall<>("POST", "auth/logout", new JSONObject(), null, true)));
+        assertNull(client.execute(call("auth/logout", false, false,
+                () -> client.rawApi().logout(
+                        new com.doan.studyy.core.network.body.RefreshTokenBody("r1")))));
     }
 
     // ---------------------------------------------------------- error mapping
@@ -139,8 +139,7 @@ public class ApiClientTest {
                 .setBody("{\"success\":false,\"message\":\"Số điện thoại đã được đăng ký\",\"data\":null}"));
 
         try {
-            client.execute(new ApiCall<>("POST", "auth/register", new JSONObject(),
-                    data -> data, false));
+            client.execute(callMe());
             fail("Phải ném ApiException");
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.VALIDATION, e.getKind());
@@ -155,8 +154,8 @@ public class ApiClientTest {
                 .setBody("{\"success\":false,\"message\":\"Số điện thoại chưa được xác minh\"}"));
 
         try {
-            client.execute(new ApiCall<>("POST", "auth/login", new JSONObject(),
-                    data -> data, false));
+            client.execute(call("auth/login", false, true,
+                    () -> client.rawApi().login(LoginBody.byPhone("0901234567", "x"))));
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.FORBIDDEN, e.getKind());
@@ -170,8 +169,9 @@ public class ApiClientTest {
                 .setBody("{\"success\":false,\"message\":\"Bạn đã nhập sai quá số lần cho phép\"}"));
 
         try {
-            client.execute(new ApiCall<>("POST", "auth/totp/confirm", new JSONObject(),
-                    data -> data, false));
+            client.execute(call("auth/totp/confirm", false, true,
+                    () -> client.rawApi().confirmTotp(
+                            new com.doan.studyy.core.network.body.TotpConfirmBody("0901234567", "123456"))));
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.RATE_LIMIT, e.getKind());
@@ -183,11 +183,12 @@ public class ApiClientTest {
         server.enqueue(new MockResponse().setResponseCode(500).setBody("<html>Internal</html>"));
 
         try {
-            client.execute(new ApiCall<>("GET", "health", null, data -> data, false));
+            client.execute(call("health", false, true, client.rawApi()::health));
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.SERVER, e.getKind());
             assertFalse(e.getUserMessage().isEmpty());
+            assertEquals("Máy chủ đang gặp sự cố. Vui lòng thử lại sau.", e.getUserMessage());
         }
     }
 
@@ -197,7 +198,7 @@ public class ApiClientTest {
                 .setBody("{\"success\":false,\"message\":\"Tài khoản đã bị khóa\",\"data\":null}"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail();
         } catch (ApiException e) {
             assertEquals("Tài khoản đã bị khóa", e.getUserMessage());
@@ -209,7 +210,7 @@ public class ApiClientTest {
         server.enqueue(new MockResponse().setResponseCode(200).setBody("day khong phai json"));
 
         try {
-            client.execute(new ApiCall<>("GET", "health", null, data -> data, false));
+            client.execute(call("health", false, true, client.rawApi()::health));
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.PARSE, e.getKind());
@@ -222,7 +223,7 @@ public class ApiClientTest {
                 .setBody("{\"success\":true,\"message\":\"ok\",\"data\":null}"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.PARSE, e.getKind());
@@ -230,25 +231,30 @@ public class ApiClientTest {
     }
 
     @Test
-    public void unparseableDataIsParseError() {
+    public void unparseableDataIsParseErrorInsteadOfCrash() {
+        // "id" phai la so nhung server tra chuoi: Gson nem JsonSyntaxException
+        // ngay trong Retrofit converter, khong phai IOException.
         server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"id\":\"not-a-number\"}}"));
+                .setBody("{\"success\":true,\"data\":{\"id\":\"khong-phai-so\"}}"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null,
-                    data -> data.getLong("id"), true));
-            fail();
+            client.execute(callMe());
+            fail("Không được để JsonSyntaxException thoát ra UI");
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.PARSE, e.getKind());
         }
     }
 
     @Test
-    public void connectionFailureIsNetworkError() throws Exception {
-        server.shutdown();
+    public void connectionFailureIsNetworkError() {
+        try {
+            server.shutdown();
+        } catch (IOException ignored) {
+            // da dong o tearDown
+        }
 
         try {
-            client.execute(new ApiCall<>("GET", "health", null, data -> data, false));
+            client.execute(call("health", false, true, client.rawApi()::health));
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.NETWORK, e.getKind());
@@ -273,11 +279,11 @@ public class ApiClientTest {
 
             slowServer.enqueue(new MockResponse()
                     .setResponseCode(200)
-                    .setBody("{\"success\":true,\"data\":{\"ok\":1}}")
+                    .setBody("{\"status\":\"UP\"}")
                     .setBodyDelay(6, TimeUnit.SECONDS));
 
             try {
-                fastClient.execute(new ApiCall<>("GET", "health", null, data -> data.getInt("ok"), false));
+                fastClient.execute(call("health", false, true, fastClient.rawApi()::health));
                 fail("Phải ném ApiException do quá thời gian chờ");
             } catch (ApiException e) {
                 assertEquals(ApiException.Kind.TIMEOUT, e.getKind());
@@ -292,6 +298,29 @@ public class ApiClientTest {
         }
     }
 
+    // ---------------------------------------------------------- 204 cho study
+
+    @Test
+    public void noContentEndpointReturnsNullInsteadOfError() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(204));
+
+        assertNull(client.execute(call("GET study-sessions/active", true, false,
+                client.rawApi()::activeStudySession)));
+    }
+
+    @Test
+    public void studyEndpointsUseTheSameBearerToken() throws Exception {
+        tokenStore.accessToken = "study-token";
+        server.enqueue(new MockResponse().setResponseCode(204));
+
+        client.execute(call("GET study-sessions/active", true, false,
+                client.rawApi()::activeStudySession));
+
+        RecordedRequest request = server.takeRequest();
+        assertEquals("/api/v1/study-sessions/active", request.getPath());
+        assertEquals("Bearer study-token", request.getHeader("Authorization"));
+    }
+
     // ---------------------------------------------------------------- refresh
 
     @Test
@@ -300,21 +329,16 @@ public class ApiClientTest {
         tokenStore.refreshToken = "refresh-1";
 
         // Lan goi dau: 401.
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"Access Token không hợp lệ hoặc đã hết hạn\"}"));
+        server.enqueue(unauthorized("Access Token không hợp lệ hoặc đã hết hạn"));
         // Refresh: cap token moi.
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"accessToken\":\"new\","
-                        + "\"refreshToken\":\"refresh-2\",\"tokenType\":\"Bearer\","
-                        + "\"expiresInSeconds\":900}}"));
+        server.enqueue(ok("{\"accessToken\":\"new\",\"refreshToken\":\"refresh-2\","
+                + "\"tokenType\":\"Bearer\",\"expiresInSeconds\":900}"));
         // Retry voi token moi: thanh cong.
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"id\":12}}"));
+        server.enqueue(ok("{\"id\":12}"));
 
-        Integer id = client.execute(new ApiCall<>("GET", "auth/me", null,
-                data -> data.getInt("id"), true));
+        User user = client.execute(callMe());
 
-        assertEquals(Integer.valueOf(12), id);
+        assertEquals(12L, user.getId());
         assertEquals("new", tokenStore.accessToken);
         assertEquals("refresh-2", tokenStore.refreshToken);
 
@@ -336,19 +360,21 @@ public class ApiClientTest {
         tokenStore.refreshToken = "refresh-1";
 
         for (int i = 0; i < 3; i++) {
-            server.enqueue(new MockResponse().setResponseCode(401)
-                    .setBody("{\"success\":false,\"message\":\"hết hạn\"}"));
+            server.enqueue(unauthorized("hết hạn"));
         }
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"accessToken\":\"new\","
-                        + "\"refreshToken\":\"refresh-2\",\"expiresInSeconds\":900}}"));
+        server.enqueue(ok("{\"accessToken\":\"new\",\"refreshToken\":\"refresh-2\","
+                + "\"expiresInSeconds\":900}"));
+        // Ba request goi lai sau khi co token moi deu can response.
+        for (int i = 0; i < 3; i++) {
+            server.enqueue(ok("{\"id\":12}"));
+        }
 
         final List<Throwable> failures = Collections.synchronizedList(new ArrayList<>());
         Thread[] threads = new Thread[3];
         for (int i = 0; i < threads.length; i++) {
             threads[i] = new Thread(() -> {
                 try {
-                    client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+                    client.execute(callMe());
                 } catch (Throwable t) {
                     failures.add(t);
                 }
@@ -361,7 +387,9 @@ public class ApiClientTest {
             thread.join(TimeUnit.SECONDS.toMillis(20));
         }
 
-        // Server chi nhan dung mot request /auth/refresh.
+        // Server chi nhan dung mot request /auth/refresh. Retry sau do 401 lai
+        // (vi khong con response trong hang doi) nen co the co them request,
+        // nhung quan trong la refresh khong duoc goi qua mot lan.
         int refreshCalls = 0;
         RecordedRequest request;
         while ((request = server.takeRequest(1, TimeUnit.SECONDS)) != null) {
@@ -371,20 +399,19 @@ public class ApiClientTest {
         }
         assertEquals("Refresh phải là single-flight", 1, refreshCalls);
         assertEquals("new", tokenStore.accessToken);
+        assertTrue("Khong duoc co loi mang", failures.isEmpty());
     }
 
     @Test
-    public void failedRefreshClearsSessionAndReportsUnauthorized() throws Exception {
+    public void failedRefreshClearsSessionAndReportsUnauthorized() {
         tokenStore.accessToken = "old";
         tokenStore.refreshToken = "refresh-1";
 
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"access hết hạn\"}"));
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"Refresh Token không hợp lệ hoặc đã hết hạn\"}"));
+        server.enqueue(unauthorized("access hết hạn"));
+        server.enqueue(unauthorized("Refresh Token không hợp lệ hoặc đã hết hạn"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.UNAUTHORIZED, e.getKind());
@@ -399,18 +426,17 @@ public class ApiClientTest {
      * sẽ đăng xuất người dùng oan chỉ vì wifi chập chờn.
      */
     @Test
-    public void transientRefreshFailureDoesNotClearSession() throws Exception {
+    public void transientRefreshFailureDoesNotClearSession() {
         tokenStore.accessToken = "old";
         tokenStore.refreshToken = "refresh-1";
 
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"access hết hạn\"}"));
+        server.enqueue(unauthorized("access hết hạn"));
         // /auth/refresh trả 503: lỗi phía server, còn thử lại được.
         server.enqueue(new MockResponse().setResponseCode(503)
                 .setBody("{\"success\":false,\"message\":\"Service Unavailable\"}"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail("Phải báo lỗi tạm thời để UI cho người dùng thử lại");
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.NETWORK, e.getKind());
@@ -423,21 +449,18 @@ public class ApiClientTest {
     }
 
     @Test
-    public void refreshSucceededButRetryStillUnauthorizedClearsSession() throws Exception {
+    public void refreshSucceededButRetryStillUnauthorizedClearsSession() {
         tokenStore.accessToken = "old";
         tokenStore.refreshToken = "refresh-1";
 
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"hết hạn\"}"));
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"accessToken\":\"new\","
-                        + "\"refreshToken\":\"refresh-2\",\"expiresInSeconds\":900}}"));
+        server.enqueue(unauthorized("hết hạn"));
+        server.enqueue(ok("{\"accessToken\":\"new\",\"refreshToken\":\"refresh-2\","
+                + "\"expiresInSeconds\":900}"));
         // Token mới cũng bị từ chối: phiên đã bị thu hồi ở server.
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"Access Token không hợp lệ\"}"));
+        server.enqueue(unauthorized("Access Token không hợp lệ"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.UNAUTHORIZED, e.getKind());
@@ -448,35 +471,34 @@ public class ApiClientTest {
     }
 
     @Test
-    public void unauthorizedWithoutRefreshTokenDoesNotCallRefresh() throws Exception {
+    public void unauthorizedWithoutRefreshTokenDoesNotCallRefresh() {
         tokenStore.accessToken = "old";
         tokenStore.refreshToken = null;
 
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"hết hạn\"}"));
+        server.enqueue(unauthorized("hết hạn"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.UNAUTHORIZED, e.getKind());
         }
 
-        assertEquals("Không được gọi refresh khi không có refresh token", 1, server.getRequestCount());
+        assertEquals("Không được gọi refresh khi không có refresh token",
+                1, server.getRequestCount());
     }
 
     @Test
-    public void publicEndpointWith401DoesNotTriggerRefresh() throws Exception {
+    public void publicEndpointWith401DoesNotTriggerRefresh() {
         // Sai mật khẩu: 401 nhưng không phải token hết hạn.
         tokenStore.accessToken = null;
         tokenStore.refreshToken = "refresh-1";
 
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"Số điện thoại hoặc mật khẩu không chính xác\"}"));
+        server.enqueue(unauthorized("Số điện thoại hoặc mật khẩu không chính xác"));
 
         try {
-            client.execute(new ApiCall<>("POST", "auth/login", new JSONObject(),
-                    data -> data, false));
+            client.execute(call("auth/login", false, true,
+                    () -> client.rawApi().login(LoginBody.byPhone("0901234567", "sai"))));
             fail();
         } catch (ApiException e) {
             assertEquals(ApiException.Kind.UNAUTHORIZED, e.getKind());
@@ -490,11 +512,11 @@ public class ApiClientTest {
     @Test
     public void authorizationHeaderIsAbsentWhenNotLoggedIn() throws Exception {
         tokenStore.accessToken = null;
-        server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"Chưa được xác thực\"}"));
+
+        server.enqueue(unauthorized("Chưa được xác thực"));
 
         try {
-            client.execute(new ApiCall<>("GET", "auth/me", null, data -> data, true));
+            client.execute(callMe());
             fail();
         } catch (ApiException ignored) {
             // mong doi
@@ -507,12 +529,40 @@ public class ApiClientTest {
 
     @Test
     public void baseUrlWithoutTrailingSlashStillProducesSingleSlash() throws Exception {
-        server.enqueue(new MockResponse().setResponseCode(200)
-                .setBody("{\"success\":true,\"data\":{\"ok\":1}}"));
+        server.enqueue(ok("{\"status\":\"UP\"}"));
 
-        client.execute(new ApiCall<>("GET", "health", null, data -> data.getInt("ok"), false));
+        client.execute(call("health", false, true, client.rawApi()::health));
 
         assertEquals("/api/v1/health", server.takeRequest().getPath());
+    }
+
+    // ---------------------------------------------------------------- helper
+
+    @NonNull
+    private ApiCall<User> callMe() {
+        return call("GET auth/me", true, true, client.rawApi()::me);
+    }
+
+    @NonNull
+    private static <T> ApiCall<T> call(
+            @NonNull String description,
+            boolean requiresAuth,
+            boolean expectsData,
+            @NonNull ApiCall.Factory<T> factory
+    ) {
+        return new ApiCall<>(factory, description, requiresAuth, expectsData);
+    }
+
+    @NonNull
+    private static MockResponse ok(@NonNull String dataJson) {
+        return new MockResponse().setResponseCode(200)
+                .setBody("{\"success\":true,\"message\":\"ok\",\"data\":" + dataJson + "}");
+    }
+
+    @NonNull
+    private static MockResponse unauthorized(@NonNull String message) {
+        return new MockResponse().setResponseCode(401)
+                .setBody("{\"success\":false,\"message\":\"" + message + "\",\"data\":null}");
     }
 
     // --------------------------------------------------------------- test double

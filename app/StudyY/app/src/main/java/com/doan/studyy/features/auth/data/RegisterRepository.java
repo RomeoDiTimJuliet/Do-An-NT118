@@ -7,8 +7,10 @@ import com.doan.studyy.core.network.ApiCall;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
+import com.doan.studyy.data.repository.AuthRepository;
 
 public class RegisterRepository extends BaseRepository {
+
     public RegisterRepository() {
         super();
     }
@@ -16,18 +18,29 @@ public class RegisterRepository extends BaseRepository {
     /**
      * Gửi thông tin đăng ký lên server (POST /auth/register).
      * Trả về kết quả chứa secret TOTP (để vẽ mã QR).
+     *
+     * <p>{@code email} là bắt buộc: backend v0.6 dùng email làm định danh
+     * đăng nhập thứ hai và trả 400 nếu thiếu.
      */
     @NonNull
     public ApiCall<RegisterResult> register(
             @NonNull String lastName,
             @NonNull String firstName,
             @NonNull String phoneNumber,
+            @NonNull String email,
             @NonNull String password,
             @NonNull String confirmPassword,
             boolean acceptedTerms
     ) {
-        return com.doan.studyy.data.repository.AuthRepository.get()
-                .register(lastName, firstName, phoneNumber, password, confirmPassword, acceptedTerms);
+        return AuthRepository.get().register(
+                lastName,
+                firstName,
+                phoneNumber,
+                email,
+                password,
+                confirmPassword,
+                acceptedTerms
+        );
     }
 
     /**
@@ -36,8 +49,7 @@ public class RegisterRepository extends BaseRepository {
      */
     @NonNull
     public ApiCall<TotpConfirmResult> confirmTotp(@NonNull String phoneNumber, @NonNull String code) {
-        return com.doan.studyy.data.repository.AuthRepository.get()
-                .confirmTotp(phoneNumber, code);
+        return AuthRepository.get().confirmTotp(phoneNumber, code);
     }
 
     /**
@@ -46,7 +58,6 @@ public class RegisterRepository extends BaseRepository {
      */
     @NonNull
     public ApiCall<TotpSetup> setupTotp(@NonNull String phoneNumber, @NonNull String password) {
-        return com.doan.studyy.data.repository.AuthRepository.get()
-                .setupTotp(phoneNumber, password);
+        return AuthRepository.get().setupTotp(phoneNumber, password);
     }
 }

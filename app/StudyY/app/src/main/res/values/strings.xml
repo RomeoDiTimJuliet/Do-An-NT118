@@ -528,4 +528,11 @@
     <string name="tv_splash_title">StudyY</string>
     <string name="tv_splash_tagline">Học tập hiệu quả • Nâng tầm tri thức</string>
     <string name="tv_splash_footer">StudyY Platform • Smart Learning</string>
+    <!-- Study outside app: extra UI text -->
+    <string name="tv_studyout_summary_outside_note">Chế độ úp điện thoại</string>
+    <string name="tv_studyout_summary_in_app_note">Trong ứng dụng</string>
+    <string name="tv_studyout_sensor_unavailable">Thiết bị không hỗ trợ cảm biến úp máy.</string>
+    <string name="tv_studyout_session_start_failed">Không bắt đầu được phiên học. Vui lòng thử lại.</string>
+    <string name="tv_studyout_sensor_note_on_resume">Giữ điện thoại úp xuống để tiếp tục tính giờ.</string>
+    <string name="tv_studyout_summary_no_data">Chưa có dữ liệu</string>
 </resources>

@@ -250,7 +250,7 @@
     "routes": [
       {
         "view": "btn_studyout_start",
-        "target": "cl_studyout_waiting_root",
+        "target": "cl_studyout_root",
         "action": "navigate",
         "label": "Bắt đầu học ngoài app"
       }

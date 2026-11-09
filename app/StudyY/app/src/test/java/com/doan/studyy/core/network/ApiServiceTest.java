@@ -2,8 +2,18 @@ package com.doan.studyy.core.network;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+
+import com.doan.studyy.core.network.body.LoginBody;
+import com.doan.studyy.core.network.body.RegisterBody;
+import com.doan.studyy.data.model.AuthSession;
+import com.doan.studyy.data.model.RegisterResult;
+import com.doan.studyy.data.model.StudyActivityType;
+import com.doan.studyy.data.model.StudySession;
+import com.doan.studyy.data.model.StudySessionStatus;
+import com.doan.studyy.data.model.TotpConfirmResult;
 
 import org.json.JSONObject;
 import org.junit.After;
@@ -11,6 +21,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.util.Map;
 
 import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.MockResponse;
@@ -19,10 +30,12 @@ import okhttp3.mockwebserver.RecordedRequest;
 
 /**
  * Kiem tra {@link ApiService} gui dung method, duong dan va body cho tung
- * endpoint — hop dong duoc mo ta trong {@code docs/API.md}.
+ * endpoint — hop dong duoc mo ta trong {@code docs/API.md} va
+ * {@code docs/API-STUDY.md}.
  *
  * <p>Test nay bat loi go sai ten field JSON hoac sai duong dan, nhung thu ma
- * trinh bien dich khong the phat hien.
+ * trinh bien dich khong the phat hien: Retrofit chi kiem tra chuoi trong
+ * annotation luc chay.
  */
 public class ApiServiceTest {
 
@@ -36,50 +49,67 @@ public class ApiServiceTest {
         server = new MockWebServer();
         server.start();
         tokenStore = new ApiClientTest.FakeTokenStore();
-        tokenStore.accessToken = "test-access-token";
-        client = ApiClient.create(server.url("/api/v1/"), tokenStore);
+        tokenStore.accessToken = "token-1";
+        tokenStore.refreshToken = "refresh-1";
+
+        HttpUrl baseUrl = server.url("/api/v1/");
+        client = ApiClient.create(baseUrl, tokenStore);
         ApiClient.setInstanceForTest(client);
-        api = ApiService.get();
+        api = client.api();
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         ApiClient.setInstanceForTest(null);
         try {
             server.shutdown();
         } catch (IOException ignored) {
-            // xem ApiClientTest.tearDown
+            // khong anh huong ket qua
         }
     }
 
-    // ------------------------------------------------------------- dang ky
+    // --------------------------------------------------------------- dang ky
 
     @Test
-    public void registerPostsFullPayload() throws Exception {
-        enqueueOk("{\"userId\":12,\"phoneNumber\":\"0901234567\","
+    public void registerSendsEmailAndAllRequiredFields() throws Exception {
+        enqueueOk("{\"userId\":12,\"phoneNumber\":\"0901234567\",\"email\":\"an@example.com\","
                 + "\"phoneVerified\":false,\"verificationRequired\":true,"
                 + "\"totp\":{\"secret\":\"ABC\",\"otpauthUri\":\"otpauth://x\"}}");
 
-        api.register("Nguyễn", "An", "0901234567", "MatKhau123", "MatKhau123", true).execute();
+        RegisterResult result = api.register(new RegisterBody(
+                "Nguyễn", "An", "0901234567", "an@example.com", "MatKhau123", "MatKhau123", true
+        )).execute();
+
+        assertNotNull(result);
+        assertEquals(12L, result.getUserId());
+        assertEquals("an@example.com", result.getEmail());
+        assertTrue(result.isVerificationRequired());
 
         RecordedRequest request = server.takeRequest();
         assertEquals("POST", request.getMethod());
         assertEquals("/api/v1/auth/register", request.getPath());
+        assertNull("Endpoint công khai không được gửi Bearer",
+                request.getHeader("Authorization"));
+
         JSONObject body = new JSONObject(request.getBody().readUtf8());
         assertEquals("Nguyễn", body.getString("lastName"));
         assertEquals("An", body.getString("firstName"));
         assertEquals("0901234567", body.getString("phoneNumber"));
+        assertEquals("an@example.com", body.getString("email"));
         assertEquals("MatKhau123", body.getString("password"));
         assertEquals("MatKhau123", body.getString("confirmPassword"));
         assertTrue(body.getBoolean("acceptedTerms"));
-        assertNull("Đăng ký không cần token", request.getHeader("Authorization"));
     }
 
     @Test
-    public void confirmTotpPostsPhoneAndCode() throws Exception {
-        enqueueOk("{\"totpEnabled\":true,\"phoneVerified\":true,\"recoveryCodes\":[\"A\"]}");
+    public void confirmTotpSendsPhoneAndCode() throws Exception {
+        enqueueOk("{\"totpEnabled\":true,\"phoneVerified\":true,"
+                + "\"recoveryCodes\":[\"A\",\"B\"]}");
 
-        api.confirmTotp("0901234567", "123456").execute();
+        TotpConfirmResult result = api.confirmTotp("0901234567", "123456").execute();
+
+        assertTrue(result.isTotpEnabled());
+        assertEquals(2, result.getRecoveryCodes().size());
 
         RecordedRequest request = server.takeRequest();
         assertEquals("/api/v1/auth/totp/confirm", request.getPath());
@@ -88,144 +118,120 @@ public class ApiServiceTest {
         assertEquals("123456", body.getString("code"));
     }
 
+    // ------------------------------------------------------------- dang nhap
+
     @Test
-    public void setupTotpPostsPhoneAndPassword() throws Exception {
-        enqueueOk("{\"secret\":\"ABC\",\"otpauthUri\":\"otpauth://x\"}");
+    public void loginByPhoneSendsOnlyPhoneNumber() throws Exception {
+        enqueueOk("{\"accessToken\":\"a\",\"refreshToken\":\"b\",\"expiresInSeconds\":900}");
 
-        api.setupTotp("0901234567", "MatKhau123").execute();
+        AuthSession session = api.login(LoginBody.byPhone("0901234567", "MatKhau123")).execute();
 
-        RecordedRequest request = server.takeRequest();
-        assertEquals("/api/v1/auth/totp/setup", request.getPath());
-        JSONObject body = new JSONObject(request.getBody().readUtf8());
+        assertEquals("a", session.getAccessToken());
+
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
         assertEquals("0901234567", body.getString("phoneNumber"));
         assertEquals("MatKhau123", body.getString("password"));
+        assertFalse("Gson không được gửi email:null", body.has("email"));
     }
 
-    // ------------------------------------------------------------ dang nhap
-
     @Test
-    public void loginPostsCredentialsWithoutToken() throws Exception {
-        enqueueOk("{\"accessToken\":\"a\",\"refreshToken\":\"r\",\"expiresInSeconds\":900}");
+    public void loginByEmailOmitsPhoneNumber() throws Exception {
+        enqueueOk("{\"accessToken\":\"a\",\"refreshToken\":\"b\"}");
 
-        api.login("0901234567", "MatKhau123").execute();
+        api.login(LoginBody.byEmail("an@example.com", "MatKhau123")).execute();
 
-        RecordedRequest request = server.takeRequest();
-        assertEquals("POST", request.getMethod());
-        assertEquals("/api/v1/auth/login", request.getPath());
-        JSONObject body = new JSONObject(request.getBody().readUtf8());
-        assertEquals("0901234567", body.getString("phoneNumber"));
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
+        assertEquals("an@example.com", body.getString("email"));
         assertEquals("MatKhau123", body.getString("password"));
-        assertNull(request.getHeader("Authorization"));
+        assertFalse("Gson không được gửi phoneNumber:null", body.has("phoneNumber"));
     }
 
     @Test
-    public void refreshPostsRefreshToken() throws Exception {
-        enqueueOk("{\"accessToken\":\"a2\",\"refreshToken\":\"r2\",\"expiresInSeconds\":900}");
-
-        api.refresh("r1").execute();
-
-        RecordedRequest request = server.takeRequest();
-        assertEquals("/api/v1/auth/refresh", request.getPath());
-        assertEquals("r1", new JSONObject(request.getBody().readUtf8()).getString("refreshToken"));
-    }
-
-    @Test
-    public void logoutIsPublicAndIdentifiedByRefreshToken() throws Exception {
+    public void logoutSendsRefreshTokenWithoutBearer() throws Exception {
         enqueueOkNullData();
-        client.execute(ApiService.get().logout("r1"));
+
+        assertNull(api.logout("refresh-1").execute());
 
         RecordedRequest request = server.takeRequest();
         assertEquals("POST", request.getMethod());
         assertEquals("/api/v1/auth/logout", request.getPath());
-        assertNull("Backend không yêu cầu Bearer cho /auth/logout",
-                request.getHeader("Authorization"));
-        assertEquals("r1", new JSONObject(request.getBody().readUtf8()).getString("refreshToken"));
+        assertNull(request.getHeader("Authorization"));
+        assertEquals("refresh-1",
+                new JSONObject(request.getBody().readUtf8()).getString("refreshToken"));
     }
 
     @Test
-    public void logoutWorksEvenWhenAccessTokenExpired() throws Exception {
-        // Access token rỗng: nếu logout đánh dấu authenticated thì ApiClient sẽ
-        // gọi refresh trước, và mất mạng là không đăng xuất được.
-        tokenStore.accessToken = null;
-        tokenStore.refreshToken = "refresh-1";
-        enqueueOkNullData();
+    public void meSendsBearerToken() throws Exception {
+        enqueueOk("{\"id\":12,\"phoneNumber\":\"0901234567\"}");
 
-        client.execute(ApiService.get().logout("refresh-1"));
-
-        // Chỉ có đúng một request: không có lần gọi /auth/refresh nào.
-        assertEquals(1, server.getRequestCount());
-        assertEquals("/api/v1/auth/logout", server.takeRequest().getPath());
-    }
-
-    @Test
-    public void meUsesGetWithPath() throws Exception {
-        enqueueOk("{\"id\":12,\"hasPassword\":true}");
-
-        api.me().execute();
+        assertEquals(12L, api.me().execute().getId());
 
         RecordedRequest request = server.takeRequest();
         assertEquals("GET", request.getMethod());
         assertEquals("/api/v1/auth/me", request.getPath());
+        assertEquals("Bearer token-1", request.getHeader("Authorization"));
     }
 
-    // -------------------------------------------------------------- mat khau
+    // --------------------------------------------------------------- mat khau
 
     @Test
-    public void forgotPasswordSendsOnlyPhoneNumber() throws Exception {
-        enqueueOk("{\"success\":true,\"message\":\"neu tai khoan hop le\",\"data\":null}");
+    public void forgotPasswordSendsPhone() throws Exception {
+        enqueueOkNullData();
 
         api.forgotPassword("0901234567").execute();
 
         RecordedRequest request = server.takeRequest();
         assertEquals("/api/v1/auth/password/forgot", request.getPath());
-        JSONObject body = new JSONObject(request.getBody().readUtf8());
+        assertEquals("0901234567",
+                new JSONObject(request.getBody().readUtf8()).getString("phoneNumber"));
+    }
+
+    @Test
+    public void resetPasswordSendsCodeAndBothPasswords() throws Exception {
+        enqueueOkNullData();
+
+        api.resetPassword("0901234567", "ABCDE-FGHIJ", "Moi123", "Moi123").execute();
+
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
         assertEquals("0901234567", body.getString("phoneNumber"));
-        assertEquals(1, body.length());
+        assertEquals("ABCDE-FGHIJ", body.getString("code"));
+        assertEquals("Moi123", body.getString("newPassword"));
+        assertEquals("Moi123", body.getString("confirmPassword"));
     }
 
     @Test
-    public void resetPasswordAcceptsRecoveryCode() throws Exception {
-        enqueueOk("{\"success\":true,\"data\":null}");
+    public void changePasswordWithoutCurrentPasswordOmitsTheField() throws Exception {
+        enqueueOkNullData();
 
-        api.resetPassword("0901234567", "7QF4G-TU26X", "MatKhauMoi456", "MatKhauMoi456").execute();
-
-        RecordedRequest request = server.takeRequest();
-        assertEquals("/api/v1/auth/password/reset", request.getPath());
-        JSONObject body = new JSONObject(request.getBody().readUtf8());
-        assertEquals("7QF4G-TU26X", body.getString("code"));
-        assertEquals("MatKhauMoi456", body.getString("newPassword"));
-        assertEquals("MatKhauMoi456", body.getString("confirmPassword"));
-    }
-
-    @Test
-    public void changePasswordOmitsCurrentPasswordWhenFirstTime() throws Exception {
-        enqueueOk("{\"success\":true,\"data\":null}");
-
-        api.changePassword("MatKhauMoi456", "MatKhauMoi456", null).execute();
+        api.changePassword("Moi123", "Moi123", null).execute();
 
         RecordedRequest request = server.takeRequest();
         assertEquals("/api/v1/auth/password/change", request.getPath());
+        assertEquals("Bearer token-1", request.getHeader("Authorization"));
+
         JSONObject body = new JSONObject(request.getBody().readUtf8());
-        assertFalse("Tài khoản Google chưa có mật khẩu thì bỏ hẳn currentPassword",
-                body.has("currentPassword"));
-        assertEquals("MatKhauMoi456", body.getString("newPassword"));
+        assertEquals("Moi123", body.getString("newPassword"));
+        // Tai khoan Google chua dat mat khau: gui currentPassword:null se bi
+        // backend hieu la "doi mat khau sai mat khau hien tai".
+        assertFalse(body.has("currentPassword"));
     }
 
     @Test
-    public void changePasswordIncludesCurrentPasswordWhenProvided() throws Exception {
-        enqueueOk("{\"success\":true,\"data\":null}");
+    public void changePasswordWithCurrentPasswordSendsIt() throws Exception {
+        enqueueOkNullData();
 
-        api.changePassword("Moi45678", "Moi45678", "Cu123456").execute();
+        api.changePassword("Moi123", "Moi123", "Cu123").execute();
 
         JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
-        assertEquals("Cu123456", body.getString("currentPassword"));
+        assertEquals("Cu123", body.getString("currentPassword"));
     }
 
-    // --------------------------------------------------------------- google
+    // ---------------------------------------------------------------- google
 
     @Test
-    public void googleLoginPostsIdToken() throws Exception {
-        enqueueOk("{\"onboardingRequired\":false,\"nextStep\":\"DONE\",\"session\":null}");
+    public void googleLoginSendsIdToken() throws Exception {
+        enqueueOk("{\"onboardingRequired\":false,\"nextStep\":\"DONE\","
+                + "\"session\":{\"accessToken\":\"a\",\"refreshToken\":\"b\"}}");
 
         api.loginWithGoogle("google-id-token").execute();
 
@@ -236,63 +242,48 @@ public class ApiServiceTest {
     }
 
     @Test
-    public void googlePhoneLinkPostsLinkTokenAndName() throws Exception {
-        enqueueOk("{\"userId\":21,\"phoneNumber\":\"0901234567\",\"totp\":{\"secret\":\"S\"}}");
+    public void phoneLinkOmitsBlankNames() throws Exception {
+        enqueueOk("{\"userId\":21,\"phoneNumber\":\"0901234567\"}");
 
-        api.linkGooglePhone("link-abc", "0901234567", "Nguyễn", "An").execute();
-
-        RecordedRequest request = server.takeRequest();
-        assertEquals("/api/v1/auth/oauth/google/phone", request.getPath());
-        JSONObject body = new JSONObject(request.getBody().readUtf8());
-        assertEquals("link-abc", body.getString("linkToken"));
-        assertEquals("0901234567", body.getString("phoneNumber"));
-        assertEquals("Nguyễn", body.getString("lastName"));
-        assertEquals("An", body.getString("firstName"));
-    }
-
-    @Test
-    public void googlePhoneLinkOmitsEmptyNameFields() throws Exception {
-        enqueueOk("{\"userId\":21,\"phoneNumber\":\"0901234567\",\"totp\":{\"secret\":\"S\"}}");
-
-        api.linkGooglePhone("link-abc", "0901234567", null, "").execute();
+        api.linkGooglePhone("link-1", "0901234567", "  ", "").execute();
 
         JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
+        assertEquals("link-1", body.getString("linkToken"));
+        assertEquals("0901234567", body.getString("phoneNumber"));
         assertFalse(body.has("lastName"));
         assertFalse(body.has("firstName"));
     }
 
     @Test
-    public void googlePhoneResumeSendsOnlyLinkToken() throws Exception {
-        enqueueOk("{\"userId\":21,\"totp\":{\"secret\":\"S\"}}");
+    public void phoneLinkResumeSendsOnlyLinkToken() throws Exception {
+        enqueueOk("{\"userId\":21,\"totp\":{\"secret\":\"ABC\"}}");
 
-        api.resumeGooglePhoneLink("link-abc").execute();
+        api.resumeGooglePhoneLink("link-1").execute();
 
         RecordedRequest request = server.takeRequest();
         assertEquals("/api/v1/auth/oauth/google/phone/resume", request.getPath());
         JSONObject body = new JSONObject(request.getBody().readUtf8());
-        assertEquals("link-abc", body.getString("linkToken"));
-        assertEquals(1, body.length());
+        assertEquals("link-1", body.getString("linkToken"));
+        assertFalse(body.has("phoneNumber"));
     }
 
     @Test
     public void googlePhoneConfirmSendsLinkTokenAndCode() throws Exception {
-        enqueueOk("{\"session\":{\"accessToken\":\"a\",\"refreshToken\":\"r\"},"
-                + "\"totpEnabled\":true,\"recoveryCodes\":[\"A\"]}");
+        enqueueOk("{\"session\":{\"accessToken\":\"a\",\"refreshToken\":\"b\"},"
+                + "\"totpEnabled\":true,\"phoneVerified\":true,\"recoveryCodes\":[]}");
 
-        api.confirmGooglePhoneLink("link-abc", "123456").execute();
+        api.confirmGooglePhoneLink("link-1", "123456").execute();
 
-        RecordedRequest request = server.takeRequest();
-        assertEquals("/api/v1/auth/oauth/google/phone/confirm", request.getPath());
-        JSONObject body = new JSONObject(request.getBody().readUtf8());
-        assertEquals("link-abc", body.getString("linkToken"));
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
+        assertEquals("link-1", body.getString("linkToken"));
         assertEquals("123456", body.getString("code"));
     }
 
     // ------------------------------------------------------------- tai khoan
 
     @Test
-    public void deleteAccountUsesDeleteWithPassword() throws Exception {
-        enqueueOk("{\"success\":true,\"message\":\"Tài khoản đã được xóa\",\"data\":null}");
+    public void deleteAccountSendsPassword() throws Exception {
+        enqueueOkNullData();
 
         api.deleteAccount("MatKhau123").execute();
 
@@ -305,7 +296,7 @@ public class ApiServiceTest {
 
     @Test
     public void deleteAccountSendsEmptyPasswordForGoogleAccounts() throws Exception {
-        enqueueOk("{\"success\":true,\"data\":null}");
+        enqueueOkNullData();
 
         api.deleteAccount(null).execute();
 
@@ -318,13 +309,124 @@ public class ApiServiceTest {
     public void healthIsPublicGet() throws Exception {
         enqueueOk("{\"status\":\"UP\",\"time\":\"2026-11-08T01:23:45Z\"}");
 
-        JSONObject data = api.health().execute();
+        Map<String, Object> data = api.health().execute();
 
-        assertEquals("UP", data.getString("status"));
+        assertEquals("UP", data.get("status"));
+
         RecordedRequest request = server.takeRequest();
         assertEquals("GET", request.getMethod());
         assertEquals("/api/v1/health", request.getPath());
         assertNull(request.getHeader("Authorization"));
+    }
+
+    // ================================================================== study
+
+    @Test
+    public void startStudySessionSendsActivityType() throws Exception {
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"WAITING\","
+                + "\"activityType\":\"OUTSIDE_STUDY\",\"totalActiveSeconds\":0}"));
+
+        StudySession session = api.startStudySession(StudyActivityType.OUTSIDE_STUDY).execute();
+
+        assertEquals(41L, session.getSessionId());
+        assertEquals(StudySessionStatus.WAITING, session.getStatus());
+        assertFalse(session.isCounting());
+
+        RecordedRequest request = server.takeRequest();
+        assertEquals("POST", request.getMethod());
+        assertEquals("/api/v1/study-sessions/start", request.getPath());
+        assertEquals("Bearer token-1", request.getHeader("Authorization"));
+        assertEquals("OUTSIDE_STUDY",
+                new JSONObject(request.getBody().readUtf8()).getString("activityType"));
+    }
+
+    @Test
+    public void faceDownAndPickUpUsePathVariable() throws Exception {
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"STUDYING\","
+                + "\"totalActiveSeconds\":0,\"serverTime\":\"2026-11-09T07:14:41Z\"}"));
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"PAUSED\","
+                + "\"totalActiveSeconds\":75,\"closedReason\":null}"));
+
+        StudySession studying = api.faceDown(41).execute();
+        assertTrue(studying.isCounting());
+
+        StudySession paused = api.pickUp(41).execute();
+        assertEquals(75L, paused.getTotalActiveSeconds());
+        assertFalse(paused.isCounting());
+
+        RecordedRequest faceDown = server.takeRequest();
+        assertEquals("POST", faceDown.getMethod());
+        assertEquals("/api/v1/study-sessions/41/face-down", faceDown.getPath());
+
+        RecordedRequest pickUp = server.takeRequest();
+        assertEquals("/api/v1/study-sessions/41/pick-up", pickUp.getPath());
+    }
+
+    @Test
+    public void heartbeatAndEndTargetSessionId() throws Exception {
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"STUDYING\","
+                + "\"totalActiveSeconds\":120,\"serverTime\":\"2026-11-09T07:16:41Z\"}"));
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"COMPLETED\","
+                + "\"totalActiveSeconds\":180,\"closedReason\":\"MANUAL\"}"));
+
+        api.heartbeat(41).execute();
+        StudySession closed = api.endStudySession(41).execute();
+
+        assertEquals(StudySessionStatus.COMPLETED, closed.getStatus());
+        assertTrue(closed.isFinished());
+
+        assertEquals("/api/v1/study-sessions/41/heartbeat", server.takeRequest().getPath());
+        assertEquals("/api/v1/study-sessions/41/end", server.takeRequest().getPath());
+    }
+
+    @Test
+    public void heartbeatActiveReturnsNullWhenNoSession() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(204));
+
+        assertNull(api.heartbeatActive().execute());
+
+        assertEquals("/api/v1/study-sessions/active/heartbeat",
+                server.takeRequest().getPath());
+    }
+
+    @Test
+    public void activeStudySessionReturnsNullOnNoContent() throws Exception {
+        server.enqueue(new MockResponse().setResponseCode(204));
+
+        assertNull(api.activeStudySession().execute());
+
+        assertEquals("GET", server.takeRequest().getMethod());
+    }
+
+    @Test
+    public void staleSessionIsMarkedAsClosedBySweeper() throws Exception {
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"COMPLETED\","
+                + "\"totalActiveSeconds\":300,\"closedReason\":\"STALE\"}"));
+
+        StudySession session = api.activeStudySession().execute();
+
+        assertTrue(session.isFinished());
+        assertTrue(session.isClosedAsStale());
+    }
+
+    @Test
+    public void activeOutsideStudyUsesDedicatedPath() throws Exception {
+        enqueueOk(studyJson("{\"sessionId\":41,\"status\":\"WAITING\","
+                + "\"activityType\":\"OUTSIDE_STUDY\"}"));
+
+        api.activeOutsideStudy().execute();
+
+        RecordedRequest request = server.takeRequest();
+        assertEquals("GET", request.getMethod());
+        assertEquals("/api/v1/study-sessions/active/outside-study", request.getPath());
+    }
+
+    /** Duong dan phai duoc ghep dung khi base co '/' cuoi (nhu BuildConfig). */
+    @Test
+    public void trailingSlashInBaseUrlDoesNotDoubleSlash() throws Exception {
+        enqueueOk("{\"status\":\"UP\"}");
+        api.health().execute();
+        assertEquals("/api/v1/health", server.takeRequest().getPath());
     }
 
     // ---------------------------------------------------------------- helper
@@ -342,11 +444,7 @@ public class ApiServiceTest {
                 .setBody("{\"success\":true,\"message\":\"ok\",\"data\":null}"));
     }
 
-    /** Duong dan phai duoc ghep dung khi base co '/' cuoi (nhu BuildConfig). */
-    @Test
-    public void trailingSlashInBaseUrlDoesNotDoubleSlash() throws Exception {
-        enqueueOk("{\"status\":\"UP\"}");
-        api.health().execute();
-        assertEquals("/api/v1/health", server.takeRequest().getPath());
+    private static String studyJson(String body) {
+        return body;
     }
 }

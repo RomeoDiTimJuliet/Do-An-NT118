@@ -3,9 +3,7 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
-
-import org.json.JSONObject;
+import com.google.gson.annotations.SerializedName;
 
 /**
  * Tai khoan Google da duoc backend xac minh.
@@ -16,11 +14,28 @@ import org.json.JSONObject;
  */
 public final class GoogleAccount {
 
-    private final long userId;
-    @Nullable private final String fullName;
-    @Nullable private final String email;
-    @Nullable private final String phoneNumber;
-    @Nullable private final String avatarUrl;
+    @SerializedName("userId")
+    private long userId;
+
+    @SerializedName("fullName")
+    @Nullable
+    private String fullName;
+
+    @SerializedName("email")
+    @Nullable
+    private String email;
+
+    @SerializedName("phoneNumber")
+    @Nullable
+    private String phoneNumber;
+
+    @SerializedName("avatarUrl")
+    @Nullable
+    private String avatarUrl;
+
+    /** Gson can constructor rong. */
+    public GoogleAccount() {
+    }
 
     public GoogleAccount(
             long userId,
@@ -34,17 +49,6 @@ public final class GoogleAccount {
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.avatarUrl = avatarUrl;
-    }
-
-    @NonNull
-    public static GoogleAccount fromJson(@NonNull JSONObject json) {
-        return new GoogleAccount(
-                JsonUtils.optLong(json, "userId", 0L),
-                JsonUtils.optStringOrNull(json, "fullName"),
-                JsonUtils.optStringOrNull(json, "email"),
-                JsonUtils.optStringOrNull(json, "phoneNumber"),
-                JsonUtils.optStringOrNull(json, "avatarUrl")
-        );
     }
 
     public long getUserId() {

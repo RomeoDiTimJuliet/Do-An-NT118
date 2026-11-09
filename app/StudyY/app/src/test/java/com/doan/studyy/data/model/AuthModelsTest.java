@@ -6,26 +6,32 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import org.json.JSONObject;
+import com.doan.studyy.core.network.GsonFactory;
+
 import org.junit.Test;
 
 import java.util.List;
 
 /**
- * Kiem tra map JSON cua cac model con lai voi dung du lieu backend tra ve
- * (xem {@code docs/API.md} muc 3.1).
+ * Kiem tra Gson map dung du lieu backend tra ve (xem {@code docs/API.md} muc 3.1).
+ *
+ * <p>Dung chinh {@link GsonFactory#get()} thay vi {@code new Gson()} de test
+ * kiem tra dung cau hinh ma app dung — neu ai bat {@code serializeNulls()}
+ * hoac doi naming policy, test nay se bat duoc.
  */
 public class AuthModelsTest {
+
+    private static <T> T parse(String json, Class<T> type) {
+        return GsonFactory.get().fromJson(json, type);
+    }
 
     // ------------------------------------------------------------ AuthSession
 
     @Test
-    public void authSessionReadsLoginResponse() throws Exception {
-        AuthSession session = AuthSession.fromJson(new JSONObject()
-                .put("accessToken", "eyJhbGciOiJIUzI1NiIs")
-                .put("refreshToken", "9f1c2d")
-                .put("tokenType", "Bearer")
-                .put("expiresInSeconds", 900));
+    public void authSessionReadsLoginResponse() {
+        AuthSession session = parse("{\"accessToken\":\"eyJhbGciOiJIUzI1NiIs\","
+                + "\"refreshToken\":\"9f1c2d\",\"tokenType\":\"Bearer\","
+                + "\"expiresInSeconds\":900}", AuthSession.class);
 
         assertEquals("eyJhbGciOiJIUzI1NiIs", session.getAccessToken());
         assertEquals("9f1c2d", session.getRefreshToken());
@@ -35,25 +41,35 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void authSessionDefaultsToBearerAndFifteenMinutes() throws Exception {
-        AuthSession session = AuthSession.fromJson(new JSONObject()
-                .put("accessToken", "a")
-                .put("refreshToken", "b"));
+    public void authSessionDefaultsToBearerAndFifteenMinutes() {
+        AuthSession session = parse("{\"accessToken\":\"a\",\"refreshToken\":\"b\"}",
+                AuthSession.class);
 
         assertEquals("Bearer", session.getTokenType());
         assertEquals(900L, session.getExpiresInSeconds());
     }
 
     @Test
-    public void emptySessionIsDetectable() throws Exception {
-        assertTrue(AuthSession.fromJson(new JSONObject()).isEmpty());
+    public void emptySessionIsDetectable() {
+        assertTrue(parse("{}", AuthSession.class).isEmpty());
     }
 
     @Test
-    public void authSessionToStringHidesTokens() throws Exception {
-        AuthSession session = AuthSession.fromJson(new JSONObject()
-                .put("accessToken", "super-secret-access")
-                .put("refreshToken", "super-secret-refresh"));
+    public void nullTokensDoNotProduceNullStrings() {
+        // Backend co the tra {"accessToken":null}; getter phai tra "" chu khong
+        // phai null, neu khong UI se NPE khi kiem tra isEmpty().
+        AuthSession session = parse("{\"accessToken\":null,\"refreshToken\":null}",
+                AuthSession.class);
+
+        assertEquals("", session.getAccessToken());
+        assertEquals("", session.getRefreshToken());
+        assertTrue(session.isEmpty());
+    }
+
+    @Test
+    public void authSessionToStringHidesTokens() {
+        AuthSession session = parse("{\"accessToken\":\"super-secret-access\","
+                + "\"refreshToken\":\"super-secret-refresh\"}", AuthSession.class);
 
         String text = session.toString();
         assertFalse(text.contains("super-secret-access"));
@@ -64,18 +80,12 @@ public class AuthModelsTest {
     // -------------------------------------------------------------- TotpSetup
 
     @Test
-    public void totpSetupReadsRegisterPayload() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("userId", 12)
-                .put("phoneNumber", "0901234567")
-                .put("secret", "JBSWY3DPEHPK3PXP")
-                .put("otpauthUri", "otpauth://totp/StudyY:0901234567?secret=JBSWY3DPEHPK3PXP")
-                .put("issuer", "StudyY")
-                .put("algorithm", "SHA1")
-                .put("digits", 6)
-                .put("periodSeconds", 30);
-
-        TotpSetup setup = TotpSetup.fromJson(json);
+    public void totpSetupReadsRegisterPayload() {
+        TotpSetup setup = parse("{\"userId\":12,\"phoneNumber\":\"0901234567\","
+                + "\"secret\":\"JBSWY3DPEHPK3PXP\","
+                + "\"otpauthUri\":\"otpauth://totp/StudyY:0901234567?secret=JBSWY3DPEHPK3PXP\","
+                + "\"issuer\":\"StudyY\",\"algorithm\":\"SHA1\",\"digits\":6,"
+                + "\"periodSeconds\":30}", TotpSetup.class);
 
         assertEquals(12L, setup.getUserId());
         assertEquals("0901234567", setup.getPhoneNumber());
@@ -88,8 +98,8 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void totpSetupUsesRfc6238DefaultsWhenFieldsMissing() throws Exception {
-        TotpSetup setup = TotpSetup.fromJson(new JSONObject().put("secret", "ABC"));
+    public void totpSetupUsesRfc6238DefaultsWhenFieldsMissing() {
+        TotpSetup setup = parse("{\"secret\":\"ABC\"}", TotpSetup.class);
         assertEquals("StudyY", setup.getIssuer());
         assertEquals("SHA1", setup.getAlgorithm());
         assertEquals(6, setup.getDigits());
@@ -97,26 +107,24 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void formattedSecretGroupsEveryFourCharacters() throws Exception {
-        TotpSetup setup = TotpSetup.fromJson(new JSONObject().put("secret", "JBSWY3DPEHPK3PXP"));
+    public void formattedSecretGroupsEveryFourCharacters() {
+        TotpSetup setup = parse("{\"secret\":\"JBSWY3DPEHPK3PXP\"}", TotpSetup.class);
         assertEquals("JBSW Y3DP EHPK 3PXP", setup.getFormattedSecret());
     }
 
     // --------------------------------------------------------- RegisterResult
 
     @Test
-    public void registerResultMarksAccountAsUnverified() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("userId", 12)
-                .put("phoneNumber", "0901234567")
-                .put("phoneVerified", false)
-                .put("verificationRequired", true)
-                .put("totp", new JSONObject().put("secret", "ABC").put("otpauthUri", "otpauth://x"));
-
-        RegisterResult result = RegisterResult.fromJson(json);
+    public void registerResultMarksAccountAsUnverified() {
+        RegisterResult result = parse("{\"userId\":12,\"phoneNumber\":\"0901234567\","
+                + "\"email\":\"an@example.com\",\"phoneVerified\":false,"
+                + "\"verificationRequired\":true,"
+                + "\"totp\":{\"secret\":\"ABC\",\"otpauthUri\":\"otpauth://x\"}}",
+                RegisterResult.class);
 
         assertEquals(12L, result.getUserId());
         assertEquals("0901234567", result.getPhoneNumber());
+        assertEquals("an@example.com", result.getEmail());
         assertFalse(result.isPhoneVerified());
         assertTrue(result.isVerificationRequired());
         assertNotNull(result.getTotp());
@@ -124,35 +132,30 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void registerResultToleratesMissingTotpBlock() throws Exception {
-        RegisterResult result = RegisterResult.fromJson(new JSONObject().put("userId", 1));
-        assertNull(result.getTotp());
+    public void registerResultToleratesMissingTotpBlock() {
+        assertNull(parse("{\"userId\":1}", RegisterResult.class).getTotp());
     }
 
     // ------------------------------------------------------ TotpConfirmResult
 
     @Test
-    public void totpConfirmReadsRecoveryCodes() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("totpEnabled", true)
-                .put("phoneVerified", true)
-                .put("recoveryCodes", new org.json.JSONArray()
-                        .put("7QF4G-TU26X")
-                        .put("B2K9M-PQ4RT"));
-
-        TotpConfirmResult result = TotpConfirmResult.fromJson(json);
+    public void totpConfirmReadsRecoveryCodes() {
+        TotpConfirmResult result = parse("{\"totpEnabled\":true,\"phoneVerified\":true,"
+                + "\"recoveryCodes\":[\"7QF4G-TU26X\",\"B2K9M-PQ4RT\"]}",
+                TotpConfirmResult.class);
 
         assertTrue(result.isTotpEnabled());
         assertTrue(result.isPhoneVerified());
         assertTrue(result.hasRecoveryCodes());
+
         List<String> codes = result.getRecoveryCodes();
         assertEquals(2, codes.size());
         assertEquals("7QF4G-TU26X", codes.get(0));
     }
 
     @Test
-    public void totpConfirmReturnsEmptyListWhenNoCodes() throws Exception {
-        TotpConfirmResult result = TotpConfirmResult.fromJson(new JSONObject());
+    public void totpConfirmReturnsEmptyListWhenNoCodes() {
+        TotpConfirmResult result = parse("{}", TotpConfirmResult.class);
         assertFalse(result.hasRecoveryCodes());
         assertTrue(result.getRecoveryCodes().isEmpty());
     }
@@ -160,24 +163,15 @@ public class AuthModelsTest {
     // ------------------------------------------------------ GoogleLoginResult
 
     @Test
-    public void googleLoginForCompletedAccountExposesSession() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("onboardingRequired", false)
-                .put("nextStep", "DONE")
-                .put("linkToken", JSONObject.NULL)
-                .put("linkTokenExpiresInSeconds", 0)
-                .put("account", new JSONObject()
-                        .put("userId", 12)
-                        .put("fullName", "Nguyễn Văn An")
-                        .put("email", "an@gmail.com")
-                        .put("phoneNumber", "0901234567")
-                        .put("avatarUrl", "https://lh3.googleusercontent.com/x"))
-                .put("session", new JSONObject()
-                        .put("accessToken", "a")
-                        .put("refreshToken", "b")
-                        .put("expiresInSeconds", 900));
-
-        GoogleLoginResult result = GoogleLoginResult.fromJson(json);
+    public void googleLoginForCompletedAccountExposesSession() {
+        GoogleLoginResult result = parse("{\"onboardingRequired\":false,"
+                + "\"nextStep\":\"DONE\",\"linkToken\":null,"
+                + "\"linkTokenExpiresInSeconds\":0,"
+                + "\"account\":{\"userId\":12,\"fullName\":\"Nguyễn Văn An\","
+                + "\"email\":\"an@gmail.com\",\"phoneNumber\":\"0901234567\","
+                + "\"avatarUrl\":\"https://lh3.googleusercontent.com/x\"},"
+                + "\"session\":{\"accessToken\":\"a\",\"refreshToken\":\"b\","
+                + "\"expiresInSeconds\":900}}", GoogleLoginResult.class);
 
         assertFalse(result.isOnboardingRequired());
         assertEquals(GoogleLoginResult.STEP_DONE, result.getNextStep());
@@ -190,16 +184,12 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void googleLoginForNewAccountRequiresPhoneLink() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("onboardingRequired", true)
-                .put("nextStep", "PHONE")
-                .put("linkToken", "link-abc")
-                .put("linkTokenExpiresInSeconds", 900)
-                .put("account", new JSONObject().put("userId", 21).put("email", "a@gmail.com"))
-                .put("session", JSONObject.NULL);
-
-        GoogleLoginResult result = GoogleLoginResult.fromJson(json);
+    public void googleLoginForNewAccountRequiresPhoneLink() {
+        GoogleLoginResult result = parse("{\"onboardingRequired\":true,"
+                + "\"nextStep\":\"PHONE\",\"linkToken\":\"link-abc\","
+                + "\"linkTokenExpiresInSeconds\":900,"
+                + "\"account\":{\"userId\":21,\"email\":\"a@gmail.com\"},"
+                + "\"session\":null}", GoogleLoginResult.class);
 
         assertTrue(result.isOnboardingRequired());
         assertTrue(result.needsPhoneLink());
@@ -211,11 +201,10 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void googleLoginResumeStepNeedsTotpConfirm() throws Exception {
-        GoogleLoginResult result = GoogleLoginResult.fromJson(new JSONObject()
-                .put("onboardingRequired", true)
-                .put("nextStep", "TOTP")
-                .put("linkToken", "link-abc"));
+    public void googleLoginResumeStepNeedsTotpConfirm() {
+        GoogleLoginResult result = parse("{\"onboardingRequired\":true,"
+                + "\"nextStep\":\"TOTP\",\"linkToken\":\"link-abc\"}",
+                GoogleLoginResult.class);
 
         assertTrue(result.needsTotpConfirm());
         assertFalse(result.needsPhoneLink());
@@ -224,13 +213,11 @@ public class AuthModelsTest {
     // ------------------------------------------- Google phone link / register
 
     @Test
-    public void phoneLinkResultCarriesNewQr() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("userId", 21)
-                .put("phoneNumber", "0901234567")
-                .put("totp", new JSONObject().put("secret", "NEWSECRET").put("otpauthUri", "otpauth://y"));
-
-        GooglePhoneLinkResult result = GooglePhoneLinkResult.fromJson(json);
+    public void phoneLinkResultCarriesNewQr() {
+        GooglePhoneLinkResult result = parse("{\"userId\":21,"
+                + "\"phoneNumber\":\"0901234567\","
+                + "\"totp\":{\"secret\":\"NEWSECRET\",\"otpauthUri\":\"otpauth://y\"}}",
+                GooglePhoneLinkResult.class);
 
         assertEquals(21L, result.getUserId());
         assertEquals("0901234567", result.getPhoneNumber());
@@ -238,14 +225,11 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void googleRegisterResultExposesSessionAndCodes() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("session", new JSONObject().put("accessToken", "a").put("refreshToken", "b"))
-                .put("totpEnabled", true)
-                .put("phoneVerified", true)
-                .put("recoveryCodes", new org.json.JSONArray().put("CODE1"));
-
-        GoogleRegisterResult result = GoogleRegisterResult.fromJson(json);
+    public void googleRegisterResultExposesSessionAndCodes() {
+        GoogleRegisterResult result = parse("{\"session\":{\"accessToken\":\"a\","
+                + "\"refreshToken\":\"b\"},\"totpEnabled\":true,"
+                + "\"phoneVerified\":true,\"recoveryCodes\":[\"CODE1\"]}",
+                GoogleRegisterResult.class);
 
         assertTrue(result.hasSession());
         assertEquals(1, result.getRecoveryCodes().size());
@@ -254,8 +238,8 @@ public class AuthModelsTest {
     }
 
     @Test
-    public void googleRegisterWithoutSessionIsDetectable() throws Exception {
-        GoogleRegisterResult result = GoogleRegisterResult.fromJson(new JSONObject());
+    public void googleRegisterWithoutSessionIsDetectable() {
+        GoogleRegisterResult result = parse("{}", GoogleRegisterResult.class);
         assertFalse(result.hasSession());
         assertNull(result.getSession());
     }

@@ -1,11 +1,11 @@
 package com.doan.studyy.data.model;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
+import com.google.gson.annotations.SerializedName;
 
-import org.json.JSONObject;
-
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -17,23 +17,24 @@ import java.util.List;
  */
 public final class TotpConfirmResult {
 
-    private final boolean totpEnabled;
-    private final boolean phoneVerified;
-    private final List<String> recoveryCodes;
+    @SerializedName("totpEnabled")
+    private boolean totpEnabled;
+
+    @SerializedName("phoneVerified")
+    private boolean phoneVerified;
+
+    @SerializedName("recoveryCodes")
+    @Nullable
+    private List<String> recoveryCodes;
+
+    /** Gson can constructor rong. */
+    public TotpConfirmResult() {
+    }
 
     public TotpConfirmResult(boolean totpEnabled, boolean phoneVerified, @NonNull List<String> recoveryCodes) {
         this.totpEnabled = totpEnabled;
         this.phoneVerified = phoneVerified;
         this.recoveryCodes = recoveryCodes;
-    }
-
-    @NonNull
-    public static TotpConfirmResult fromJson(@NonNull JSONObject json) {
-        return new TotpConfirmResult(
-                JsonUtils.optBoolean(json, "totpEnabled", false),
-                JsonUtils.optBoolean(json, "phoneVerified", false),
-                JsonUtils.optStringList(json, "recoveryCodes")
-        );
     }
 
     public boolean isTotpEnabled() {
@@ -47,11 +48,11 @@ public final class TotpConfirmResult {
     /** 10 ma khoi phuc, moi ma dung duoc mot lan. */
     @NonNull
     public List<String> getRecoveryCodes() {
-        return recoveryCodes;
+        return recoveryCodes == null ? Collections.emptyList() : recoveryCodes;
     }
 
     public boolean hasRecoveryCodes() {
-        return !recoveryCodes.isEmpty();
+        return !getRecoveryCodes().isEmpty();
     }
 
     @NonNull
@@ -59,7 +60,7 @@ public final class TotpConfirmResult {
     public String toString() {
         return "TotpConfirmResult{totpEnabled=" + totpEnabled
                 + ", phoneVerified=" + phoneVerified
-                + ", recoveryCodes=" + recoveryCodes.size()
+                + ", recoveryCodes=" + getRecoveryCodes().size()
                 + '}';
     }
 }

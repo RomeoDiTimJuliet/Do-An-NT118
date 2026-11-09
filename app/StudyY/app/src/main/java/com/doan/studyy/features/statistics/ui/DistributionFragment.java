@@ -1,32 +1,34 @@
 package com.doan.studyy.features.statistics.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S10StatisticsDistributionFragmentBinding;
-
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
 
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 
-public final class DistributionFragment extends BaseScreenFragment {
+import com.doan.studyy.R;
+import com.doan.studyy.databinding.S10StatisticsDistributionFragmentBinding;
+import com.doan.studyy.features.statistics.viewmodel.DistributionViewModel;
+
+public final class DistributionFragment extends StatisticsFragment {
 
     private S10StatisticsDistributionFragmentBinding binding;
+    private DistributionViewModel distributionViewModel;
 
     public DistributionFragment() {
     }
 
+    // Initialize UI, ViewModel, listeners, and observe LiveData directly
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
         binding = S10StatisticsDistributionFragmentBinding.bind(view);
+        distributionViewModel = new ViewModelProvider(this).get(DistributionViewModel.class);
 
-        //handle back button to pop back stack to the Home screen
+        // Handle back navigation to Home screen
         binding.btnStatisticsBack.setOnClickListener(v -> {
             boolean popped = NavHostFragment.findNavController(this).popBackStack(R.id.cl_home_root, false);
             if (!popped) {
@@ -38,50 +40,41 @@ public final class DistributionFragment extends BaseScreenFragment {
             }
         });
 
-        //load dynamic distribution data into views
-        getData();
+        // Observe selected month and year date label
+        distributionViewModel.getSelectedDate().observe(getViewLifecycleOwner(), date -> {
+            binding.btnStatisticsDatePicker.setText(date);
+        });
+
+        // Observe total chart duration
+        distributionViewModel.getChartDuration().observe(getViewLifecycleOwner(), duration -> {
+            binding.tvStatisticsChartDuration.setText(duration);
+        });
+
+        // Observe flashcard study duration
+        distributionViewModel.getFlashcardDuration().observe(getViewLifecycleOwner(), duration -> {
+            binding.tvStatisticsFlashcardDuration.setText(duration);
+        });
+
+        // Observe test practice duration
+        distributionViewModel.getTestDuration().observe(getViewLifecycleOwner(), duration -> {
+            binding.tvStatisticsTestDuration.setText(duration);
+        });
+
+        // Observe group study duration
+        distributionViewModel.getGroupDuration().observe(getViewLifecycleOwner(), duration -> {
+            binding.tvStatisticsGroupDuration.setText(duration);
+        });
+
+        // Observe outside self-study duration
+        distributionViewModel.getOutsideDuration().observe(getViewLifecycleOwner(), duration -> {
+            binding.tvStatisticsOutsideDuration.setText(duration);
+        });
     }
 
-    //template method to bind dynamic time distribution data to UI views
-    //the actual data from ViewModel and chart processing (hbc_statistics_distribution_24h) will be handled later
-    private void getData() {
-        binding.btnStatisticsDatePicker.setText(getSelectedMonthYear());
-        binding.tvStatisticsChartDuration.setText(getChartDuration());
-        binding.tvStatisticsFlashcardDuration.setText(getFlashcardDuration());
-        binding.tvStatisticsTestDuration.setText(getTestDuration());
-        binding.tvStatisticsGroupDuration.setText(getGroupDuration());
-        binding.tvStatisticsOutsideDuration.setText(getOutsideDuration());
-
-        //TODO: chart rendering for binding.hbcStatisticsDistribution24h and ViewModel data binding will be implemented later
-    }
-
-    //helper method to get selected month/year label from ViewModel (demo template)
-    private String getSelectedMonthYear() {
-        return "THÁNG 10 / 2026";
-    }
-
-    //helper method to get total 24h chart duration from ViewModel (demo template)
-    private String getChartDuration() {
-        return "2h 05p";
-    }
-
-    //helper method to get flashcard duration from ViewModel (demo template)
-    private String getFlashcardDuration() {
-        return "53 phút";
-    }
-
-    //helper method to get test practice duration from ViewModel (demo template)
-    private String getTestDuration() {
-        return "38 phút";
-    }
-
-    //helper method to get group study duration from ViewModel (demo template)
-    private String getGroupDuration() {
-        return "32 phút";
-    }
-
-    //helper method to get self-study outside app duration from ViewModel (demo template)
-    private String getOutsideDuration() {
-        return "2 phút";
+    // Clear view binding reference when view is destroyed
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

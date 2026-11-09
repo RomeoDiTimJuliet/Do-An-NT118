@@ -4,13 +4,13 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:strokeColor="#FF635BFF"
+        android:strokeColor="@color/study_blue"
         android:strokeWidth="1.8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:pathData="M3 12C3 14.06 3.7 16.06 5 17.66 6.29 19.27 8.1 20.38 10.12 20.81 12.13 21.24 14.23 20.97 16.07 20.03 17.91 19.1 19.37 17.57 20.21 15.69 21.06 13.81 21.23 11.69 20.7 9.7 20.17 7.71 18.97 5.96 17.31 4.74 15.65 3.53 13.61 2.92 11.56 3.02 9.5 3.12 7.54 3.93 6 5.3L3 8"/>
     <path
-        android:strokeColor="#FF635BFF"
+        android:strokeColor="@color/study_blue"
         android:strokeWidth="1.8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"

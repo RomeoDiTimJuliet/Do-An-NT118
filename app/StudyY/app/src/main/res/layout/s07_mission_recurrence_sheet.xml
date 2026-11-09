@@ -4,7 +4,7 @@
     android:id="@+id/ll_mission_recurrence_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_422_4504"
+    android:background="@drawable/bg_rectangle_10radius_white_alpha"
     android:orientation="vertical"
     android:padding="@dimen/_10sdp">
 

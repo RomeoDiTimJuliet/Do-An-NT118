@@ -1,8 +1,6 @@
 package com.doan.studyy.features.study.viewmodel;
 
-import com.doan.studyy.core.base.BaseViewModel;
-
-public class PauseViewModel extends BaseViewModel {
+public class PauseViewModel extends StudyViewModel {
     public PauseViewModel() {
 
     }

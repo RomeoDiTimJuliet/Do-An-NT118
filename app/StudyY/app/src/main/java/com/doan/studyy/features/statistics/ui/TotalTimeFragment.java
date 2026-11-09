@@ -1,32 +1,34 @@
 package com.doan.studyy.features.statistics.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S10StatisticsTotalTimeFragmentBinding;
-
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
 
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 
-public final class TotalTimeFragment extends BaseScreenFragment {
+import com.doan.studyy.R;
+import com.doan.studyy.databinding.S10StatisticsTotalTimeFragmentBinding;
+import com.doan.studyy.features.statistics.viewmodel.TotalTimeViewModel;
+
+public final class TotalTimeFragment extends StatisticsFragment {
 
     private S10StatisticsTotalTimeFragmentBinding binding;
+    private TotalTimeViewModel totalTimeViewModel;
 
     public TotalTimeFragment() {
     }
 
+    // Initialize UI, ViewModel, listeners, and observe LiveData directly
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
         binding = S10StatisticsTotalTimeFragmentBinding.bind(view);
+        totalTimeViewModel = new ViewModelProvider(this).get(TotalTimeViewModel.class);
 
-        //handle back button to pop back stack to the Home screen
+        // Handle back navigation to Home screen
         binding.btnStatisticsBack.setOnClickListener(v -> {
             boolean popped = NavHostFragment.findNavController(this).popBackStack(R.id.cl_home_root, false);
             if (!popped) {
@@ -38,48 +40,41 @@ public final class TotalTimeFragment extends BaseScreenFragment {
             }
         });
 
-        //load dynamic statistics data into views
-        getData();
+        // Observe today total study time
+        totalTimeViewModel.getTodayTotalTime().observe(getViewLifecycleOwner(), time -> {
+            binding.tvStatisticsTodayTotalTime.setText(time);
+        });
+
+        // Observe daily average study time
+        totalTimeViewModel.getDailyAverageTime().observe(getViewLifecycleOwner(), time -> {
+            binding.tvStatisticsDailyAverageTime.setText(time);
+        });
+
+        // Observe flashcard usage time
+        totalTimeViewModel.getFlashcardTime().observe(getViewLifecycleOwner(), time -> {
+            binding.tvStatisticsFlashcardTime.setText(time);
+        });
+
+        // Observe test practice time
+        totalTimeViewModel.getTestTime().observe(getViewLifecycleOwner(), time -> {
+            binding.tvStatisticsTestTime.setText(time);
+        });
+
+        // Observe group study time
+        totalTimeViewModel.getGroupTime().observe(getViewLifecycleOwner(), time -> {
+            binding.tvStatisticsGroupTime.setText(time);
+        });
+
+        // Observe outside self-study time
+        totalTimeViewModel.getOutsideTime().observe(getViewLifecycleOwner(), time -> {
+            binding.tvStatisticsOutsideTime.setText(time);
+        });
     }
 
-    //template method to bind dynamic time data to UI views
-    //the actual data will be fetched from ViewModel later
-    private void getData() {
-        binding.tvStatisticsTodayTotalTime.setText(getTodayTotalTime());
-        binding.tvStatisticsDailyAverageTime.setText(getDailyAverageTime());
-        binding.tvStatisticsFlashcardTime.setText(getFlashcardTime());
-        binding.tvStatisticsTestTime.setText(getTestTime());
-        binding.tvStatisticsGroupTime.setText(getGroupTime());
-        binding.tvStatisticsOutsideTime.setText(getOutsideTime());
-    }
-
-    //helper method to get today's total study time from ViewModel (demo template)
-    private String getTodayTotalTime() {
-        return "02 giờ 05 phút";
-    }
-
-    //helper method to get daily average study time in this month from ViewModel (demo template)
-    private String getDailyAverageTime() {
-        return "01 giờ 48 phút";
-    }
-
-    //helper method to get flashcard usage time from ViewModel (demo template)
-    private String getFlashcardTime() {
-        return "53 phút";
-    }
-
-    //helper method to get test practice usage time from ViewModel (demo template)
-    private String getTestTime() {
-        return "38 phút";
-    }
-
-    //helper method to get group study usage time from ViewModel (demo template)
-    private String getGroupTime() {
-        return "32 phút";
-    }
-
-    //helper method to get self-study outside app usage time from ViewModel (demo template)
-    private String getOutsideTime() {
-        return "2 phút";
+    // Clear view binding reference when view is destroyed
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

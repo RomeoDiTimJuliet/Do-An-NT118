@@ -14,7 +14,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public final class WaitFragment extends BaseScreenFragment {
+public final class WaitFragment extends StudyFragment {
 
     private S08StudyoutWaitFragmentBinding binding;
 

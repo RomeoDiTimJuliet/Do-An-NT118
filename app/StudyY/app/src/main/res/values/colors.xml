@@ -5,6 +5,13 @@
     <color name="study_bg">#F6F8FD</color>
     <color name="study_navy">#18233C</color>
     <color name="study_muted">#5F6B84</color>
-    <color name="study_purple">#6158EF</color>
     <color name="study_blue">#0E5EB7</color>
+
+    <!-- Splash Blue Theme Palette -->
+    <color name="splash_blue_dark">#061224</color>
+    <color name="splash_blue_mid">#0B254E</color>
+    <color name="splash_blue_primary">#0E5EB7</color>
+    <color name="splash_blue_accent">#1DB6FD</color>
+    <color name="splash_blue_light">#CBDDF2</color>
+    <color name="splash_blue_muted">#6A8BB0</color>
 </resources>

@@ -13,7 +13,7 @@
     android:paddingTop="@dimen/_8sdp"
     android:paddingBottom="@dimen/_8sdp"
     android:layout_marginBottom="@dimen/_8sdp"
-    android:background="@drawable/bg_422_1575"
+    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
     android:clickable="true"
     android:focusable="true">
 
@@ -27,7 +27,7 @@
         android:text="@string/tv_statistics_ranking_position"
         tools:text="1"
         android:textSize="@dimen/_13ssp"
-        android:textColor="#ff6158ef"
+        android:textColor="@color/study_blue"
         android:textStyle="bold"
         android:fontFamily="@font/roboto" />
 
@@ -37,7 +37,7 @@
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_6sdp"
-        android:background="@drawable/bg_422_1576">
+        android:background="@drawable/bg_rectangle_12radius_blue_light">
 
         <ImageView
             android:id="@+id/iv_statistics_ranking_avatar_icon"
@@ -57,7 +57,7 @@
             android:text="@string/tv_statistics_ranking_avatar_text"
             tools:text="ĐN"
             android:textSize="@dimen/_11ssp"
-            android:textColor="#ff6158ef"
+            android:textColor="@color/study_blue"
             android:textStyle="bold"
             android:fontFamily="@font/roboto" />
     </FrameLayout>

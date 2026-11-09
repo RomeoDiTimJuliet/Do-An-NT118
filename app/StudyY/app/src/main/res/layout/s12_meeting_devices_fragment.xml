@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@drawable/bg_422_1992"
+    android:background="@drawable/bg_rectangle_27radius_navy_dark"
     android:paddingStart="@dimen/_16sdp"
     android:paddingEnd="@dimen/_16sdp"
     android:paddingTop="@dimen/_20sdp"
@@ -89,7 +89,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_10sdp"
-        android:background="@drawable/bg_422_1999"
+        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingStart="@dimen/_12sdp"
@@ -102,7 +102,7 @@
             android:id="@+id/node_422_2000"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_422_2000">
+            android:background="@drawable/bg_rectangle_12radius_blue_light">
 
             <ImageView
                 android:id="@+id/node_422_2001"
@@ -163,7 +163,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_8sdp"
-        android:background="@drawable/bg_422_2006"
+        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingStart="@dimen/_12sdp"
@@ -176,7 +176,7 @@
             android:id="@+id/node_422_2007"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_422_2007">
+            android:background="@drawable/bg_rectangle_12radius_blue_light">
 
             <ImageView
                 android:id="@+id/node_422_2008"
@@ -237,7 +237,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_8sdp"
-        android:background="@drawable/bg_422_2015"
+        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingStart="@dimen/_12sdp"
@@ -250,7 +250,7 @@
             android:id="@+id/node_422_2016"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_422_2016">
+            android:background="@drawable/bg_rectangle_12radius_blue_light">
 
             <ImageView
                 android:id="@+id/node_422_2018"
@@ -311,7 +311,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_8sdp"
-        android:background="@drawable/bg_422_2026"
+        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue"
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingStart="@dimen/_12sdp"
@@ -324,7 +324,7 @@
             android:id="@+id/node_422_2027"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_422_2027">
+            android:background="@drawable/bg_rectangle_12radius_blue_light">
 
             <ImageView
                 android:id="@+id/node_422_2028"
@@ -385,7 +385,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/_54sdp"
         android:layout_marginTop="@dimen/_10sdp"
-        android:background="@drawable/bg_422_2033">
+        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue">
 
         <TextView
             android:id="@+id/node_422_2034"
@@ -411,7 +411,7 @@
         android:id="@+id/node_422_2035"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_44sdp"
-        android:background="@drawable/bg_422_2035"
+        android:background="@drawable/bg_rectangle_14radius_blue"
         android:clickable="true"
         android:focusable="true">
 

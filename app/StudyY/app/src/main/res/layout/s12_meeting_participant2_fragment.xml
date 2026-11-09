@@ -8,7 +8,7 @@
     android:minHeight="@dimen/_95sdp"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="@drawable/bg_422_1853"
+    android:background="@drawable/bg_rectangle_14radius_navy_blue"
     android:padding="@dimen/_8sdp"
     android:longClickable="true"
     android:focusable="true">
@@ -17,7 +17,7 @@
     <FrameLayout
         android:layout_width="@dimen/_44sdp"
         android:layout_height="@dimen/_44sdp"
-        android:background="@drawable/bg_circle_avatar"
+        android:background="@drawable/bg_circle_navy"
         android:clipToOutline="true">
 
         <ImageView

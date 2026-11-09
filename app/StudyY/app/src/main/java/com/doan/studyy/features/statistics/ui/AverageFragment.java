@@ -1,32 +1,34 @@
 package com.doan.studyy.features.statistics.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S10StatisticsAverageFragmentBinding;
-
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
 
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavOptions;
+import androidx.navigation.fragment.NavHostFragment;
 
-public final class AverageFragment extends BaseScreenFragment {
+import com.doan.studyy.R;
+import com.doan.studyy.databinding.S10StatisticsAverageFragmentBinding;
+import com.doan.studyy.features.statistics.viewmodel.AverageViewModel;
+
+public final class AverageFragment extends StatisticsFragment {
 
     private S10StatisticsAverageFragmentBinding binding;
+    private AverageViewModel averageViewModel;
 
     public AverageFragment() {
     }
 
+    // Initialize UI, ViewModel, listeners, and observe LiveData directly
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
         binding = S10StatisticsAverageFragmentBinding.bind(view);
+        averageViewModel = new ViewModelProvider(this).get(AverageViewModel.class);
 
-        //handle back button to pop back stack to the Home screen
+        // Handle back navigation to Home screen
         binding.btnStatisticsBack.setOnClickListener(v -> {
             boolean popped = NavHostFragment.findNavController(this).popBackStack(R.id.cl_home_root, false);
             if (!popped) {
@@ -38,32 +40,26 @@ public final class AverageFragment extends BaseScreenFragment {
             }
         });
 
-        //load dynamic average statistics data into views
-        getData();
+        // Observe selected month and year date label
+        averageViewModel.getSelectedDate().observe(getViewLifecycleOwner(), date -> {
+            binding.btnStatisticsDatePicker.setText(date);
+        });
+
+        // Observe daily average study time
+        averageViewModel.getDailyAverage().observe(getViewLifecycleOwner(), avg -> {
+            binding.tvStatisticsDailyAverage.setText(avg);
+        });
+
+        // Observe weekly average study time
+        averageViewModel.getWeeklyAverage().observe(getViewLifecycleOwner(), avg -> {
+            binding.tvStatisticsWeeklyAverage.setText(avg);
+        });
     }
 
-    //template method to bind dynamic average time data to UI views
-    //the actual data from ViewModel and chart processing (bc_statistics_recent_days) will be handled later
-    private void getData() {
-        binding.btnStatisticsDatePicker.setText(getSelectedMonthYear());
-        binding.tvStatisticsDailyAverage.setText(getDailyAverage());
-        binding.tvStatisticsWeeklyAverage.setText(getWeeklyAverage());
-
-        //TODO: chart rendering for binding.bcStatisticsRecentDays and ViewModel data binding will be implemented later
-    }
-
-    //helper method to get selected month/year label from ViewModel (demo template)
-    private String getSelectedMonthYear() {
-        return "THÁNG 10 / 2026";
-    }
-
-    //helper method to get daily average study time from ViewModel (demo template)
-    private String getDailyAverage() {
-        return "04 giờ 25 phút";
-    }
-
-    //helper method to get weekly average study time from ViewModel (demo template)
-    private String getWeeklyAverage() {
-        return "05 giờ 55  phút";
+    // Clear view binding reference when view is destroyed
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

@@ -28,7 +28,7 @@
         android:layout_width="@dimen/_110sdp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/bg_422_2157"
+        android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_border_light"
         android:paddingTop="@dimen/_4sdp"
         android:paddingBottom="@dimen/_4sdp">
 
@@ -53,7 +53,7 @@
             android:id="@+id/node_422_2159"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@drawable/bg_422_2159" />
+            android:background="@drawable/bg_rectangle_gray_e5" />
 
         <!-- Option 2: File -->
         <TextView
@@ -76,7 +76,7 @@
             android:id="@+id/node_422_2161"
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@drawable/bg_422_2161" />
+            android:background="@drawable/bg_rectangle_gray_e5" />
 
         <!-- Option 3: Âm thanh -->
         <TextView

@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="@drawable/bg_422_591"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
     android:focusableInTouchMode="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -140,7 +140,7 @@
                 android:id="@+id/et_new_password"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/bg_422_612"
+                android:background="@drawable/bg_rectangle_13radius_white_stroke_gray_border_light"
                 android:text="@string/et_auth_new_password"
                 android:hint="@string/hint_auth_enter_new_password"
                 android:textColorHint="@color/study_muted"
@@ -194,7 +194,7 @@
                 android:id="@+id/et_confirm_password"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/bg_422_615"
+                android:background="@drawable/bg_rectangle_13radius_white_stroke_gray_border_light"
                 android:text="@string/et_auth_confirm_new_password"
                 android:hint="@string/hint_auth_reenter_new_password"
                 android:textColorHint="@color/study_muted"
@@ -230,13 +230,45 @@
             app:layout_constraintTop_toBottomOf="@id/fl_confirm_password_container"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:background="@drawable/bg_422_617"
+            android:background="@drawable/bg_rectangle_14radius_blue"
             android:text="@string/btn_auth_confirm_reset_password"
             android:textColor="@color/white"
             android:textSize="@dimen/_12ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:textAllCaps="false" />
+
+        <LinearLayout
+            android:id="@+id/ll_resend_code_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:orientation="horizontal"
+            app:layout_constraintTop_toBottomOf="@id/btn_auth_confirm_reset"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/btn_auth_resend_code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_auth_resend_code"
+                android:textSize="@dimen/_13ssp"
+                android:textColor="@color/study_blue"
+                android:fontFamily="@font/roboto"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/tv_auth_resend_timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:text="@string/tv_auth_resend_timer"
+                android:textSize="@dimen/_13ssp"
+                android:textColor="#5F6B84"
+                android:fontFamily="@font/roboto" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

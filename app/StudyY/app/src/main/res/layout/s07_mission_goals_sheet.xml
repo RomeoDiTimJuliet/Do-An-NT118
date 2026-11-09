@@ -6,7 +6,7 @@
     android:id="@+id/rl_mission_goals_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_4292">
+    android:background="@drawable/bg_rectangle_white">
 
     <LinearLayout
         android:id="@+id/ll_mission_top_content"
@@ -23,7 +23,7 @@
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_4sdp"
             android:layout_gravity="center_horizontal"
-            android:background="@drawable/bg_422_4293"
+            android:background="@drawable/bg_rectangle_2_5radius_slate_300"
             android:clickable="true"
             android:focusable="true" />
 
@@ -31,7 +31,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/bg_422_4316"
+            android:background="@drawable/bg_rectangle_16radius_offwhite_blue_stroke_slate_200_alt"
             android:padding="@dimen/_12sdp"
             android:layout_marginTop="@dimen/_12sdp">
 
@@ -40,9 +40,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:background="@drawable/bg_422_967"
+                android:background="@drawable/bg_rectangle_13radius_mint"
                 android:text=""
-                android:textColor="#ff6158ef"
+                android:textColor="@color/study_blue"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold"
                 android:paddingStart="@dimen/_16sdp"
@@ -62,7 +62,7 @@
                     android:layout_weight="1"
                     android:layout_height="@dimen/_26sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4337"
+                    android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_200_alt"
                     android:text="Hàng ngày"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -76,7 +76,7 @@
                     android:layout_height="@dimen/_26sdp"
                     android:layout_marginStart="@dimen/_6sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4339"
+                    android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_200_alt"
                     android:text="Hàng tuần"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff5f6b84"
@@ -96,7 +96,7 @@
                     android:layout_height="@dimen/_28sdp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="T2"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -110,7 +110,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="T3"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -124,7 +124,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="T4"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -138,7 +138,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="T5"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -152,7 +152,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="T6"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -166,7 +166,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="T7"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -180,7 +180,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4485"
+                    android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
                     android:text="CN"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
@@ -211,7 +211,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_46sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_4296"
+                android:background="@drawable/bg_rectangle_16radius_slate_50_stroke_slate_200_alt"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_12sdp"
@@ -221,7 +221,7 @@
                     android:id="@+id/btn_mission_decrease_time"
                     android:layout_width="@dimen/_28sdp"
                     android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_422_4297"
+                    android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_200_alt"
                     android:clickable="true"
                     android:focusable="true">
 
@@ -230,7 +230,7 @@
                         android:layout_width="@dimen/_12sdp"
                         android:layout_height="@dimen/_2sdp"
                         android:layout_gravity="center"
-                        android:background="@drawable/bg_422_4298" />
+                        android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
                 </FrameLayout>
 
                 <TextView
@@ -251,7 +251,7 @@
                     android:id="@+id/btn_mission_increase_time"
                     android:layout_width="@dimen/_28sdp"
                     android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_422_4300"
+                    android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_200_alt"
                     android:clickable="true"
                     android:focusable="true">
 
@@ -260,14 +260,14 @@
                         android:layout_width="@dimen/_12sdp"
                         android:layout_height="@dimen/_2sdp"
                         android:layout_gravity="center"
-                        android:background="@drawable/bg_422_4301" />
+                        android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
 
                     <View
                         android:id="@+id/v_mission_increase_icon_vertical"
                         android:layout_width="@dimen/_2sdp"
                         android:layout_height="@dimen/_12sdp"
                         android:layout_gravity="center"
-                        android:background="@drawable/bg_422_4302" />
+                        android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
                 </FrameLayout>
             </LinearLayout>
 
@@ -283,7 +283,7 @@
                     android:layout_height="@dimen/_26sdp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4311"
+                    android:background="@drawable/bg_rectangle_16radius_slate_100"
                     android:text="1 giờ"
                     android:textSize="@dimen/_10ssp"
                     android:textColor="#ff18233c"
@@ -297,7 +297,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4311"
+                    android:background="@drawable/bg_rectangle_16radius_slate_100"
                     android:text="2 giờ"
                     android:textSize="@dimen/_10ssp"
                     android:textColor="#ff18233c"
@@ -311,7 +311,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4311"
+                    android:background="@drawable/bg_rectangle_16radius_slate_100"
                     android:text="3 giờ"
                     android:textSize="@dimen/_10ssp"
                     android:textColor="#ff18233c"
@@ -325,7 +325,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4311"
+                    android:background="@drawable/bg_rectangle_16radius_slate_100"
                     android:text="4 giờ"
                     android:textSize="@dimen/_10ssp"
                     android:textColor="#ff18233c"
@@ -339,7 +339,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4311"
+                    android:background="@drawable/bg_rectangle_16radius_slate_100"
                     android:text="5 giờ"
                     android:textSize="@dimen/_10ssp"
                     android:textColor="#ff18233c"
@@ -353,7 +353,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:gravity="center"
-                    android:background="@drawable/bg_422_4311"
+                    android:background="@drawable/bg_rectangle_16radius_slate_100"
                     android:text="6 giờ"
                     android:textSize="@dimen/_10ssp"
                     android:textColor="#ff18233c"
@@ -439,7 +439,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_50sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_422_4316"
+                android:background="@drawable/bg_rectangle_16radius_offwhite_blue_stroke_slate_200_alt"
                 android:orientation="horizontal"
                 android:layout_gravity="center"
                 android:gravity="center"

@@ -6,7 +6,7 @@
     android:minWidth="@dimen/_130sdp"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@drawable/bg_422_182"
+    android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_border_light"
     android:paddingTop="@dimen/_4sdp"
     android:paddingBottom="@dimen/_4sdp">
 
@@ -36,7 +36,7 @@
         android:id="@+id/node_422_183"
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@drawable/bg_422_183" />
+        android:background="@drawable/bg_rectangle_gray_e5" />
 
     <!-- Option 2: Xóa nhóm (route node_422_186 -> 422:3182) -->
     <TextView

@@ -7,7 +7,7 @@
     android:minHeight="@dimen/_54sdp"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:background="@drawable/bg_422_1484"
+    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
     android:paddingStart="@dimen/_14sdp"
     android:paddingEnd="@dimen/_14sdp"
     android:paddingTop="@dimen/_8sdp"
@@ -32,7 +32,7 @@
     <FrameLayout
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
-        android:background="@drawable/bg_422_1485">
+        android:background="@drawable/bg_rectangle_12radius_mint_light">
 
         <!-- User icon -->
         <ImageView
@@ -50,7 +50,7 @@
             android:layout_width="@dimen/_8sdp"
             android:layout_height="@dimen/_8sdp"
             android:layout_gravity="bottom|end"
-            android:background="@drawable/bg_422_1522" />
+            android:background="@drawable/bg_rectangle_2radius_teal_dark" />
     </FrameLayout>
 
     <!-- Info Column (Tên và Mô tả để trống) -->

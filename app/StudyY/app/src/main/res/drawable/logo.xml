@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nền màu trắng -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+        </shape>
+    </item>
+
+    <!-- Logo PNG ở giữa, tăng khoảng cách (margin) để logo nhỏ lại -->
+    <item
+        android:drawable="@drawable/ic_studyy_logo"
+        android:bottom="24dp"
+        android:left="24dp"
+        android:right="24dp"
+        android:top="24dp" />
+</layer-list>

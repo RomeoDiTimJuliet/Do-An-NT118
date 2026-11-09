@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/_62sdp"
-    android:background="@drawable/bg_i422_1032_422_3916"
+    android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_e8"
     android:paddingStart="@dimen/_12sdp"
     android:paddingEnd="@dimen/_12sdp"
     android:clickable="true"
@@ -17,7 +17,7 @@
         android:id="@+id/node_i422_1032_422_3917"
         android:layout_width="@dimen/_3sdp"
         android:layout_height="@dimen/_36sdp"
-        android:background="@drawable/bg_i422_1032_422_3917"
+        android:background="@drawable/bg_rectangle_2radius_indigo"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

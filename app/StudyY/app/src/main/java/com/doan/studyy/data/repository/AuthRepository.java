@@ -35,7 +35,7 @@ import org.json.JSONObject;
  */
 public final class AuthRepository {
 
-    private static volatile AuthRepository instance;
+    private static volatile AuthRepository instanceAuth;
 
     private final ApiService api;
     private final TokenStore tokenStore;
@@ -51,13 +51,13 @@ public final class AuthRepository {
      */
     @NonNull
     public static AuthRepository get() {
-        AuthRepository current = instance;
+        AuthRepository current = instanceAuth;
         if (current == null) {
             synchronized (AuthRepository.class) {
-                current = instance;
+                current = instanceAuth;
                 if (current == null) {
                     current = new AuthRepository(ApiService.get(), SessionManager.get());
-                    instance = current;
+                    instanceAuth = current;
                 }
             }
         }
@@ -66,7 +66,7 @@ public final class AuthRepository {
 
     /** Dung cho test: thay repository dung chung. */
     public static void setInstanceForTest(@Nullable AuthRepository repository) {
-        instance = repository;
+        instanceAuth = repository;
     }
 
     // --------------------------------------------------------------- dang ky

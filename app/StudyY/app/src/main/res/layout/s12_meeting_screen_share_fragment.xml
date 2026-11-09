@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="@drawable/bg_422_1925"
+    android:background="@drawable/bg_rectangle_16radius_navy_blue"
     android:paddingStart="@dimen/_16sdp"
     android:paddingEnd="@dimen/_16sdp"
     android:paddingTop="@dimen/_16sdp"

@@ -14,7 +14,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public final class SummaryFragment extends BaseScreenFragment {
+public final class SummaryFragment extends StudyFragment {
 
     private S08StudyoutSummaryFragmentBinding binding;
 

@@ -13,7 +13,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public final class FlashcardFragment extends BaseScreenFragment {
+public final class FlashcardFragment extends StatisticsFragment {
 
     private S10StatisticsFlashcardFragmentBinding binding;
 

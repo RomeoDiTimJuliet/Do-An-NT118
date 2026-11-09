@@ -6,7 +6,7 @@
     android:id="@+id/screen_root_422_1186"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_1186"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
     android:clipChildren="true"
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
@@ -103,7 +103,7 @@
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
-        android:background="@drawable/bg_422_1191"
+        android:background="@drawable/bg_rectangle_14radius_blue_vibrant_stroke_slate_light"
         android:text="Bắt đầu làm"
         android:textColor="#ffffffff"
         android:textSize="@dimen/_13ssp"

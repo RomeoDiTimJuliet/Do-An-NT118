@@ -6,7 +6,7 @@
     android:id="@+id/screen_root_422_1840"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_422_1840"
+    android:background="@drawable/bg_rectangle_28radius_navy_dark"
     android:paddingStart="@dimen/_16sdp"
     android:paddingEnd="@dimen/_16sdp"
     android:paddingTop="@dimen/_20sdp"
@@ -202,7 +202,7 @@
                 android:id="@+id/node_422_1890"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
-                android:background="@drawable/bg_422_1890"
+                android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -240,7 +240,7 @@
                 android:id="@+id/node_422_1895"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
-                android:background="@drawable/bg_422_1895"
+                android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -278,7 +278,7 @@
                 android:id="@+id/node_422_1900"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
-                android:background="@drawable/bg_422_1900"
+                android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -316,7 +316,7 @@
                 android:id="@+id/node_422_1905"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
-                android:background="@drawable/bg_422_1905"
+                android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -360,7 +360,7 @@
                 android:id="@+id/node_422_1911"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
-                android:background="@drawable/bg_422_1911"
+                android:background="@drawable/bg_rectangle_24radius_rose"
                 android:clickable="true"
                 android:focusable="true">
 

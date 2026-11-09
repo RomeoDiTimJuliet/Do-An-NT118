@@ -8,7 +8,7 @@
     android:minHeight="@dimen/_140sdp"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="@drawable/bg_422_1849"
+    android:background="@drawable/bg_rectangle_16radius_navy_blue"
     android:padding="@dimen/_12sdp">
 
     <!-- Avatar / Logo (để trống) -->

@@ -7,7 +7,7 @@
     android:layout_height="@dimen/_34sdp"
     android:layout_gravity="center"
     android:layout_margin="@dimen/_4sdp"
-    android:background="@drawable/bg_422_1091"
+    android:background="@drawable/bg_rectangle_10radius_white_stroke_gray_border_light"
     android:gravity="center"
     android:text=""
     tools:text="1"

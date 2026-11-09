@@ -32,7 +32,6 @@ public class SplashScreenController {
     private Runnable dismissRunnable;
 
     private View splashLayout;
-    private View bottomNav;
     private View mainView;
     private Insets cachedSystemBars;
     private boolean isDismissed = false;
@@ -47,7 +46,6 @@ public class SplashScreenController {
      */
     public void setup(Bundle savedInstanceState) {
         splashLayout = activity.findViewById(R.id.splash_layout);
-        bottomNav = activity.findViewById(R.id.bottom_navigation);
         mainView = activity.findViewById(R.id.main);
 
         // If recreated (e.g. device rotation), do not replay splash
@@ -63,10 +61,14 @@ public class SplashScreenController {
             return;
         }
 
-        // Hide bottom navigation during splash
-        if (bottomNav != null) {
-            bottomNav.setVisibility(View.GONE);
-        }
+        // Khong an thanh dieu huong o day nua.
+        //
+        // Splash la mot lop phu nen trang duc phu toan man hinh (xem
+        // view_splash_screen.xml: background white, clickable, focusable), nen no
+        // da che thanh dieu huong trong luc hien. Truoc day doan code duoi an thanh
+        // dieu huong roi dismiss() khong bat lai, khien no bien mat vinh vien.
+        //
+        // Trang thai hien/an gio do ScreenNavigator quan ly theo man hinh dang mo.
 
         // Status bar & Navigation bar: dark icons on clean white splash background
         WindowInsetsControllerCompat controller = new WindowInsetsControllerCompat(activity.getWindow(), activity.getWindow().getDecorView());

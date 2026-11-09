@@ -58,6 +58,11 @@ public class MainActivity extends AppCompatActivity {
         if(host != null) {
             NavController mainNav = host.getNavController();
 
+            // Gan thanh dieu huong duoi TRUOC khi dat graph: listener duoc goi
+            // ngay khi graph duoc dat, nho vay trang thai hien/an dung ngay tu
+            // man hinh dau tien chu khong phai cho den lan chuyen man hinh sau.
+            ScreenNavigator.bind(this, mainNav);
+
             if(savedInstanceState == null) {
                 NavInflater inflater = mainNav.getNavInflater();
                 NavGraph graph = inflater.inflate(R.navigation.main_nav);

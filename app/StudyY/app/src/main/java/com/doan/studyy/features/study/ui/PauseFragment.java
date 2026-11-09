@@ -1,22 +1,32 @@
 package com.doan.studyy.features.study.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S08StudyoutPauseFragmentBinding;
-
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
+import android.widget.Toast;
 
-import androidx.navigation.NavController;
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.doan.studyy.R;
+import com.doan.studyy.core.utils.DurationFormat;
+import com.doan.studyy.databinding.S08StudyoutPauseFragmentBinding;
+import com.doan.studyy.features.study.sensor.FaceDownDetector;
+import com.doan.studyy.features.study.viewmodel.PauseViewModel;
+
+/**
+ * Man hinh 4/5: nguoi dung vua nhac may len, dong ho dung yen.
+ *
+ * <p>Up may lai thi tiep tuc tinh gio; bam "Kết thúc học ngoài app" thi chot
+ * phien va sang man hinh tong ket.
+ */
 public final class PauseFragment extends StudyFragment {
 
     private S08StudyoutPauseFragmentBinding binding;
+    private PauseViewModel viewModel;
+    private FaceDownDetector detector;
+    private boolean navigating;
 
     public PauseFragment() {
     }
@@ -26,32 +36,65 @@ public final class PauseFragment extends StudyFragment {
         super.onViewCreated(view, savedInstanceState);
 
         binding = S08StudyoutPauseFragmentBinding.bind(view);
-        NavController navController = NavHostFragment.findNavController(this);
+        viewModel = new ViewModelProvider(this).get(PauseViewModel.class);
 
-        // Handle finish button: pop back stack then navigate to home screen
+        binding.tvStudyoutPauseTimer.setText(DurationFormat.clock(0L));
+
+        // Tam dung thi khong tick: hien dung so giay server da chot.
+        viewModel.getDisplaySeconds().observe(getViewLifecycleOwner(), seconds ->
+                binding.tvStudyoutPauseTimer.setText(
+                        DurationFormat.clock(seconds == null ? 0L : seconds)));
+
         binding.btnStudyoutFinish.setOnClickListener(v -> {
-            navController.popBackStack();
-            NavOptions options = new NavOptions.Builder()
-                    .setPopUpTo(R.id.studyout_nav, true)
-                    .setLaunchSingleTop(true)
-                    .build();
-
-            navController.navigate(R.id.home_nav, null, options);
+            if (navigating) {
+                return;
+            }
+            navigating = true;
+            viewModel.finish();
+            goTo(R.id.cl_studyout_summary_root);
         });
 
-        // Load dynamic pause timer data onto UI
-        getData();
+        onClick(binding.btnStudyoutBack, this::exitToHome);
+
+        viewModel.getError().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
+                viewModel.clearError();
+            }
+        });
+
+        detector = new FaceDownDetector(requireContext(), new FaceDownDetector.Listener() {
+            @Override
+            public void onFaceDown() {
+                if (!isAdded() || navigating) {
+                    return;
+                }
+                navigating = true;
+                viewModel.faceDown();
+                goTo(R.id.cl_studyout_studying_root);
+            }
+
+            @Override
+            public void onFaceUp() {
+                // Dang tam dung: nhac len khong doi trang thai.
+            }
+        });
     }
 
-    // Template method to bind dynamic data to views (to be connected with ViewModel)
-    private void getData() {
-        String pauseTimerValue = getPauseTimer();
-        binding.tvStudyoutPauseTimer.setText(pauseTimerValue);
+    @Override
+    public void onResume() {
+        super.onResume();
+        navigating = false;
+        if (detector != null) {
+            detector.start();
+        }
     }
 
-    // Helper method to get paused timer string from ViewModel (currently demo/template)
-    private String getPauseTimer() {
-        // TODO: Get pause timer value from ViewModel
-        return "";
+    @Override
+    public void onPause() {
+        if (detector != null) {
+            detector.stop();
+        }
+        super.onPause();
     }
 }

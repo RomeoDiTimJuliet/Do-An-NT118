@@ -3,9 +3,7 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
-
-import org.json.JSONObject;
+import com.google.gson.annotations.SerializedName;
 
 /**
  * Ket qua buoc 2 cua dang nhap Google ({@code POST /auth/oauth/google/phone}
@@ -16,24 +14,25 @@ import org.json.JSONObject;
  */
 public final class GooglePhoneLinkResult {
 
-    private final long userId;
-    @Nullable private final String phoneNumber;
-    @Nullable private final TotpSetup totp;
+    @SerializedName("userId")
+    private long userId;
+
+    @SerializedName("phoneNumber")
+    @Nullable
+    private String phoneNumber;
+
+    @SerializedName("totp")
+    @Nullable
+    private TotpSetup totp;
+
+    /** Gson can constructor rong. */
+    public GooglePhoneLinkResult() {
+    }
 
     public GooglePhoneLinkResult(long userId, @Nullable String phoneNumber, @Nullable TotpSetup totp) {
         this.userId = userId;
         this.phoneNumber = phoneNumber;
         this.totp = totp;
-    }
-
-    @NonNull
-    public static GooglePhoneLinkResult fromJson(@NonNull JSONObject json) {
-        JSONObject totpJson = JsonUtils.optObject(json, "totp");
-        return new GooglePhoneLinkResult(
-                JsonUtils.optLong(json, "userId", 0L),
-                JsonUtils.optStringOrNull(json, "phoneNumber"),
-                totpJson == null ? null : TotpSetup.fromJson(totpJson)
-        );
     }
 
     public long getUserId() {

@@ -1,10 +1,9 @@
 package com.doan.studyy.data.model;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
-
-import org.json.JSONObject;
+import com.google.gson.annotations.SerializedName;
 
 /**
  * Cap token tra ve tu {@code /auth/login}, {@code /auth/refresh} va
@@ -12,13 +11,30 @@ import org.json.JSONObject;
  *
  * <p>Access token song 15 phut; refresh token song 7 ngay va **bi thay moi lan
  * refresh**, nen app phai luu ca hai sau moi lan goi {@code /auth/refresh}.
+ *
+ * <p>Hai truong {@code tokenType} va {@code expiresInSeconds} co gia tri mac
+ * dinh de model van dung duoc khi backend bo hai truong nay.
  */
 public final class AuthSession {
 
-    private final String accessToken;
-    private final String refreshToken;
-    private final String tokenType;
-    private final long expiresInSeconds;
+    @SerializedName("accessToken")
+    @Nullable
+    private String accessToken = "";
+
+    @SerializedName("refreshToken")
+    @Nullable
+    private String refreshToken = "";
+
+    @SerializedName("tokenType")
+    @Nullable
+    private String tokenType = "Bearer";
+
+    @SerializedName("expiresInSeconds")
+    private long expiresInSeconds = 900L;
+
+    /** Gson can constructor rong. */
+    public AuthSession() {
+    }
 
     public AuthSession(
             @NonNull String accessToken,
@@ -33,28 +49,18 @@ public final class AuthSession {
     }
 
     @NonNull
-    public static AuthSession fromJson(@NonNull JSONObject json) {
-        return new AuthSession(
-                JsonUtils.optString(json, "accessToken", ""),
-                JsonUtils.optString(json, "refreshToken", ""),
-                JsonUtils.optString(json, "tokenType", "Bearer"),
-                JsonUtils.optLong(json, "expiresInSeconds", 900L)
-        );
-    }
-
-    @NonNull
     public String getAccessToken() {
-        return accessToken;
+        return accessToken == null ? "" : accessToken;
     }
 
     @NonNull
     public String getRefreshToken() {
-        return refreshToken;
+        return refreshToken == null ? "" : refreshToken;
     }
 
     @NonNull
     public String getTokenType() {
-        return tokenType;
+        return tokenType == null || tokenType.isEmpty() ? "Bearer" : tokenType;
     }
 
     public long getExpiresInSeconds() {
@@ -63,16 +69,16 @@ public final class AuthSession {
 
     /** True khi ca hai token deu rong, tuc la khong dung de dang nhap duoc. */
     public boolean isEmpty() {
-        return accessToken.isEmpty() && refreshToken.isEmpty();
+        return getAccessToken().isEmpty() && getRefreshToken().isEmpty();
     }
 
     @NonNull
     @Override
     public String toString() {
         // Khong in token that ra log.
-        return "AuthSession{tokenType='" + tokenType + '\''
+        return "AuthSession{tokenType='" + getTokenType() + '\''
                 + ", expiresInSeconds=" + expiresInSeconds
-                + ", accessToken=" + (accessToken.isEmpty() ? "<empty>" : "<hidden>")
+                + ", accessToken=" + (getAccessToken().isEmpty() ? "<empty>" : "<hidden>")
                 + '}';
     }
 }

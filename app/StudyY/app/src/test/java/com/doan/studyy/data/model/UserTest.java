@@ -5,24 +5,21 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import org.json.JSONObject;
+import com.doan.studyy.core.network.GsonFactory;
+
 import org.junit.Test;
 
 public class UserTest {
 
-    @Test
-    public void readsFullProfileFromMeEndpoint() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("id", 12)
-                .put("phoneNumber", "0901234567")
-                .put("email", JSONObject.NULL)
-                .put("firstName", "An")
-                .put("lastName", "Nguyễn")
-                .put("phoneVerified", true)
-                .put("totpEnabled", true)
-                .put("hasPassword", true);
+    private static User parse(String json) {
+        return GsonFactory.get().fromJson(json, User.class);
+    }
 
-        User user = User.fromJson(json);
+    @Test
+    public void readsFullProfileFromMeEndpoint() {
+        User user = parse("{\"id\":12,\"phoneNumber\":\"0901234567\","
+                + "\"email\":null,\"firstName\":\"An\",\"lastName\":\"Nguyễn\","
+                + "\"phoneVerified\":true,\"totpEnabled\":true,\"hasPassword\":true}");
 
         assertEquals(12L, user.getId());
         assertEquals("0901234567", user.getPhoneNumber());
@@ -35,14 +32,17 @@ public class UserTest {
     }
 
     @Test
-    public void handlesGoogleAccountWithoutPhoneNumber() throws Exception {
-        JSONObject json = new JSONObject()
-                .put("id", 21)
-                .put("phoneNumber", JSONObject.NULL)
-                .put("email", "an.nguyen@gmail.com")
-                .put("hasPassword", false);
+    public void readsEmailForAccountsThatRegisteredWithOne() {
+        User user = parse("{\"id\":12,\"phoneNumber\":\"0901234567\","
+                + "\"email\":\"an@example.com\",\"hasPassword\":true}");
 
-        User user = User.fromJson(json);
+        assertEquals("an@example.com", user.getEmail());
+    }
+
+    @Test
+    public void handlesGoogleAccountWithoutPhoneNumber() {
+        User user = parse("{\"id\":21,\"phoneNumber\":null,"
+                + "\"email\":\"an.nguyen@gmail.com\",\"hasPassword\":false}");
 
         assertNull(user.getPhoneNumber());
         assertEquals("an.nguyen@gmail.com", user.getEmail());
@@ -50,67 +50,52 @@ public class UserTest {
     }
 
     @Test
-    public void defaultsHasPasswordToTrueWhenFieldIsAbsent() throws Exception {
+    public void defaultsHasPasswordToTrueWhenFieldIsAbsent() {
         // Backend cũ không trả hasPassword; mặc định true để UI hiện "Đổi mật khẩu"
         // thay vì "Đặt mật khẩu" một cách sai.
-        User user = User.fromJson(new JSONObject().put("id", 1));
-        assertTrue(user.hasPassword());
+        assertTrue(parse("{\"id\":1}").hasPassword());
     }
 
     @Test
-    public void displayNameJoinsLastNameFirst() throws Exception {
-        User user = User.fromJson(new JSONObject()
-                .put("id", 1)
-                .put("lastName", "Đoàn Đăng")
-                .put("firstName", "Nguyên"));
+    public void displayNameJoinsLastNameFirst() {
+        User user = parse("{\"id\":1,\"lastName\":\"Đoàn Đăng\",\"firstName\":\"Nguyên\"}");
         assertEquals("Đoàn Đăng Nguyên", user.getDisplayName());
     }
 
     @Test
-    public void displayNameFallsBackToEmailThenPhoneThenDefault() throws Exception {
-        assertEquals("an@gmail.com", User.fromJson(new JSONObject()
-                .put("id", 1)
-                .put("email", "an@gmail.com")).getDisplayName());
+    public void displayNameFallsBackToEmailThenPhoneThenDefault() {
+        assertEquals("an@gmail.com",
+                parse("{\"id\":1,\"email\":\"an@gmail.com\"}").getDisplayName());
 
-        assertEquals("0901234567", User.fromJson(new JSONObject()
-                .put("id", 1)
-                .put("phoneNumber", "0901234567")).getDisplayName());
+        assertEquals("0901234567",
+                parse("{\"id\":1,\"phoneNumber\":\"0901234567\"}").getDisplayName());
 
-        assertEquals("Người dùng StudyY", User.fromJson(new JSONObject().put("id", 1)).getDisplayName());
+        assertEquals("Người dùng StudyY", parse("{\"id\":1}").getDisplayName());
     }
 
     @Test
-    public void initialsUseLastNameThenFirstName() throws Exception {
-        User user = User.fromJson(new JSONObject()
-                .put("id", 1)
-                .put("lastName", "đoàn đăng")
-                .put("firstName", "nguyên"));
+    public void initialsUseLastNameThenFirstName() {
+        User user = parse("{\"id\":1,\"lastName\":\"đoàn đăng\",\"firstName\":\"nguyên\"}");
         assertEquals("ĐN", user.getInitials());
     }
 
     @Test
-    public void initialsFallBackWhenNameIsMissing() throws Exception {
-        assertEquals("A", User.fromJson(new JSONObject()
-                .put("id", 1)
-                .put("email", "an@gmail.com")).getInitials());
-
-        assertEquals("?", User.fromJson(new JSONObject().put("id", 1)).getInitials());
+    public void initialsFallBackWhenNameIsMissing() {
+        assertEquals("A", parse("{\"id\":1,\"email\":\"an@gmail.com\"}").getInitials());
+        assertEquals("?", parse("{\"id\":1}").getInitials());
     }
 
     @Test
-    public void blankNamesAreIgnoredWhenBuildingDisplayName() throws Exception {
-        User user = User.fromJson(new JSONObject()
-                .put("id", 1)
-                .put("lastName", "   ")
-                .put("firstName", "An"));
+    public void blankNamesAreIgnoredWhenBuildingDisplayName() {
+        User user = parse("{\"id\":1,\"lastName\":\"   \",\"firstName\":\"An\"}");
         assertEquals("An", user.getDisplayName());
     }
 
     @Test
-    public void equalsAndHashCodeUseAllFields() throws Exception {
-        User first = User.fromJson(new JSONObject().put("id", 1).put("phoneVerified", true));
-        User second = User.fromJson(new JSONObject().put("id", 1).put("phoneVerified", true));
-        User different = User.fromJson(new JSONObject().put("id", 2).put("phoneVerified", true));
+    public void equalsAndHashCodeUseAllFields() {
+        User first = parse("{\"id\":1,\"phoneVerified\":true}");
+        User second = parse("{\"id\":1,\"phoneVerified\":true}");
+        User different = parse("{\"id\":2,\"phoneVerified\":true}");
 
         assertEquals(first, second);
         assertEquals(first.hashCode(), second.hashCode());
@@ -118,8 +103,8 @@ public class UserTest {
     }
 
     @Test
-    public void toStringDoesNotLeakNothingSensitiveButStaysReadable() throws Exception {
-        User user = User.fromJson(new JSONObject().put("id", 7).put("phoneNumber", "0901234567"));
+    public void toStringStaysReadable() {
+        User user = parse("{\"id\":7,\"phoneNumber\":\"0901234567\"}");
         String text = user.toString();
         assertTrue(text.contains("id=7"));
         assertTrue(text.contains("0901234567"));

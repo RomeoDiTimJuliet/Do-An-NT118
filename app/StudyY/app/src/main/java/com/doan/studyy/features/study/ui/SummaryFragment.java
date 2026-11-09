@@ -1,22 +1,32 @@
 package com.doan.studyy.features.study.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S08StudyoutSummaryFragmentBinding;
-
 import android.os.Bundle;
 import android.view.View;
-import android.content.Intent;
+import android.widget.Toast;
 
-import androidx.navigation.NavController;
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 
+import com.doan.studyy.R;
+import com.doan.studyy.core.utils.DurationFormat;
+import com.doan.studyy.databinding.S08StudyoutSummaryFragmentBinding;
+import com.doan.studyy.features.study.viewmodel.SummaryViewModel;
+
+/**
+ * Man hinh 5/5: tong ket phien hoc ngoai app.
+ *
+ * <p>Chi hien so giay server da chot ({@code totalActiveSeconds}); phien da
+ * ket thuc nen khong tick them.
+ *
+ * <p>Man hinh nay chi ghi nhan thoi gian **hoc ngoai app**. Phan "Trong ứng
+ * dụng" thuoc module khac (Flashcard / Luyện đề), nen o day hien "Chưa có dữ
+ * liệu" thay vi 00:00:00 — so 0 se bi hieu la "khong hoc gi trong app".
+ */
 public final class SummaryFragment extends StudyFragment {
 
     private S08StudyoutSummaryFragmentBinding binding;
+    private SummaryViewModel viewModel;
 
     public SummaryFragment() {
     }
@@ -26,51 +36,33 @@ public final class SummaryFragment extends StudyFragment {
         super.onViewCreated(view, savedInstanceState);
 
         binding = S08StudyoutSummaryFragmentBinding.bind(view);
-        NavController navController = NavHostFragment.findNavController(this);
+        viewModel = new ViewModelProvider(this).get(SummaryViewModel.class);
 
-        // Both btn_studyout_complete ("Hoàn tất") and btn_studyout_back popBackStack then navigate to home screen
-        View.OnClickListener finishToHomeListener = v -> {
-            navController.popBackStack();
-            NavOptions options = new NavOptions.Builder()
-                    .setPopUpTo(R.id.studyout_nav, true)
-                    .setLaunchSingleTop(true)
-                    .build();
+        // Da ket thuc: khong con gi de tick hay heartbeat.
+        viewModel.settleAfterFinish();
 
-            navController.navigate(R.id.home_nav, null, options);
-        };
-        binding.btnStudyoutComplete.setOnClickListener(finishToHomeListener);
-        binding.btnStudyoutBack.setOnClickListener(finishToHomeListener);
+        binding.tvStudyoutTotalTimeValue.setText(DurationFormat.summaryDuration(0L));
+        binding.tvStudyoutOutsideDuration.setText(DurationFormat.summaryDuration(0L));
+        binding.tvStudyoutInAppDuration.setText(R.string.tv_studyout_summary_no_data);
 
-        // Load dynamic summary data onto UI
-        getData();
-    }
+        viewModel.getSession().observe(getViewLifecycleOwner(), session -> {
+            if (session == null) {
+                return;
+            }
+            long total = session.getTotalActiveSeconds();
+            binding.tvStudyoutTotalTimeValue.setText(DurationFormat.summaryDuration(total));
+            binding.tvStudyoutOutsideDuration.setText(DurationFormat.summaryDuration(total));
+        });
 
-    // Template method to bind dynamic summary data to views (to be connected with ViewModel)
-    private void getData() {
-        String totalTime = getTotalTime();
-        String outsideDuration = getOutsideDuration();
-        String inAppDuration = getInAppDuration();
+        View.OnClickListener finishToHome = v -> exitToHome();
+        binding.btnStudyoutComplete.setOnClickListener(finishToHome);
+        onClick(binding.btnStudyoutBack, this::exitToHome);
 
-        binding.tvStudyoutTotalTimeValue.setText(totalTime);
-        binding.tvStudyoutOutsideDuration.setText(outsideDuration);
-        binding.tvStudyoutInAppDuration.setText(inAppDuration);
-    }
-
-    // Helper method to get total study duration string from ViewModel (currently demo/template)
-    private String getTotalTime() {
-        // TODO: Get total study time from ViewModel
-        return "";
-    }
-
-    // Helper method to get study outside duration string from ViewModel (currently demo/template)
-    private String getOutsideDuration() {
-        // TODO: Get study outside duration from ViewModel
-        return "";
-    }
-
-    // Helper method to get in-app study duration string from ViewModel (currently demo/template)
-    private String getInAppDuration() {
-        // TODO: Get in-app study duration from ViewModel
-        return "";
+        viewModel.getError().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
+                viewModel.clearError();
+            }
+        });
     }
 }

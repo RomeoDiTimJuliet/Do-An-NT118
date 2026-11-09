@@ -11,6 +11,7 @@ import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S01AuthLoginFragmentBinding;
 import com.doan.studyy.features.auth.viewmodel.LoginViewModel;
 
@@ -49,10 +50,12 @@ public final class LoginFragment extends AuthFragment {
             binding.btnAuthLogin.setEnabled(!resource.isLoading());
 
             if (resource.isSuccess()) {
+                // Dang nhap xong quay lai khong duoc thay man hinh dang nhap,
+                // nhung home_nav la nested graph nen phai qua NavRoutes.
                 NavOptions options = new NavOptions.Builder()
                         .setPopUpTo(R.id.auth_nav, true)
                         .build();
-                navController.navigate(R.id.home_nav, null, options);
+                NavRoutes.navigate(navController, R.id.cl_home_root, options);
             } else if (resource.isError()) {
                 binding.etAuthPassword.setError(resource.getErrorMessage());
             }

@@ -3,9 +3,7 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
-
-import org.json.JSONObject;
+import com.google.gson.annotations.SerializedName;
 
 import java.util.Locale;
 import java.util.Objects;
@@ -15,7 +13,7 @@ import java.util.Objects;
  *
  * <p>Khop voi {@code GET /auth/me} cua backend:
  * <pre>
- * { "id":12, "phoneNumber":"0901234567", "email":null,
+ * { "id":12, "phoneNumber":"0901234567", "email":"an@example.com",
  *   "firstName":"An", "lastName":"Nguyễn",
  *   "phoneVerified":true, "totpEnabled":true, "hasPassword":true }
  * </pre>
@@ -23,20 +21,48 @@ import java.util.Objects;
  * <p>Hai truong co the null that su:
  * <ul>
  *   <li>{@code phoneNumber} — tai khoan Google vua tao, chua lien ket so.</li>
- *   <li>{@code email} — tai khoan dang ky bang so dien thoai, khong co email.</li>
+ *   <li>{@code email} — tai khoan cu (truoc v0.6) dang ky chi bang so dien
+ *       thoai, khong co email.</li>
  * </ul>
  */
 public final class User {
 
-    private final long id;
-    @Nullable private final String phoneNumber;
-    @Nullable private final String email;
-    @Nullable private final String firstName;
-    @Nullable private final String lastName;
-    @Nullable private final String avatarUrl;
-    private final boolean phoneVerified;
-    private final boolean totpEnabled;
-    private final boolean hasPassword;
+    @SerializedName("id")
+    private long id;
+
+    @SerializedName("phoneNumber")
+    @Nullable
+    private String phoneNumber;
+
+    @SerializedName("email")
+    @Nullable
+    private String email;
+
+    @SerializedName("firstName")
+    @Nullable
+    private String firstName;
+
+    @SerializedName("lastName")
+    @Nullable
+    private String lastName;
+
+    @SerializedName("avatarUrl")
+    @Nullable
+    private String avatarUrl;
+
+    @SerializedName("phoneVerified")
+    private boolean phoneVerified;
+
+    @SerializedName("totpEnabled")
+    private boolean totpEnabled;
+
+    /** Mac dinh true: backend cu khong gui truong nay. */
+    @SerializedName("hasPassword")
+    private boolean hasPassword = true;
+
+    /** Gson can constructor rong. */
+    public User() {
+    }
 
     public User(
             long id,
@@ -58,22 +84,6 @@ public final class User {
         this.phoneVerified = phoneVerified;
         this.totpEnabled = totpEnabled;
         this.hasPassword = hasPassword;
-    }
-
-    /** Doc tu {@code data} cua {@code GET /auth/me}. */
-    @NonNull
-    public static User fromJson(@NonNull JSONObject json) {
-        return new User(
-                JsonUtils.optLong(json, "id", 0L),
-                JsonUtils.optStringOrNull(json, "phoneNumber"),
-                JsonUtils.optStringOrNull(json, "email"),
-                JsonUtils.optStringOrNull(json, "firstName"),
-                JsonUtils.optStringOrNull(json, "lastName"),
-                JsonUtils.optStringOrNull(json, "avatarUrl"),
-                JsonUtils.optBoolean(json, "phoneVerified", false),
-                JsonUtils.optBoolean(json, "totpEnabled", false),
-                JsonUtils.optBoolean(json, "hasPassword", true)
-        );
     }
 
     public long getId() {

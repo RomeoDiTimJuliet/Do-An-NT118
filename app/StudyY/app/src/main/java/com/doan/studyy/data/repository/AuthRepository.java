@@ -4,8 +4,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.doan.studyy.core.network.ApiCall;
+import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.core.network.ApiService;
 import com.doan.studyy.core.network.TokenStore;
+import com.doan.studyy.core.network.body.LoginBody;
+import com.doan.studyy.core.network.body.RegisterBody;
+import com.doan.studyy.core.utils.ValidationUtils;
 import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
@@ -16,7 +20,7 @@ import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
 
-import org.json.JSONObject;
+import java.util.Map;
 
 /**
  * Tang nghiep vu xac thuc: boc {@link ApiService} va them viec luu/xoa phien.
@@ -25,8 +29,9 @@ import org.json.JSONObject;
  * de quy tac "dang nhap thi luu token, dang xuat thi xoa token" nam o mot cho.
  *
  * <pre>
- * AuthRepository repo = AuthRepository.get();
- * execute(repo.login(phone, password), viewModel.loginState);
+ * AuthRepository.get().login("0901234567", "matkhau")
+ *     .andThen(session -&gt; goToHome())
+ *     .execute();
  * </pre>
  *
  * <p>Cac ham {@code login}, {@code refresh}, {@code loginWithGoogle},
@@ -56,7 +61,7 @@ public final class AuthRepository {
             synchronized (AuthRepository.class) {
                 current = instanceAuth;
                 if (current == null) {
-                    current = new AuthRepository(ApiService.get(), SessionManager.get());
+                    current = new AuthRepository(ApiClient.get().api(), SessionManager.get());
                     instanceAuth = current;
                 }
             }
@@ -71,17 +76,32 @@ public final class AuthRepository {
 
     // --------------------------------------------------------------- dang ky
 
-    /** {@code POST /auth/register} — tra ve secret TOTP de ve QR. */
+    /**
+     * {@code POST /auth/register} — tra ve secret TOTP de ve QR.
+     *
+     * <p>{@code email} la **bat buoc**: tu backend v0.6 no vua la dinh danh
+     * dang nhap thu hai, vua de hien thi. Email khong duoc xac minh bang OTP.
+     */
     @NonNull
     public ApiCall<RegisterResult> register(
             @NonNull String lastName,
             @NonNull String firstName,
             @NonNull String phoneNumber,
+            @NonNull String email,
             @NonNull String password,
             @NonNull String confirmPassword,
             boolean acceptedTerms
     ) {
-        return api.register(lastName, firstName, phoneNumber, password, confirmPassword, acceptedTerms);
+        RegisterBody body = new RegisterBody(
+                lastName,
+                firstName,
+                phoneNumber,
+                email,
+                password,
+                confirmPassword,
+                acceptedTerms
+        );
+        return api.register(body);
     }
 
     /**
@@ -102,12 +122,22 @@ public final class AuthRepository {
     // -------------------------------------------------------------- dang nhap
 
     /**
-     * {@code POST /auth/login}. Luu cap token vao {@link TokenStore} neu thanh
-     * cong, nen Fragment chi can chuyen man hinh.
+     * {@code POST /auth/login} voi so dien thoai **hoac** email.
+     *
+     * <p>Backend phan giai dinh danh theo {@link ValidationUtils#isAllDigits}:
+     * toan chu so la so dien thoai, con lai la email. Nho vay mot man hinh
+     * dang nhap phuc vu ca hai ma nguoi dung khong phai chon che do.
+     *
+     * <p>Luu cap token vao {@link TokenStore} neu thanh cong, nen Fragment chi
+     * can chuyen man hinh.
      */
     @NonNull
-    public ApiCall<AuthSession> login(@NonNull String phoneNumber, @NonNull String password) {
-        return persist(api.login(phoneNumber, password));
+    public ApiCall<AuthSession> login(@NonNull String identifier, @NonNull String password) {
+        String trimmed = identifier.trim();
+        LoginBody body = ValidationUtils.isAllDigits(trimmed)
+                ? LoginBody.byPhone(trimmed, password)
+                : LoginBody.byEmail(trimmed, password);
+        return persist(api.login(body));
     }
 
     /**
@@ -233,7 +263,7 @@ public final class AuthRepository {
 
     /** {@code GET /health}. */
     @NonNull
-    public ApiCall<JSONObject> health() {
+    public ApiCall<Map<String, Object>> health() {
         return api.health();
     }
 

@@ -3,10 +3,9 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
+import com.google.gson.annotations.SerializedName;
 
-import org.json.JSONObject;
-
+import java.util.Collections;
 import java.util.List;
 
 /**
@@ -18,10 +17,23 @@ import java.util.List;
  */
 public final class GoogleRegisterResult {
 
-    @Nullable private final AuthSession session;
-    private final boolean totpEnabled;
-    private final boolean phoneVerified;
-    private final List<String> recoveryCodes;
+    @SerializedName("session")
+    @Nullable
+    private AuthSession session;
+
+    @SerializedName("totpEnabled")
+    private boolean totpEnabled;
+
+    @SerializedName("phoneVerified")
+    private boolean phoneVerified;
+
+    @SerializedName("recoveryCodes")
+    @Nullable
+    private List<String> recoveryCodes;
+
+    /** Gson can constructor rong. */
+    public GoogleRegisterResult() {
+    }
 
     public GoogleRegisterResult(
             @Nullable AuthSession session,
@@ -33,17 +45,6 @@ public final class GoogleRegisterResult {
         this.totpEnabled = totpEnabled;
         this.phoneVerified = phoneVerified;
         this.recoveryCodes = recoveryCodes;
-    }
-
-    @NonNull
-    public static GoogleRegisterResult fromJson(@NonNull JSONObject json) {
-        JSONObject sessionJson = JsonUtils.optObject(json, "session");
-        return new GoogleRegisterResult(
-                sessionJson == null ? null : AuthSession.fromJson(sessionJson),
-                JsonUtils.optBoolean(json, "totpEnabled", false),
-                JsonUtils.optBoolean(json, "phoneVerified", false),
-                JsonUtils.optStringList(json, "recoveryCodes")
-        );
     }
 
     /** Phien dang nhap that; null neu backend khong tra ve. */
@@ -67,11 +68,11 @@ public final class GoogleRegisterResult {
     /** 10 ma khoi phuc, moi ma dung mot lan. */
     @NonNull
     public List<String> getRecoveryCodes() {
-        return recoveryCodes;
+        return recoveryCodes == null ? Collections.emptyList() : recoveryCodes;
     }
 
     public boolean hasRecoveryCodes() {
-        return !recoveryCodes.isEmpty();
+        return !getRecoveryCodes().isEmpty();
     }
 
     @NonNull
@@ -79,7 +80,7 @@ public final class GoogleRegisterResult {
     public String toString() {
         return "GoogleRegisterResult{hasSession=" + hasSession()
                 + ", totpEnabled=" + totpEnabled
-                + ", recoveryCodes=" + recoveryCodes.size()
+                + ", recoveryCodes=" + getRecoveryCodes().size()
                 + '}';
     }
 }

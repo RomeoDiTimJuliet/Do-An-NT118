@@ -124,12 +124,6 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_auth_edit_profile",
-        "target": "sv_auth_profile_edit_root",
-        "action": "navigate",
-        "label": "Sửa hồ sơ"
-      },
-      {
         "view": "btn_auth_logout",
         "target": "sv_auth_login_root",
         "action": "navigate",
@@ -250,7 +244,7 @@
     "routes": [
       {
         "view": "btn_studyout_start",
-        "target": "cl_studyout_waiting_root",
+        "target": "cl_studyout_root",
         "action": "navigate",
         "label": "Bắt đầu học ngoài app"
       }

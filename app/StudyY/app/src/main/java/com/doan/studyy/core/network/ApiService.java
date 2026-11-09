@@ -1,184 +1,129 @@
 package com.doan.studyy.core.network;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.Constants;
+import com.doan.studyy.core.network.body.ChangePasswordBody;
+import com.doan.studyy.core.network.body.DeleteAccountBody;
+import com.doan.studyy.core.network.body.ForgotPasswordBody;
+import com.doan.studyy.core.network.body.GoogleLoginBody;
+import com.doan.studyy.core.network.body.GooglePhoneConfirmBody;
+import com.doan.studyy.core.network.body.GooglePhoneLinkBody;
+import com.doan.studyy.core.network.body.LoginBody;
+import com.doan.studyy.core.network.body.RefreshTokenBody;
+import com.doan.studyy.core.network.body.RegisterBody;
+import com.doan.studyy.core.network.body.ResetPasswordBody;
+import com.doan.studyy.core.network.body.StartStudySessionBody;
+import com.doan.studyy.core.network.body.TotpConfirmBody;
+import com.doan.studyy.core.network.body.TotpSetupBody;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
 import com.doan.studyy.data.model.GooglePhoneLinkResult;
 import com.doan.studyy.data.model.GoogleRegisterResult;
 import com.doan.studyy.data.model.RegisterResult;
+import com.doan.studyy.data.model.StudyActivityType;
+import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
 
-import org.json.JSONException;
-import org.json.JSONObject;
+import java.util.Map;
 
 /**
- * Danh sach 16 endpoint cong khai cua backend StudyY.
+ * Facade cua tang network: moi phuong thuc tao mot {@link ApiCall} da cau hinh
+ * san nhung chua gui.
  *
- * <p>Moi phuong thuc chi **tao** {@link ApiCall}, khong gui gi di. Viec chay
- * nam o {@code BaseViewModel#execute(...)}, nho vay ViewModel huy duoc request
- * khi man hinh dong.
+ * <p>Vi sao can lop nay thay vi goi thang {@link StudyYApi}: {@link ApiCall}
+ * can biet endpoint nao can token va endpoint nao **phai** co {@code data},
+ * de phan biet "server khong tra du lieu" (loi) voi "endpoint khong co du lieu
+ * tra ve" (binh thuong, vi du {@code /study-sessions/active} tra 204).
  *
- * <p>Tai lieu day du: {@code docs/API.md} cua repository.
+ * <p>ViewModel chi lam viec voi lop nay, khong goi {@link StudyYApi} truc tiep,
+ * de quy tac "dang nhap thi luu token, dang xuat thi xoa token" nam o mot cho.
  */
 public final class ApiService {
 
-    private static final ApiService INSTANCE = new ApiService();
+    private final StudyYApi api;
 
-    /** Dung chung mot instance vi class khong giu trang thai. */
-    @NonNull
-    public static ApiService get() {
-        return INSTANCE;
+    ApiService(@NonNull ApiClient client, @NonNull StudyYApi api) {
+        this.api = api;
     }
 
-    // ------------------------------------------------------------- dang ky
+    // ================================================================ dang ky
 
-    /**
-     * {@code POST /auth/register} — tao tai khoan, nhan secret TOTP de ve QR.
-     *
-     * <p>Tai khoan chua kich hoat; phai goi {@link #confirmTotp} truoc khi
-     * dang nhap duoc.
-     */
+    /** {@code POST /auth/register} — tra ve secret TOTP de ve QR. */
     @NonNull
-    public ApiCall<RegisterResult> register(
-            @NonNull String lastName,
-            @NonNull String firstName,
-            @NonNull String phoneNumber,
-            @NonNull String password,
-            @NonNull String confirmPassword,
-            boolean acceptedTerms
-    ) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("lastName", lastName);
-            body.put("firstName", firstName);
-            body.put("phoneNumber", phoneNumber);
-            body.put("password", password);
-            body.put("confirmPassword", confirmPassword);
-            body.put("acceptedTerms", acceptedTerms);
-        } catch (JSONException ignored) {
-            // Chi xay ra khi key la null — khong the voi cac tham so @NonNull.
-        }
-        return new ApiCall<>("POST", Constants.PATH_REGISTER, body, RegisterResult::fromJson, false);
+    public ApiCall<RegisterResult> register(@NonNull RegisterBody body) {
+        return call("POST auth/register", false, true, () -> api.register(body));
     }
 
-    /**
-     * {@code POST /auth/totp/setup} — cap lai secret TOTP khi tai khoan chua
-     * kich hoat (nguoi dung da dang ky nhung chua quet QR kip).
-     */
+    /** {@code POST /auth/totp/setup} — cap lai secret khi chua kich hoat. */
     @NonNull
     public ApiCall<TotpSetup> setupTotp(@NonNull String phoneNumber, @NonNull String password) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("phoneNumber", phoneNumber);
-            body.put("password", password);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_TOTP_SETUP, body, TotpSetup::fromJson, false);
+        TotpSetupBody body = new TotpSetupBody(phoneNumber, password);
+        return call("POST auth/totp/setup", false, true, () -> api.setupTotp(body));
     }
 
-    /**
-     * {@code POST /auth/totp/confirm} — kich hoat tai khoan bang ma 6 so.
-     *
-     * <p>Ket qua chua 10 ma khoi phuc chi hien **mot lan**.
-     */
+    /** {@code POST /auth/totp/confirm} — kich hoat tai khoan, nhan ma khoi phuc. */
     @NonNull
     public ApiCall<TotpConfirmResult> confirmTotp(@NonNull String phoneNumber, @NonNull String code) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("phoneNumber", phoneNumber);
-            body.put("code", code);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_TOTP_CONFIRM, body, TotpConfirmResult::fromJson, false);
+        TotpConfirmBody body = new TotpConfirmBody(phoneNumber, code);
+        return call("POST auth/totp/confirm", false, true, () -> api.confirmTotp(body));
     }
 
-    // ------------------------------------------------------------- dang nhap
+    // ============================================================== dang nhap
 
     /**
-     * {@code POST /auth/login} — so dien thoai + mat khau, khong co buoc 2FA.
+     * {@code POST /auth/login} bang so dien thoai.
      *
-     * <p>Sai thong tin: 401. Chua xac minh so: 403 (phai goi
-     * {@link #confirmTotp}). Bi khoa: 403.
+     * <p>Neu nguoi dung nhap email, dung {@link #loginByEmail(String, String)}.
      */
     @NonNull
     public ApiCall<AuthSession> login(@NonNull String phoneNumber, @NonNull String password) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("phoneNumber", phoneNumber);
-            body.put("password", password);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_LOGIN, body, AuthSession::fromJson, false);
+        return login(LoginBody.byPhone(phoneNumber, password));
     }
 
-    /**
-     * {@code POST /auth/refresh} — doi refresh token lay cap moi.
-     *
-     * <p>Thong thuong {@link ApiClient} tu goi endpoint nay khi gap 401, nen
-     * ViewModel hiem khi phai goi truc tiep.
-     */
+    /** {@code POST /auth/login} voi body bat ky (email hoac so). */
+    @NonNull
+    public ApiCall<AuthSession> login(@NonNull LoginBody body) {
+        return call("POST auth/login", false, true, () -> api.login(body));
+    }
+
+    /** {@code POST /auth/refresh} — doi refresh token lay cap moi. */
     @NonNull
     public ApiCall<AuthSession> refresh(@NonNull String refreshToken) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("refreshToken", refreshToken);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_REFRESH, body, AuthSession::fromJson, false);
+        RefreshTokenBody body = new RefreshTokenBody(refreshToken);
+        return call("POST auth/refresh", false, true, () -> api.refresh(body));
     }
 
     /**
-     * {@code POST /auth/logout} — thu hoi refresh token tren server.
+     * {@code POST /auth/logout} — thu hoi refresh token.
      *
-     * <p>Endpoint nay nam trong danh sach {@code permitAll} cua backend va
-     * {@code JwtAuthenticationFilter} bo qua no, nen khong gan Bearer: phien
-     * duoc xac dinh bang chinh {@code refreshToken} trong body. Nho vay dang
-     * xuat van chay duoc khi access token da het han.
+     * <p>Khong can Bearer: endpoint xac dinh phien bang chinh refresh token
+     * trong body, nen dang xuat van chay khi access token da het han.
      */
     @NonNull
     public ApiCall<Void> logout(@NonNull String refreshToken) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("refreshToken", refreshToken);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_LOGOUT, body, null, false);
+        RefreshTokenBody body = new RefreshTokenBody(refreshToken);
+        return call("POST auth/logout", false, false, () -> api.logout(body));
     }
 
     /** {@code GET /auth/me} — ho so nguoi dung dang dang nhap. */
     @NonNull
     public ApiCall<User> me() {
-        return new ApiCall<>("GET", Constants.PATH_ME, null, User::fromJson, true);
+        return call("GET auth/me", true, true, api::me);
     }
 
-    // ---------------------------------------------------------------- mat khau
+    // ================================================================ mat khau
 
-    /**
-     * {@code POST /auth/password/forgot} — buoc 1 quen mat khau.
-     *
-     * <p>Backend luon tra 200 du so dien thoai co ton tai hay khong, de khong
-     * lo thong tin. App chi can chuyen sang man hinh nhap ma.
-     */
+    /** {@code POST /auth/password/forgot} — luon 200, khong lo tai khoan. */
     @NonNull
     public ApiCall<Void> forgotPassword(@NonNull String phoneNumber) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("phoneNumber", phoneNumber);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_PASSWORD_FORGOT, body, null, false);
+        ForgotPasswordBody body = new ForgotPasswordBody(phoneNumber);
+        return call("POST auth/password/forgot", false, false, () -> api.forgotPassword(body));
     }
 
-    /**
-     * {@code POST /auth/password/reset} — dat mat khau moi.
-     *
-     * @param code ma 6 so trong Google Authenticator **hoac** mot ma khoi phuc
-     *             ({@code XXXXX-XXXXX})
-     */
+    /** {@code POST /auth/password/reset} — dat lai bang ma TOTP / ma khoi phuc. */
     @NonNull
     public ApiCall<Void> resetPassword(
             @NonNull String phoneNumber,
@@ -186,141 +131,213 @@ public final class ApiService {
             @NonNull String newPassword,
             @NonNull String confirmPassword
     ) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("phoneNumber", phoneNumber);
-            body.put("code", code);
-            body.put("newPassword", newPassword);
-            body.put("confirmPassword", confirmPassword);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_PASSWORD_RESET, body, null, false);
+        ResetPasswordBody body = new ResetPasswordBody(
+                phoneNumber, code, newPassword, confirmPassword);
+        return call("POST auth/password/reset", false, false, () -> api.resetPassword(body));
     }
 
-    /**
-     * {@code POST /auth/password/change} — doi mat khau khi da dang nhap.
-     *
-     * <p>Sau khi thanh cong **moi phien bi thu hoi** → app phai xoa token va
-     * dua nguoi dung ve man hinh dang nhap.
-     *
-     * @param currentPassword bo trong ({@code null}) voi tai khoan Google chua
-     *                        dat mat khau — do la lan dat dau tien
-     */
+    /** {@code POST /auth/password/change} — doi (hoac dat lan dau) mat khau. */
     @NonNull
     public ApiCall<Void> changePassword(
             @NonNull String newPassword,
             @NonNull String confirmPassword,
-            @androidx.annotation.Nullable String currentPassword
+            @Nullable String currentPassword
     ) {
-        JSONObject body = new JSONObject();
-        try {
-            if (currentPassword != null && !currentPassword.isEmpty()) {
-                body.put("currentPassword", currentPassword);
-            }
-            body.put("newPassword", newPassword);
-            body.put("confirmPassword", confirmPassword);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_PASSWORD_CHANGE, body, null, true);
+        ChangePasswordBody body = new ChangePasswordBody(
+                newPassword, confirmPassword, currentPassword);
+        return call("POST auth/password/change", true, false, () -> api.changePassword(body));
     }
 
-    // ----------------------------------------------------------------- google
+    // ================================================================== google
 
-    /**
-     * {@code POST /auth/oauth/google} — doi Google ID token thanh phien StudyY.
-     *
-     * <p>Ket qua co the la dang nhap thanh cong, hoac yeu cau hoan tat dang ky
-     * (lien ket so dien thoai → quet QR).
-     */
+    /** {@code POST /auth/oauth/google} — doi Google ID token thanh phien StudyY. */
     @NonNull
     public ApiCall<GoogleLoginResult> loginWithGoogle(@NonNull String idToken) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("idToken", idToken);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_GOOGLE_LOGIN, body, GoogleLoginResult::fromJson, false);
+        GoogleLoginBody body = new GoogleLoginBody(idToken);
+        return call("POST auth/oauth/google", false, true, () -> api.loginWithGoogle(body));
     }
 
-    /**
-     * {@code POST /auth/oauth/google/phone} — gan so dien thoai cho tai khoan
-     * Google moi. Tra ve secret de ve QR.
-     */
+    /** {@code POST /auth/oauth/google/phone} — gan so dien thoai, nhan QR. */
     @NonNull
     public ApiCall<GooglePhoneLinkResult> linkGooglePhone(
             @NonNull String linkToken,
             @NonNull String phoneNumber,
-            @androidx.annotation.Nullable String lastName,
-            @androidx.annotation.Nullable String firstName
+            @Nullable String lastName,
+            @Nullable String firstName
     ) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("linkToken", linkToken);
-            body.put("phoneNumber", phoneNumber);
-            if (lastName != null && !lastName.isEmpty()) {
-                body.put("lastName", lastName);
-            }
-            if (firstName != null && !firstName.isEmpty()) {
-                body.put("firstName", firstName);
-            }
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_GOOGLE_PHONE, body, GooglePhoneLinkResult::fromJson, false);
+        GooglePhoneLinkBody body =
+                GooglePhoneLinkBody.link(linkToken, phoneNumber, lastName, firstName);
+        return call("POST auth/oauth/google/phone", false, true, () -> api.linkGooglePhone(body));
     }
 
-    /**
-     * {@code POST /auth/oauth/google/phone/resume} — lay lai QR khi nguoi dung
-     * thoat giua luc quet ma, khong phai nhap lai so dien thoai.
-     */
+    /** {@code POST /auth/oauth/google/phone/resume} — lay lai QR. */
     @NonNull
     public ApiCall<GooglePhoneLinkResult> resumeGooglePhoneLink(@NonNull String linkToken) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("linkToken", linkToken);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_GOOGLE_PHONE_RESUME, body, GooglePhoneLinkResult::fromJson, false);
+        GooglePhoneLinkBody body = GooglePhoneLinkBody.resume(linkToken);
+        return call(
+                "POST auth/oauth/google/phone/resume",
+                false,
+                true,
+                () -> api.resumeGooglePhoneLink(body)
+        );
     }
 
-    /**
-     * {@code POST /auth/oauth/google/phone/confirm} — xac nhan ma 6 so, nhan
-     * phien dang nhap that va 10 ma khoi phuc.
-     */
+    /** {@code POST /auth/oauth/google/phone/confirm} — xac nhan ma, nhan phien. */
     @NonNull
     public ApiCall<GoogleRegisterResult> confirmGooglePhoneLink(
             @NonNull String linkToken,
             @NonNull String code
     ) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("linkToken", linkToken);
-            body.put("code", code);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("POST", Constants.PATH_GOOGLE_PHONE_CONFIRM, body, GoogleRegisterResult::fromJson, false);
+        GooglePhoneConfirmBody body = new GooglePhoneConfirmBody(linkToken, code);
+        return call(
+                "POST auth/oauth/google/phone/confirm",
+                false,
+                true,
+                () -> api.confirmGooglePhoneLink(body)
+        );
     }
 
-    // ------------------------------------------------------------- tai khoan
+    // =============================================================== tai khoan
 
-    /**
-     * {@code DELETE /users/me} — xoa vinh vien tai khoan.
-     *
-     * @param password mat khau xac nhan; bo trong voi tai khoan Google chua
-     *                 dat mat khau
-     */
+    /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
     @NonNull
-    public ApiCall<Void> deleteAccount(@androidx.annotation.Nullable String password) {
-        JSONObject body = new JSONObject();
-        try {
-            body.put("password", password == null ? "" : password);
-        } catch (JSONException ignored) {
-        }
-        return new ApiCall<>("DELETE", Constants.PATH_USERS_ME, body, null, true);
+    public ApiCall<Void> deleteAccount(@Nullable String password) {
+        DeleteAccountBody body = new DeleteAccountBody(password);
+        return call("DELETE users/me", true, false, () -> api.deleteAccount(body));
     }
 
     /** {@code GET /health} — kiem tra API con song. */
     @NonNull
-    public ApiCall<JSONObject> health() {
-        return new ApiCall<>("GET", Constants.PATH_HEALTH, null, data -> data, false);
+    public ApiCall<Map<String, Object>> health() {
+        return call("GET health", false, true, api::health);
+    }
+
+    // ================================================================== study
+    //
+    // Tat ca di qua proxy cua auth service, cung Bearer token voi auth.
+    // Study service tu xac thuc token bang cach goi nguoc lai /auth/me.
+
+    /**
+     * {@code POST /study-sessions/start} — bat dau phien.
+     *
+     * <p>Idempotent: da co phien dang hoat dong thi server tra lai chinh phien
+     * do, khong tao phien moi. Double-tap an toan.
+     */
+    @NonNull
+    public ApiCall<StudySession> startStudySession(@NonNull StudyActivityType type) {
+        StartStudySessionBody body = new StartStudySessionBody(type);
+        return call("POST study-sessions/start", true, true, () -> api.startStudySession(body));
+    }
+
+    /** {@code POST /study-sessions/{id}/end} — ket thuc phien, chot so giay. */
+    @NonNull
+    public ApiCall<StudySession> endStudySession(long sessionId) {
+        return call(
+                "POST study-sessions/" + sessionId + "/end",
+                true,
+                true,
+                () -> api.endStudySession(sessionId)
+        );
+    }
+
+    /**
+     * {@code POST /study-sessions/{id}/heartbeat} — bao "toi van dang hoc".
+     *
+     * <p>Goi moi 45 giay khi app con mo. Khong co heartbeat thi server khong
+     * phan biet duoc app bi kill voi nguoi dung dang hoc va se chot thoi gian
+     * sai (hoac phong to len hang gio).
+     */
+    @NonNull
+    public ApiCall<StudySession> heartbeat(long sessionId) {
+        return call(
+                "POST study-sessions/" + sessionId + "/heartbeat",
+                true,
+                true,
+                () -> api.heartbeat(sessionId)
+        );
+    }
+
+    /**
+     * {@code POST /study-sessions/active/heartbeat} — heartbeat cho phien dang
+     * hoat dong khi app khong nho id.
+     *
+     * <p>Tra {@code null} khi khong co phien (204) — do la trang thai binh
+     * thuong, khong phai loi.
+     */
+    @NonNull
+    public ApiCall<StudySession> heartbeatActive() {
+        return call("POST study-sessions/active/heartbeat", true, false, api::heartbeatActive);
+    }
+
+    /**
+     * {@code GET /study-sessions/active} — phien dang hoat dong, {@code null}
+     * khi khong co (204).
+     *
+     * <p>Neu phien da treo qua han heartbeat, server tu dong dong phien va tra
+     * ve {@code COMPLETED} voi {@code closedReason = STALE} — van la du lieu,
+     * khong phai null.
+     */
+    @NonNull
+    public ApiCall<StudySession> activeStudySession() {
+        return call("GET study-sessions/active", true, false, api::activeStudySession);
+    }
+
+    /**
+     * {@code POST /study-sessions/{id}/face-down} — up dien thoai xuong, bat
+     * dau tinh gio.
+     *
+     * <p>{@code WAITING}/{@code PAUSED} chuyen sang {@code STUDYING} va mo
+     * segment moi. Dang {@code STUDYING} thi tra lai trang thai (idempotent).
+     */
+    @NonNull
+    public ApiCall<StudySession> faceDown(long sessionId) {
+        return call(
+                "POST study-sessions/" + sessionId + "/face-down",
+                true,
+                true,
+                () -> api.faceDown(sessionId)
+        );
+    }
+
+    /**
+     * {@code POST /study-sessions/{id}/pick-up} — nhac dien thoai len, tam dung.
+     *
+     * <p>{@code STUDYING} dong segment va cong don thoi gian. Dang
+     * {@code PAUSED} tra lai trang thai (idempotent).
+     */
+    @NonNull
+    public ApiCall<StudySession> pickUp(long sessionId) {
+        return call(
+                "POST study-sessions/" + sessionId + "/pick-up",
+                true,
+                true,
+                () -> api.pickUp(sessionId)
+        );
+    }
+
+    /**
+     * {@code GET /study-sessions/active/outside-study} — phien
+     * {@code OUTSIDE_STUDY} dang hoat dong, {@code null} khi khong co (204).
+     */
+    @NonNull
+    public ApiCall<StudySession> activeOutsideStudy() {
+        return call(
+                "GET study-sessions/active/outside-study",
+                true,
+                false,
+                api::activeOutsideStudy
+        );
+    }
+
+    // ================================================================= helper
+
+    @NonNull
+    private static <T> ApiCall<T> call(
+            @NonNull String description,
+            boolean requiresAuth,
+            boolean expectsData,
+            @NonNull ApiCall.Factory<T> factory
+    ) {
+        return new ApiCall<>(factory, description, requiresAuth, expectsData);
     }
 }

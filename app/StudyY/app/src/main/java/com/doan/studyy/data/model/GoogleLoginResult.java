@@ -3,9 +3,7 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
-
-import org.json.JSONObject;
+import com.google.gson.annotations.SerializedName;
 
 /**
  * Ket qua buoc 1 cua dang nhap Google ({@code POST /auth/oauth/google}).
@@ -13,9 +11,9 @@ import org.json.JSONObject;
  * <p>Co dung hai kha nang, khong bao gio ca hai cung luc:
  * <ul>
  *   <li>Tai khoan da hoan tat: {@link #isOnboardingRequired()} = false,
- *       {@link #getSession()} khac null → dang nhap duoc ngay.</li>
+ *       {@link #getSession()} khac null — dang nhap duoc ngay.</li>
  *   <li>Tai khoan chua hoan tat: {@code onboardingRequired} = true,
- *       {@link #getLinkToken()} khac null, {@code session} = null →
+ *       {@link #getLinkToken()} khac null, {@code session} = null —
  *       phai di tiep theo {@link #getNextStep()}.</li>
  * </ul>
  */
@@ -26,12 +24,31 @@ public final class GoogleLoginResult {
     public static final String STEP_TOTP = "TOTP";
     public static final String STEP_DONE = "DONE";
 
-    private final boolean onboardingRequired;
-    private final String nextStep;
-    @Nullable private final String linkToken;
-    private final long linkTokenExpiresInSeconds;
-    @Nullable private final GoogleAccount account;
-    @Nullable private final AuthSession session;
+    @SerializedName("onboardingRequired")
+    private boolean onboardingRequired;
+
+    @SerializedName("nextStep")
+    @Nullable
+    private String nextStep = STEP_DONE;
+
+    @SerializedName("linkToken")
+    @Nullable
+    private String linkToken;
+
+    @SerializedName("linkTokenExpiresInSeconds")
+    private long linkTokenExpiresInSeconds;
+
+    @SerializedName("account")
+    @Nullable
+    private GoogleAccount account;
+
+    @SerializedName("session")
+    @Nullable
+    private AuthSession session;
+
+    /** Gson can constructor rong. */
+    public GoogleLoginResult() {
+    }
 
     public GoogleLoginResult(
             boolean onboardingRequired,
@@ -49,20 +66,6 @@ public final class GoogleLoginResult {
         this.session = session;
     }
 
-    @NonNull
-    public static GoogleLoginResult fromJson(@NonNull JSONObject json) {
-        JSONObject accountJson = JsonUtils.optObject(json, "account");
-        JSONObject sessionJson = JsonUtils.optObject(json, "session");
-        return new GoogleLoginResult(
-                JsonUtils.optBoolean(json, "onboardingRequired", false),
-                JsonUtils.optString(json, "nextStep", STEP_DONE),
-                JsonUtils.optStringOrNull(json, "linkToken"),
-                JsonUtils.optLong(json, "linkTokenExpiresInSeconds", 0L),
-                accountJson == null ? null : GoogleAccount.fromJson(accountJson),
-                sessionJson == null ? null : AuthSession.fromJson(sessionJson)
-        );
-    }
-
     public boolean isOnboardingRequired() {
         return onboardingRequired;
     }
@@ -70,15 +73,15 @@ public final class GoogleLoginResult {
     /** {@code PHONE}, {@code TOTP} hoac {@code DONE}. */
     @NonNull
     public String getNextStep() {
-        return nextStep;
+        return nextStep == null || nextStep.isEmpty() ? STEP_DONE : nextStep;
     }
 
     public boolean needsPhoneLink() {
-        return STEP_PHONE.equals(nextStep);
+        return STEP_PHONE.equals(getNextStep());
     }
 
     public boolean needsTotpConfirm() {
-        return STEP_TOTP.equals(nextStep);
+        return STEP_TOTP.equals(getNextStep());
     }
 
     /** Phien lien ket song 15 phut; null khi tai khoan da hoan tat. */
@@ -112,7 +115,7 @@ public final class GoogleLoginResult {
     @Override
     public String toString() {
         return "GoogleLoginResult{onboardingRequired=" + onboardingRequired
-                + ", nextStep='" + nextStep + '\''
+                + ", nextStep='" + getNextStep() + '\''
                 + ", hasLinkToken=" + (linkToken != null)
                 + ", hasSession=" + hasSession()
                 + '}';

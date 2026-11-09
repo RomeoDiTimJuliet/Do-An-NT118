@@ -12,6 +12,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.core.navigation.ScreenRegistry;
 
 import java.util.HashMap;
@@ -72,7 +73,11 @@ public class BaseScreenFragment extends Fragment {
         View.OnClickListener listener = v -> {
             Integer destID = layoutMap.get(v.getId());
             if (destID != null && destID != 0) {
-                controller.navigate(destID.intValue());
+                // Khong dung controller.navigate(destID) truc tiep: route trong
+                // screen_registry.json co the tro sang nested graph khac
+                // (home_nav -> studyout_nav / statistics_nav), va navigate(resId)
+                // khong tim thay dich den o graph anh em — se crash.
+                NavRoutes.navigate(controller, destID);
             }
         };
 

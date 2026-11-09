@@ -11,25 +11,25 @@ import androidx.annotation.Nullable;
 
 import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.core.network.ApiException;
-import com.doan.studyy.core.network.ApiService;
 import com.doan.studyy.core.network.TokenStore;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
+import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.User;
 
+import org.json.JSONObject;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
 import java.io.IOException;
 
-import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
 
 /**
- * Kiem tra {@link AuthRepository} â€” noi duy nhat quyet dinh khi nao luu va xoa
+ * Kiem tra {@link AuthRepository} — noi duy nhat quyet dinh khi nao luu va xoa
  * phien dang nhap.
  */
 public class AuthRepositoryTest {
@@ -43,12 +43,12 @@ public class AuthRepositoryTest {
         server = new MockWebServer();
         server.start();
         tokenStore = new TokenStoreStub();
-        ApiClient.installForTest(server.url("/api/v1/"), tokenStore);
-        repository = new AuthRepository(ApiService.get(), tokenStore);
+        ApiClient client = ApiClient.installForTest(server.url("/api/v1/"), tokenStore);
+        repository = new AuthRepository(client.api(), tokenStore);
     }
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         AuthRepository.setInstanceForTest(null);
         ApiClient.clearForTest();
         try {
@@ -73,10 +73,39 @@ public class AuthRepositoryTest {
         assertFalse(tokenStore.cleared);
     }
 
+    /**
+     * Backend phan giai dinh danh bang cach kiem tra co '@' hay khong, nen
+     * repository phai gui dung truong: gui nham {@code phoneNumber} cho mot
+     * email thi backend tra 400 "So dien thoai khong hop le".
+     */
+    @Test
+    public void loginWithEmailSendsEmailField() throws Exception {
+        server.enqueue(ok("\"accessToken\":\"a\",\"refreshToken\":\"r\""));
+
+        repository.login("  an@example.com  ", "MatKhau123").execute();
+
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
+        assertEquals("an@example.com", body.getString("email"));
+        assertFalse("Không được gửi phoneNumber khi đăng nhập bằng email",
+                body.has("phoneNumber"));
+    }
+
+    @Test
+    public void loginWithPhoneSendsPhoneField() throws Exception {
+        server.enqueue(ok("\"accessToken\":\"a\",\"refreshToken\":\"r\""));
+
+        repository.login("0901234567", "MatKhau123").execute();
+
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
+        assertEquals("0901234567", body.getString("phoneNumber"));
+        assertFalse(body.has("email"));
+    }
+
     @Test
     public void failedLoginDoesNotStoreAnything() {
         server.enqueue(new MockResponse().setResponseCode(401)
-                .setBody("{\"success\":false,\"message\":\"Sá»‘ Ä‘iá»‡n thoáº¡i hoáº·c máº­t kháº©u khÃ´ng chÃ­nh xÃ¡c\"}"));
+                .setBody("{\"success\":false,"
+                        + "\"message\":\"Số điện thoại hoặc mật khẩu không chính xác\"}"));
 
         try {
             repository.login("0901234567", "sai").execute();
@@ -87,6 +116,32 @@ public class AuthRepositoryTest {
 
         assertNull(tokenStore.accessToken);
         assertNull(tokenStore.refreshToken);
+    }
+
+    // ---------------------------------------------------------------- register
+
+    /**
+     * Thieu {@code email} thi backend tra 400, nen bug nay phai bi bat o day
+     * chu khong phai o man hinh dang ky.
+     */
+    @Test
+    public void registerSendsEmailAlongWithOtherFields() throws Exception {
+        server.enqueue(ok("\"userId\":12,\"phoneNumber\":\"0901234567\","
+                + "\"email\":\"an@example.com\",\"verificationRequired\":true,"
+                + "\"totp\":{\"secret\":\"ABC\",\"otpauthUri\":\"otpauth://x\"}"));
+
+        RegisterResult result = repository.register(
+                "Nguyễn", "An", "0901234567", "an@example.com",
+                "MatKhau123", "MatKhau123", true
+        ).execute();
+
+        assertEquals(12L, result.getUserId());
+        assertEquals("an@example.com", result.getEmail());
+
+        JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
+        assertEquals("an@example.com", body.getString("email"));
+        assertEquals("0901234567", body.getString("phoneNumber"));
+        assertTrue(body.getBoolean("acceptedTerms"));
     }
 
     // ---------------------------------------------------------------- logout
@@ -115,12 +170,13 @@ public class AuthRepositoryTest {
 
         repository.logout().execute();
 
-        assertEquals("KhÃ´ng Ä‘Æ°á»£c gá»i API khi chÆ°a cÃ³ refresh token", 0, server.getRequestCount());
+        assertEquals("Không được gọi API khi chưa có refresh token",
+                0, server.getRequestCount());
         assertTrue(tokenStore.cleared);
     }
 
     /**
-     * Nguoi dung bam "Dang xuat" thi phai thoat du server loi â€” neu khong
+     * Nguoi dung bam "Dang xuat" thi phai thoat du server loi — neu khong
      * app se ket o trang thai da dang xuat nhung van con token.
      */
     @Test
@@ -128,7 +184,7 @@ public class AuthRepositoryTest {
         tokenStore.accessToken = "access-1";
         tokenStore.refreshToken = "refresh-1";
         server.enqueue(new MockResponse().setResponseCode(500)
-                .setBody("{\"success\":false,\"message\":\"lá»—i\"}"));
+                .setBody("{\"success\":false,\"message\":\"lỗi\"}"));
 
         try {
             repository.logout().execute();
@@ -161,7 +217,7 @@ public class AuthRepositoryTest {
     public void meMapsProfileIncludingGoogleAccountFlags() throws Exception {
         tokenStore.accessToken = "access-1";
         server.enqueue(ok("\"id\":21,\"phoneNumber\":null,\"email\":\"a@gmail.com\","
-                + "\"firstName\":\"An\",\"lastName\":\"Nguyá»…n\","
+                + "\"firstName\":\"An\",\"lastName\":\"Nguyễn\","
                 + "\"phoneVerified\":true,\"totpEnabled\":true,\"hasPassword\":false"));
 
         User user = repository.me().execute();
@@ -169,8 +225,8 @@ public class AuthRepositoryTest {
         assertEquals(21L, user.getId());
         assertNull(user.getPhoneNumber());
         assertEquals("a@gmail.com", user.getEmail());
-        assertFalse("TÃ i khoáº£n Google chÆ°a Ä‘áº·t máº­t kháº©u", user.hasPassword());
-        assertEquals("Nguyá»…n An", user.getDisplayName());
+        assertFalse("Tài khoản Google chưa đặt mật khẩu", user.hasPassword());
+        assertEquals("Nguyễn An", user.getDisplayName());
         assertEquals("NA", user.getInitials());
     }
 
@@ -184,7 +240,8 @@ public class AuthRepositoryTest {
 
         repository.changePassword("Moi45678", "Moi45678", "Cu123456").execute();
 
-        assertTrue("Backend thu há»“i má»i phiÃªn nÃªn pháº£i xoÃ¡ token cá»¥c bá»™", tokenStore.cleared);
+        assertTrue("Backend thu hồi mọi phiên nên phải xoá token cục bộ",
+                tokenStore.cleared);
         assertNull(tokenStore.accessToken);
     }
 
@@ -207,7 +264,7 @@ public class AuthRepositoryTest {
 
         repository.resetPassword("0901234567", "123456", "Moi45678", "Moi45678").execute();
 
-        assertFalse("Äáº·t láº¡i máº­t kháº©u á»Ÿ mÃ n hÃ¬nh chÆ°a Ä‘Äƒng nháº­p khÃ´ng Ä‘Æ°á»£c xoÃ¡ phiÃªn khÃ¡c",
+        assertFalse("Đặt lại mật khẩu ở màn hình chưa đăng nhập không được xoá phiên khác",
                 tokenStore.cleared);
     }
 
@@ -218,8 +275,8 @@ public class AuthRepositoryTest {
         server.enqueue(ok("\"onboardingRequired\":false,\"nextStep\":\"DONE\","
                 + "\"linkToken\":null,\"linkTokenExpiresInSeconds\":0,"
                 + "\"account\":{\"userId\":12,\"email\":\"a@gmail.com\"},"
-                + "\"session\":{\"accessToken\":\"g-access\",\"refreshToken\":\"g-refresh\","
-                + "\"expiresInSeconds\":900}"));
+                + "\"session\":{\"accessToken\":\"g-access\","
+                + "\"refreshToken\":\"g-refresh\",\"expiresInSeconds\":900}"));
 
         GoogleLoginResult result = repository.loginWithGoogle("id-token").execute();
 
@@ -239,14 +296,16 @@ public class AuthRepositoryTest {
 
         assertTrue(result.needsPhoneLink());
         assertEquals("link-abc", result.getLinkToken());
-        assertNull("ChÆ°a xong onboarding thÃ¬ chÆ°a Ä‘Æ°á»£c coi lÃ  Ä‘Ã£ Ä‘Äƒng nháº­p", tokenStore.accessToken);
+        assertNull("Chưa xong onboarding thì chưa được coi là đã đăng nhập",
+                tokenStore.accessToken);
     }
 
     @Test
     public void googlePhoneConfirmStoresSession() throws Exception {
         server.enqueue(ok("\"session\":{\"accessToken\":\"g-access\","
                 + "\"refreshToken\":\"g-refresh\",\"expiresInSeconds\":900},"
-                + "\"totpEnabled\":true,\"phoneVerified\":true,\"recoveryCodes\":[\"A\",\"B\"]"));
+                + "\"totpEnabled\":true,\"phoneVerified\":true,"
+                + "\"recoveryCodes\":[\"A\",\"B\"]"));
 
         repository.confirmGooglePhoneLink("link-abc", "123456").execute();
 
@@ -264,8 +323,7 @@ public class AuthRepositoryTest {
     }
 
     @Test
-    public void clearSessionRemovesTokensWithoutCallingServer() {
-        tokenStore.accessToken = "a";
+    public void clearSessionRemovesTokensWithoutCallingServer() {        tokenStore.accessToken = "a";
         tokenStore.refreshToken = "r";
 
         repository.clearSession();

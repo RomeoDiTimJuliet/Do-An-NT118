@@ -3,9 +3,7 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.doan.studyy.core.utils.JsonUtils;
-
-import org.json.JSONObject;
+import com.google.gson.annotations.SerializedName;
 
 /**
  * Ket qua {@code POST /auth/register}.
@@ -16,11 +14,31 @@ import org.json.JSONObject;
  */
 public final class RegisterResult {
 
-    private final long userId;
-    @Nullable private final String phoneNumber;
-    private final boolean phoneVerified;
-    private final boolean verificationRequired;
-    @Nullable private final TotpSetup totp;
+    @SerializedName("userId")
+    private long userId;
+
+    @SerializedName("phoneNumber")
+    @Nullable
+    private String phoneNumber;
+
+    @SerializedName("email")
+    @Nullable
+    private String email;
+
+    @SerializedName("phoneVerified")
+    private boolean phoneVerified;
+
+    /** Mac dinh true: thieu truong nay thi chua the coi la da kich hoat. */
+    @SerializedName("verificationRequired")
+    private boolean verificationRequired = true;
+
+    @SerializedName("totp")
+    @Nullable
+    private TotpSetup totp;
+
+    /** Gson can constructor rong. */
+    public RegisterResult() {
+    }
 
     public RegisterResult(
             long userId,
@@ -36,18 +54,6 @@ public final class RegisterResult {
         this.totp = totp;
     }
 
-    @NonNull
-    public static RegisterResult fromJson(@NonNull JSONObject json) {
-        JSONObject totpJson = JsonUtils.optObject(json, "totp");
-        return new RegisterResult(
-                JsonUtils.optLong(json, "userId", 0L),
-                JsonUtils.optStringOrNull(json, "phoneNumber"),
-                JsonUtils.optBoolean(json, "phoneVerified", false),
-                JsonUtils.optBoolean(json, "verificationRequired", true),
-                totpJson == null ? null : TotpSetup.fromJson(totpJson)
-        );
-    }
-
     public long getUserId() {
         return userId;
     }
@@ -55,6 +61,12 @@ public final class RegisterResult {
     @Nullable
     public String getPhoneNumber() {
         return phoneNumber;
+    }
+
+    /** Email da dang ky; backend luu o dang chu thuong. */
+    @Nullable
+    public String getEmail() {
+        return email;
     }
 
     public boolean isPhoneVerified() {

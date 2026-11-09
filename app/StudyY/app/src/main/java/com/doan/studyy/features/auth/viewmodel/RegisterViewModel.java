@@ -15,11 +15,11 @@ public class RegisterViewModel extends AuthViewModel {
 
     private final MutableLiveData<Boolean> emailFormatValid = new MutableLiveData<>();
     private final MutableLiveData<Boolean> phoneFormatValid = new MutableLiveData<>();
-    
+
     // LiveData lắng nghe trạng thái call API đăng ký
     private final MutableLiveData<Resource<RegisterResult>> registerState = new MutableLiveData<>();
 
-    // Lấy trạng thái hợp lệ của định dạng Gmail
+    // Lấy trạng thái hợp lệ của định dạng email
     public LiveData<Boolean> getEmailFormatValid() {
         return emailFormatValid;
     }
@@ -34,11 +34,23 @@ public class RegisterViewModel extends AuthViewModel {
         return registerState;
     }
 
-    // Kiểm tra định dạng địa chỉ Gmail hợp lệ
-    public boolean checkGmailFormat(String email) {
-        boolean isValid = email != null && ValidationUtils.isValidGmail(email.trim());
+    /**
+     * Kiểm tra định dạng email hợp lệ.
+     *
+     * <p>Backend dùng {@code @Email} của Jakarta nên chấp nhận mọi tên miền,
+     * không riêng {@code gmail.com}. Chặn ở client theo {@code @gmail.com}
+     * sẽ khiến người dùng có email công ty không đăng ký được.
+     */
+    public boolean checkEmailFormat(String email) {
+        boolean isValid = email != null && ValidationUtils.isValidEmail(email.trim());
         emailFormatValid.setValue(isValid);
         return isValid;
+    }
+
+    /** Giữ lại tên cũ cho code chưa đổi; hành vi giống {@link #checkEmailFormat}. */
+    @Deprecated
+    public boolean checkGmailFormat(String email) {
+        return checkEmailFormat(email);
     }
 
     // Kiểm tra định dạng số điện thoại Việt Nam hợp lệ
@@ -49,9 +61,17 @@ public class RegisterViewModel extends AuthViewModel {
     }
 
     // Kiểm tra thông tin và gửi dữ liệu đăng ký tài khoản (Gọi API)
-    public void register(String lastName, String firstName, String email, String phone, String password, String confirmPassword, boolean acceptedTerms) {
+    public void register(
+            String lastName,
+            String firstName,
+            String email,
+            String phone,
+            String password,
+            String confirmPassword,
+            boolean acceptedTerms
+    ) {
         boolean isPhoneValid = checkPhoneFormat(phone);
-        boolean isEmailValid = checkGmailFormat(email);
+        boolean isEmailValid = checkEmailFormat(email);
 
         if (!isPhoneValid || !isEmailValid) {
             return;
@@ -62,6 +82,7 @@ public class RegisterViewModel extends AuthViewModel {
                         lastName.trim(),
                         firstName.trim(),
                         phone.trim(),
+                        email.trim(),
                         password,
                         confirmPassword,
                         acceptedTerms

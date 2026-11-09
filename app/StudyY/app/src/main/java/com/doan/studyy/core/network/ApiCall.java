@@ -3,87 +3,83 @@ package com.doan.studyy.core.network;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import org.json.JSONException;
-import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import retrofit2.Call;
 
 /**
  * Mot loi goi API da cau hinh san nhung chua gui di.
  *
- * <p>Moi endpoint trong {@link ApiService} tra ve mot {@code ApiCall<T>}.
- * {@link ApiClient#execute(ApiCall)} chay blocking tren luong nen;
- * {@link #cancel()} huy request khi nguoi dung roi man hinh
- * ({@code BaseViewModel.onCleared()}).
+ * <p>Boc {@link Call} cua Retrofit de giu nguyen hai thu ma tang ViewModel can:
+ * <ul>
+ *   <li>{@link #execute()} chay blocking tren luong nen va nem dung mot
+ *       {@link ApiException} cho moi loi (mang, HTTP, parse).</li>
+ *   <li>{@link #cancel()} huy request khi man hinh dong.</li>
+ * </ul>
  *
- * <p>Ngoai phuong thuc HTTP va duong dan, {@code ApiCall} con mang co
- * {@link #isAuthenticated()}: endpoint can token se duoc gan header
- * {@code Authorization} va duoc phep refresh khi gap 401. Endpoint cong khai
- * (dang ky, quen mat khau) thi khong.
+ * <p>Vi sao can {@link Factory} chu khong giu thang mot {@link Call}: moi
+ * {@code retrofit2.Call} chi chay duoc **mot lan**. Khi gap 401, {@link ApiClient}
+ * phai refresh token roi goi lai, tuc la can tao mot call moi tren cung mot
+ * endpoint.
  *
  * <p>Hai hook chay sau khi request xong, dung de luu/xoa token:
  * <ul>
- *   <li>{@link #andThen(SuccessAction)} — chi khi thanh cong (du lieu da parse).</li>
+ *   <li>{@link #andThen(SuccessAction)} — chi khi thanh cong.</li>
  *   <li>{@link #andThenAlways(Runnable)} — ca khi thanh cong lan that bai.</li>
  * </ul>
- * Hook khong duoc nem exception ra ngoai; loi trong hook bi nuot de khong
- * bien mot request thanh cong thanh that bai.
+ * Loi trong hook bi nuot de khong bien mot request da thanh cong thanh that bai.
  *
  * @param <T> kieu du lieu tra ve khi thanh cong
  */
 public final class ApiCall<T> {
 
-    /** Doc {@code data} cua envelope thanh model. */
-    public interface Parser<T> {
+    /** Tao mot {@link Call} moi cho cung endpoint. */
+    public interface Factory<T> {
         @NonNull
-        T parse(@NonNull JSONObject data) throws JSONException;
+        Call<ApiResponse<T>> newCall();
     }
 
-    /** Chay sau khi request thanh cong, voi du lieu da parse (co the null). */
+    /** Chay sau khi request thanh cong, voi du lieu da boc (co the null). */
     public interface SuccessAction<T> {
         void run(@Nullable T value);
     }
 
-    private final String method;
-    private final String path;
-    @Nullable private final JSONObject body;
-    @Nullable private final Parser<T> parser;
-    private final boolean authenticated;
+    private final Factory<T> factory;
+    private final String description;
+    private final boolean requiresAuth;
+    private final boolean expectsData;
     private final boolean local;
     @Nullable private final T localValue;
     private final List<SuccessAction<T>> successActions;
     private final List<Runnable> alwaysActions;
 
-    private volatile okhttp3.Call running;
+    private volatile Call<ApiResponse<T>> running;
 
     ApiCall(
-            @NonNull String method,
-            @NonNull String path,
-            @Nullable JSONObject body,
-            @Nullable Parser<T> parser,
-            boolean authenticated
+            @NonNull Factory<T> factory,
+            @NonNull String description,
+            boolean requiresAuth,
+            boolean expectsData
     ) {
-        this(method, path, body, parser, authenticated, false, null,
+        this(factory, description, requiresAuth, expectsData, false, null,
                 new ArrayList<>(), new ArrayList<>());
     }
 
     private ApiCall(
-            @NonNull String method,
-            @NonNull String path,
-            @Nullable JSONObject body,
-            @Nullable Parser<T> parser,
-            boolean authenticated,
+            @NonNull Factory<T> factory,
+            @NonNull String description,
+            boolean requiresAuth,
+            boolean expectsData,
             boolean local,
             @Nullable T localValue,
             @NonNull List<SuccessAction<T>> successActions,
             @NonNull List<Runnable> alwaysActions
     ) {
-        this.method = method;
-        this.path = path;
-        this.body = body;
-        this.parser = parser;
-        this.authenticated = authenticated;
+        this.factory = factory;
+        this.description = description;
+        this.requiresAuth = requiresAuth;
+        this.expectsData = expectsData;
         this.local = local;
         this.localValue = localValue;
         this.successActions = successActions;
@@ -96,51 +92,41 @@ public final class ApiCall<T> {
      */
     @NonNull
     public static <T> ApiCall<T> completed(@Nullable T value) {
-        return new ApiCall<>("LOCAL", "", null, null, false, true, value,
-                new ArrayList<>(), new ArrayList<>());
+        return new ApiCall<>(
+                () -> {
+                    throw new IllegalStateException("ApiCall.completed không có request.");
+                },
+                "LOCAL",
+                false,
+                false,
+                true,
+                value,
+                new ArrayList<>(),
+                new ArrayList<>()
+        );
     }
 
+    /** Mo ta ngan gon endpoint, dung cho log va {@code toString()}. */
     @NonNull
-    public String getMethod() {
-        return method;
-    }
-
-    @NonNull
-    public String getPath() {
-        return path;
-    }
-
-    /** Body JSON, hoac null voi GET va DELETE khong body. */
-    @Nullable
-    JSONObject getBody() {
-        return body;
-    }
-
-    @Nullable
-    Parser<T> getParser() {
-        return parser;
+    public String getDescription() {
+        return description;
     }
 
     /** True neu endpoint can access token va duoc phep refresh khi 401. */
     public boolean isAuthenticated() {
-        return authenticated;
+        return requiresAuth;
     }
 
-    /** True neu khong gui request ma tra ve {@link #getLocalValue()} ngay. */
-    boolean isLocal() {
-        return local;
-    }
-
-    @Nullable
-    T getLocalValue() {
-        return localValue;
+    /** True neu server phai tra ve {@code data} khac null khi thanh cong. */
+    public boolean expectsData() {
+        return expectsData;
     }
 
     /**
      * Dang ky mot hook chay sau khi request thanh cong.
      *
      * <p>Tra ve chinh instance de noi chuoi:
-     * {@code api.login(...).andThen(session -> store.save(session))}.
+     * {@code api.login(body).andThen(session -> store.save(session))}.
      */
     @NonNull
     public ApiCall<T> andThen(@NonNull SuccessAction<T> action) {
@@ -171,6 +157,12 @@ public final class ApiCall<T> {
         }
     }
 
+    /** Tao mot call moi cho endpoint nay. Goi {@link ApiClient#execute(ApiCall)}. */
+    @NonNull
+    Call<ApiResponse<T>> newCall() {
+        return factory.newCall();
+    }
+
     private void runSuccessActions(@Nullable T value) {
         for (SuccessAction<T> action : successActions) {
             try {
@@ -194,13 +186,13 @@ public final class ApiCall<T> {
 
     /** Huy request dang chay, neu co. An toan khi goi nhieu lan. */
     public void cancel() {
-        okhttp3.Call call = running;
+        Call<ApiResponse<T>> call = running;
         if (call != null) {
             call.cancel();
         }
     }
 
-    void attach(@NonNull okhttp3.Call call) {
+    void attach(@NonNull Call<ApiResponse<T>> call) {
         this.running = call;
     }
 
@@ -211,8 +203,8 @@ public final class ApiCall<T> {
     @NonNull
     @Override
     public String toString() {
-        return "ApiCall{" + method + ' ' + path
-                + ", authenticated=" + authenticated
+        return "ApiCall{" + description
+                + ", authenticated=" + requiresAuth
                 + '}';
     }
 }

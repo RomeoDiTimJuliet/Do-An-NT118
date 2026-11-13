@@ -127,7 +127,7 @@ Cho phép chọn một ngày bất kỳ trong tuần để cấu hình thời gi
   * **Trạng thái chưa có mục tiêu (Unset):** Ô hiển thị **màu xám** (chỉ xuất hiện khi ngày đó hoàn toàn chưa có bất kỳ điều chỉnh nào, ví dụ: chưa chỉnh số giờ mục tiêu hoặc chưa tạo/xóa sự kiện mục tiêu).
   * **Trạng thái đã có mục tiêu:** Ô hiển thị **nền xám trắng với chữ xanh đậm**.
   * **Trạng thái đang được chọn (Active/Focused):** Ô hiển thị nổi bật với **nền xanh đậm và chữ trắng** (ví dụ: ô `T5` trên giao diện mẫu).
-* **Giá trị mặc định ban đầu:** Khi người dùng lần đầu nhấn vào một ngày chưa từng có thời gian mục tiêu trước đó, hệ thống sẽ tự động gán giá trị mặc định là **2 giờ**.
+* **Giá trị mặc định ban đầu:** Khi người dùng lần đầu nhấn vào một ngày chưa từng có thời gian mục tiêu trước đó, hệ thống sẽ tự động gán giá trị mặc định là **0 giờ**.
 
 ---
 

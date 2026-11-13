@@ -9,11 +9,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
+import androidx.navigation.NavGraph;
+import androidx.navigation.fragment.FragmentNavigator;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.core.navigation.ScreenRegistry;
+import com.doan.studyy.data.local.pref.SessionManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -34,11 +38,29 @@ public class BaseScreenFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         NavController navController = NavHostFragment.findNavController(this);
-        int currentDestId = navController.getCurrentDestination().getId();
 
-        String destName = getResources().getResourceEntryName(currentDestId);
+        // Xac dinh man hinh cua **chinh fragment nay**, khong phai man hinh
+        // dang duoc dieu huong.
+        //
+        // Truoc day doan nay doc navController.getCurrentDestination(). Khi Back
+        // (pop back stack), FragmentManager tao lai view cua fragment bi lo ra
+        // TRUOC khi NavController cap nhat destination hien tai — nen
+        // getCurrentDestination() van tra ve man hinh vua roi. Ket qua: fragment
+        // A inflate layout cua man hinh B, roi binding cua A nem
+        // "Missing required view with ID" va app thoat.
+        //
+        // Tim theo class cua fragment la thong tin bat bien: destination nao
+        // khai bao class nay thi do la man hinh cua no.
+        NavDestination self = findDestinationForClass(
+                navController.getGraph(), getClass().getName());
+
+        int destinationId = self != null
+                ? self.getId()
+                : navController.getCurrentDestination().getId();
+
+        String destName = getResources().getResourceEntryName(destinationId);
         screenSpec = ScreenRegistry.get(destName);
-        
+
         if (screenSpec != null && screenSpec.layout != null) {
             @SuppressLint("DiscouragedApi")
             int layoutId = getResources().getIdentifier(
@@ -96,5 +118,86 @@ public class BaseScreenFragment extends Fragment {
                 btn.setOnClickListener(listener);
             }
         }
+
+        bindAvatar(view);
+    }
+
+    /**
+     * Dien chu viet tat vao o avatar o header, neu man hinh co o do.
+     *
+     * <p>Moi tab co mot o avatar tron o goc phai header, nhung id do Figma dat
+     * khac nhau o tung layout ({@code tv_flashcard_avatar_text},
+     * {@code btn_group_avatar}, {@code node_422_986}...). Chu trong layout chi
+     * la du lieu mau, nen truoc day cac tab van hien "DN" du nguoi dung ten khac.
+     *
+     * <p>Doc tu {@link SessionManager} (da duoc {@code AuthRepository} ghi moi
+     * khi server tra ho so) thay vi goi API: mo tab nao cung co avatar dung ngay,
+     * khong phat sinh request.
+     */
+    private void bindAvatar(@NonNull View view) {
+
+        String initials = SessionManager.get().getUserInitials();
+
+        if (initials == null || initials.isEmpty()) {
+            return;
+        }
+
+        int[] avatarIds = {
+                R.id.tv_flashcard_avatar_text,
+                R.id.btn_group_avatar,
+                R.id.node_422_986,
+                R.id.node_422_3005,
+                R.id.node_422_2962
+        };
+
+        for (int id : avatarIds) {
+
+            View avatar = view.findViewById(id);
+
+            if (avatar instanceof android.widget.TextView) {
+                ((android.widget.TextView) avatar).setText(initials);
+            }
+        }
+    }
+
+    /**
+     * Tim destination khai bao {@code className} trong toan bo cay graph.
+     *
+     * <p>Duyet ca nested graph: man hinh co the nam sau hai cap graph con.
+     * Khong dung {@link NavController#getCurrentDestination()} vi ham do chi
+     * phan anh man hinh dang duoc dieu huong, khong phan anh fragment nao dang
+     * duoc tao view.
+     *
+     * @return null neu khong graph nao khai bao class nay (vi du fragment duoc
+     *         them bang {@code FragmentTransaction} truc tiep)
+     */
+    @Nullable
+    private static NavDestination findDestinationForClass(
+            @Nullable NavGraph graph,
+            @NonNull String className
+    ) {
+
+        if (graph == null) {
+            return null;
+        }
+
+        for (NavDestination child : graph) {
+
+            if (child instanceof NavGraph) {
+                NavDestination found = findDestinationForClass((NavGraph) child, className);
+                if (found != null) {
+                    return found;
+                }
+                continue;
+            }
+
+            if (child instanceof FragmentNavigator.Destination
+                    && className.equals(
+                            ((FragmentNavigator.Destination) child).getClassName())) {
+                return child;
+            }
+        }
+
+        return null;
     }
 }

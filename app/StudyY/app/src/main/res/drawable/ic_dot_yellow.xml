@@ -1,6 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chấm tròn lớn phía sau (node 422:949) — minh họa "Photo background" ở mặt
+  trước thẻ flashcard. 92dp, màu xanh mint đậm nhạt #a6d5b5.
+
+  Vì sao phải viết lại: Figma xuất <vector> nhưng KHÔNG có <path> — chỉ còn
+  khung khai báo. Android ném
+      Resources$NotFoundException: File res/drawable/ic_dot_yellow.xml
+      Caused by: XmlPullParserException: no path defined
+  ngay khi inflate, làm màn hình thẻ flashcard crash lần đầu được mở.
+  Tên "yellow" là do lớp xuất giữ tên gốc của Figma; màu thật lấy từ ảnh thiết
+  kế (design/screenshots/figma/422_941.png).
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="92dp"
     android:height="92dp"
     android:viewportWidth="92"
     android:viewportHeight="92">
+
+    <path
+        android:fillColor="#a6d5b5"
+        android:pathData="M46,0 a46,46 0 1,0 0.01,0 z" />
 </vector>

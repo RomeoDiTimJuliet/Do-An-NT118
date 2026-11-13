@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Man hinh hoan tat tai khoan Google (2 buoc: gan so dien thoai -> quet QR TOTP).
+
+  Dung chung mot man hinh cho ca hai buoc, chuyen noi dung bang cach an/hien
+  hai nhom view:
+    - ll_google_onboarding_phone  : nhap so dien thoai (buoc PHONE)
+    - ll_google_onboarding_totp   : hien QR + nhap ma 6 so (buoc TOTP)
+
+  Ly do khong tach hai fragment: buoc 2 chi co the toi tu buoc 1 trong cung mot
+  phien onboarding, va giu chung mot ViewModel giup khong mat linkToken khi
+  xoay man hinh.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sv_google_onboarding_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none"
+    android:focusableInTouchMode="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/_24sdp">
+
+        <TextView
+            android:id="@+id/tv_google_onboarding_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:text="@string/tv_google_onboarding_title"
+            android:textSize="@dimen/_18ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/iv_google_onboarding_logo" />
+
+        <TextView
+            android:id="@+id/tv_google_onboarding_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:layout_marginEnd="@dimen/_12sdp"
+            android:text="@string/tv_google_onboarding_subtitle"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toBottomOf="@+id/tv_google_onboarding_title"
+            app:layout_constraintStart_toStartOf="@+id/tv_google_onboarding_title"
+            app:layout_constraintEnd_toStartOf="@+id/iv_google_onboarding_logo" />
+
+        <ImageView
+            android:id="@+id/iv_google_onboarding_logo"
+            android:layout_width="@dimen/_46sdp"
+            android:layout_height="@dimen/_34sdp"
+            android:layout_marginEnd="@dimen/_18sdp"
+            android:src="@drawable/ic_studyy_logo"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_auth_studyy_logo"
+            app:layout_constraintTop_toTopOf="@+id/tv_google_onboarding_title"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_google_onboarding_subtitle"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- The hien thi tai khoan Google dang dang nhap -->
+        <LinearLayout
+            android:id="@+id/ll_google_onboarding_account"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_18sdp"
+            android:layout_marginEnd="@dimen/_18sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:background="@drawable/bg_rectangle_14radius_white_stroke_gray_e4"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_14sdp"
+            android:paddingTop="@dimen/_12sdp"
+            android:paddingBottom="@dimen/_12sdp"
+            app:layout_constraintTop_toBottomOf="@+id/tv_google_onboarding_subtitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/tv_google_onboarding_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="@dimen/_12ssp"
+                android:textColor="@color/study_navy"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tv_google_onboarding_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:text=""
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- ================= BUOC 1: GAN SO DIEN THOAI ================= -->
+        <LinearLayout
+            android:id="@+id/ll_google_onboarding_phone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/ll_google_onboarding_account"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/tv_google_phone_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:text="@string/tv_google_phone_label"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto" />
+
+            <EditText
+                android:id="@+id/et_google_phone"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:background="@drawable/bg_rectangle_14radius_white_stroke_gray_e4"
+                android:hint="@string/hint_google_phone"
+                android:inputType="phone"
+                android:maxLines="1"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:textColor="#ff18233c"
+                android:textColorHint="@color/study_muted"
+                android:textSize="@dimen/_11ssp"
+                android:fontFamily="@font/roboto" />
+
+            <TextView
+                android:id="@+id/tv_google_phone_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text=""
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffd9363e"
+                android:fontFamily="@font/roboto"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_google_phone_continue"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:background="@drawable/bg_rectangle_14radius_blue_dark"
+                android:text="@string/btn_google_phone_continue"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+        </LinearLayout>
+
+        <!-- ================= BUOC 2: QUET QR TOTP ================= -->
+        <LinearLayout
+            android:id="@+id/ll_google_onboarding_totp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/ll_google_onboarding_account"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/tv_google_totp_instruction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:text="@string/tv_google_totp_instruction"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto" />
+
+            <com.doan.studyy.core.widget.QrCodeView
+                android:id="@+id/iv_google_totp_qr"
+                android:layout_width="@dimen/_180sdp"
+                android:layout_height="@dimen/_180sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:layout_gravity="center_horizontal"
+                android:background="@color/white"
+                android:padding="@dimen/_8sdp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_google_totp_qr" />
+
+            <TextView
+                android:id="@+id/tv_google_totp_secret"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:text=""
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:id="@+id/tv_google_totp_code_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/tv_google_totp_code_label"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto" />
+
+            <EditText
+                android:id="@+id/et_google_totp_code"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:background="@drawable/bg_rectangle_14radius_white_stroke_gray_e4"
+                android:hint="@string/hint_google_totp_code"
+                android:inputType="number"
+                android:maxLength="6"
+                android:maxLines="1"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:textColor="#ff18233c"
+                android:textColorHint="@color/study_muted"
+                android:textSize="@dimen/_14ssp"
+                android:letterSpacing="0.3"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/tv_google_totp_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text=""
+                android:textSize="@dimen/_9ssp"
+                android:textColor="#ffd9363e"
+                android:fontFamily="@font/roboto"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btn_google_totp_confirm"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_48sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:background="@drawable/bg_rectangle_14radius_blue_dark"
+                android:text="@string/btn_google_totp_confirm"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/pb_google_onboarding"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/ll_google_onboarding_totp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

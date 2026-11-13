@@ -16,6 +16,7 @@ import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
+import com.doan.studyy.core.network.body.UpdateProfileBody;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
 import com.doan.studyy.data.model.GooglePhoneLinkResult;
@@ -23,6 +24,7 @@ import com.doan.studyy.data.model.GoogleRegisterResult;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.StudyActivityType;
 import com.doan.studyy.data.model.StudySession;
+import com.doan.studyy.data.model.StudyStatistics;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
@@ -199,6 +201,18 @@ public final class ApiService {
 
     // =============================================================== tai khoan
 
+    /**
+     * {@code PUT /users/me} — sua ho va ten.
+     *
+     * <p>Chi ho va ten: so dien thoai/email la dinh danh dang nhap nen phai xac
+     * minh lai (chua co luong do), con mat khau co {@code /auth/password/change}.
+     */
+    @NonNull
+    public ApiCall<User> updateProfile(@NonNull String lastName, @NonNull String firstName) {
+        UpdateProfileBody body = new UpdateProfileBody(lastName, firstName);
+        return call("PUT users/me", true, true, () -> api.updateProfile(body));
+    }
+
     /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
     @NonNull
     public ApiCall<Void> deleteAccount(@Nullable String password) {
@@ -316,7 +330,7 @@ public final class ApiService {
     }
 
     /**
-     * {@code GET /study-sessions/active/outside-study} — phien
+     * {@code GET /study-sessions/active/outside-study} - phien
      * {@code OUTSIDE_STUDY} dang hoat dong, {@code null} khi khong co (204).
      */
     @NonNull
@@ -327,6 +341,18 @@ public final class ApiService {
                 false,
                 api::activeOutsideStudy
         );
+    }
+
+    /**
+     * {@code GET /study-sessions/statistics} - thoi gian hoc that.
+     *
+     * <p>So lieu do server tinh tu segment, cat theo mui gio cua nguoi dung,
+     * nen man Trang chu va man Tong thoi gian hoc dung chung mot nguon va
+     * khong bao gio lech nhau.
+     */
+    @NonNull
+    public ApiCall<StudyStatistics> studyStatistics() {
+        return call("GET study-sessions/statistics", true, true, api::studyStatistics);
     }
 
     // ================================================================= helper

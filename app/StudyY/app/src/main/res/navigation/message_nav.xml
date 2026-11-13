@@ -1,5 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
+  danh sach man hinh trong SCREENS.
+
+  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
+  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
+  nen du lieu hien thi la mau tinh.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/message_nav">
+    android:id="@+id/message_nav"
+    app:startDestination="@id/cl_message_chat_root">
+
+    <fragment
+        android:id="@+id/cl_message_chat_root"
+        android:name="com.doan.studyy.features.message.ui.MessageChatFragment" />
+
+    <fragment
+        android:id="@+id/cl_message_reply_root"
+        android:name="com.doan.studyy.features.message.ui.MessageReplyFragment" />
+
+    <fragment
+        android:id="@+id/cl_message_state_root"
+        android:name="com.doan.studyy.features.message.ui.MessageStateFragment" />
+
 </navigation>

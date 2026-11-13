@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Graph goc. Moi module la mot nested graph; man hinh cu the nam ben trong.
+
+  Start destination duoc dat luc chay (MainActivity): auth_nav khi chua dang
+  nhap, home_nav khi da dang nhap.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main_nav">
@@ -7,5 +13,14 @@
     <include app:graph="@navigation/home_nav" />
     <include app:graph="@navigation/studyout_nav" />
     <include app:graph="@navigation/statistics_nav" />
+    <include app:graph="@navigation/flashcard_nav" />
+    <include app:graph="@navigation/test_nav" />
+    <include app:graph="@navigation/group_nav" />
+    <include app:graph="@navigation/calendar_nav" />
+    <include app:graph="@navigation/mission_nav" />
+    <include app:graph="@navigation/state_nav" />
+    <include app:graph="@navigation/message_nav" />
+    <include app:graph="@navigation/meeting_nav" />
+    <include app:graph="@navigation/notifications_nav" />
 
 </navigation>

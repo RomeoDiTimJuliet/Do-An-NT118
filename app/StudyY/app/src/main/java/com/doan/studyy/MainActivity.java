@@ -58,20 +58,43 @@ public class MainActivity extends AppCompatActivity {
         if(host != null) {
             NavController mainNav = host.getNavController();
 
-            if(savedInstanceState == null) {
-                NavInflater inflater = mainNav.getNavInflater();
-                NavGraph graph = inflater.inflate(R.navigation.main_nav);
-                //Boolean loggedIn = checkLoginStatus();
-                boolean loggedIn = false;
-                if (loggedIn) {
-                    android.util.Log.d("NAV_TEST", "User logged in. Navigating to HOME");
-                    graph.setStartDestination(R.id.home_nav);
-                } else {
-                    android.util.Log.d("NAV_TEST", "User not logged in. Navigating to AUTH");
-                    graph.setStartDestination(R.id.auth_nav);
-                }
-                mainNav.setGraph(graph);
-            }
+            // Gan thanh dieu huong duoi TRUOC khi dat graph: listener duoc goi
+            // ngay khi graph duoc dat, nho vay trang thai hien/an dung ngay tu
+            // man hinh dau tien chu khong phai cho den lan chuyen man hinh sau.
+            ScreenNavigator.bind(this, mainNav);
+
+            // Dat graph MOI lan Activity duoc tao, ke ca khi dang khoi phuc.
+            //
+            // Truoc day khoi lenh nay nam trong `if (savedInstanceState == null)`.
+            // Nhung NavHostFragment trong activity_main.xml khong khai bao
+            // app:navGraph, nen khi Activity bi tao lai (nguoi dung tat/mo man
+            // hinh, he thong thu hoi tien trinh, doi cau hinh...) graph **khong
+            // duoc dat o dau ca**, va fragment dau tien goi getGraph() se nem:
+            //
+            //   IllegalStateException: You must call setGraph() before
+            //   calling getGraph()
+            //
+            // Tren may that vivo, loi nay lam app chet ngay khi bat man hinh
+            // lai trong luc dang hoc ngoai app.
+            //
+            // Goi setGraph() khi dang khoi phuc la dung y dinh cua Navigation:
+            // NavController da restoreState() san, va setGraph() se ap lai
+            // back stack cu len graph moi. Start destination khong con y nghia
+            // trong truong hop nay (back stack da co san).
+            NavInflater inflater = mainNav.getNavInflater();
+            NavGraph graph = inflater.inflate(R.navigation.main_nav);
+
+            // Doc phien that tu SessionManager thay vi hardcode false.
+            //
+            // Truoc day app luon vao man dang nhap ke ca khi da dang nhap:
+            // nguoi dung dang nhap xong, tat app, mo lai thi bi bat dang
+            // nhap lai. Token nam trong SharedPreferences nen chi can doc ra
+            // la biet.
+            boolean loggedIn = com.doan.studyy.data.local.pref.SessionManager.get()
+                    .isLoggedIn();
+
+            graph.setStartDestination(loggedIn ? R.id.home_nav : R.id.auth_nav);
+            mainNav.setGraph(graph);
         }
         else {
             android.util.Log.d("NAV_TEST", "NavHostFragment not found");

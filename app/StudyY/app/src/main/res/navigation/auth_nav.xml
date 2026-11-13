@@ -20,9 +20,25 @@
         android:id="@+id/sv_auth_otp_reset_root"
         android:name="com.doan.studyy.features.auth.ui.OtpFragment" />
 
+    <!-- Xac minh so dien thoai: bat buoc ngay sau dang ky, truoc khi dang nhap
+         duoc (backend chi bat phone_verified khi xac nhan ma TOTP dau tien). -->
+    <fragment
+        android:id="@+id/sv_auth_verify_phone_root"
+        android:name="com.doan.studyy.features.auth.ui.VerifyPhoneFragment" />
+
     <fragment
         android:id="@+id/sv_auth_profile_root"
         android:name="com.doan.studyy.features.auth.ui.ProfileFragment" />
+
+    <!-- Đổi mật khẩu: gọi thật POST /auth/password/change. -->
+    <fragment
+        android:id="@+id/sv_auth_change_password_root"
+        android:name="com.doan.studyy.features.auth.ui.ChangePasswordFragment" />
+
+    <!-- Hoan tat tai khoan Google moi (gan so + kich hoat TOTP). -->
+    <fragment
+        android:id="@+id/cl_auth_google_onboarding_root"
+        android:name="com.doan.studyy.features.auth.ui.GoogleOnboardingFragment" />
 
     <fragment
         android:id="@+id/cl_auth_terms_root"

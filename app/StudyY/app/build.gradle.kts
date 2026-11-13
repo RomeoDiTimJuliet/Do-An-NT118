@@ -8,6 +8,23 @@ val studyyApiBaseUrl: String = (providers.gradleProperty("studyyApiBaseUrl").orN
         ?: "https://studxy-api.finnvnoi.top/api/v1/")
     .let { if (it.endsWith("/")) it else "$it/" }
 
+// Google Web Client ID. Override at build time with:
+//   -PstudyyGoogleClientId=xxxx.apps.googleusercontent.com
+//
+// Day la Client ID dang "Web application" (khong phai Android client). Server
+// dung chinh gia tri nay lam audience khi kiem tra ID token, va Credential
+// Manager dung no lam serverClientId de xin ID token co audience dung.
+//
+// Khong phai secret: no nam trong APK va duoc gui kem moi request dang nhap
+// Google duoi dang audience cua JWT.
+//
+// Mac dinh la Client ID dang "Web application" cua du an StudyY — cung gia tri
+// backend VPS dung lam audience, nen build khong kem co gi van dang nhap Google
+// duoc. Truyen -PstudyyGoogleClientId=... de doi khi can.
+val studyyGoogleClientId: String =
+    providers.gradleProperty("studyyGoogleClientId").orNull
+        ?: "130966022738-9jdcrkre04uq067qgpb2bsd1cpkets12.apps.googleusercontent.com"
+
 android {
     namespace = "com.doan.studyy"
     compileSdk {
@@ -24,6 +41,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "API_BASE_URL", "\"$studyyApiBaseUrl\"")
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$studyyGoogleClientId\"")
     }
 
     buildFeatures {
@@ -65,10 +83,18 @@ dependencies {
     implementation(libs.sdp)
     implementation(libs.ssp)
     implementation(libs.annotation)
+    implementation(libs.lifecycle.livedata)
     implementation(libs.okhttp)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.gson)
+    implementation(libs.credentials)
+    implementation(libs.credentials.play.services.auth)
+    implementation(libs.googleid)
+    // Google Sign-In SDK cu: duong du phong khi provider Credential Manager
+    // cua he dieu hanh bi kill (may vivo). Di thang qua GMS, khong qua OEM.
+    implementation(libs.play.services.auth)
+    implementation(libs.zxing)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
     testImplementation(libs.junit)

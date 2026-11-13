@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Man hinh "Xac minh so dien thoai" - buoc bat buoc ngay sau khi dang ky.
+
+  Backend danh dau `phone_verified = true` khi tai khoan xac nhan duoc ma TOTP
+  dau tien (POST /auth/totp/confirm). Truoc do tai khoan ton tai nhung khong
+  dang nhap duoc: POST /auth/login tra 403 "So dien thoai chua duoc xac minh".
+  Vi vay man hinh nay phai nam giua dang ky va dang nhap, khong the bo qua.
+
+  Hai nhom du lieu:
+    - QR + secret: lay tu response POST /auth/register (data.totp).
+    - Ma 6 so: nguoi dung doc tu Google Authenticator.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/sv_auth_verify_phone_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none"
+    android:focusableInTouchMode="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/_18sdp"
+        android:paddingEnd="@dimen/_18sdp"
+        android:paddingTop="@dimen/_16sdp"
+        android:paddingBottom="@dimen/_24sdp">
+
+        <ImageView
+            android:id="@+id/btn_auth_back"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_chevron_left"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/desc_auth_back"
+            app:layout_constraintTop_toTopOf="@id/tv_verify_title"
+            app:layout_constraintBottom_toBottomOf="@id/tv_verify_title"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_verify_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:text="@string/tv_auth_verify_phone_title"
+            android:textSize="@dimen/_18ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btn_auth_back"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_verify_subtitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:text="@string/tv_auth_verify_phone_subtitle"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="@color/study_muted"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintTop_toBottomOf="@id/tv_verify_title"
+            app:layout_constraintStart_toStartOf="@id/tv_verify_title"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- So dien thoai dang xac minh, dien tu response dang ky -->
+        <TextView
+            android:id="@+id/tv_verify_phone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:background="@drawable/bg_rectangle_14radius_blue_soft"
+            android:paddingStart="@dimen/_14sdp"
+            android:paddingEnd="@dimen/_14sdp"
+            android:paddingTop="@dimen/_12sdp"
+            android:paddingBottom="@dimen/_12sdp"
+            android:text="@string/tv_auth_verify_phone_sending"
+            android:textSize="@dimen/_12ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintTop_toBottomOf="@id/tv_verify_subtitle"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Buoc quet QR. An khi khong lay duoc secret (xin lai that bai). -->
+        <LinearLayout
+            android:id="@+id/ll_verify_qr"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:orientation="vertical"
+            app:layout_constraintTop_toBottomOf="@id/tv_verify_phone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <TextView
+                android:id="@+id/tv_verify_qr_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tv_auth_verify_scan_qr"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto" />
+
+            <com.doan.studyy.core.widget.QrCodeView
+                android:id="@+id/iv_verify_qr"
+                android:layout_width="@dimen/_170sdp"
+                android:layout_height="@dimen/_170sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_gravity="center_horizontal"
+                android:background="@color/white"
+                android:padding="@dimen/_8sdp"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_google_totp_qr" />
+
+            <TextView
+                android:id="@+id/tv_verify_secret"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:text=""
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:textIsSelectable="true" />
+
+            <TextView
+                android:id="@+id/tv_verify_manual_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:text="@string/tv_auth_verify_manual_hint"
+                android:textSize="@dimen/_9ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/pb_verify"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/ll_verify_qr"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_verify_code_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:text="@string/tv_auth_verify_code_label"
+            android:textSize="@dimen/_13ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintTop_toBottomOf="@id/pb_verify"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <com.chaos.view.PinView
+            android:id="@+id/otp_pin_view"
+            style="@style/PinWidget.PinView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:cursorVisible="true"
+            android:inputType="number"
+            android:textColor="@color/study_navy"
+            android:textSize="@dimen/_18ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:autofillHints="smsOTPCode"
+            app:itemCount="6"
+            app:itemWidth="@dimen/_40sdp"
+            app:itemHeight="@dimen/_44sdp"
+            app:itemSpacing="@dimen/_6sdp"
+            app:itemRadius="@dimen/_8sdp"
+            app:lineColor="#E0E0E0"
+            app:lineWidth="2dp"
+            app:viewType="rectangle"
+            app:layout_constraintTop_toBottomOf="@id/tv_verify_code_label"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_verify_error"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:text=""
+            android:textSize="@dimen/_9ssp"
+            android:textColor="#ffd9363e"
+            android:fontFamily="@font/roboto"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/otp_pin_view"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_verify_confirm"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_44sdp"
+            android:layout_marginTop="@dimen/_18sdp"
+            android:background="@drawable/bg_rectangle_14radius_blue"
+            android:text="@string/btn_auth_verify_confirm"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            app:layout_constraintTop_toBottomOf="@id/tv_verify_error"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/btn_verify_resend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_16sdp"
+            android:padding="@dimen/_6sdp"
+            android:text="@string/btn_auth_verify_resend"
+            android:textSize="@dimen/_12ssp"
+            android:textColor="@color/study_blue"
+            android:fontFamily="@font/roboto"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintTop_toBottomOf="@id/btn_verify_confirm"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

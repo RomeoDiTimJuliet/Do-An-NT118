@@ -1,0 +1,173 @@
+package com.doan.studyy.features.auth.viewmodel;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import com.doan.studyy.core.network.Resource;
+import com.doan.studyy.data.model.User;
+import com.doan.studyy.features.auth.data.ProfileRepository;
+
+/**
+ * Màn "Đổi mật khẩu".
+ *
+ * <p>Hai che do, quyet dinh boi {@link User#hasPassword()}:
+ * <ul>
+ *   <li><b>Đổi mật khẩu</b>: tài khoản đã có mật khẩu, bắt buộc nhập mật khẩu
+ *       hiện tại. Sai mật khẩu hiện tại thì backend trả 400 — đúng như mong đợi,
+ *       không phải lỗi mạng.</li>
+ *   <li><b>Đặt mật khẩu</b>: tài khoản tạo bằng Google chưa có mật khẩu. Ô mật
+ *       khẩu hiện tại bị ẩn và body gửi {@code currentPassword = null} (Gson bỏ
+ *       hẳn trường), backend hiểu là lần đặt đầu tiên.</li>
+ * </ul>
+ *
+ * <p>Thành công thì backend thu hồi **mọi phiên** — người dùng phải đăng nhập
+ * lại. Vì vậy {@link com.doan.studyy.features.auth.data.ProfileRepository}
+ * xoá token cục bộ ngay trong chuỗi gọi, không phải chờ Fragment làm.
+ */
+public final class ChangePasswordViewModel extends AuthViewModel {
+
+    /** Độ dài tối thiểu, khớp {@code ChangePasswordRequest.min} của backend. */
+    private static final int MIN_LENGTH = 8;
+
+    /** Độ dài tối đa, khớp {@code ChangePasswordRequest.max} của backend. */
+    private static final int MAX_LENGTH = 72;
+
+    private final ProfileRepository repository = new ProfileRepository();
+
+    /** Tai khoan hien tai; null khi chua tai xong. */
+    private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
+
+    private final MutableLiveData<Resource<User>> loadState = new MutableLiveData<>();
+
+    private final MutableLiveData<Resource<Void>> submitState = new MutableLiveData<>();
+
+    /** Loi kiem tra phia client, hien ngay duoi o mat khau. */
+    private final MutableLiveData<Integer> localError = new MutableLiveData<>();
+
+    @NonNull
+    public LiveData<User> getUserLiveData() {
+        return userLiveData;
+    }
+
+    @NonNull
+    public LiveData<Resource<User>> getLoadState() {
+        return loadState;
+    }
+
+    @NonNull
+    public LiveData<Resource<Void>> getSubmitState() {
+        return submitState;
+    }
+
+    /** Resource string cua loi client; null khi khong co. */
+    @NonNull
+    public LiveData<Integer> getLocalError() {
+        return localError;
+    }
+
+    /** True khi tai khoan da co mat khau (phai nhap mat khau hien tai). */
+    public boolean requiresCurrentPassword() {
+        User user = userLiveData.getValue();
+        return user == null || user.hasPassword();
+    }
+
+    /** Tai ho so de biet tai khoan da co mat khau chua. */
+    public void load() {
+        if (userLiveData.getValue() != null) {
+            return;
+        }
+        execute(repository.getProfile().andThen(user -> {
+            if (user != null) {
+                userLiveData.postValue(user);
+            }
+        }), loadState);
+    }
+
+    /** Xoa loi client khi nguoi dung bat dau go lai. */
+    public void clearLocalError() {
+        if (localError.getValue() != null) {
+            localError.setValue(null);
+        }
+    }
+
+    /**
+     * Kiem tra va gui yeu cau doi mat khau.
+     *
+     * <p>Kiem tra phia client chi de bao loi ngay, khong thay the kiem tra cua
+     * backend: quy tac do dai va "khac mat khau cu" van do server quyet dinh.
+     */
+    public void submit(
+            @Nullable String currentPassword,
+            @NonNull String newPassword,
+            @NonNull String confirmPassword
+    ) {
+
+        Integer error = validate(currentPassword, newPassword, confirmPassword);
+
+        if (error != null) {
+            localError.setValue(error);
+            return;
+        }
+
+        localError.setValue(null);
+
+        String current = requiresCurrentPassword() ? currentPassword : null;
+
+        execute(repository.changePassword(newPassword, confirmPassword, current), submitState);
+    }
+
+    /**
+     * Tra ve resource string cua loi dau tien, hoac null neu hop le.
+     */
+    @Nullable
+    private Integer validate(
+            @Nullable String currentPassword,
+            @NonNull String newPassword,
+            @NonNull String confirmPassword
+    ) {
+        return validationError(
+                requiresCurrentPassword(), currentPassword, newPassword, confirmPassword);
+    }
+
+    /**
+     * Quy tac kiem tra phia client, tach rieng de test duoc khong can Android.
+     *
+     * <p>Chi de bao loi ngay khi nguoi dung bam Luu. Quy tac that van o backend:
+     * server moi biet mat khau cu dung hay khong, va moi kiem tra do manh cua
+     * mat khau (neu sau nay doi chinh sach, app khong phai phat hanh lai).
+     *
+     * @return resource id cua loi, hoac {@code null} neu du dieu kien gui di
+     */
+    @Nullable
+    static Integer validationError(
+            boolean requiresCurrent,
+            @Nullable String currentPassword,
+            @NonNull String newPassword,
+            @NonNull String confirmPassword
+    ) {
+
+        if (requiresCurrent && (currentPassword == null || currentPassword.isEmpty())) {
+            return com.doan.studyy.R.string.msg_auth_current_password_required;
+        }
+
+        if (newPassword.length() < MIN_LENGTH) {
+            return com.doan.studyy.R.string.msg_auth_password_too_short;
+        }
+
+        if (newPassword.length() > MAX_LENGTH) {
+            return com.doan.studyy.R.string.msg_auth_password_too_long;
+        }
+
+        if (!newPassword.equals(confirmPassword)) {
+            return com.doan.studyy.R.string.msg_auth_password_not_match;
+        }
+
+        if (currentPassword != null && newPassword.equals(currentPassword)) {
+            return com.doan.studyy.R.string.msg_auth_password_same_as_old;
+        }
+
+        return null;
+    }
+}

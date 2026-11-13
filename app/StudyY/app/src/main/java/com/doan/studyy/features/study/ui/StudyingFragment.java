@@ -11,25 +11,24 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.utils.DurationFormat;
+import com.doan.studyy.data.model.StudySessionStatus;
 import com.doan.studyy.databinding.S08StudyoutStudyingFragmentBinding;
-import com.doan.studyy.features.study.sensor.FaceDownDetector;
 import com.doan.studyy.features.study.viewmodel.StudyingViewModel;
 
 /**
- * Man hinh 3/5: dong ho dang chay, dien thoai dang up xuong.
+ * Man hinh 3/5: dong ho dang chay, phan tren dien thoai dang bi che.
  *
  * <p>Dong ho chi hien so giay do server tinh cong phan troi qua ke tu
  * {@code serverTime} — xem {@code StudySession#projectSecondsAt(long)}.
  *
  * <p>Nguoi dung nhac may len thi server chot gio ({@code pick-up}) va app sang
- * man hinh tam dung. Neu phien bi server dong (job quet thay app chet) thi
- * khong con gi de dem, dua thang ve man hinh tong ket.
+ * man hinh tam dung. Camera nhac may do {@code StudyTrackingService} phat
+ * hien; man hinh nay chi doi khi server tra status {@code PAUSED}.
  */
 public final class StudyingFragment extends StudyFragment {
 
     private S08StudyoutStudyingFragmentBinding binding;
     private StudyingViewModel viewModel;
-    private FaceDownDetector detector;
     private boolean navigating;
 
     public StudyingFragment() {
@@ -48,16 +47,18 @@ public final class StudyingFragment extends StudyFragment {
                 binding.btnStudyoutStudyingTimer.setText(
                         DurationFormat.clock(seconds == null ? 0L : seconds)));
 
+        observeSession();
+
         // Back = nhac may len: dung dong ho truoc khi roi man hinh, neu khong
         // server van tinh gio trong khi nguoi dung da thoat.
-        onClick(binding.btnStudyoutBack, this::pauseAndGoToPause);
+        onClick(binding.btnStudyoutBack, this::pauseNow);
 
         requireActivity().getOnBackPressedDispatcher().addCallback(
                 getViewLifecycleOwner(),
                 new OnBackPressedCallback(true) {
                     @Override
                     public void handleOnBackPressed() {
-                        pauseAndGoToPause();
+                        pauseNow();
                     }
                 }
         );
@@ -74,30 +75,29 @@ public final class StudyingFragment extends StudyFragment {
                 exitToHome();
             }
         });
-
-        detector = new FaceDownDetector(requireContext(), new FaceDownDetector.Listener() {
-            @Override
-            public void onFaceDown() {
-                // Van dang up may: khong lam gi.
-            }
-
-            @Override
-            public void onFaceUp() {
-                if (!isAdded()) {
-                    return;
-                }
-                pauseAndGoToPause();
-            }
-        });
     }
 
-    private void pauseAndGoToPause() {
+    /** Nhac may len theo y nguoi dung (nut Back): server chot gio truoc. */
+    private void pauseNow() {
         if (navigating) {
             return;
         }
         navigating = true;
         viewModel.pickUp();
-        goTo(R.id.cl_studyout_pause_root);
+        // Khong doi server: dong ho dung ngay, va man hinh tam dung se duoc
+        // mo khi response ve ({@link #destinationForStatus}).
+    }
+
+    @Override
+    protected int destinationForStatus(@NonNull StudySessionStatus status) {
+        if (status == StudySessionStatus.PAUSED) {
+            return R.id.cl_studyout_pause_root;
+        }
+        if (status == StudySessionStatus.COMPLETED
+                || status == StudySessionStatus.CANCELLED) {
+            return R.id.cl_studyout_summary_root;
+        }
+        return 0;
     }
 
     @Override
@@ -105,20 +105,11 @@ public final class StudyingFragment extends StudyFragment {
         super.onResume();
         navigating = false;
 
-        if (detector != null) {
-            // Man hinh co the duoc mo lai sau khi app bi kill: doc lai so giay
-            // server da tinh thay vi hien 00:00:00. Ham tu bo qua khi phien
-            // dang chay hoac dang tao (tranh xoa mat phien vua tao).
+        // Man hinh co the duoc mo lai sau khi app bi kill: doc lai so giay
+        // server da tinh thay vi hien 00:00:00. Ham tu bo qua khi phien dang
+        // chay hoac dang tao (tranh xoa mat phien vua tao).
+        if (viewModel != null) {
             viewModel.refreshActiveIfIdle();
-            detector.start();
         }
-    }
-
-    @Override
-    public void onPause() {
-        if (detector != null) {
-            detector.stop();
-        }
-        super.onPause();
     }
 }

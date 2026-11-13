@@ -1,5 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
+  danh sach man hinh trong SCREENS.
+
+  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
+  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
+  nen du lieu hien thi la mau tinh.
+
+  Ghi chu module 6: cac fragment lich da duoc lam that (du lieu luu offline
+  trong SharedPreferences). Cac <argument> duoi day chi mo ta tham so ma man
+  hinh do nhan; khong doi ten id / class nao.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/calendar_nav">
+    android:id="@+id/calendar_nav"
+    app:startDestination="@id/cl_calendar_events_root">
+
+    <fragment
+        android:id="@+id/cl_calendar_events_root"
+        android:name="com.doan.studyy.features.calendar.ui.CalendarEventsFragment" />
+
+    <fragment
+        android:id="@+id/cl_calendar_create_event_root"
+        android:name="com.doan.studyy.features.calendar.ui.CalendarCreateEventFragment">
+        <!-- Ngay nguoi dung dang chon o man lich (epoch day), de su kien moi roi
+             dung ngay do. -1 = hom nay.
+
+             Phai viet "-1L": NavInflater doc defaultValue theo kieu literal cua
+             XML, "-1" la Integer nen khong khop argType="long" va nem
+             XmlPullParserException ngay khi inflate graph -> app crash luc mo. -->
+        <argument
+            android:name="dayEpochDay"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cl_calendar_adjust_root"
+        android:name="com.doan.studyy.features.calendar.ui.CalendarAdjustFragment">
+        <!-- Id su kien can sua. Nullable: man hinh hien thi trang thai rong neu
+             thieu, khong crash. -->
+        <argument
+            android:name="eventId"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cl_calendar_adjust_time_root"
+        android:name="com.doan.studyy.features.calendar.ui.CalendarAdjustTimeFragment" />
+
+    <fragment
+        android:id="@+id/cl_calendar_recurrence_root"
+        android:name="com.doan.studyy.features.calendar.ui.CalendarRecurrenceFragment" />
+
 </navigation>

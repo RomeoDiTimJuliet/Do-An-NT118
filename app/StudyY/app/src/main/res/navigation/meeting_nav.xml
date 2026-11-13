@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
+  danh sach man hinh trong SCREENS.
+
+  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
+  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
+  nen du lieu hien thi la mau tinh.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/meeting_nav">
+    android:id="@+id/meeting_nav"
+    app:startDestination="@id/cl_meeting_room_root">
+
+    <fragment
+        android:id="@+id/cl_meeting_room_root"
+        android:name="com.doan.studyy.features.room.ui.MeetingRoomFragment" />
+
+    <fragment
+        android:id="@+id/cl_meeting_devices_root"
+        android:name="com.doan.studyy.features.room.ui.MeetingDevicesFragment" />
+
+    <fragment
+        android:id="@+id/cl_meeting_menu_root"
+        android:name="com.doan.studyy.features.room.ui.MeetingMenuFragment" />
+
+    <fragment
+        android:id="@+id/cl_meeting_screen_share_root"
+        android:name="com.doan.studyy.features.room.ui.MeetingScreenShareFragment" />
+
 </navigation>

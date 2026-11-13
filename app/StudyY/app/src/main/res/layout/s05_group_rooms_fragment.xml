@@ -54,7 +54,7 @@
         android:layout_marginEnd="@dimen/_16sdp"
         android:background="@drawable/bg_rectangle_20radius_blue_light"
         android:gravity="center"
-        android:text=""
+        android:text="ĐN"
         tools:text="ĐN"
         android:textColor="@color/study_blue"
         android:textSize="@dimen/_12ssp"

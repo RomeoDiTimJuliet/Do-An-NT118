@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.doan.studyy.R;
 import com.doan.studyy.core.utils.DurationFormat;
 import com.doan.studyy.databinding.S08StudyoutSummaryFragmentBinding;
+import com.doan.studyy.features.study.tracking.StudyTrackingService;
 import com.doan.studyy.features.study.viewmodel.SummaryViewModel;
 
 /**
@@ -38,8 +39,10 @@ public final class SummaryFragment extends StudyFragment {
         binding = S08StudyoutSummaryFragmentBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(SummaryViewModel.class);
 
-        // Da ket thuc: khong con gi de tick hay heartbeat.
+        // Da ket thuc: khong con gi de tick hay heartbeat, va khong duoc de
+        // service tiep tuc giu cam bien + wakelock.
         viewModel.settleAfterFinish();
+        StudyTrackingService.stop(requireContext());
 
         binding.tvStudyoutTotalTimeValue.setText(DurationFormat.summaryDuration(0L));
         binding.tvStudyoutOutsideDuration.setText(DurationFormat.summaryDuration(0L));

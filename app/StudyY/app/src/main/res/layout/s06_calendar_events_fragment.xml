@@ -86,6 +86,19 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
+                <ImageView
+                    android:id="@+id/btn_calendar_prev_month"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginEnd="@dimen/_6sdp"
+                    android:padding="@dimen/_4sdp"
+                    android:background="@drawable/bg_rectangle_6radius_white_stroke_gray_border"
+                    android:src="@drawable/ic_chevron_left_dark"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/cd_calendar_month_prev"
+                    android:clickable="true"
+                    android:focusable="true" />
+
                 <TextView
                     android:id="@+id/tv_calendar_month_badge"
                     android:layout_width="wrap_content"
@@ -98,6 +111,19 @@
                     android:textSize="@dimen/_11ssp"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto" />
+
+                <ImageView
+                    android:id="@+id/btn_calendar_next_month"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_marginStart="@dimen/_6sdp"
+                    android:padding="@dimen/_4sdp"
+                    android:background="@drawable/bg_rectangle_6radius_white_stroke_gray_border"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/cd_calendar_month_next"
+                    android:clickable="true"
+                    android:focusable="true" />
 
                 <View
                     android:layout_width="0dp"
@@ -243,7 +269,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_16sdp"
-                android:text="Sự kiện sắp tới"
+                android:text="@string/tv_calendar_upcoming_title"
                 android:textSize="@dimen/_14ssp"
                 android:textColor="#ff18233c"
                 android:textStyle="bold"
@@ -260,13 +286,33 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
                 android:gravity="center"
-                android:text="Hiện chưa có sự kiện nào"
+                android:text="@string/tv_calendar_events_empty_day"
                 android:textColor="#ff5f6b84"
                 android:textSize="@dimen/_12ssp"
                 android:fontFamily="@font/roboto"
                 app:layout_constraintTop_toBottomOf="@id/tv_calendar_upcoming_title"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
+
+            <!--
+              Danh sách sự kiện của ngày đang chọn. Trước đây màn hình chỉ có
+              TextView rỗng tĩnh; danh sách động cần một RecyclerView riêng.
+              Ẩn/hiện cặp này trong CalendarEventsFragment.
+            -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_calendar_events"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:overScrollMode="never"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintTop_toBottomOf="@id/tv_calendar_empty_events"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:listitem="@layout/s06_calendar_event_item"
+                tools:itemCount="2" />
 
             <!-- Dãy nút thao tác đáy: Tạo sự kiện + Nhập lịch (Gom nhóm LinearLayout dọc theo B4, neo đáy theo C1) -->
             <LinearLayout
@@ -275,7 +321,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_16sdp"
                 android:orientation="vertical"
-                app:layout_constraintTop_toBottomOf="@id/tv_calendar_empty_events"
+                app:layout_constraintTop_toBottomOf="@id/rv_calendar_events"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">

@@ -18,6 +18,12 @@ public final class Constants {
     /** Dia chi backend, luon ket thuc bang '/'. */
     public static final String BASE_URL = BuildConfig.API_BASE_URL;
 
+    /**
+     * Google Web Client ID (audience cua ID token). De trong khi chua cau hinh
+     * — nut Google se bao ro thay vi gui request chac chan bi tu choi.
+     */
+    public static final String GOOGLE_WEB_CLIENT_ID = BuildConfig.GOOGLE_WEB_CLIENT_ID;
+
     // ---------------------------------------------------------------- timeouts
 
     public static final long CONNECT_TIMEOUT_SECONDS = 15L;
@@ -34,6 +40,16 @@ public final class Constants {
     public static final String KEY_TOKEN_TYPE = "pref_token_type";
     public static final String KEY_EXPIRES_AT = "pref_expires_at";
     public static final String KEY_USER_ID = "pref_user_id";
+
+    /**
+     * Ten hien thi va chu viet tat cua nguoi dang dang nhap.
+     *
+     * <p>Luu lai de avatar o header moi tab hien dung ngay khi mo man hinh, ma
+     * khong phai goi {@code GET /auth/me} lai cho tung tab. Duoc cap nhat moi
+     * lan server tra ve ho so (dang nhap, {@code /auth/me}, {@code PUT /users/me}).
+     */
+    public static final String KEY_USER_NAME = "pref_user_name";
+    public static final String KEY_USER_INITIALS = "pref_user_initials";
 
     // --------------------------------------------------------------- endpoint
 

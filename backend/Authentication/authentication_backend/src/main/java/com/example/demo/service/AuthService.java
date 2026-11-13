@@ -5,6 +5,7 @@ import com.example.demo.dto.RegisterResponse;
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.LoginResponse;
 import com.example.demo.dto.RefreshRequest;
+import com.example.demo.dto.UpdateProfileRequest;
 import com.example.demo.dto.UserProfileResponse;
 
 import com.example.demo.entity.AuthSession;
@@ -406,6 +407,52 @@ public class AuthService {
                 user.isTotpEnabled(),
                 user.getPasswordHash() != null
         );
+    }
+
+    /**
+     * Sua ho va ten ({@code PUT /api/v1/users/me}).
+     *
+     * <p>Chi hai truong nay: so dien thoai va email la dinh danh dang nhap
+     * (doi phai xac minh lai), mat khau co endpoint rieng.
+     *
+     * <p>Trim truoc khi luu de ten nhap tu ban phim khong mang khoang trang
+     * thua vao DB. Backend cho phep chuoi rong vi tai khoan Google co the
+     * chua co ten.
+     *
+     * @return ho so sau khi sua, cung hinh dang voi {@code GET /auth/me}
+     */
+    @Transactional
+    public UserProfileResponse updateProfile(
+            Long userId,
+            UpdateProfileRequest request
+    ) {
+
+        User user = userRepository
+                .findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Tài khoản không hợp lệ"
+                ));
+
+        user.setLastName(normalizeName(request.lastName()));
+        user.setFirstName(normalizeName(request.firstName()));
+
+        userRepository.save(user);
+
+        return getProfile(userId);
+    }
+
+    /**
+     * Chuan hoa ten: trim va gop khoang trang lien tiep.
+     *
+     * <p>{@code null} thanh chuoi rong — entity khai bao {@code NOT NULL}.
+     */
+    private static String normalizeName(String value) {
+
+        if (value == null) {
+            return "";
+        }
+
+        return value.trim().replaceAll("\\s+", " ");
     }
 
 

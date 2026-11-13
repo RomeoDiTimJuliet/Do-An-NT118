@@ -2,11 +2,13 @@ package com.doan.studyy.features.home.ui;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.databinding.S02HomeFragmentBinding;
 import com.doan.studyy.features.home.viewmodel.HomeViewModel;
@@ -14,6 +16,16 @@ import com.doan.studyy.features.home.viewmodel.HomeViewModel;
 public class HomeFragment extends BaseScreenFragment {
 
     private S02HomeFragmentBinding binding;
+
+    /**
+     * Giữ lại ViewModel để {@link #onResume()} tải lại số liệu.
+     *
+     * <p>Trước đây đây là biến cục bộ và ViewModel chỉ tải số liệu một lần
+     * trong constructor. Hệ quả: học xong một phiên ngoài app, bấm "Hoàn tất"
+     * quay về Trang chủ thì đồng hồ vẫn đứng ở con số của lần mở app trước —
+     * người dùng thấy thời gian vừa học biến mất.
+     */
+    private HomeViewModel homeViewModel;
 
     public HomeFragment() {
     }
@@ -23,7 +35,7 @@ public class HomeFragment extends BaseScreenFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = S02HomeFragmentBinding.bind(view);
-        HomeViewModel homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
+        homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
 
         // Observe today study timer
         homeViewModel.getTodayTimer().observe(getViewLifecycleOwner(), timer ->
@@ -44,6 +56,73 @@ public class HomeFragment extends BaseScreenFragment {
         // Observe user avatar initials
         homeViewModel.getAvatar().observe(getViewLifecycleOwner(), avatar ->
                 binding.btnHomeAvatar.setText(avatar));
+
+        observeUpcomingEvent(homeViewModel);
+    }
+
+    /**
+     * Tải lại số liệu mỗi lần quay lại Trang chủ.
+     *
+     * <p>Đặt ở {@code onResume} chứ không phải {@code onViewCreated} vì
+     * fragment có thể được giữ nguyên trong back stack: học xong một phiên
+     * ngoài app rồi bấm "Hoàn tất", Trang chủ hiện lại từ back stack nên
+     * {@code onViewCreated} không chạy lần nữa. Không tải lại thì đồng hồ đứng
+     * ở con số của lần mở app trước và người dùng tưởng thời gian vừa học bị
+     * mất.
+     *
+     * <p>Không kiểm tra {@code getViewLifecycleOwner()}: {@code onResume} chỉ
+     * chạy khi view đã được tạo và chưa bị huỷ, nên binding còn hợp lệ.
+     */
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (homeViewModel != null) {
+            homeViewModel.loadStatistics();
+        }
+    }
+
+    /**
+     * Đổ sự kiện sắp diễn ra vào card "Sắp diễn ra".
+     *
+     * <p>Card này là một {@code <include>} của {@code s06_calendar_event_item},
+     * nên view con nằm trong cùng cây view nhưng phải tìm qua
+     * {@code findViewById} — binding chỉ sinh trường cho {@code <include>} có id,
+     * còn hai TextView bên trong thì không.
+     *
+     * <p>Không có sự kiện nào thì ẩn cả cụm tiêu đề "Sắp diễn ra" lẫn card, thay
+     * vì để lại một khung trắng không giải thích.
+     */
+    private void observeUpcomingEvent(@NonNull HomeViewModel viewModel) {
+
+        // <include> có id nên View Binding sinh sẵn một binding con cho nó —
+        // dùng thẳng binding đó thay vì tự findViewById cho hai TextView.
+        final View card = binding.incHomeUpcomingEvent.getRoot();
+        final TextView title = binding.incHomeUpcomingEvent.tvCalendarEventTitle;
+        final TextView time = binding.incHomeUpcomingEvent.tvCalendarEventTime;
+
+        viewModel.getUpcomingTitle().observe(getViewLifecycleOwner(), value -> {
+
+            boolean hasEvent = value != null && !value.trim().isEmpty();
+
+            card.setVisibility(hasEvent ? View.VISIBLE : View.GONE);
+
+            // Tiêu đề mục "Sắp diễn ra" phải ẩn theo: để lại một tiêu đề trống
+            // bên dưới là một khoảng trắng không có gì giải thích.
+            binding.tvHomeUpcomingSectionTitle.setVisibility(
+                    hasEvent ? View.VISIBLE : View.GONE);
+
+            if (hasEvent) {
+                title.setText(value);
+            }
+        });
+
+        viewModel.getUpcomingTime().observe(getViewLifecycleOwner(), value -> {
+            if (value != null) {
+                time.setText(value);
+            }
+        });
+
+        viewModel.loadUpcoming(requireContext().getApplicationContext());
     }
 
     // Clear view binding reference when view is destroyed

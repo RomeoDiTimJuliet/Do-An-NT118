@@ -105,7 +105,7 @@
                 android:layout_marginEnd="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_4sdp"
                 android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
-                android:hint="Họp nhóm NT118"
+                android:hint="@string/hint_calendar_event_name"
                 android:textColor="#ff18233c"
                 android:textColorHint="#ff5f6b84"
                 android:textSize="@dimen/_11ssp"
@@ -119,7 +119,47 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_calendar_event_name_label" />
 
-            <!-- Field 2: Bắt đầu -->
+            <!-- Field 2: Ghi chú (thêm mới; layout gốc không có ô ghi chú) -->
+            <TextView
+                android:id="@+id/tv_calendar_note_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:text="@string/tv_calendar_note_label"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff5f6b84"
+                android:fontFamily="@font/roboto"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/et_calendar_event_name" />
+
+            <EditText
+                android:id="@+id/et_calendar_event_note"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_64sdp"
+                android:layout_marginStart="@dimen/_18sdp"
+                android:layout_marginEnd="@dimen/_18sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
+                android:gravity="top|start"
+                android:hint="@string/hint_calendar_event_note"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLines="4"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                android:textColor="#ff18233c"
+                android:textColorHint="#ff5f6b84"
+                android:textSize="@dimen/_11ssp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/tv_calendar_note_label" />
+
+            <!-- Field 3: Bắt đầu -->
             <TextView
                 android:id="@+id/tv_calendar_start_time_label"
                 android:layout_width="0dp"
@@ -133,7 +173,7 @@
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/et_calendar_event_name" />
+                app:layout_constraintTop_toBottomOf="@+id/et_calendar_event_note" />
 
             <FrameLayout
                 android:id="@+id/fl_calendar_start_time"
@@ -162,7 +202,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:paddingStart="@dimen/_12sdp"
-                    android:hint="Chọn giờ bắt đầu"
+                    android:hint="@string/hint_calendar_start_time"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
                     android:fontFamily="@font/roboto" />
@@ -219,7 +259,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:paddingStart="@dimen/_12sdp"
-                    android:hint="Chọn giờ kết thúc"
+                    android:hint="@string/hint_calendar_end_time"
                     android:textSize="@dimen/_11ssp"
                     android:textColor="#ff18233c"
                     android:fontFamily="@font/roboto" />

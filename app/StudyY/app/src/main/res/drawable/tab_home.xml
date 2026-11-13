@@ -1,9 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon tab Trang chu. Mau lay tu tint dat luc chay (ScreenNavigator):
+     #8794A9 khi khong chon, #6158EF khi dang chon — do tren anh Figma
+     422_2507.png / 422_1251.png. De mau trung tinh o day de tint an toan. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:fillColor="@color/study_blue"
-        android:pathData="M4,10.8L12,4L20,10.8V20H15V15H9V20H4V10.8Z" />
+        android:fillColor="#FF8794A9"
+        android:pathData="M4 10.8L12 4 20 10.8V20H15V15H9V20H4V10.8Z"/>
 </vector>

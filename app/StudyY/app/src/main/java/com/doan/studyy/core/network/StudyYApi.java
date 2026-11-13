@@ -16,6 +16,7 @@ import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
+import com.doan.studyy.core.network.body.UpdateProfileBody;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
 import com.doan.studyy.data.model.GooglePhoneLinkResult;
@@ -23,6 +24,7 @@ import com.doan.studyy.data.model.GoogleRegisterResult;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.StudyActivityType;
 import com.doan.studyy.data.model.StudySession;
+import com.doan.studyy.data.model.StudyStatistics;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
@@ -35,6 +37,7 @@ import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.HTTP;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 import retrofit2.http.Path;
 
 /**
@@ -144,6 +147,16 @@ public interface StudyYApi {
 
     // =============================================================== tai khoan
 
+    /**
+     * {@code PUT /users/me} — sua ho va ten cua chinh minh.
+     *
+     * <p>Tra ve cung hinh dang voi {@code GET /auth/me} de man hinh Profile cap
+     * nhat ngay ma khong phai goi them mot request.
+     */
+    @NonNull
+    @PUT("users/me")
+    Call<ApiResponse<User>> updateProfile(@NonNull @Body UpdateProfileBody body);
+
     /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
     @NonNull
     @HTTP(method = "DELETE", path = "users/me", hasBody = true)
@@ -238,4 +251,16 @@ public interface StudyYApi {
     @NonNull
     @GET("study-sessions/active/outside-study")
     Call<ApiResponse<StudySession>> activeOutsideStudy();
+
+    /**
+     * {@code GET /study-sessions/statistics} — thoi gian hoc that cua nguoi
+     * dang dang nhap.
+     *
+     * <p>Tra ca ngay lan thang trong mot response: man Trang chu va man Tong
+     * thoi gian hoc can hai con so khac nhau nhung cung mot nguon, nen gop lai
+     * de chi mot vong goi mang va khong bao gio lech nhau.
+     */
+    @NonNull
+    @GET("study-sessions/statistics")
+    Call<ApiResponse<StudyStatistics>> studyStatistics();
 }

@@ -36,6 +36,21 @@
             <string name="tv_auth_clear_icon">✕</string>
             <string name="btn_back">Quay lại</string>
 
+        <!--s01_auth_change_password_fragment.xml-->
+            <string name="tv_auth_current_password_label">Mật khẩu hiện tại</string>
+            <string name="tv_auth_password_requirement">Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số.</string>
+            <string name="btn_auth_change_password">Đổi mật khẩu</string>
+            <string name="msg_auth_change_password_success">Đã đổi mật khẩu. Vui lòng đăng nhập lại.</string>
+            <string name="msg_auth_current_password_required">Vui lòng nhập mật khẩu hiện tại.</string>
+            <string name="msg_auth_password_too_short">Mật khẩu mới phải có ít nhất 8 ký tự.</string>
+            <string name="msg_auth_password_too_long">Mật khẩu không được vượt quá 72 ký tự.</string>
+            <string name="msg_auth_password_not_match">Mật khẩu nhập lại không khớp.</string>
+            <string name="msg_auth_password_same_as_old">Mật khẩu mới phải khác mật khẩu hiện tại.</string>
+            <string name="msg_auth_set_password_success">Đã đặt mật khẩu. Bạn có thể đăng nhập bằng mật khẩu này.</string>
+            <string name="title_auth_set_password">Đặt mật khẩu</string>
+            <string name="msg_auth_name_required">Vui lòng nhập tên.</string>
+            <string name="msg_auth_name_invalid">Tên không được chứa chữ số hoặc ký tự đặc biệt.</string>
+
         <!--s01_auth_forgot_pass_fragment.xml-->
             <string name="tv_auth_forgot_password">Quên mật khẩu</string>
             <string name="tv_auth_verify_email_otp">Xác thực qua email / OTP</string>
@@ -67,6 +82,18 @@
             <string name="tv_auth_or_login_with">Hoặc đăng nhập với</string>
             <string name="tv_auth_no_account">Chưa có tài khoản?</string>
             <string name="btn_auth_register_now">Đăng ký ngay</string>
+
+        <!--s01_auth_google_onboarding_fragment.xml-->
+            <string name="tv_google_onboarding_title">Hoàn tất tài khoản</string>
+            <string name="tv_google_onboarding_subtitle">Chỉ còn hai bước để dùng StudyY</string>
+            <string name="tv_google_phone_label">Số điện thoại</string>
+            <string name="hint_google_phone">09xx xxx xxx</string>
+            <string name="btn_google_phone_continue">Tiếp tục</string>
+            <string name="tv_google_totp_instruction">Mở Google Authenticator, quét mã dưới đây rồi nhập mã 6 số hiện trên ứng dụng.</string>
+            <string name="desc_google_totp_qr">Mã QR để thêm StudyY vào Google Authenticator</string>
+            <string name="tv_google_totp_code_label">Mã xác thực</string>
+            <string name="hint_google_totp_code">000000</string>
+            <string name="btn_google_totp_confirm">Xác nhận và đăng nhập</string>
 
         <!--s01_auth_otp_reset_fragment.xml-->
             <string name="tv_auth_otp_reset_title">Mã OTP &amp; đặt lại</string>
@@ -395,23 +422,36 @@
         <!--s08_studyout_wait_fragment.xml-->
             <string name="desc_studyout_back">Quay lại</string>
             <string name="tv_studyout_prepare_title">Chuẩn bị học ngoài app</string>
-            <string name="tv_studyout_record_time_flip_phone_desc">StudyY sẽ ghi nhận thời gian khi điện thoại úp xuống.</string>
-            <string name="tv_studyout_flip_phone_start_timing_callout">Úp điện thoại xuống để bắt đầu tính giờ</string>
+            <string name="tv_studyout_record_time_flip_phone_desc">StudyY ghi nhận thời gian khi điện thoại đặt úp và giữ yên hoàn toàn.</string>
+            <string name="tv_studyout_flip_phone_start_timing_callout">Đặt úp điện thoại xuống và giữ yên để bắt đầu</string>
             <string name="tv_studyout_reopen_to_check_time_note">Bạn có thể mở lại StudyY để xem thời lượng đã ghi nhận.</string>
-            <string name="tv_studyout_sensor_not_flipped_status">Chưa phát hiện úp máy</string>
+            <string name="tv_studyout_sensor_not_flipped_status">Chưa phát hiện điện thoại úp</string>
             <string name="btn_studyout_exit_study_outside">Thoát học ngoài app</string>
+
+        <!--Thông báo của phiên học ngoài app (foreground service, kênh study_tracking)-->
+            <string name="notif_study_tracking_channel">Đang học ngoài app</string>
+            <string name="notif_study_tracking_channel_desc">Giữ cảm biến và đồng hồ học ngoài app hoạt động khi màn hình tắt.</string>
+            <string name="notif_study_tracking_title">Đang ghi nhận thời gian học</string>
+            <string name="notif_study_tracking_text">Đặt úp điện thoại để tính giờ, nhấc lên để tạm dừng.</string>
+
+        <!--Hộp thoại xin quyền thông báo trước khi vào phiên học ngoài app-->
+            <string name="perm_notif_title">Cần quyền thông báo</string>
+            <string name="perm_notif_message">Khi bạn đặt úp điện thoại, StudyY chạy một thông báo để giữ phiên học hoạt động lúc màn hình tắt — nhờ vậy thời gian vẫn được tính và bạn luôn dừng được phiên từ thông báo.\n\nNếu không cấp quyền, phiên vẫn chạy nhưng bạn sẽ không thấy thông báo đó.</string>
+            <string name="perm_notif_grant">Cấp quyền</string>
+            <string name="perm_notif_skip">Để sau</string>
+            <string name="progress_auth_login">Đang xử lý, vui lòng chờ...</string>
 
         <!--s08_studyout_pause_fragment.xml-->
             <string name="tv_studyout_paused_title">Học ngoài app đang tạm dừng</string>
             <string name="tv_studyout_paused_status">ĐANG TẠM DỪNG</string>
-            <string name="tv_studyout_paused_pickup_phone_desc">StudyY đã tạm dừng khi bạn nhấc điện thoại lên.</string>
+            <string name="tv_studyout_paused_pickup_phone_desc">StudyY đã tạm dừng khi điện thoại không còn úp hoặc không ổn định.</string>
             <string name="btn_studyout_finish_study_outside">Kết thúc học ngoài app</string>
 
         <!--s08_studyout_studying_fragment.xml-->
             <string name="tv_studyout_studying_title">Đang học ngoài app</string>
             <string name="tv_studyout_recording_status">ĐANG GHI NHẬN HỌC NGOÀI APP</string>
-            <string name="tv_studyout_phone_face_down_status">ĐIỆN THOẠI ĐANG ÚP XUỐNG</string>
-            <string name="tv_studyout_keep_phone_face_down_desc">Giữ điện thoại úp xuống để tiếp tục</string>
+            <string name="tv_studyout_phone_face_down_status">ĐIỆN THOẠI ĐANG ÚP</string>
+            <string name="tv_studyout_keep_phone_face_down_desc">Giữ điện thoại úp và ổn định để tiếp tục</string>
 
         <!--s08_studyout_summary_fragment.xml-->
             <string name="tv_studyout_summary_title">Tổng kết phiên học ngoài app</string>
@@ -529,10 +569,62 @@
     <string name="tv_splash_tagline">Học tập hiệu quả • Nâng tầm tri thức</string>
     <string name="tv_splash_footer">StudyY Platform • Smart Learning</string>
     <!-- Study outside app: extra UI text -->
-    <string name="tv_studyout_summary_outside_note">Chế độ úp điện thoại</string>
+    <string name="tv_studyout_summary_outside_note">Học ngoài app</string>
     <string name="tv_studyout_summary_in_app_note">Trong ứng dụng</string>
-    <string name="tv_studyout_sensor_unavailable">Thiết bị không hỗ trợ cảm biến úp máy.</string>
+    <string name="tv_studyout_sensor_unavailable">Thiết bị không hỗ trợ cảm biến hướng cần thiết.</string>
     <string name="tv_studyout_session_start_failed">Không bắt đầu được phiên học. Vui lòng thử lại.</string>
-    <string name="tv_studyout_sensor_note_on_resume">Giữ điện thoại úp xuống để tiếp tục tính giờ.</string>
+    <string name="tv_studyout_sensor_note_on_resume">Đặt úp điện thoại và giữ yên để tiếp tục tính giờ.</string>
     <string name="tv_studyout_summary_no_data">Chưa có dữ liệu</string>
+
+    <!--s06_calendar-->
+    <!--Màn lịch chính-->
+        <string name="cd_calendar_month_prev">Tháng trước</string>
+        <string name="cd_calendar_month_next">Tháng sau</string>
+        <string name="tv_calendar_events_empty">Hiện chưa có sự kiện nào</string>
+        <string name="tv_calendar_events_empty_day">Ngày này chưa có sự kiện</string>
+        <string name="tv_calendar_upcoming_title">Sự kiện trong ngày</string>
+        <string name="tv_calendar_month_title_format">Tháng %1$d, %2$d</string>
+        <string name="tv_calendar_event_count_format">%1$d sự kiện</string>
+        <string name="tv_calendar_event_time_format">%1$s - %2$s</string>
+        <string name="tv_calendar_event_repeats_suffix">· Lặp lại</string>
+    <!--Màn tạo/điều chỉnh sự kiện-->
+        <string name="hint_calendar_event_name">Họp nhóm NT118</string>
+        <string name="hint_calendar_event_note">Ghi chú cho sự kiện (không bắt buộc)</string>
+        <string name="hint_calendar_start_time">Chọn giờ bắt đầu</string>
+        <string name="hint_calendar_end_time">Chọn giờ kết thúc</string>
+        <string name="hint_calendar_recurrence_none">Không lặp lại</string>
+        <string name="hint_calendar_recurrence_daily">Hằng ngày</string>
+        <string name="hint_calendar_recurrence_weekly">Hằng tuần</string>
+        <string name="hint_calendar_recurrence_custom">Các ngày đã chọn trong tuần</string>
+        <string name="tv_calendar_note_label">Ghi chú</string>
+        <string name="msg_calendar_title_required">Vui lòng nhập tên sự kiện/mục tiêu.</string>
+        <string name="msg_calendar_time_invalid">Giờ kết thúc phải sau giờ bắt đầu.</string>
+        <string name="msg_calendar_event_not_found">Không tìm thấy sự kiện này.</string>
+        <string name="msg_calendar_event_saved">Đã lưu sự kiện/mục tiêu.</string>
+        <string name="msg_calendar_event_deleted">Đã xóa sự kiện/mục tiêu.</string>
+        <string name="msg_calendar_delete_confirm_title">Xóa sự kiện/mục tiêu</string>
+        <string name="msg_calendar_delete_confirm_message">Sự kiện/mục tiêu này sẽ bị xóa khỏi lịch. Bạn có chắc không?</string>
+        <string name="btn_calendar_delete_confirm">Xóa</string>
+        <string name="btn_calendar_cancel">Hủy</string>
+    <!--Màn chọn giờ-->
+        <string name="tv_calendar_pick_hour_title">Chọn giờ</string>
+        <string name="tv_calendar_pick_start_time_title">Chọn giờ bắt đầu</string>
+        <string name="tv_calendar_pick_end_time_title">Chọn giờ kết thúc</string>
+        <string name="btn_calendar_time_confirm">Chọn giờ này</string>
+    <!--Màn xác minh số điện thoại (ngay sau đăng ký)-->
+        <string name="tv_auth_verify_phone_title">Xác minh số điện thoại</string>
+        <string name="tv_auth_verify_phone_subtitle">Bước cuối để kích hoạt tài khoản</string>
+        <string name="tv_auth_verify_phone_sending">Đang chuẩn bị mã xác minh…</string>
+        <string name="tv_auth_verify_phone_number">Số điện thoại: %1$s</string>
+        <string name="tv_auth_verify_scan_qr">Mở Google Authenticator, quét mã dưới đây:</string>
+        <string name="tv_auth_verify_manual_hint">Không quét được? Nhập tay khoá bí mật ở trên.</string>
+        <string name="tv_auth_verify_code_label">Nhập mã 6 số từ ứng dụng</string>
+        <string name="btn_auth_verify_confirm">Xác minh và đăng nhập</string>
+        <string name="btn_auth_verify_resend">Lấy lại mã QR</string>
+        <string name="msg_auth_verify_session_lost">Phiên đăng ký đã mất. Vui lòng đăng nhập lại.</string>
+    <!--Màn lặp lại-->
+        <string name="tv_calendar_tab_daily">Hằng ngày</string>
+        <string name="tv_calendar_tab_weekly">Hằng tuần</string>
+        <string name="tv_calendar_tab_custom">Tùy chọn</string>
+        <string name="msg_calendar_recurrence_no_day">Chọn ít nhất một ngày trong tuần cho kiểu tùy chọn.</string>
 </resources>

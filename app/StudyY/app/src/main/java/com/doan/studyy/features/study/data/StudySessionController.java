@@ -45,6 +45,16 @@ public final class StudySessionController {
     /** Chu ky cap nhat dong ho tren UI. */
     private static final long TICK_INTERVAL_MILLIS = 1_000L;
 
+    /**
+     * So lan gui {@code face-down}/{@code pick-up} (ke ca lan dau).
+     *
+     * <p>3 lan cach nhau {@link #SENSOR_RETRY_DELAY_MILLIS} đu de vuot mot
+     * khoang mat song ngan khi dien thoai dang dat tren ban.
+     */
+    private static final int SENSOR_RETRY_ATTEMPTS = 3;
+
+    private static final long SENSOR_RETRY_DELAY_MILLIS = 1_500L;
+
     private static volatile StudySessionController instance;
 
     private final StudyRepository repository;
@@ -76,6 +86,22 @@ public final class StudySessionController {
      * co phien, neu khong dong ho se khong chay du may dang up.
      */
     private boolean pendingFaceDown;
+
+    /**
+     * Nguoi dung bam ket thuc truoc khi request {@code start} xong.
+     * Gui {@code end} ngay khi phien ve, neu khong phien WAITING se nam lai
+     * tren server den khi job quet don.
+     */
+    private boolean pendingFinish;
+
+    /**
+     * The he cua luong hoc. Tang moi khi bat dau luong moi.
+     *
+     * <p>Chan ket qua cu ghi de len trang thai moi: vd nguoi dung ket thuc
+     * phien, thoat ra, roi bat dau phien moi rat nhanh — response {@code end}
+     * cua phien cu ve muon se day man hinh ve trang tong ket sai.
+     */
+    private int generation;
 
     private final Runnable ticker = new Runnable() {
         @Override
@@ -163,8 +189,16 @@ public final class StudySessionController {
      *
      * <p>Idempotent: bam lien tiep hay vao lai man hinh khong tao hai phien
      * (server cung chan bang unique index).
+     *
+     * <p>Xoa phien cu truoc khi gui request: phien cu da {@code COMPLETED}
+     * nhung van nam trong LiveData, va man hinh "chuan bi" se nhin thay no roi
+     * nhay sang trang tong ket cua phien truoc.
      */
     public void startOutsideStudy() {
+        generation++;
+        pendingFinish = false;
+        session.setValue(null);
+        displaySeconds.setValue(0L);
         starting = true;
         run(repository.start(StudyActivityType.OUTSIDE_STUDY));
     }
@@ -205,6 +239,10 @@ public final class StudySessionController {
      * <p>Neu request {@code start} chua xong (nguoi dung up may rat nhanh),
      * ghi nho y dinh va gui ngay khi phien ve — neu khong, cam bien bao up
      * may nhung server khong he biet va dong ho khong chay.
+     *
+     * <p>Phien da ket thuc thi bo qua: service co the con nhan su kien cam bien
+     * trong khoang vai trăm mili giay truoc khi {@code stopService} co hieu luc,
+     * va gui lenh cho phien da dong chi tao loi 4xx vo nghia.
      */
     public void faceDown() {
         StudySession current = session.getValue();
@@ -212,22 +250,30 @@ public final class StudySessionController {
             pendingFaceDown = true;
             return;
         }
-        run(repository.faceDown(current.getSessionId()));
+        if (current.isFinished()) {
+            return;
+        }
+        sendSensorCommand(current.getSessionId(), true, SENSOR_RETRY_ATTEMPTS);
     }
 
     /** Bao server "nhac may len": tam dung, cong don thoi gian. */
     public void pickUp() {
         StudySession current = session.getValue();
-        if (current == null) {
+        if (current == null || current.isFinished()) {
             return;
         }
-        run(repository.pickUp(current.getSessionId()));
+        sendSensorCommand(current.getSessionId(), false, SENSOR_RETRY_ATTEMPTS);
     }
 
     /** Ket thuc phien va chot so giay. */
     public void finish() {
         StudySession current = session.getValue();
         if (current == null) {
+            // Request start chua ve: nho lai de dong phien ngay khi co id.
+            pendingFinish = true;
+            return;
+        }
+        if (current.isFinished()) {
             return;
         }
         run(repository.end(current.getSessionId()));
@@ -241,39 +287,155 @@ public final class StudySessionController {
         mainHandler.removeCallbacks(heartbeatTask);
     }
 
+    /**
+     * Quen phien da ket thuc khi roi han luong man hinh.
+     *
+     * <h3>Vi sao phai xoa</h3>
+     * <p>Day la singleton song theo tien trinh. Phien {@code COMPLETED} nam lai
+     * trong {@link #session}, nen lan sau vao luong hoc ngoai app (tu Timing,
+     * hoac mo lai app) man hinh se doc thay phien cu va nhay thang toi trang
+     * tong ket cua phien truoc — nguoi dung tuong minh vua hoc xong du chua bat
+     * dau. Xoa luc thoat la duong chac chan nhat, khong phu thuoc thu tu
+     * navigation.
+     *
+     * <p>Chi xoa khi phien da dong: dang co phien chay ma xoa se lam mat dong
+     * ho va heartbeat cua phien that.
+     */
+    public void clearIfFinished() {
+        StudySession current = session.getValue();
+        if (current == null || !current.isFinished()) {
+            return;
+        }
+        stopTimers();
+        session.setValue(null);
+        displaySeconds.setValue(0L);
+        pendingFaceDown = false;
+        pendingFinish = false;
+    }
+
     // ------------------------------------------------------------------ internals
 
     private void run(@NonNull ApiCall<StudySession> call) {
+        int expected = generation;
         executor.execute(() -> {
             try {
                 StudySession result = call.execute();
-                mainHandler.post(() -> applySession(result));
+                mainHandler.post(() -> {
+                    if (expected == generation) {
+                        applySession(result);
+                    }
+                });
             } catch (ApiException e) {
                 starting = false;
-                mainHandler.post(() -> error.setValue(e));
+                mainHandler.post(() -> {
+                    if (expected == generation) {
+                        error.setValue(e);
+                    }
+                });
             } catch (RuntimeException e) {
                 starting = false;
-                mainHandler.post(() -> error.setValue(new ApiException(
-                        ApiException.Kind.UNKNOWN,
-                        0,
-                        "Đã xảy ra lỗi không mong đợi. Vui lòng thử lại.",
-                        e
-                )));
+                mainHandler.post(() -> {
+                    if (expected == generation) {
+                        error.setValue(new ApiException(
+                                ApiException.Kind.UNKNOWN,
+                                0,
+                                "Đã xảy ra lỗi không mong đợi. Vui lòng thử lại.",
+                                e
+                        ));
+                    }
+                });
             }
         });
     }
 
+    /**
+     * Gui {@code face-down}/{@code pick-up} co thu lai.
+     *
+     * <h3>Vi sao phai thu lai</h3>
+     * <p>Hai lenh nay **di theo cap**: moi {@code face-down} phai co dung mot
+     * {@code pick-up}. Mat mot lenh la hong so lieu, khong phai chi hien loi:
+     * <ul>
+     *   <li>{@code pick-up} that bai -> server van {@code STUDYING}, dong ho
+     *       chay mai du nguoi dung da nhac may len.</li>
+     *   <li>{@code face-down} that bai -> cam bien tien lai la cam bien
+     *       on-change, no khong bao lai gia tri cu, nen nguoi dung phai nhac
+     *       len roi che lai moi co tac dung — ho se tuong tinh nang hong.</li>
+     * </ul>
+     * <p>Loi mang tam thoi la chuyen thuong (dien thoai dang up xuong ban, song
+     * yeu). Vi vay thu lai vai lan truoc khi bao loi.
+     */
+    private void sendSensorCommand(long sessionId, boolean faceDown, int attemptsLeft) {
+        int expected = generation;
+        executor.execute(() -> {
+            try {
+                ApiCall<StudySession> call = faceDown
+                        ? repository.faceDown(sessionId)
+                        : repository.pickUp(sessionId);
+                StudySession result = call.execute();
+                mainHandler.post(() -> {
+                    if (expected == generation) {
+                        applySession(result);
+                    }
+                });
+            } catch (ApiException e) {
+                if (attemptsLeft > 1 && isRetryable(e)) {
+                    mainHandler.postDelayed(
+                            () -> sendSensorCommand(sessionId, faceDown, attemptsLeft - 1),
+                            SENSOR_RETRY_DELAY_MILLIS);
+                } else if (expected == generation) {
+                    mainHandler.post(() -> error.setValue(e));
+                }
+            } catch (RuntimeException e) {
+                if (expected == generation) {
+                    mainHandler.post(() -> error.setValue(new ApiException(
+                            ApiException.Kind.UNKNOWN,
+                            0,
+                            "Đã xảy ra lỗi không mong đợi. Vui lòng thử lại.",
+                            e
+                    )));
+                }
+            }
+        });
+    }
+
+    /**
+     * Loi tam thoi co the thu lai.
+     *
+     * <p>Mang/timeout thi thu lai co y nghia; 401/404/409 thi khong — phien da
+     * khong con hoac token sai, gui lai bao nhieu lan cung vay.
+     */
+    private static boolean isRetryable(@NonNull ApiException e) {
+        switch (e.getKind()) {
+            case NETWORK:
+            case TIMEOUT:
+            case SERVER:
+            case UNKNOWN:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     private void sendHeartbeat(long sessionId) {
+        int expected = generation;
         executor.execute(() -> {
             try {
                 StudySession result = repository.heartbeat(sessionId).execute();
-                mainHandler.post(() -> applySession(result));
+                mainHandler.post(() -> {
+                    if (expected == generation) {
+                        applySession(result);
+                    }
+                });
             } catch (ApiException e) {
                 // Heartbeat loi mang thi bo qua: lan sau thu lai. Chi bao loi
                 // khi phien da bi server dong (401/404) de UI biet ma thoat.
                 if (e.getKind() == ApiException.Kind.NOT_FOUND
                         || e.getKind() == ApiException.Kind.UNAUTHORIZED) {
-                    mainHandler.post(() -> error.setValue(e));
+                    mainHandler.post(() -> {
+                        if (expected == generation) {
+                            error.setValue(e);
+                        }
+                    });
                 }
             }
         });
@@ -287,6 +449,7 @@ public final class StudySessionController {
             stopTimers();
             displaySeconds.setValue(0L);
             pendingFaceDown = false;
+            pendingFinish = false;
             return;
         }
 
@@ -305,6 +468,15 @@ public final class StudySessionController {
             if (result.getStatus() == com.doan.studyy.data.model.StudySessionStatus.WAITING
                     || result.getStatus() == com.doan.studyy.data.model.StudySessionStatus.PAUSED) {
                 faceDown();
+            }
+        }
+
+        // Nguoi dung da bam ket thuc trong luc cho {@code start}: dong phien
+        // ngay, neu khong phien WAITING nam lai tren server.
+        if (pendingFinish) {
+            pendingFinish = false;
+            if (!result.isFinished()) {
+                finish();
             }
         }
     }

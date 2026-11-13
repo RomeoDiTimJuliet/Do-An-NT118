@@ -4,6 +4,25 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+        Hoc ngoai app: che phan tren dien thoai = dang hoc (co che giong cuoc
+        goi). Khi cam bien tien lai bi che, he dieu hanh tat man hinh; tien
+        trinh phai song tiep de doc cam bien va gui heartbeat.
+    -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+        Khong bat buoc: may khong co cam bien tien lai van cai duoc (dung gia
+        toc ke du phong, hoac chi bam tay).
+    -->
+    <uses-feature
+        android:name="android.hardware.sensor.proximity"
+        android:required="false" />
+
     <application
         android:name=".StudyYApplication"
         android:allowBackup="true"
@@ -24,6 +43,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+            Giữ cảm biến và heartbeat sống khi màn hình tắt (người dùng che
+            phần trên điện thoại). Không khai báo thì Android 14+ ném
+            MissingForegroundServiceTypeException khi gọi startForeground.
+        -->
+        <service
+            android:name=".features.study.tracking.StudyTrackingService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="study_outside_app_time_tracking" />
+        </service>
     </application>
 
 </manifest>

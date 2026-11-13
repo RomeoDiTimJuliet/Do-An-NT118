@@ -11,21 +11,20 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.utils.DurationFormat;
+import com.doan.studyy.data.model.StudySessionStatus;
 import com.doan.studyy.databinding.S08StudyoutPauseFragmentBinding;
-import com.doan.studyy.features.study.sensor.FaceDownDetector;
 import com.doan.studyy.features.study.viewmodel.PauseViewModel;
 
 /**
  * Man hinh 4/5: nguoi dung vua nhac may len, dong ho dung yen.
  *
- * <p>Up may lai thi tiep tuc tinh gio; bam "Kết thúc học ngoài app" thi chot
- * phien va sang man hinh tong ket.
+ * <p>Che cam bien lai thi tiep tuc tinh gio; bam "Kết thúc học ngoài app" thi
+ * chot phien va sang man hinh tong ket.
  */
 public final class PauseFragment extends StudyFragment {
 
     private S08StudyoutPauseFragmentBinding binding;
     private PauseViewModel viewModel;
-    private FaceDownDetector detector;
     private boolean navigating;
 
     public PauseFragment() {
@@ -45,16 +44,31 @@ public final class PauseFragment extends StudyFragment {
                 binding.tvStudyoutPauseTimer.setText(
                         DurationFormat.clock(seconds == null ? 0L : seconds)));
 
+        observeSession();
+
         binding.btnStudyoutFinish.setOnClickListener(v -> {
             if (navigating) {
                 return;
             }
             navigating = true;
             viewModel.finish();
-            goTo(R.id.cl_studyout_summary_root);
+            // Man hinh tong ket se mo khi server tra COMPLETED
+            // ({@link #destinationForStatus}).
         });
 
         onClick(binding.btnStudyoutBack, this::exitToHome);
+
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+                getViewLifecycleOwner(),
+                new OnBackPressedCallback(true) {
+                    @Override
+                    public void handleOnBackPressed() {
+                        // Back khi dang tam dung phai thoat han luong: quay ve
+                        // man hinh "dang hoc" se hien dong ho dung yen, vo nghia.
+                        exitToHome();
+                    }
+                }
+        );
 
         viewModel.getError().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
@@ -62,39 +76,24 @@ public final class PauseFragment extends StudyFragment {
                 viewModel.clearError();
             }
         });
+    }
 
-        detector = new FaceDownDetector(requireContext(), new FaceDownDetector.Listener() {
-            @Override
-            public void onFaceDown() {
-                if (!isAdded() || navigating) {
-                    return;
-                }
-                navigating = true;
-                viewModel.faceDown();
-                goTo(R.id.cl_studyout_studying_root);
-            }
-
-            @Override
-            public void onFaceUp() {
-                // Dang tam dung: nhac len khong doi trang thai.
-            }
-        });
+    @Override
+    protected int destinationForStatus(@NonNull StudySessionStatus status) {
+        if (status.isCounting()) {
+            // Che cam bien lai: tiep tuc tinh gio.
+            return R.id.cl_studyout_studying_root;
+        }
+        if (status == StudySessionStatus.COMPLETED
+                || status == StudySessionStatus.CANCELLED) {
+            return R.id.cl_studyout_summary_root;
+        }
+        return 0;
     }
 
     @Override
     public void onResume() {
         super.onResume();
         navigating = false;
-        if (detector != null) {
-            detector.start();
-        }
-    }
-
-    @Override
-    public void onPause() {
-        if (detector != null) {
-            detector.stop();
-        }
-        super.onPause();
     }
 }

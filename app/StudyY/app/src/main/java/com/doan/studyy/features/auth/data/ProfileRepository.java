@@ -43,6 +43,22 @@ public class ProfileRepository extends BaseRepository {
     }
 
     /**
+     * Sửa họ và tên của chính mình (PUT /users/me)
+     *
+     * <p>Server trả về hồ sơ đầy đủ sau khi lưu, nên UI lấy tên từ kết quả chứ
+     * không giữ chuỗi người dùng vừa gõ: server trim khoảng trắng và gộp
+     * khoảng trắng giữa các từ, hai giá trị có thể khác nhau.
+     */
+    @NonNull
+    public ApiCall<User> updateProfile(
+            @NonNull String lastName,
+            @NonNull String firstName
+    ) {
+        return com.doan.studyy.data.repository.AuthRepository.get()
+                .updateProfile(lastName, firstName);
+    }
+
+    /**
      * Xóa vĩnh viễn tài khoản đang đăng nhập (DELETE /users/me)
      */
     @NonNull

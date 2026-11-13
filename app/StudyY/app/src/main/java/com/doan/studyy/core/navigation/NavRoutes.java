@@ -1,5 +1,7 @@
 package com.doan.studyy.core.navigation;
 
+import android.os.Bundle;
+
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -46,6 +48,43 @@ public final class NavRoutes {
     }
 
     /**
+     * Chuyen tab: toi {@code destId} va **bo sach back stack cu**.
+     *
+     * <p>Bam qua lai giua 4 tab ma khong pop thi moi lan bam lai chong them mot
+     * man hinh, phim Back phai bam nhieu lan moi thoat duoc app. Dung
+     * {@code popUpTo(graph goc, inclusive = false)} de back stack luon chi con
+     * dung mot man hinh tab.
+     *
+     * @return {@code false} neu khong tim thay {@code destId}
+     */
+    public static boolean navigateToTab(
+            @NonNull NavController controller,
+            @IdRes int destId
+    ) {
+
+        NavDestination target = findDeep(controller.getGraph(), destId);
+
+        if (target == null) {
+            return false;
+        }
+
+        NavGraph owner = target.getParent();
+
+        if (owner == null) {
+            return navigate(controller, destId);
+        }
+
+        // Bo toan bo nested graph cua tab cu (khong inclusive: giu lai man hinh
+        // goc cua main_nav de Back con cho de thoat).
+        NavOptions options = new NavOptions.Builder()
+                .setPopUpTo(owner.getId(), false)
+                .setLaunchSingleTop(true)
+                .build();
+
+        return navigate(controller, destId, options);
+    }
+
+    /**
      * Di toi {@code destId}, ke ca khi no nam o nested graph khac.
      *
      * @param options ap dung cho buoc cuoi cung (toi man hinh dich), vi du
@@ -59,6 +98,23 @@ public final class NavRoutes {
             @IdRes int destId,
             @Nullable NavOptions options
     ) {
+        return navigate(controller, destId, options, null);
+    }
+
+    /**
+     * Nhu {@link #navigate(NavController, int, NavOptions)} nhung co them
+     * {@code args}.
+     *
+     * <p>Argument duoc gan o **buoc cuoi cung** — buoc thuc su tao ra man hinh
+     * dich. Gan cho buoc "vao graph chu" la sai: do la graph, khong phai
+     * fragment nhan argument.
+     */
+    public static boolean navigate(
+            @NonNull NavController controller,
+            @IdRes int destId,
+            @Nullable NavOptions options,
+            @Nullable Bundle args
+    ) {
 
         NavDestination target = findDeep(controller.getGraph(), destId);
 
@@ -71,7 +127,7 @@ public final class NavRoutes {
         // Cung tam voi man hinh hien tai (cung graph, hoac graph con cua no):
         // de Navigation lam viec, giu nguyen options nguoi goi dua vao.
         if (current != null && isReachableFrom(current, destId)) {
-            controller.navigate(destId, null, options);
+            controller.navigate(destId, args, options);
             return true;
         }
 
@@ -81,7 +137,7 @@ public final class NavRoutes {
             return false;
         }
 
-        return enterAndRoute(controller, owner, destId, options);
+        return enterAndRoute(controller, owner, destId, options, args);
     }
 
     /**
@@ -125,12 +181,13 @@ public final class NavRoutes {
             @NonNull NavController controller,
             @NonNull NavGraph owner,
             @IdRes int destId,
-            @Nullable NavOptions options
+            @Nullable NavOptions options,
+            @Nullable Bundle args
     ) {
 
         if (owner.getStartDestinationId() == destId) {
             // Vao graph = toi dung man hinh dich. Mot buoc, options dung nguyen.
-            controller.navigate(owner.getId(), null, options);
+            controller.navigate(owner.getId(), args, options);
             return true;
         }
 
@@ -141,7 +198,7 @@ public final class NavRoutes {
 
         controller.navigate(
                 destId,
-                null,
+                args,
                 options != null ? options : silent(owner.getStartDestinationId())
         );
 

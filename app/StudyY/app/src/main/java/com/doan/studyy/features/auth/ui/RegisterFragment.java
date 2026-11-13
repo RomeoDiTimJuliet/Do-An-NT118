@@ -7,10 +7,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S01AuthRegisterFragmentBinding;
+import com.doan.studyy.data.model.RegisterResult;
+import com.doan.studyy.features.auth.data.PendingVerification;
 import com.doan.studyy.features.auth.viewmodel.RegisterViewModel;
 
 public final class RegisterFragment extends AuthFragment {
@@ -44,8 +48,11 @@ public final class RegisterFragment extends AuthFragment {
             binding.btnAuthRegister.setEnabled(!resource.isLoading());
             
             if (resource.isSuccess()) {
-                // Đăng ký thành công -> chuyển về màn hình Đăng nhập
-                navController.navigate(R.id.sv_auth_login_root);
+                // Đăng ký xong nhưng tài khoản **chưa kích hoạt**: backend chỉ bật
+                // phone_verified khi xác nhận mã TOTP đầu tiên, và từ chối đăng
+                // nhập (403) trước đó. Vì vậy phải qua màn xác minh, không được
+                // nhảy thẳng về đăng nhập.
+                startVerification(navController, resource.getData());
             } else if (resource.isError()) {
                 // Báo lỗi tổng quát khi API Đăng ký thất bại (ví dụ SĐT đã tồn tại)
                 binding.tvAuthTermsError.setText(resource.getErrorMessage());
@@ -93,6 +100,37 @@ public final class RegisterFragment extends AuthFragment {
         });
 
         setupRegisterButton();
+    }
+
+    // Lưu dữ liệu xác minh vào bộ nhớ tạm rồi mở màn xác minh số điện thoại.
+    // Không truyền mật khẩu qua Bundle: FragmentManager sẽ ghi nó xuống saved
+    // state (file không mã hoá) khi tiến trình bị huỷ.
+    private void startVerification(@NonNull NavController navController,
+                                   @Nullable RegisterResult result) {
+        if (result == null) {
+            navController.navigate(R.id.sv_auth_login_root);
+            return;
+        }
+
+        String phone = result.getPhoneNumber() != null
+                ? result.getPhoneNumber()
+                : getText(binding.etAuthPhone);
+
+        String secret = result.getTotp() == null ? null : result.getTotp().getSecret();
+        String uri = result.getTotp() == null ? null : result.getTotp().getOtpauthUri();
+
+        PendingVerification.put(new PendingVerification.Entry(
+                phone,
+                getText(binding.etAuthPassword),
+                secret,
+                uri
+        ));
+
+        NavOptions options = new NavOptions.Builder()
+                .setPopUpTo(R.id.ll_auth_register_root, true)
+                .build();
+
+        NavRoutes.navigate(navController, R.id.sv_auth_verify_phone_root, options);
     }
 
     // Kiểm tra các trường nhập liệu và gửi thông tin đăng ký sang ViewModel

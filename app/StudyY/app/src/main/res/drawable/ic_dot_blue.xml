@@ -1,6 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chấm tròn xanh lá nhạt phía trước bên phải (node 422:952), 59dp, màu #63b988.
+
+  Vì sao phải viết lại: Figma xuất <vector> rỗng (không có <path>) — Android ném
+  "no path defined" khi inflate và làm màn thẻ flashcard crash. Màu lấy từ ảnh
+  thiết kế design/screenshots/figma/422_941.png.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="59dp"
     android:height="59dp"
     android:viewportWidth="59"
     android:viewportHeight="59">
+
+    <path
+        android:fillColor="#63b988"
+        android:pathData="M29.5,0 a29.5,29.5 0 1,0 0.01,0 z" />
 </vector>

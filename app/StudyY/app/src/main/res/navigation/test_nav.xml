@@ -1,5 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
+  danh sach man hinh trong SCREENS.
+
+  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
+  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
+  nen du lieu hien thi la mau tinh.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/test_nav">
+    android:id="@+id/test_nav"
+    app:startDestination="@id/cl_test_explore_root">
+
+    <fragment
+        android:id="@+id/cl_test_explore_root"
+        android:name="com.doan.studyy.features.test.ui.TestExploreFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_my_tests_root"
+        android:name="com.doan.studyy.features.test.ui.TestMyTestsFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_completed_root"
+        android:name="com.doan.studyy.features.test.ui.TestCompletedFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_bookmarked_root"
+        android:name="com.doan.studyy.features.test.ui.TestBookmarkedFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_details_root"
+        android:name="com.doan.studyy.features.test.ui.TestDetailsFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_taking_root"
+        android:name="com.doan.studyy.features.test.ui.TestTakingFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_results_root"
+        android:name="com.doan.studyy.features.test.ui.TestResultsFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_review_wrong_root"
+        android:name="com.doan.studyy.features.test.ui.TestReviewWrongFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_settings_root"
+        android:name="com.doan.studyy.features.test.ui.TestSettingsFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_edit_settings_root"
+        android:name="com.doan.studyy.features.test.ui.TestEditSettingsFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_enter_manual_root"
+        android:name="com.doan.studyy.features.test.ui.TestEnterManualFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_enter_questions_root"
+        android:name="com.doan.studyy.features.test.ui.TestEnterQuestionsFragment" />
+
+    <fragment
+        android:id="@+id/cl_test_question_list_root"
+        android:name="com.doan.studyy.features.test.ui.TestQuestionListFragment" />
+
 </navigation>

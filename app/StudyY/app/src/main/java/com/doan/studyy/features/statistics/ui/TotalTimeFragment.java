@@ -2,6 +2,7 @@ package com.doan.studyy.features.statistics.ui;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -69,6 +70,21 @@ public final class TotalTimeFragment extends StatisticsFragment {
         totalTimeViewModel.getOutsideTime().observe(getViewLifecycleOwner(), time -> {
             binding.tvStatisticsOutsideTime.setText(time);
         });
+
+        // Loi khi tai so lieu: hien Toast thay vi de "--" vo nghia tren man hinh.
+        totalTimeViewModel.getError().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(
+                        requireContext(),
+                        error.getUserMessage(),
+                        Toast.LENGTH_LONG
+                ).show();
+                totalTimeViewModel.clearError();
+            }
+        });
+
+        // So lieu that tu server; truoc day sau o nay la chuoi mau.
+        totalTimeViewModel.load();
     }
 
     // Clear view binding reference when view is destroyed

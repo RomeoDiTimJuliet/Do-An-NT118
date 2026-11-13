@@ -1,5 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
+  danh sach man hinh trong SCREENS.
+
+  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
+  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
+  nen du lieu hien thi la mau tinh.
+-->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/flashcard_nav">
+    android:id="@+id/flashcard_nav"
+    app:startDestination="@id/cl_flashcard_lib_root">
+
+    <fragment
+        android:id="@+id/cl_flashcard_lib_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardLibFragment" />
+
+    <fragment
+        android:id="@+id/cl_flashcard_create_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardCreateFragment" />
+
+    <fragment
+        android:id="@+id/cl_flashcard_import_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardImportFragment" />
+
+    <fragment
+        android:id="@+id/cl_flashcard_front_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardFrontFragment" />
+
+    <fragment
+        android:id="@+id/cl_flashcard_back_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardBackFragment" />
+
 </navigation>

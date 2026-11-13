@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ô số câu đã đánh dấu để xem lại: nền trắng, viền cam.
+
+  Cần file riêng thay vì dùng bg_rectangle_8radius_stroke_orange: layout ô câu
+  hỏi dùng bán kính 10dp, đổi bán kính sẽ làm ô bị méo so với các ô còn lại
+  trong cùng lưới.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/white" />
+    <stroke
+        android:width="1.5dp"
+        android:color="#fff2a60d" />
+    <corners android:radius="10dp" />
+</shape>

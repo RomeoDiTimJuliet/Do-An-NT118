@@ -62,7 +62,43 @@ public class ScreenRegistryTest {
             assertTrue("designWidth/Height phai duong: " + id,
                     screen.getInt("designWidth") > 0 && screen.getInt("designHeight") > 0);
         }
-        assertEquals(21, ids.size());
+        // 21 man hinh auth + home + study + statistics, cong 42 man hinh moi
+        // cua cac module flashcard/test/group/calendar/mission/state/message/
+        // meeting/notifications, cong 1 man doi mat khau, cong 1 man xac minh so
+        // dien thoai (bat buoc sau dang ky), tru 1 spec bi loai
+        // (cl_flashcard_set_root la card trong danh sach, khong phai man hinh)
+        // va tru 1 spec trung lap (sv_auth_profile_edit_root dung chung layout
+        // voi sv_auth_profile_root).
+        //
+        // Con so nay co y la hang so: no la "chot" de phat hien mot spec bi
+        // xoa nham khi sua registry. Moi lan them man hinh that thi tang len.
+        assertEquals(63, ids.size());
+    }
+
+    /**
+     * Moi spec phai tro toi mot layout co that trong {@code res/layout}.
+     *
+     * <p>Loi nay rat de xay ra khi sinh hang loat: go sai ten layout thi
+     * {@code BaseScreenFragment} nem IllegalArgumentException luc mo man hinh,
+     * va chi phat hien khi bam vao dung man hinh do.
+     */
+    @Test
+    public void everySpecLayoutFileExists() throws Exception {
+        JSONArray screens = readAsset();
+        File dir = new File("src/main/res/layout");
+        assertTrue("khong thay thu muc layout", dir.isDirectory());
+
+        List<String> missing = new ArrayList<>();
+        for (int i = 0; i < screens.length(); i++) {
+            JSONObject screen = screens.getJSONObject(i);
+            String layout = screen.getString("layout");
+            File f = new File(dir, layout + ".xml");
+            if (!f.isFile()) {
+                missing.add(screen.getString("id") + " -> " + layout);
+            }
+        }
+
+        assertTrue("layout khong ton tai: " + missing, missing.isEmpty());
     }
 
     @Test

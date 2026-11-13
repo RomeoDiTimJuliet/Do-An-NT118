@@ -166,7 +166,7 @@ public final class AuthRepository {
     /** {@code GET /auth/me} — ho so nguoi dung dang dang nhap. */
     @NonNull
     public ApiCall<User> me() {
-        return api.me();
+        return api.me().andThen(this::remember);
     }
 
     // --------------------------------------------------------------- mat khau
@@ -255,6 +255,18 @@ public final class AuthRepository {
 
     // ------------------------------------------------------------- tai khoan
 
+    /**
+     * {@code PUT /users/me} — sua ho va ten.
+     *
+     * <p>Tra ve ho so day du sau khi luu, nen UI cap nhat thang tu ket qua nay
+     * thay vi giu gia tri vua go tren man hinh (server da trim va gop khoang
+     * trang, nen hai gia tri co the khac nhau).
+     */
+    @NonNull
+    public ApiCall<User> updateProfile(@NonNull String lastName, @NonNull String firstName) {
+        return api.updateProfile(lastName, firstName).andThen(this::remember);
+    }
+
     /** {@code DELETE /users/me} — xoa tai khoan va xoa phien cuc bo. */
     @NonNull
     public ApiCall<Void> deleteAccount(@Nullable String password) {
@@ -283,6 +295,25 @@ public final class AuthRepository {
     }
 
     // ----------------------------------------------------------------- helper
+
+    /**
+     * Ghi nho ten hien thi + chu viet tat de avatar o header moi tab hien dung
+     * ma khong phai goi lai API.
+     *
+     * <p>Chi {@link SessionManager} moi co cho luu (interface {@link TokenStore}
+     * co y chi quan ly token), nen o day phai kiem tra kieu truoc khi ghi.
+     */
+    private void remember(@Nullable User user) {
+
+        if (user == null || !(tokenStore instanceof SessionManager)) {
+            return;
+        }
+
+        SessionManager session = (SessionManager) tokenStore;
+
+        session.saveUserId(user.getId());
+        session.saveUserIdentity(user.getDisplayName(), user.getInitials());
+    }
 
     /** Luu token cua ket qua {@link AuthSession} khi goi thanh cong. */
     @NonNull

@@ -16,8 +16,14 @@ val studyyApiBaseUrl: String = (providers.gradleProperty("studyyApiBaseUrl").orN
 // Manager dung no lam serverClientId de xin ID token co audience dung.
 //
 // Khong phai secret: no nam trong APK va duoc gui kem moi request dang nhap
-// Google duoi dang audience cua JWT. De trong -> nut Google bao chua cau hinh.
-val studyyGoogleClientId: String = providers.gradleProperty("studyyGoogleClientId").orNull ?: ""
+// Google duoi dang audience cua JWT.
+//
+// Mac dinh la Client ID dang "Web application" cua du an StudyY — cung gia tri
+// backend VPS dung lam audience, nen build khong kem co gi van dang nhap Google
+// duoc. Truyen -PstudyyGoogleClientId=... de doi khi can.
+val studyyGoogleClientId: String =
+    providers.gradleProperty("studyyGoogleClientId").orNull
+        ?: "130966022738-9jdcrkre04uq067qgpb2bsd1cpkets12.apps.googleusercontent.com"
 
 android {
     namespace = "com.doan.studyy"
@@ -77,6 +83,7 @@ dependencies {
     implementation(libs.sdp)
     implementation(libs.ssp)
     implementation(libs.annotation)
+    implementation(libs.lifecycle.livedata)
     implementation(libs.okhttp)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
@@ -84,6 +91,9 @@ dependencies {
     implementation(libs.credentials)
     implementation(libs.credentials.play.services.auth)
     implementation(libs.googleid)
+    // Google Sign-In SDK cu: duong du phong khi provider Credential Manager
+    // cua he dieu hanh bi kill (may vivo). Di thang qua GMS, khong qua OEM.
+    implementation(libs.play.services.auth)
     implementation(libs.zxing)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")

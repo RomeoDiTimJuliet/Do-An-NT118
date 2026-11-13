@@ -2,6 +2,7 @@ package com.doan.studyy.core.base;
 
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -9,6 +10,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
+import com.doan.studyy.BuildConfig;
 import com.doan.studyy.core.network.ApiCall;
 import com.doan.studyy.core.network.ApiException;
 import com.doan.studyy.core.network.Resource;
@@ -99,6 +101,7 @@ public abstract class BaseViewModel extends ViewModel {
                 T data = call.execute();
                 result = Resource.success(data);
             } catch (ApiException e) {
+                logFailure(call, e);
                 result = Resource.error(e);
             } catch (RuntimeException e) {
                 // Khong de mot loi bat ngo lam chet luong nen va treo UI o LOADING.
@@ -142,6 +145,7 @@ public abstract class BaseViewModel extends ViewModel {
             try {
                 call.execute();
             } catch (ApiException e) {
+                logFailure(call, e);
                 failure = e;
             } catch (RuntimeException e) {
                 failure = new ApiException(
@@ -165,6 +169,22 @@ public abstract class BaseViewModel extends ViewModel {
                 }
             });
         });
+    }
+
+    /**
+     * Ghi lai loi request o ban debug.
+     *
+     * <p>Chi chay khi {@link BuildConfig#DEBUG}: ban release khong ghi gi, nen
+     * khong lo thong tin request ra logcat tren may nguoi dung. Muc dich la
+     * doc duoc HTTP status that khi UI chi hien mot cau tieng Viet chung chung.
+     */
+    private static void logFailure(@NonNull ApiCall<?> call, @NonNull ApiException e) {
+        if (!BuildConfig.DEBUG) {
+            return;
+        }
+        Log.w("StudyYNet", call.getDescription()
+                + " -> " + e.getKind() + " HTTP " + e.getHttpStatus()
+                + " : " + e.getUserMessage(), e);
     }
 
     /** Dang co request chay hay khong (doc dong bo, dung trong test). */

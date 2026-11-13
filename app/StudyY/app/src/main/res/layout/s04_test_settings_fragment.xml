@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_2853"
+    android:id="@+id/cl_test_settings_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_28radius_app_bg_light"
@@ -452,6 +452,8 @@
             <!-- Draft Status (node_422_2885 merged with bg_422_2884) -->
             <TextView
                 android:id="@+id/node_422_2885"
+                android:clickable="true"
+                android:focusable="true"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_32sdp"
@@ -464,7 +466,7 @@
                 android:paddingEnd="@dimen/_12sdp"
                 android:paddingTop="@dimen/_6sdp"
                 android:paddingBottom="@dimen/_6sdp"
-                android:text=""
+                android:text="40 câu hỏi · Đã lưu bản nháp"
                 tools:text="40 câu hỏi · Đã lưu bản nháp"
                 android:textColor="#ff0a8569"
                 android:textSize="@dimen/_11ssp"

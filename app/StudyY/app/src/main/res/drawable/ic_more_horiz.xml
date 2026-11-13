@@ -1,6 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Icon "thêm" ở cuối mỗi hàng thành viên nhóm (node 422:1439): 3 chấm dọc, màu
+  #18233c. Dù tên file là "horiz" nhưng bản thiết kế vẽ theo chiều **dọc** (đo
+  trên ảnh 422_1423.png).
+
+  Vì sao phải viết lại: Figma xuất <vector> rỗng (không có <path>) — Android ném
+  "no path defined" khi inflate, làm màn thành viên nhóm crash.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="20dp"
     android:height="20dp"
     android:viewportWidth="20"
     android:viewportHeight="20">
+
+    <path
+        android:fillColor="#18233c"
+        android:pathData="M10,4 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 z" />
+    <path
+        android:fillColor="#18233c"
+        android:pathData="M10,10 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 z" />
+    <path
+        android:fillColor="#18233c"
+        android:pathData="M10,16 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 z" />
 </vector>

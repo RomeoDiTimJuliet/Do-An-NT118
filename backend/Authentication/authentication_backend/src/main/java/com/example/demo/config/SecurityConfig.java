@@ -197,6 +197,17 @@ public class SecurityConfig {
                                 "/api/v1/health"
                         ).permitAll()
 
+                        // Proxy sang Study Service. Van phai xac thuc: Study
+                        // Service tu kiem tra lai token qua /auth/me, nhung
+                        // chan o day som hon va tra 401 dung dinh dang.
+                        //
+                        // Chi can khai bao o day, khong can them vao
+                        // JwtAuthenticationFilter.shouldNotFilter vi day la
+                        // endpoint CAN token.
+                        .requestMatchers(
+                                "/api/v1/study-sessions/**"
+                        ).authenticated()
+
                         // Cac endpoint khac phai duoc xac thuc
                         .anyRequest().authenticated()
                 )

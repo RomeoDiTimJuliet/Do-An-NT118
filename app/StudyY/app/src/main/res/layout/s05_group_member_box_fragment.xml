@@ -30,7 +30,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_8sdp"
-        android:text=""
+        android:text="Đoàn (Nhóm trưởng)"
         tools:text="Đoàn (Nhóm trưởng)"
         android:textSize="@dimen/_12ssp"
         android:textColor="#ff19243e"

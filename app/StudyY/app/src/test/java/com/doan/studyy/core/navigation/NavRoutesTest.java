@@ -57,20 +57,6 @@ public class NavRoutesTest {
     private static final File NAV_DIR = new File("src/main/res/navigation");
     private static final File REGISTRY = new File("src/main/assets/screen_registry.json");
 
-    /**
-     * Route co that su di qua hai nested graph khac nhau. Moi dong la
-     * {@code man-nguon -> dich-den}. Day la danh sach duoc chap nhan, va la
-     * danh sach {@link NavRoutes} phai xu ly dung.
-     */
-    private static final Set<String> CROSS_GRAPH_ALLOWED = new HashSet<>(java.util.Arrays.asList(
-            // Dang nhap xong -> trang chu (auth_nav -> home_nav)
-            "sv_auth_login_root -> cl_home_root",
-            // Trang chu -> thong ke (home_nav -> statistics_nav)
-            "cl_home_root -> cl_statistics_total_time_root",
-            // Trang chu -> hoc ngoai app (home_nav -> studyout_nav)
-            "cl_home_root -> cl_studyout_timing_root"
-    ));
-
     @Test
     public void everyNavigateTargetExistsInSomeNavGraph() throws Exception {
 
@@ -113,24 +99,87 @@ public class NavRoutesTest {
     }
 
     /**
-     * Route khong cung graph voi man nguon phai nam trong danh sach duoc chap
-     * nhan — neu khong, no can duoc xu ly (hoac bo) truoc khi merge.
+     * Route khong cung graph voi man nguon deu phai do {@link NavRoutes} xu ly.
+     *
+     * <h3>Vi sao khong con danh sach whitelist</h3>
+     * <p>Truoc day test nay giu mot danh sach tay cac route cross-graph duoc
+     * chap nhan. Cach do chi dung khi so route con it: moi route moi lai phai
+     * sua test, va danh sach se lo ra ngoai khi route bi bo.
+     *
+     * <p>Hien tai {@code BaseScreenFragment} di qua {@link NavRoutes#navigate}
+     * cho **moi** route, nen cross-graph khong con la truong hop dac biet phai
+     * liet ke. Cai con lai phai kiem tra la: graph chua dich den da duoc noi
+     * vao {@code main_nav} chua — neu thieu, {@code NavRoutes} khong tim duoc
+     * graph cha va route im lang khong lam gi.
      */
     @Test
-    public void crossGraphRoutesAreExactlyTheOnesWeHandle() throws Exception {
+    public void everyGraphOwningARegistryScreenIsIncludedInMainGraph() throws Exception {
 
         Map<String, List<String>> owner = fragmentOwners();
         Map<String, List<String>> includes = graphIncludes();
 
+        Set<String> reachable = new HashSet<>();
+        collectReachable("main_nav", includes, reachable, 0);
+
         JSONArray screens = readRegistry();
-        Set<String> found = new LinkedHashSet<>();
+
+        Set<String> missing = new LinkedHashSet<>();
+
+        for (int i = 0; i < screens.length(); i++) {
+            JSONObject screen = screens.getJSONObject(i);
+            String screenId = screen.getString("id");
+
+            List<String> graphs = owner.get(screenId);
+
+            if (graphs == null) {
+                continue;
+            }
+
+            boolean ok = false;
+
+            for (String graph : graphs) {
+                if (reachable.contains(graph)) {
+                    ok = true;
+                    break;
+                }
+            }
+
+            if (!ok) {
+                missing.add(screenId + " thuoc " + graphs);
+            }
+        }
+
+        assertTrue(
+                "man hinh nam trong graph chua duoc main_nav include: " + missing,
+                missing.isEmpty()
+        );
+    }
+
+    /**
+     * Moi route trong registry phai bam duoc: dich den ton tai, va nav graph
+     * chua no da duoc noi vao cay graph.
+     *
+     * <p>Day la dieu kien du de {@link NavRoutes} di duoc trong moi truong hop,
+     * ke ca khi man nguon va dich nam o hai nested graph anh em.
+     */
+    @Test
+    public void everyRegistryRouteIsReachableFromMainGraph() throws Exception {
+
+        Map<String, List<String>> owner = fragmentOwners();
+        Map<String, List<String>> includes = graphIncludes();
+
+        Set<String> reachable = new HashSet<>();
+        collectReachable("main_nav", includes, reachable, 0);
+
+        JSONArray screens = readRegistry();
+        List<String> broken = new ArrayList<>();
 
         for (int i = 0; i < screens.length(); i++) {
             JSONObject screen = screens.getJSONObject(i);
             String screenId = screen.getString("id");
             JSONArray routes = screen.optJSONArray("routes");
 
-            if (routes == null || !owner.containsKey(screenId)) {
+            if (routes == null) {
                 continue;
             }
 
@@ -142,34 +191,28 @@ public class NavRoutesTest {
                 }
 
                 String target = route.optString("target", "");
+                List<String> targetGraphs = owner.get(target);
 
-                if (!owner.containsKey(target)) {
+                if (targetGraphs == null) {
+                    broken.add(screenId + " -> " + target + " (khong co fragment)");
                     continue;
                 }
 
-                if (!sameGraph(owner, includes, screenId, target)) {
-                    found.add(screenId + " -> " + target);
+                boolean ok = false;
+                for (String g : targetGraphs) {
+                    if (reachable.contains(g)) {
+                        ok = true;
+                        break;
+                    }
+                }
+
+                if (!ok) {
+                    broken.add(screenId + " -> " + target + " (graph chua noi)");
                 }
             }
         }
 
-        Set<String> unexpected = new LinkedHashSet<>(found);
-        unexpected.removeAll(CROSS_GRAPH_ALLOWED);
-
-        assertFalse(
-                "route di qua nested graph khac nhung chua duoc xu ly: " + unexpected
-                        + " — dung NavRoutes.navigate(), roi them vao danh sach nay",
-                !unexpected.isEmpty()
-        );
-
-        // Chieu nguoc lai: danh sach chap nhan khong duoc phep lo ra ngoai.
-        Set<String> stale = new LinkedHashSet<>(CROSS_GRAPH_ALLOWED);
-        stale.removeAll(found);
-
-        assertTrue(
-                "danh sach cross-graph co muc khong con ton tai: " + stale,
-                stale.isEmpty()
-        );
+        assertTrue("route khong bam duoc: " + broken, broken.isEmpty());
     }
 
     /**

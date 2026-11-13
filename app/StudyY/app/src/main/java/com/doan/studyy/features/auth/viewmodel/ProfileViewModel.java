@@ -1,5 +1,6 @@
 package com.doan.studyy.features.auth.viewmodel;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -8,6 +9,13 @@ import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.User;
 import com.doan.studyy.features.auth.data.ProfileRepository;
 
+/**
+ * Màn hồ sơ cá nhân.
+ *
+ * <p>Dữ liệu lấy thật từ {@code GET /auth/me}; sửa tên gọi thật
+ * {@code PUT /users/me}. Trước đây {@code updateName()} chỉ đổi giá trị trong
+ * bộ nhớ nên thoát màn hình là mất, và lần mở sau lại thấy tên cũ.
+ */
 public class ProfileViewModel extends AuthViewModel {
 
     private final ProfileRepository profileRepository = new ProfileRepository();
@@ -20,8 +28,13 @@ public class ProfileViewModel extends AuthViewModel {
 
     // LiveData trạng thái gọi API từ Repository
     private final MutableLiveData<Resource<User>> profileState = new MutableLiveData<>();
+    private final MutableLiveData<Resource<User>> updateState = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> logoutState = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> changePasswordState = new MutableLiveData<>();
+
+    /** Hồ sơ gần nhất từ server; cần để tách họ/tên khi người dùng gõ một chuỗi. */
+    @Nullable
+    private User currentUser;
 
     public LiveData<String> getNameLiveData() { return nameLiveData; }
     public LiveData<String> getEmailLiveData() { return emailLiveData; }
@@ -30,26 +43,19 @@ public class ProfileViewModel extends AuthViewModel {
     public LiveData<Boolean> getNameChangedLiveData() { return nameChangedLiveData; }
 
     public LiveData<Resource<User>> getProfileState() { return profileState; }
+    public LiveData<Resource<User>> getUpdateState() { return updateState; }
     public LiveData<Resource<Void>> getLogoutState() { return logoutState; }
     public LiveData<Resource<Void>> getChangePasswordState() { return changePasswordState; }
 
+    /** Hồ sơ hiện tại, null khi chưa tải xong. */
+    @Nullable
+    public User getCurrentUser() {
+        return currentUser;
+    }
+
     // Gọi API lấy thông tin người dùng đang đăng nhập từ DB
     public void loadProfile() {
-        execute(profileRepository.getProfile().andThen(user -> {
-            if (user != null) {
-                String displayName = user.getDisplayName();
-                String contact = (user.getEmail() != null && !user.getEmail().isEmpty())
-                        ? user.getEmail()
-                        : (user.getPhoneNumber() != null ? user.getPhoneNumber() : "");
-
-                nameLiveData.postValue(displayName);
-                initialsLiveData.postValue(user.getInitials());
-                emailLiveData.postValue(contact);
-                if (user.getAvatarUrl() != null && !user.getAvatarUrl().isEmpty()) {
-                    avatarLiveData.postValue(user.getAvatarUrl());
-                }
-            }
-        }), profileState);
+        execute(profileRepository.getProfile().andThen(this::applyUser), profileState);
     }
 
     // Đăng xuất tài khoản
@@ -69,15 +75,79 @@ public class ProfileViewModel extends AuthViewModel {
         }
     }
 
-    // Compare new name with current name and update name and initials if changed
-    public void updateName(String newName) {
-        String trimmed = newName != null ? newName.trim() : "";
-        boolean changed = !trimmed.isEmpty() && !trimmed.equals(nameLiveData.getValue());
-        if (changed) {
-            nameLiveData.setValue(trimmed);
-            initialsLiveData.setValue(calculateInitials(trimmed));
+    /**
+     * Lưu tên mới lên server ({@code PUT /users/me}).
+     *
+     * <p>Màn hồ sơ chỉ có **một** ô tên, còn backend lưu hai trường họ và tên.
+     * Tách theo từ đầu tiên: {@code "Nguyễn Văn An"} → họ {@code "Nguyễn"},
+     * tên {@code "Văn An"}. Ghép lại đúng bằng chuỗi ban đầu nên sửa nhiều lần
+     * liên tiếp không làm tên bị trôi.
+     *
+     * <p>Không tự cắt chuỗi ở đây để "cho đẹp": server mới là nơi trim và gộp
+     * khoảng trắng, và giá trị hiển thị lấy từ response của server.
+     */
+    public void updateName(@NonNull String newName) {
+
+        String lastName = lastNameOf(newName);
+        String firstName = firstNameOf(newName);
+
+        execute(
+                profileRepository.updateProfile(lastName, firstName)
+                        .andThen(this::applyUser),
+                updateState
+        );
+    }
+
+    /**
+     * Tách phần họ khỏi một chuỗi tên đầy đủ.
+     *
+     * <p>Chuỗi chỉ có một từ thì coi là tên riêng: họ để rỗng, vì
+     * {@link User#getDisplayName()} ghép {@code họ + " " + tên} nên họ rỗng vẫn
+     * hiển thị đúng.
+     */
+    @NonNull
+    static String lastNameOf(@Nullable String fullName) {
+        String normalized = normalize(fullName);
+        int space = normalized.indexOf(' ');
+        return space < 0 ? "" : normalized.substring(0, space);
+    }
+
+    /** Phần còn lại sau từ đầu tiên; rỗng khi tên chỉ có một từ. */
+    @NonNull
+    static String firstNameOf(@Nullable String fullName) {
+        String normalized = normalize(fullName);
+        int space = normalized.indexOf(' ');
+        return space < 0 ? normalized : normalized.substring(space + 1);
+    }
+
+    @NonNull
+    private static String normalize(@Nullable String value) {
+        return value == null ? "" : value.trim().replaceAll("\\s+", " ");
+    }
+
+    /** Đẩy hồ sơ từ server vào các LiveData hiển thị. */
+    private void applyUser(@Nullable User user) {
+
+        if (user == null) {
+            return;
         }
-        nameChangedLiveData.setValue(changed);
+
+        currentUser = user;
+
+        String displayName = user.getDisplayName();
+        String contact = (user.getEmail() != null && !user.getEmail().isEmpty())
+                ? user.getEmail()
+                : (user.getPhoneNumber() != null ? user.getPhoneNumber() : "");
+
+        nameLiveData.postValue(displayName);
+        initialsLiveData.postValue(user.getInitials());
+        emailLiveData.postValue(contact);
+
+        if (user.getAvatarUrl() != null && !user.getAvatarUrl().isEmpty()) {
+            avatarLiveData.postValue(user.getAvatarUrl());
+        }
+
+        nameChangedLiveData.postValue(false);
     }
 
     // Compute 2-character uppercase initials from full name

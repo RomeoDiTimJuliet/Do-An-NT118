@@ -1,6 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Vòng tròn nền sau số điểm "84%" ở màn Kết quả kiểm tra (node 422:1227),
+  96dp hiển thị / 110 opacity khung, màu mint nhạt #e3f7f1.
+
+  Vì sao phải viết lại: Figma xuất <vector> rỗng (không có <path>) — Android ném
+  "no path defined" khi inflate, làm màn kết quả crash. Màu lấy từ ảnh thiết kế
+  design/screenshots/figma/422_1221.png.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="110dp"
     android:height="110dp"
     android:viewportWidth="110"
     android:viewportHeight="110">
+
+    <path
+        android:fillColor="#e3f7f1"
+        android:pathData="M55,0 a55,55 0 1,0 0.01,0 z" />
 </vector>

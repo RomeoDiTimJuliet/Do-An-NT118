@@ -104,6 +104,44 @@ public final class SessionManager implements TokenStore {
         return prefs.getLong(Constants.KEY_USER_ID, 0L);
     }
 
+    /**
+     * Luu ten hien thi va chu viet tat de avatar o header cac tab hien dung.
+     *
+     * <p>Goi moi khi server tra ve ho so: sau dang nhap, {@code GET /auth/me},
+     * va {@code PUT /users/me}. Khong co buoc nay thi moi tab phai tu goi
+     * {@code /auth/me} chi de lay hai chu cai.
+     */
+    public void saveUserIdentity(@Nullable String displayName, @Nullable String initials) {
+
+        SharedPreferences.Editor editor = prefs.edit();
+
+        if (displayName == null || displayName.trim().isEmpty()) {
+            editor.remove(Constants.KEY_USER_NAME);
+        } else {
+            editor.putString(Constants.KEY_USER_NAME, displayName.trim());
+        }
+
+        if (initials == null || initials.trim().isEmpty()) {
+            editor.remove(Constants.KEY_USER_INITIALS);
+        } else {
+            editor.putString(Constants.KEY_USER_INITIALS, initials.trim());
+        }
+
+        editor.apply();
+    }
+
+    /** Ten hien thi da luu; null khi chua biet (vi du vua cai app, chua goi API). */
+    @Nullable
+    public String getUserName() {
+        return emptyToNull(prefs.getString(Constants.KEY_USER_NAME, null));
+    }
+
+    /** Chu viet tat cho avatar; null khi chua biet. */
+    @Nullable
+    public String getUserInitials() {
+        return emptyToNull(prefs.getString(Constants.KEY_USER_INITIALS, null));
+    }
+
     @Override
     public boolean isLoggedIn() {
         String access = getAccessToken();
@@ -126,6 +164,8 @@ public final class SessionManager implements TokenStore {
                 .remove(Constants.KEY_TOKEN_TYPE)
                 .remove(Constants.KEY_EXPIRES_AT)
                 .remove(Constants.KEY_USER_ID)
+                .remove(Constants.KEY_USER_NAME)
+                .remove(Constants.KEY_USER_INITIALS)
                 .apply();
     }
 

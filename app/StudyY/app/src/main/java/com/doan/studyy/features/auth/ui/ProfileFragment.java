@@ -24,6 +24,9 @@ public final class ProfileFragment extends AuthFragment {
     private ProfileViewModel profileViewModel;
     private boolean isEditing = false;
 
+    /** True trong lúc đang chờ server lưu tên; chặn bấm hai lần. */
+    private boolean isSaving = false;
+
     private final ActivityResultLauncher<String> avatarPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null && profileViewModel != null) {
@@ -79,14 +82,45 @@ public final class ProfileFragment extends AuthFragment {
 
         binding.btnAuthEditAvatar.setOnClickListener(v -> avatarPickerLauncher.launch("image/*"));
         binding.btnAuthEditProfile.setOnClickListener(v -> {
-            if (isEditing) finishEditingName();
+            if (isEditing) requestSaveName();
             else startEditingName();
+        });
+
+        // Mở màn đổi mật khẩu: route btn_auth_password -> sv_auth_change_password_root
+        // đã khai báo trong assets/screen_registry.json nên BaseScreenFragment
+        // gắn listener sẵn; ở đây không gắn lại để tránh hai listener đè nhau.
+
+        // Trạng thái lưu tên: khoá nút trong lúc gọi, hiện lỗi nếu server từ chối
+        profileViewModel.getUpdateState().observe(getViewLifecycleOwner(), resource -> {
+
+            if (resource == null) {
+                return;
+            }
+
+            binding.btnAuthEditProfile.setEnabled(!resource.isLoading());
+
+            if (resource.isLoading()) {
+                return;
+            }
+
+            isSaving = false;
+
+            if (resource.isError()) {
+                // Không đóng chế độ sửa: người dùng phải sửa lại ngay tại chỗ,
+                // nếu không họ sẽ tưởng đã lưu xong.
+                binding.etAuthUsername.setError(resource.getErrorMessage());
+                return;
+            }
+
+            if (resource.isSuccess()) {
+                finishEditingName();
+            }
         });
 
         binding.btnAuthClearName.setOnClickListener(v -> binding.etAuthUsername.setText(""));
         binding.etAuthUsername.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
-                finishEditingName();
+                requestSaveName();
                 return true;
             }
             return false;
@@ -104,15 +138,44 @@ public final class ProfileFragment extends AuthFragment {
         binding.etAuthUsername.setVisibility(View.VISIBLE);
         binding.tvAuthUserNameDisplay.setVisibility(View.GONE);
         binding.btnAuthEditProfile.setText(R.string.btn_auth_save_profile);
+        binding.etAuthUsername.setError(null);
         binding.etAuthUsername.setText(binding.tvAuthUserNameDisplay.getText());
         binding.etAuthUsername.setSelection(binding.etAuthUsername.length());
         binding.etAuthUsername.requestFocus();
     }
 
-    // Save edited name via ViewModel and restore display mode UI
+    /**
+     * Gửi tên mới lên server rồi mới thoát chế độ sửa.
+     *
+     * <p>Chế độ sửa chỉ đóng khi {@link ProfileViewModel#getUpdateState()} báo
+     * thành công — nếu server từ chối (tên có số, quá dài...) thì ô nhập vẫn mở
+     * và hiện lỗi ngay dưới nó, thay vì đóng lại như đã lưu được.
+     */
+    private void requestSaveName() {
+
+        if (isSaving) {
+            return;
+        }
+
+        String name = getText(binding.etAuthUsername);
+
+        if (name.isEmpty()) {
+            binding.etAuthUsername.setError(getString(R.string.msg_auth_name_required));
+            return;
+        }
+
+        if (name.matches(".*\\d.*")) {
+            binding.etAuthUsername.setError(getString(R.string.msg_auth_name_invalid));
+            return;
+        }
+
+        isSaving = true;
+        profileViewModel.updateName(name);
+    }
+    /** Đóng chế độ sửa và trả giao diện về trạng thái chỉ đọc. */
     private void finishEditingName() {
         isEditing = false;
-        profileViewModel.updateName(getText(binding.etAuthUsername));
+        isSaving = false;
         binding.btnAuthEditAvatar.setVisibility(View.INVISIBLE);
         binding.llAuthNameInputContainer.setVisibility(View.GONE);
         binding.etAuthUsername.setVisibility(View.GONE);

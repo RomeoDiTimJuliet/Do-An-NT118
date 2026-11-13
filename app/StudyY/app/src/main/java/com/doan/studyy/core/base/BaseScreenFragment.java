@@ -17,6 +17,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.core.navigation.ScreenRegistry;
+import com.doan.studyy.data.local.pref.SessionManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -115,6 +116,46 @@ public class BaseScreenFragment extends Fragment {
             if (btn != null && destID != 0) {
                 layoutMap.put(btnID, destID);
                 btn.setOnClickListener(listener);
+            }
+        }
+
+        bindAvatar(view);
+    }
+
+    /**
+     * Dien chu viet tat vao o avatar o header, neu man hinh co o do.
+     *
+     * <p>Moi tab co mot o avatar tron o goc phai header, nhung id do Figma dat
+     * khac nhau o tung layout ({@code tv_flashcard_avatar_text},
+     * {@code btn_group_avatar}, {@code node_422_986}...). Chu trong layout chi
+     * la du lieu mau, nen truoc day cac tab van hien "DN" du nguoi dung ten khac.
+     *
+     * <p>Doc tu {@link SessionManager} (da duoc {@code AuthRepository} ghi moi
+     * khi server tra ho so) thay vi goi API: mo tab nao cung co avatar dung ngay,
+     * khong phat sinh request.
+     */
+    private void bindAvatar(@NonNull View view) {
+
+        String initials = SessionManager.get().getUserInitials();
+
+        if (initials == null || initials.isEmpty()) {
+            return;
+        }
+
+        int[] avatarIds = {
+                R.id.tv_flashcard_avatar_text,
+                R.id.btn_group_avatar,
+                R.id.node_422_986,
+                R.id.node_422_3005,
+                R.id.node_422_2962
+        };
+
+        for (int id : avatarIds) {
+
+            View avatar = view.findViewById(id);
+
+            if (avatar instanceof android.widget.TextView) {
+                ((android.widget.TextView) avatar).setText(initials);
             }
         }
     }

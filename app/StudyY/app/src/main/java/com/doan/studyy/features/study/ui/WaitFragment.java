@@ -9,24 +9,22 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.doan.studyy.R;
+import com.doan.studyy.data.model.StudySessionStatus;
 import com.doan.studyy.databinding.S08StudyoutWaitFragmentBinding;
-import com.doan.studyy.features.study.sensor.FaceDownDetector;
+import com.doan.studyy.features.study.sensor.StudySensorCoordinator;
 import com.doan.studyy.features.study.viewmodel.WaitViewModel;
 
 /**
- * Man hinh 2/5: cho nguoi dung up dien thoai xuong.
+ * Man hinh 2/5: cho nguoi dung che phan tren dien thoai de bat dau.
  *
- * <p>Cam bien chi bat trong {@code onResume} va tat trong {@code onPause} de
- * khong ton pin khi man hinh bi che. Khi phat hien up may, bao server
- * {@code face-down} roi sang man hinh dang hoc ngay — khong cho response, vi
- * nguoi dung da up may xuong va khong nhin man hinh nua.
+ * <p>Cam bien do {@code StudyTrackingService} giu — xem {@link StudyFragment}.
+ * Man hinh nay chi: dam bao co phien {@code WAITING}, va roi sang man hinh
+ * tuong ung khi server bao trang thai da doi.
  */
 public final class WaitFragment extends StudyFragment {
 
     private S08StudyoutWaitFragmentBinding binding;
     private WaitViewModel viewModel;
-    private FaceDownDetector detector;
-    private boolean navigating;
 
     public WaitFragment() {
     }
@@ -42,22 +40,7 @@ public final class WaitFragment extends StudyFragment {
         // lai app) thi van phai co phien de goi face-down.
         viewModel.prepare();
 
-        // App co the bi kill trong luc dang hoc: phien con STUDYING o server
-        // thi vao thang man hinh dang hoc thay vi bat up may lan nua.
-        viewModel.getSession().observe(getViewLifecycleOwner(), session -> {
-            if (session == null || navigating) {
-                return;
-            }
-            if (session.getStatus().isCounting()) {
-                navigating = true;
-                goTo(R.id.cl_studyout_studying_root);
-            } else if (session.isFinished()) {
-                // Phien da bi server dong (job quet thay app chet): xem lai
-                // thoi gian da ghi nhan thay vi im lang.
-                navigating = true;
-                goTo(R.id.cl_studyout_summary_root);
-            }
-        });
+        observeSession();
 
         binding.btnStudyoutExit.setOnClickListener(v -> {
             viewModel.finish();
@@ -73,24 +56,7 @@ public final class WaitFragment extends StudyFragment {
             }
         });
 
-        detector = new FaceDownDetector(requireContext(), new FaceDownDetector.Listener() {
-            @Override
-            public void onFaceDown() {
-                if (!isAdded() || navigating) {
-                    return;
-                }
-                navigating = true;
-                viewModel.faceDown();
-                goTo(R.id.cl_studyout_studying_root);
-            }
-
-            @Override
-            public void onFaceUp() {
-                // Dang cho up may: nhac len thi khong co gi thay doi.
-            }
-        });
-
-        if (!detector.isAvailable()) {
+        if (!StudySensorCoordinator.hasCoverSensor(requireContext())) {
             Toast.makeText(
                     requireContext(),
                     R.string.tv_studyout_sensor_unavailable,
@@ -100,18 +66,20 @@ public final class WaitFragment extends StudyFragment {
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        if (detector != null) {
-            detector.start();
+    protected int destinationForStatus(@NonNull StudySessionStatus status) {
+        if (status.isCounting()) {
+            return R.id.cl_studyout_studying_root;
         }
-    }
-
-    @Override
-    public void onPause() {
-        if (detector != null) {
-            detector.stop();
+        if (status == StudySessionStatus.PAUSED) {
+            // Da hoc duoc mot doan roi nhac may len: man hinh tam dung moi la
+            // dung cho, khong phai man hinh "chuan bi".
+            return R.id.cl_studyout_pause_root;
         }
-        super.onPause();
+        if (status == StudySessionStatus.COMPLETED
+                || status == StudySessionStatus.CANCELLED) {
+            return R.id.cl_studyout_summary_root;
+        }
+        // WAITING: o lai cho nguoi dung che cam bien.
+        return 0;
     }
 }

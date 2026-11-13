@@ -41,6 +41,16 @@ public final class Constants {
     public static final String KEY_EXPIRES_AT = "pref_expires_at";
     public static final String KEY_USER_ID = "pref_user_id";
 
+    /**
+     * Ten hien thi va chu viet tat cua nguoi dang dang nhap.
+     *
+     * <p>Luu lai de avatar o header moi tab hien dung ngay khi mo man hinh, ma
+     * khong phai goi {@code GET /auth/me} lai cho tung tab. Duoc cap nhat moi
+     * lan server tra ve ho so (dang nhap, {@code /auth/me}, {@code PUT /users/me}).
+     */
+    public static final String KEY_USER_NAME = "pref_user_name";
+    public static final String KEY_USER_INITIALS = "pref_user_initials";
+
     // --------------------------------------------------------------- endpoint
 
     public static final String PATH_REGISTER = "auth/register";

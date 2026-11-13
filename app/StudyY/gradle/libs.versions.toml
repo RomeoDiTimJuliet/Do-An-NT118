@@ -13,12 +13,14 @@ recyclerview = "1.4.0"
 sdp = "1.1.1"
 ssp = "1.1.1"
 annotation = "1.7.0"
+lifecycleLivedata = "2.11.0"
 okhttp = "4.12.0"
 json = "20240303"
 retrofit = "2.11.0"
 gson = "2.11.0"
 credentials = "1.5.0"
 googleid = "1.1.1"
+playServicesAuth = "21.1.1"
 zxing = "3.5.3"
 
 [libraries]
@@ -36,6 +38,10 @@ recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version
 sdp = { group = "com.intuit.sdp", name = "sdp-android", version.ref = "sdp" }
 ssp = { group = "com.intuit.ssp", name = "ssp-android", version.ref = "ssp" }
 annotation = {group = "androidx.annotation", name = "annotation", version.ref = "annotation"}
+# Transformations/MediatorLiveData nam o artifact lifecycle-livedata (KHONG phai
+# lifecycle-livedata-core ma fragment keo vao). Thieu artifact nay thi
+# androidx.lifecycle.Transformations khong bien dich duoc tren lifecycle 2.11.
+lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycleLivedata" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "okhttp" }
 json = { group = "org.json", name = "json", version.ref = "json" }
@@ -45,6 +51,7 @@ gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 credentials = { group = "androidx.credentials", name = "credentials", version.ref = "credentials" }
 credentials-play-services-auth = { group = "androidx.credentials", name = "credentials-play-services-auth", version.ref = "credentials" }
 googleid = { group = "com.google.android.libraries.identity.googleid", name = "googleid", version.ref = "googleid" }
+play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
 zxing = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 
 [plugins]

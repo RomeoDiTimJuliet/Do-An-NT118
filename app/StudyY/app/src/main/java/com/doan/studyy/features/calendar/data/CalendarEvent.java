@@ -1,0 +1,177 @@
+package com.doan.studyy.features.calendar.data;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Mot su kien / muc tieu trong lich (module 6).
+ *
+ * <p>Luu offline bang {@link CalendarRepository} duoi dang JSON (Gson), nen
+ * truong phai don gian: kieu nguyen thuy, String, enum va danh sach so nguyen.
+ * Constructor rong de Gson tao duoc doi tuong khi doc lai.
+ *
+ * <p>Thoi gian luu bang epoch milliseconds ({@code startMillis},
+ * {@code endMillis}) de khong phu thuoc mui gio khi ghi file; khi hien thi moi
+ * doi sang {@link java.time.LocalDate} theo mui gio cua may.
+ */
+public final class CalendarEvent {
+
+    /** Kieu lap cua su kien. */
+    public enum Recurrence {
+        /** Chi dien ra dung ngay bat dau. */
+        NONE,
+        /** Lap moi ngay ke tu ngay bat dau. */
+        DAILY,
+        /** Lap theo dung thu trong tuan cua ngay bat dau. */
+        WEEKLY,
+        /** Lap theo danh sach thu nguoi dung chon ({@link #weekdays}). */
+        CUSTOM
+    }
+
+    private String id;
+    private String title;
+    @Nullable
+    private String note;
+    private long startMillis;
+    private long endMillis;
+    /** Mau danh dau su kien; hien tai chi dung chi so bang mau co san. */
+    private int colorKey;
+    @Nullable
+    private Recurrence recurrence;
+    @Nullable
+    private List<Integer> weekdays;
+
+    public CalendarEvent() {
+        this.id = UUID.randomUUID().toString();
+        this.recurrence = Recurrence.NONE;
+        this.weekdays = new ArrayList<>();
+    }
+
+    /** Tao su kien moi voi id ngau nhien. */
+    @NonNull
+    public static CalendarEvent create(
+            @NonNull String title,
+            @Nullable String note,
+            long startMillis,
+            long endMillis
+    ) {
+        CalendarEvent event = new CalendarEvent();
+        event.setTitle(title);
+        event.setNote(note);
+        event.setStartMillis(startMillis);
+        event.setEndMillis(endMillis);
+        return event;
+    }
+
+    /**
+     * Ban sao giu nguyen id.
+     *
+     * <p>Dung khi tra ve "ban sao" cua mot su kien lap roi vao mot ngay khac
+     * ngay bat dau: man hinh hien thi can dung gio cua ngay do, nhung khi nguoi
+     * dung bam vao van phai mo dung su kien goc (xem
+     * {@link CalendarRepository#getForDay}).
+     */
+    @NonNull
+    public CalendarEvent duplicate() {
+        CalendarEvent copy = new CalendarEvent();
+        copy.id = id;
+        copy.title = title;
+        copy.note = note;
+        copy.startMillis = startMillis;
+        copy.endMillis = endMillis;
+        copy.colorKey = colorKey;
+        copy.recurrence = getRecurrence();
+        copy.weekdays = new ArrayList<>(getWeekdays());
+        return copy;
+    }
+
+    @NonNull
+    public String getId() {
+        return id == null ? "" : id;
+    }
+
+    public void setId(@Nullable String id) {
+        this.id = id;
+    }
+
+    @NonNull
+    public String getTitle() {
+        return title == null ? "" : title;
+    }
+
+    public void setTitle(@Nullable String title) {
+        this.title = title;
+    }
+
+    @Nullable
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(@Nullable String note) {
+        this.note = note;
+    }
+
+    public long getStartMillis() {
+        return startMillis;
+    }
+
+    public void setStartMillis(long startMillis) {
+        this.startMillis = startMillis;
+    }
+
+    public long getEndMillis() {
+        return endMillis;
+    }
+
+    public void setEndMillis(long endMillis) {
+        this.endMillis = endMillis;
+    }
+
+    public int getColorKey() {
+        return colorKey;
+    }
+
+    public void setColorKey(int colorKey) {
+        this.colorKey = colorKey;
+    }
+
+    /** Khong bao gio null: gia tri thieu trong JSON duoc coi la {@code NONE}. */
+    @NonNull
+    public Recurrence getRecurrence() {
+        return recurrence == null ? Recurrence.NONE : recurrence;
+    }
+
+    public void setRecurrence(@Nullable Recurrence recurrence) {
+        this.recurrence = recurrence == null ? Recurrence.NONE : recurrence;
+    }
+
+    /**
+     * Cac thu duoc chon cho kieu {@code CUSTOM} (1 = thu 2 ... 7 = chu nhat).
+     * Khong bao gio null; gia tri ngoai 1..7 bi bo qua.
+     */
+    @NonNull
+    public List<Integer> getWeekdays() {
+        List<Integer> normalized = new ArrayList<>();
+        if (weekdays != null) {
+            for (Integer day : weekdays) {
+                if (day != null && day >= 1 && day <= 7 && !normalized.contains(day)) {
+                    normalized.add(day);
+                }
+            }
+        }
+        return normalized;
+    }
+
+    public void setWeekdays(@Nullable List<Integer> weekdays) {
+        this.weekdays = weekdays == null ? new ArrayList<>() : new ArrayList<>(weekdays);
+    }
+
+    public boolean isRecurring() {
+        return getRecurrence() != Recurrence.NONE;
+    }
+}

@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/sv_auth_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_28radius_app_bg"
-    android:fillViewport="true"
-    android:clipToPadding="false"
-    android:scrollbars="none"
     android:focusableInTouchMode="true">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -222,7 +226,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_18sdp"
-            android:layout_marginTop="@dimen/_8sdp"
+            android:layout_marginTop="@dimen/_2sdp"
             android:layout_marginEnd="@dimen/_18sdp"
             android:paddingTop="@dimen/_4sdp"
             android:paddingBottom="@dimen/_4sdp"
@@ -230,9 +234,10 @@
             android:text="@string/tv_auth_false_case"
             android:textColor="#E53935"
             android:textSize="@dimen/_12ssp"
-            app:layout_constraintEnd_toStartOf="@+id/btn_auth_forgot_password"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/fl_auth_password_container" />
+            app:layout_constraintTop_toBottomOf="@+id/btn_auth_forgot_password" />
 
         <!-- Primary CTA: Đăng nhập -->
         <androidx.appcompat.widget.AppCompatButton
@@ -355,4 +360,38 @@
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+    </ScrollView>
+
+    <!-- Chặn thao tác lặp và cho người dùng biết Google/API đang xử lý. -->
+    <LinearLayout
+        android:id="@+id/layout_auth_login_loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="#99000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="8dp"
+        android:importantForAccessibility="yes">
+
+        <ProgressBar
+            android:id="@+id/progress_auth_login"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:contentDescription="@string/progress_auth_login" />
+
+        <TextView
+            android:id="@+id/tv_auth_login_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:text="@string/progress_auth_login"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto" />
+    </LinearLayout>
+</FrameLayout>

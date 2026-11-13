@@ -1,6 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Chấm tròn 6dp đứng trước nhãn "Mặt trước" / "Mặt sau" trong thẻ nhập liệu
+  (node 422:871, 422:872). Dùng màu chữ nhãn #5f6b84 để nó đọc như một gạch đầu
+  dòng nhỏ, không phải nút bấm.
+
+  Vì sao phải viết lại: Figma xuất <vector> rỗng (không có <path>) — Android ném
+  "no path defined" khi inflate. Icon này nằm trong layout của màn tạo bộ thẻ,
+  nên chính nó là thứ làm màn đó crash lần đầu mở.
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="6dp"
     android:height="6dp"
     android:viewportWidth="6"
     android:viewportHeight="6">
+
+    <path
+        android:fillColor="#5f6b84"
+        android:pathData="M3,0 a3,3 0 1,0 0.01,0 z" />
 </vector>

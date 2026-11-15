@@ -95,11 +95,53 @@ public class GoogleAuthService {
         GoogleTokenVerifier.GoogleIdentity identity =
                 tokenVerifier.verify(idToken);
 
+        if (!identity.emailVerified()) {
+            throw new InvalidGoogleTokenException(
+                    "Email Google chưa được xác minh"
+            );
+        }
+
         String googleEmail = Emails.normalize(identity.email());
 
-        User user = userRepository
-                .findByGoogleSub(identity.subject())
-                .orElseGet(() -> createPendingUser(identity, googleEmail));
+        Optional<User> linkedByGoogle = userRepository
+                .findByGoogleSubForUpdate(identity.subject());
+        boolean linkedExistingEmailAccount = false;
+        User user;
+
+        if (linkedByGoogle.isPresent()) {
+            user = linkedByGoogle.get();
+        } else {
+            Optional<User> existingByEmail = googleEmail == null
+                    ? Optional.empty()
+                    : userRepository.findByEmailIgnoreCaseForUpdate(googleEmail);
+
+            if (existingByEmail.isPresent()) {
+                user = existingByEmail.get();
+
+                if (user.getGoogleSub() != null
+                        && !identity.subject().equals(user.getGoogleSub())) {
+                    throw new EmailAlreadyUsedException(
+                            "Email Google này đã liên kết với tài khoản khác"
+                    );
+                }
+
+                // Email da duoc Google xac minh la bang chung so huu danh tinh.
+                // Lien ket vao tai khoan hien co va cap phien ngay, khong yeu cau
+                // nguoi dung nhap lai mat khau cua tai khoan password.
+                user.setGoogleSub(identity.subject());
+                user.setAvatarUrl(identity.pictureUrl());
+                userRepository.saveAndFlush(user);
+                linkedExistingEmailAccount = true;
+            } else {
+                user = createPendingUser(identity, googleEmail);
+            }
+        }
+
+        if (user.isLocked()) {
+            throw new AccountLockedException(
+                    "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
+            );
+        }
 
         // Thong tin Google co the doi (doi ten, doi anh, doi email).
         // Cap nhat lai de trang ho so luon dung, nhung:
@@ -114,9 +156,14 @@ public class GoogleAuthService {
             user.setAvatarUrl(identity.pictureUrl());
         }
 
-        if (user.isLocked()) {
-            throw new AccountLockedException(
-                    "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
+        if (linkedExistingEmailAccount) {
+            return new GoogleLoginResponse(
+                    false,
+                    "DONE",
+                    null,
+                    0,
+                    toAccount(user),
+                    authService.createSession(user)
             );
         }
 
@@ -320,13 +367,11 @@ public class GoogleAuthService {
             String email
     ) {
 
-        // Email la dinh danh dang nhap: khong duoc trung voi bat ky tai
-        // khoan nao. Chinh sach la KHONG tu dong gop tai khoan, nen bao
-        // ro de nguoi dung dang nhap bang so dien thoai + mat khau.
+        // Kiem tra lai de tranh tao tai khoan trung neu request khong di qua
+        // login() (vi du code noi bo goi truc tiep trong test/maintenance).
         if (email != null && userRepository.existsByEmailIgnoreCase(email)) {
             throw new EmailAlreadyUsedException(
-                    "Email này đã được đăng ký bằng số điện thoại. "
-                            + "Vui lòng đăng nhập bằng số điện thoại và mật khẩu."
+                    "Email này đã được liên kết với một tài khoản khác"
             );
         }
 
@@ -355,8 +400,7 @@ public class GoogleAuthService {
         } catch (DataIntegrityViolationException ex) {
             // Hai lan dang nhap Google dong thoi cho cung sub/email.
             throw new EmailAlreadyUsedException(
-                    "Email này đã được đăng ký bằng số điện thoại. "
-                            + "Vui lòng đăng nhập bằng số điện thoại và mật khẩu."
+                    "Tài khoản Google hoặc email này vừa được liên kết. Vui lòng thử lại."
             );
         }
     }

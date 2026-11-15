@@ -11,9 +11,9 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Back Button (route node_422_1185 -> back, merged with icon node_422_1151) -->
+    <!-- Header: Back Button -->
     <ImageView
-        android:id="@+id/node_422_1185"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:padding="@dimen/_9sdp"
@@ -23,99 +23,70 @@
         android:scaleType="fitCenter"
         android:clickable="true"
         android:focusable="true"
-        android:contentDescription="Icon / chevron-left"
-        android:tag="422:1185"
+        android:contentDescription="@string/desc_test_icon_chevron_left"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Header: Title -->
     <TextView
-        android:id="@+id/node_422_1153"
+        android:id="@+id/tv_test_bookmarked_questions"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Câu đánh dấu"
+        android:text="@string/tv_test_cau_danh_dau"
         android:textColor="#ff19243e"
         android:textSize="@dimen/_18ssp"
         android:textStyle="bold"
         android:includeFontPadding="false"
-        android:tag="422:1153"
-        app:layout_constraintStart_toEndOf="@id/node_422_1185"
-        app:layout_constraintTop_toTopOf="@id/node_422_1185"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Header: Subtitle (Start-aligned with Title, marginStart=0dp) -->
     <TextView
-        android:id="@+id/node_422_1154"
+        android:id="@+id/tv_test_review_questions"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_3sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Danh sách câu cần xem lại"
+        android:text="@string/tv_test_danh_sach_cau_can_xem_lai"
         android:textColor="#ff5f6b84"
         android:textSize="@dimen/_10ssp"
         android:includeFontPadding="false"
-        android:tag="422:1154"
-        app:layout_constraintStart_toStartOf="@id/node_422_1153"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1153"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1153" />
+        app:layout_constraintStart_toStartOf="@id/tv_test_bookmarked_questions"
+        app:layout_constraintEnd_toEndOf="@id/tv_test_bookmarked_questions"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_bookmarked_questions" />
 
-    <!-- Summary Banner Row -->
-    <LinearLayout
-        android:id="@+id/layout_summary_banner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+    <!-- Pill: Star + Marked Count -->
+    <TextView
+        android:id="@+id/tv_test_bookmarked_count"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_24sdp"
         android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_16sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1154"
+        android:background="@drawable/bg_rectangle_13radius_amber_pale"
+        android:gravity="center"
+        android:paddingStart="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_10sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/tv_test_4_cau_da_danh_dau"
+        tools:text="☆ 4 CÂU ĐÁNH DẤU"
+        android:textColor="#ffa77221"
+        android:textSize="@dimen/_9ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- Pill: Star + Marked Count (Zero-Data Base Case, merged node_422_1155 & node_422_1156) -->
-        <TextView
-            android:id="@+id/node_422_1156"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/_24sdp"
-            android:background="@drawable/bg_rectangle_13radius_amber_pale"
-            android:gravity="center"
-            android:paddingStart="@dimen/_10sdp"
-            android:paddingEnd="@dimen/_10sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text="☆ 4 CÂU ĐÃ ĐÁNH DẤU"
-            tools:text="☆ 4 CÂU ĐÃ ĐÁNH DẤU"
-            android:textColor="#ffa77221"
-            android:textSize="@dimen/_9ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false"
-            android:tag="422:1156" />
-
-        <!-- Sub-label -->
-        <TextView
-            android:id="@+id/node_422_1157"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text="Danh sách cần xem lại"
-            android:textColor="#ff5f6b84"
-            android:textSize="@dimen/_10ssp"
-            android:includeFontPadding="false"
-            android:tag="422:1157" />
-    </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@id/tv_test_review_questions" />
 
     <!-- Scrollable Bookmarked Questions List -->
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_test_bookmarked_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_12sdp"
@@ -123,321 +94,54 @@
         android:fillViewport="true"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/_16sdp"
-        app:layout_constraintTop_toBottomOf="@id/layout_summary_banner"
-        app:layout_constraintBottom_toTopOf="@id/node_422_1184"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_bookmarked_count"
+        app:layout_constraintBottom_toTopOf="@id/btn_test_review_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
+            android:id="@+id/ll_test_bookmarked_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingStart="@dimen/_16sdp"
             android:paddingEnd="@dimen/_16sdp">
 
-            <!-- Card 1 (Zero-Data Base Case) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1158"
+            <!-- Empty state TextView -->
+            <TextView
+                android:id="@+id/tv_test_empty_bookmarked"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1158"
-                android:clickable="true"
-                android:focusable="true">
+                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginBottom="@dimen/_24sdp"
+                android:gravity="center"
+                android:text="Chưa có câu hỏi nào được đánh dấu"
+                android:textColor="#ff5f6b84"
+                android:textSize="@dimen/_12ssp"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false"
+                android:visibility="gone" />
 
-                <View
-                    android:id="@+id/node_422_1159"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_rectangle_2radius_blue"
-                    android:tag="422:1159"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1160"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Câu 03"
-                    tools:text="Câu 03"
-                    android:textColor="#ff19243e"
-                    android:textSize="@dimen/_13ssp"
-                    android:textStyle="bold"
-                    android:includeFontPadding="false"
-                    android:tag="422:1160"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1159"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1162"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1161"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginTop="@dimen/_3sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Mô hình mạng OSI · Chưa chắc chắn"
-                    tools:text="Mô hình mạng OSI · Chưa chắc chắn"
-                    android:textColor="#ff5f6b84"
-                    android:textSize="@dimen/_10ssp"
-                    android:includeFontPadding="false"
-                    android:tag="422:1161"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1160"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1160"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1160"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <ImageView
-                    android:id="@+id/node_422_1162"
-                    android:layout_width="@dimen/_14sdp"
-                    android:layout_height="@dimen/_14sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:tag="422:1162"
-                    android:contentDescription="Icon / chevron-right"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Card 2 (Zero-Data Base Case) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1164"
+            <!-- Include 1 item s04_test_bookmarked_item -->
+            <include
+                android:id="@+id/v_test_bookmarked_item"
+                layout="@layout/s04_test_bookmarked_item"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1164"
-                android:clickable="true"
-                android:focusable="true">
+                android:layout_height="wrap_content" />
 
-                <View
-                    android:id="@+id/node_422_1165"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_rectangle_2radius_blue"
-                    android:tag="422:1165"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1166"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Câu 13"
-                    tools:text="Câu 13"
-                    android:textColor="#ff19243e"
-                    android:textSize="@dimen/_13ssp"
-                    android:textStyle="bold"
-                    android:includeFontPadding="false"
-                    android:tag="422:1166"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1165"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1168"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1167"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginTop="@dimen/_3sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Phân biệt TCP và UDP"
-                    tools:text="Phân biệt TCP và UDP"
-                    android:textColor="#ff5f6b84"
-                    android:textSize="@dimen/_10ssp"
-                    android:includeFontPadding="false"
-                    android:tag="422:1167"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1166"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1166"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1166"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <ImageView
-                    android:id="@+id/node_422_1168"
-                    android:layout_width="@dimen/_14sdp"
-                    android:layout_height="@dimen/_14sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:tag="422:1168"
-                    android:contentDescription="Icon / chevron-right"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Card 3 (Zero-Data Base Case) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1170"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1170"
-                android:clickable="true"
-                android:focusable="true">
-
-                <View
-                    android:id="@+id/node_422_1171"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_rectangle_2radius_blue"
-                    android:tag="422:1171"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1172"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Câu 18"
-                    tools:text="Câu 18"
-                    android:textColor="#ff19243e"
-                    android:textSize="@dimen/_13ssp"
-                    android:textStyle="bold"
-                    android:includeFontPadding="false"
-                    android:tag="422:1172"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1171"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1174"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1173"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginTop="@dimen/_3sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Địa chỉ IPv6"
-                    tools:text="Địa chỉ IPv6"
-                    android:textColor="#ff5f6b84"
-                    android:textSize="@dimen/_10ssp"
-                    android:includeFontPadding="false"
-                    android:tag="422:1173"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1172"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1172"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1172"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <ImageView
-                    android:id="@+id/node_422_1174"
-                    android:layout_width="@dimen/_14sdp"
-                    android:layout_height="@dimen/_14sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:tag="422:1174"
-                    android:contentDescription="Icon / chevron-right"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Card 4 (Zero-Data Base Case) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_1176"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1176"
-                android:clickable="true"
-                android:focusable="true">
-
-                <View
-                    android:id="@+id/node_422_1177"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:background="@drawable/bg_rectangle_2radius_blue"
-                    android:tag="422:1177"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1178"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Câu 29"
-                    tools:text="Câu 29"
-                    android:textColor="#ff19243e"
-                    android:textSize="@dimen/_13ssp"
-                    android:textStyle="bold"
-                    android:includeFontPadding="false"
-                    android:tag="422:1178"
-                    app:layout_constraintStart_toEndOf="@id/node_422_1177"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_1180"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <TextView
-                    android:id="@+id/node_422_1179"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginTop="@dimen/_3sdp"
-                    android:fontFamily="@font/roboto"
-                    android:letterSpacing="0"
-                    android:text="Các giao thức truyền dữ liệu"
-                    tools:text="Các giao thức truyền dữ liệu"
-                    android:textColor="#ff5f6b84"
-                    android:textSize="@dimen/_10ssp"
-                    android:includeFontPadding="false"
-                    android:tag="422:1179"
-                    app:layout_constraintStart_toStartOf="@id/node_422_1178"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_1178"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_1178"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <ImageView
-                    android:id="@+id/node_422_1180"
-                    android:layout_width="@dimen/_14sdp"
-                    android:layout_height="@dimen/_14sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:tag="422:1180"
-                    android:contentDescription="Icon / chevron-right"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Bottom CTA Button (route node_422_1184 -> 422:1033, merged node_422_1182 & node_422_1183) -->
+    <!-- Bottom CTA Button -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_1184"
+        android:id="@+id/btn_test_review_back"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_44sdp"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
         android:background="@drawable/bg_rectangle_14radius_blue"
-        android:text="Quay lại câu đang đánh dấu"
+        android:text="@string/tv_test_back_to_result"
         android:textColor="#ffffffff"
         android:textSize="@dimen/_12ssp"
         android:textStyle="bold"
@@ -447,19 +151,8 @@
         android:includeFontPadding="false"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:1184"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Route view / icon node_422_1151 preserved for audit -->
-    <View
-        android:id="@+id/node_422_1151"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        android:tag="422:1151"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

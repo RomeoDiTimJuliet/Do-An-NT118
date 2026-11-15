@@ -59,7 +59,6 @@ public final class VerifyPhoneFragment extends AuthFragment {
 
         bindQr(navController);
 
-        binding.btnAuthBack.setOnClickListener(v -> backToLogin(navController));
         binding.btnVerifyResend.setOnClickListener(v -> {
             hideError();
             viewModel.resend();

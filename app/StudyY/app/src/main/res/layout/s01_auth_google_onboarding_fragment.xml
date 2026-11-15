@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Man hinh hoan tat tai khoan Google (2 buoc: gan so dien thoai -> quet QR TOTP).
+<!-- Man hinh hoan tat tai khoan Google (2 buoc: gan so dien thoai -> quet QR TOTP).
 
   Dung chung mot man hinh cho ca hai buoc, chuyen noi dung bang cach an/hien
   hai nhom view:
@@ -9,12 +8,11 @@
 
   Ly do khong tach hai fragment: buoc 2 chi co the toi tu buoc 1 trong cung mot
   phien onboarding, va giu chung mot ViewModel giup khong mat linkToken khi
-  xoay man hinh.
--->
+  xoay man hinh. -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/sv_google_onboarding_root"
+    android:id="@+id/cl_auth_google_onboarding_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_28radius_app_bg"

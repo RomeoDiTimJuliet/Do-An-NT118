@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/node_422_2157"
+    android:id="@+id/ll_message_attachment_menu_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -9,19 +9,6 @@
     android:paddingEnd="@dimen/_16sdp"
     android:paddingTop="@dimen/_6sdp"
     android:paddingBottom="@dimen/_10sdp">
-
-    <!-- Preserved routes for screen 422:2118 -->
-    <View
-        android:id="@+id/node_422_2121"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <View
-        android:id="@+id/node_422_2125"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
 
     <!-- Attachment menu popup -->
     <LinearLayout
@@ -34,15 +21,15 @@
 
         <!-- Option 1: Ảnh/video -->
         <TextView
-            android:id="@+id/node_422_2158"
+            android:id="@+id/tv_message_action_photo_video"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_12sdp"
             android:paddingEnd="@dimen/_12sdp"
-            android:text="Ảnh/video"
+            android:text="@string/tv_message_send_media"
             android:textSize="@dimen/_11ssp"
-            android:textColor="#ff262b38"
+            android:textColor="@color/study_navy"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
@@ -50,22 +37,22 @@
 
         <!-- Divider -->
         <View
-            android:id="@+id/node_422_2159"
+            android:id="@+id/v_message_divider_1"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@drawable/bg_rectangle_gray_e5" />
 
         <!-- Option 2: File -->
         <TextView
-            android:id="@+id/node_422_2160"
+            android:id="@+id/tv_message_action_file"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_12sdp"
             android:paddingEnd="@dimen/_12sdp"
-            android:text="File"
+            android:text="@string/tv_message_send_file"
             android:textSize="@dimen/_11ssp"
-            android:textColor="#ff262b38"
+            android:textColor="@color/study_navy"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
@@ -73,22 +60,22 @@
 
         <!-- Divider -->
         <View
-            android:id="@+id/node_422_2161"
+            android:id="@+id/v_message_divider_2"
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="@drawable/bg_rectangle_gray_e5" />
 
         <!-- Option 3: Âm thanh -->
         <TextView
-            android:id="@+id/node_422_2162"
+            android:id="@+id/tv_message_action_audio"
             android:layout_width="match_parent"
             android:layout_height="@dimen/_30sdp"
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_12sdp"
             android:paddingEnd="@dimen/_12sdp"
-            android:text="Âm thanh"
+            android:text="@string/tv_message_send_audio"
             android:textSize="@dimen/_11ssp"
-            android:textColor="#ff262b38"
+            android:textColor="@color/study_navy"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"

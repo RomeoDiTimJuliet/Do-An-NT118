@@ -83,9 +83,9 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     // ------------------------------------------------------------------ setup
 
     private void setupCalendarGrid() {
-        binding.rvCalendarDays.setLayoutManager(new GridLayoutManager(requireContext(), 7));
-        binding.rvCalendarDays.setAdapter(dayAdapter);
-        binding.rvCalendarDays.setHasFixedSize(false);
+        binding.rvCalendarDays.rvCalendarDays.setLayoutManager(new GridLayoutManager(requireContext(), 7));
+        binding.rvCalendarDays.rvCalendarDays.setAdapter(dayAdapter);
+        binding.rvCalendarDays.rvCalendarDays.setHasFixedSize(false);
 
         dayAdapter.setOnDayClickListener(day -> {
             viewModel.selectDay(day);
@@ -123,7 +123,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
      * nen phai tu di kem {@code dayEpochDay}.
      */
     private void setupBackAndCreate(@NonNull NavController navController) {
-        binding.btnCalendarBack.setOnClickListener(v -> {
+        binding.btnBack.setOnClickListener(v -> {
             // Man lich co the duoc mo tu trang chu (pop la dung) hoac la man hinh
             // goc cua graph (pop khong con gi) — khi do di ve trang chu.
             if (!navController.popBackStack()) {

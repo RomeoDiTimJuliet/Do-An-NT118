@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_test_base_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Avatar Button -->
+    <include
+        layout="@layout/avatar_item"
+        android:id="@+id/iv_test_settings"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/tv_test_explore_tests"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:text="@string/tv_test_kham_pha_de"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff19243e"
+        android:fontFamily="@font/roboto"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/iv_test_settings"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Subtitle -->
+    <TextView
+        android:id="@+id/tv_test_search_test"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:text="@string/tv_test_tim_va_bat_dau_kiem_tra"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@+id/tv_test_explore_tests"
+        app:layout_constraintEnd_toEndOf="@+id/tv_test_explore_tests"
+        app:layout_constraintTop_toBottomOf="@+id/tv_test_explore_tests" />
+
+    <!-- Scrollable content below Header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_test_base_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_test_search_test"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Search Input -->
+            <EditText
+                android:id="@+id/et_test_test_search_2"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:background="@drawable/bg_rectangle_13radius_white_stroke_gray_border_light"
+                android:hint="@string/hint_test_tim_theo_ten_hoac_ma_de_2"
+                android:textColor="#ff18233c"
+                android:textColorHint="#ff5f6b84"
+                android:textSize="@dimen/_11ssp"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:importantForAutofill="no"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Filter Tabs Container -->
+            <LinearLayout
+                android:id="@+id/ll_test_filter_tabs"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_28sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:orientation="horizontal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/et_test_test_search_2">
+
+                <!-- Tab 1: Khám phá -->
+                <TextView
+                    android:id="@+id/tv_test_explore_2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:background="@drawable/bg_rectangle_13radius_blue_light"
+                    android:gravity="center"
+                    android:text="@string/tv_test_kham_pha_2"
+                    android:textSize="@dimen/_9ssp"
+                    android:textColor="@color/study_blue"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+                <!-- Tab 2: Bài của tôi -->
+                <TextView
+                    android:id="@+id/btn_test_my_tests_2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:background="@drawable/bg_rectangle_13radius_white"
+                    android:gravity="center"
+                    android:text="@string/tv_test_bai_cua_toi_2"
+                    android:textSize="@dimen/_9ssp"
+                    android:textColor="#ff5f6b84"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <!-- Tab 3: Đã làm -->
+                <TextView
+                    android:id="@+id/btn_test_completed_4"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_rectangle_13radius_white"
+                    android:gravity="center"
+                    android:text="@string/tv_test_da_lam_4"
+                    android:textSize="@dimen/_9ssp"
+                    android:textColor="#ff5f6b84"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/fl_test_content"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/_8sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ll_test_filter_tabs"
+                app:layout_constraintBottom_toBottomOf="parent">
+
+                <include
+                    layout="@layout/s04_test_explore_tab_page"
+                    android:visibility="visible" />
+
+                <include
+                    layout="@layout/s04_test_my_tests_tab_page"
+                    android:visibility="gone" />
+
+                <include
+                    layout="@layout/s04_test_completed_tab_page"
+                    android:visibility="gone" />
+
+            </FrameLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

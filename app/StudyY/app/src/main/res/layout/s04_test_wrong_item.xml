@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_test_wrong_item_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/_8sdp"
+    android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
+    android:padding="@dimen/_12sdp">
+
+    <View
+        android:id="@+id/v_test_wrong_item_indicator"
+        android:layout_width="@dimen/_3sdp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_rectangle_2radius_pink_red"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_test_wrong_item_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        tools:text="Câu 7 · Giao thức VoIP"
+        android:textColor="#ff19243e"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/v_test_wrong_item_indicator"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_test_wrong_item_details"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        tools:text="Bạn chọn: HTTP    •    Đúng: SIP"
+        android:textColor="#ff5f6b84"
+        android:textSize="@dimen/_10ssp"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_test_wrong_item_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_wrong_item_title"
+        app:layout_constraintBottom_toBottomOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

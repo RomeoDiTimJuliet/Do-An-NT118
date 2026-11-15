@@ -25,7 +25,6 @@
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2511"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/btn_home_avatar"
         app:layout_constraintTop_toTopOf="parent" />
@@ -43,30 +42,18 @@
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2512"
         app:layout_constraintStart_toStartOf="@id/tv_home_title"
         app:layout_constraintEnd_toEndOf="@id/tv_home_title"
         app:layout_constraintTop_toBottomOf="@id/tv_home_title" />
 
-    <!-- Header: Avatar Circle (route btn_home_avatar -> 422:2656, 422:622) -->
-    <TextView
+    <!-- Header: Avatar Circle -->
+    <include
+        layout="@layout/avatar_item"
         android:id="@+id/btn_home_avatar"
         android:layout_width="@dimen/_34sdp"
         android:layout_height="@dimen/_34sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_24sdp"
-        android:background="@drawable/bg_rectangle_20radius_blue_light"
-        android:gravity="center"
-        android:text=""
-        tools:text="ĐN"
-        android:textSize="@dimen/_12ssp"
-        android:textColor="@color/study_blue"
-        android:textStyle="bold"
-        android:fontFamily="@font/roboto"
-        android:includeFontPadding="false"
-        android:clickable="true"
-        android:focusable="true"
-        android:tag="422:2509"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -89,7 +76,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Card 1: Học tập hôm nay (route btn_home_today_study -> 422:659) -->
+            <!-- Card 1: Học tập hôm nay -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/btn_home_today_study"
                 android:layout_width="match_parent"
@@ -104,8 +91,7 @@
                 android:paddingTop="@dimen/_14sdp"
                 android:paddingBottom="@dimen/_16sdp"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="422:2536">
+                android:focusable="true">
 
                 <!-- Header row: Label + Badge -->
                 <TextView
@@ -118,7 +104,6 @@
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:2537"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -135,7 +120,6 @@
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:2538"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_home_today_study_label" />
@@ -151,12 +135,11 @@
                     android:textColor="#ffffffff"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:2539"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_home_today_timer" />
 
-                <!-- CTA Button: Học ngoài app (route btn_home_study_outside -> 422:688) -->
+                <!-- CTA Button: Học ngoài app -->
                 <TextView
                     android:id="@+id/btn_home_study_outside"
                     android:layout_width="match_parent"
@@ -172,13 +155,12 @@
                     android:includeFontPadding="false"
                     android:clickable="true"
                     android:focusable="true"
-                    android:tag="422:2541"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_home_today_goal" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Card 2: Thời gian học TB (route btn_home_average_time -> 422:2167) -->
+            <!-- Card 2: Thời gian học TB -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/btn_home_average_time"
                 android:layout_width="match_parent"
@@ -193,8 +175,7 @@
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="422:2542">
+                android:focusable="true">
 
                 <TextView
                     android:id="@+id/tv_home_average_time_label"
@@ -206,7 +187,6 @@
                     android:textColor="#ff5f6b84"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:2543"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/iv_home_average_time_chevron"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -224,7 +204,6 @@
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:2544"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/iv_home_average_time_chevron"
                     app:layout_constraintTop_toBottomOf="@id/tv_home_average_time_label" />
@@ -236,7 +215,6 @@
                     android:src="@drawable/ic_chevron_right"
                     android:scaleType="fitCenter"
                     android:contentDescription="@string/desc_home_chevron_right"
-                    android:tag="422:2545"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -265,7 +243,7 @@
                 android:layout_marginTop="@dimen/_8sdp"
                 android:orientation="horizontal">
 
-                <!-- Utility 1: Lịch học (route btn_home_schedule -> 422:1621) -->
+                <!-- Utility 1: Lịch học -->
                 <LinearLayout
                     android:id="@+id/btn_home_schedule"
                     android:layout_width="0dp"
@@ -280,8 +258,7 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:tag="422:2548">
+                    android:focusable="true">
 
                     <TextView
                         android:layout_width="@dimen/_32sdp"
@@ -302,7 +279,7 @@
                         android:includeFontPadding="false" />
                 </LinearLayout>
 
-                <!-- Utility 2: Mục tiêu (route btn_home_goals -> 422:4205) -->
+                <!-- Utility 2: Mục tiêu -->
                 <LinearLayout
                     android:id="@+id/btn_home_goals"
                     android:layout_width="0dp"
@@ -317,8 +294,7 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:tag="422:2555">
+                    android:focusable="true">
 
                     <TextView
                         android:layout_width="@dimen/_32sdp"
@@ -339,7 +315,7 @@
                         android:includeFontPadding="false" />
                 </LinearLayout>
 
-                <!-- Utility 3: Thống kê (route btn_home_statistics -> 422:2167) -->
+                <!-- Utility 3: Thống kê -->
                 <LinearLayout
                     android:id="@+id/btn_home_statistics"
                     android:layout_width="0dp"
@@ -354,8 +330,7 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:tag="422:2560">
+                    android:focusable="true">
 
                     <TextView
                         android:layout_width="@dimen/_32sdp"
@@ -376,7 +351,7 @@
                         android:includeFontPadding="false" />
                 </LinearLayout>
 
-                <!-- Utility 4: Xem tất cả (route btn_home_view_all -> 422:2592) -->
+                <!-- Utility 4: Xem tất cả -->
                 <LinearLayout
                     android:id="@+id/btn_home_view_all"
                     android:layout_width="0dp"
@@ -390,8 +365,7 @@
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:tag="422:2566">
+                    android:focusable="true">
 
                     <TextView
                         android:layout_width="@dimen/_32sdp"
@@ -440,8 +414,7 @@
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:tag="422:2577" />
+                android:layout_marginBottom="@dimen/_8sdp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
@@ -451,7 +424,6 @@
         android:layout_width="0dp"
         android:layout_height="1dp"
         android:background="@drawable/bg_rectangle_gray_e4"
-        android:tag="422:2514"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

@@ -11,9 +11,9 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Back button (route node_422_1561 -> back) -->
+    <!-- Back button -->
     <ImageView
-        android:id="@+id/btn_state_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -24,7 +24,6 @@
         android:contentDescription="Icon / chevron-left"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:1561"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -35,16 +34,15 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:text="Thông tin học viên"
+        android:text="@string/tv_state_member_info_title"
         android:textSize="@dimen/_18ssp"
-        android:textColor="#ff19243e"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1530"
-        app:layout_constraintStart_toEndOf="@id/btn_state_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_state_back" />
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
 
     <!-- Subtitle (Start-aligned with Title per Rule B2) -->
     <TextView
@@ -53,30 +51,37 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_2sdp"
-        android:text="Chi tiết thời lượng nhóm"
+        android:text="@string/tv_state_member_info_subtitle"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff5f6b84"
+        android:textColor="@color/study_muted"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1531"
         app:layout_constraintStart_toStartOf="@id/tv_state_title"
         app:layout_constraintEnd_toEndOf="@id/tv_state_title"
         app:layout_constraintTop_toBottomOf="@id/tv_state_title" />
 
-    <!-- Content Container -->
-    <LinearLayout
-        android:id="@+id/ll_state_content"
+    <!-- Scrollable Content below the fixed header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_state_member_info_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_12sdp"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/_16sdp"
-        android:paddingEnd="@dimen/_16sdp"
-        android:paddingBottom="@dimen/_24sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/tv_state_subtitle"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
+
+    <!-- Content Container -->
+    <LinearLayout
+        android:id="@+id/ll_state_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        android:paddingBottom="@dimen/_24sdp">
 
             <!-- Student Profile Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -85,56 +90,29 @@
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_96sdp"
                 android:background="@drawable/bg_rectangle_19radius_white_stroke_gray_e4"
-                android:padding="@dimen/_14sdp"
-                android:tag="422:1532">
+                android:padding="@dimen/_14sdp">
 
                 <!-- Avatar Container -->
-                <FrameLayout
+                <include
+                    layout="@layout/avatar_item"
                     android:id="@+id/fl_state_avatar"
                     android:layout_width="@dimen/_54sdp"
                     android:layout_height="@dimen/_54sdp"
-                    android:background="@drawable/ic_avatar_placeholder_circle"
-                    android:clipToOutline="true"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
-
-                    <!-- ImageView for user avatar image (if uploaded) -->
-                    <ImageView
-                        android:id="@+id/iv_state_avatar_image"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:visibility="gone"
-                        android:scaleType="centerCrop"
-                        android:contentDescription="@string/desc_auth_user_avatar" />
-
-                    <!-- Initials Fallback -->
-                    <TextView
-                        android:id="@+id/tv_state_avatar_initials"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        tools:text="TA"
-                        android:textSize="@dimen/_14ssp"
-                        android:visibility="visible"
-                        android:textColor="@color/study_blue"
-                        android:fontFamily="@font/roboto"
-                        android:textStyle="bold" />
-                </FrameLayout>
+                    app:layout_constraintBottom_toBottomOf="parent" />
 
                 <TextView
                     android:id="@+id/tv_state_member_name"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_14sdp"
-                    android:text="Tuấn Anh"
                     tools:text="Tuấn Anh"
                     android:textSize="@dimen/_15ssp"
-                    android:textColor="#ff19243e"
+                    android:textColor="@color/study_navy"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1535"
                     app:layout_constraintStart_toEndOf="@id/fl_state_avatar"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/fl_state_avatar"
@@ -146,13 +124,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_4sdp"
-                    android:text="Đang học · trực tuyến"
                     tools:text="Đang học · trực tuyến"
                     android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1536"
                     app:layout_constraintStart_toStartOf="@id/tv_state_member_name"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tv_state_member_name"
@@ -167,15 +143,14 @@
                 android:layout_marginTop="@dimen/_12sdp"
                 android:background="@drawable/bg_rectangle_16radius_white_rose_stroke_red_pale"
                 android:gravity="center"
-                android:text="Chặn thành viên"
+                android:text="@string/btn_state_block_member"
                 android:textSize="@dimen/_12ssp"
-                android:textColor="#ffff4d4f"
+                android:textColor="@color/study_red"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="422:1537" />
+                android:focusable="true" />
 
             <!-- Section Title -->
             <TextView
@@ -183,13 +158,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_16sdp"
-                android:text="Tiến độ học hôm nay"
+                android:text="@string/tv_state_progress_section_title"
                 android:textSize="@dimen/_13ssp"
-                android:textColor="#ff19243e"
+                android:textColor="@color/study_navy"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:tag="422:1539" />
+                android:includeFontPadding="false" />
 
             <!-- Progress Card 1: Thời gian hôm nay -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -199,8 +173,7 @@
                 android:minHeight="@dimen/_54sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1540">
+                android:padding="@dimen/_12sdp">
 
                 <ImageView
                     android:id="@+id/iv_state_today_time_icon"
@@ -211,7 +184,6 @@
                     android:src="@drawable/ic_clock_time"
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / clock"
-                    android:tag="422:1541"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -222,13 +194,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="Thời gian hôm nay"
+                    android:text="@string/tv_state_today_time_title"
                     android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
+                    android:textColor="@color/study_navy"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1542"
                     app:layout_constraintStart_toEndOf="@id/iv_state_today_time_icon"
                     app:layout_constraintEnd_toStartOf="@id/iv_state_today_time_chevron"
                     app:layout_constraintTop_toTopOf="@id/iv_state_today_time_icon"
@@ -240,13 +211,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
-                    android:text="55 phút · Trong app 35 phút"
                     tools:text="55 phút · Trong app 35 phút"
                     android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1543"
                     app:layout_constraintStart_toStartOf="@id/tv_state_today_time_title"
                     app:layout_constraintEnd_toEndOf="@id/tv_state_today_time_title"
                     app:layout_constraintTop_toBottomOf="@id/tv_state_today_time_title"
@@ -259,7 +228,6 @@
                     android:src="@drawable/ic_chevron_right"
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1544"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -273,8 +241,7 @@
                 android:minHeight="@dimen/_54sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1549">
+                android:padding="@dimen/_12sdp">
 
                 <ImageView
                     android:id="@+id/iv_state_recent_activity_icon"
@@ -285,7 +252,6 @@
                     android:src="@drawable/ic_history_clock"
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / history"
-                    android:tag="422:1550"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -296,13 +262,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="Hoạt động gần đây"
+                    android:text="@string/tv_state_recent_activity_title"
                     android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
+                    android:textColor="@color/study_navy"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1551"
                     app:layout_constraintStart_toEndOf="@id/iv_state_recent_activity_icon"
                     app:layout_constraintEnd_toStartOf="@id/iv_state_recent_activity_chevron"
                     app:layout_constraintTop_toTopOf="@id/iv_state_recent_activity_icon"
@@ -314,13 +279,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
-                    android:text="Luyện đề mạng máy tính"
                     tools:text="Luyện đề mạng máy tính"
                     android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1552"
                     app:layout_constraintStart_toStartOf="@id/tv_state_recent_activity_title"
                     app:layout_constraintEnd_toEndOf="@id/tv_state_recent_activity_title"
                     app:layout_constraintTop_toBottomOf="@id/tv_state_recent_activity_title"
@@ -333,7 +296,6 @@
                     android:src="@drawable/ic_chevron_right"
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1553"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -347,8 +309,7 @@
                 android:minHeight="@dimen/_54sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_12sdp"
-                android:tag="422:1558">
+                android:padding="@dimen/_12sdp">
 
                 <ImageView
                     android:id="@+id/iv_state_week_history_icon"
@@ -359,7 +320,6 @@
                     android:src="@drawable/ic_calendar_item"
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / calendar"
-                    android:tag="422:1559"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
@@ -370,13 +330,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="7 ngày gần đây"
+                    android:text="@string/tv_state_week_history_title"
                     android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
+                    android:textColor="@color/study_navy"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1560"
                     app:layout_constraintStart_toEndOf="@id/iv_state_week_history_icon"
                     app:layout_constraintEnd_toStartOf="@id/iv_state_week_history_chevron"
                     app:layout_constraintTop_toTopOf="@id/iv_state_week_history_icon"
@@ -388,13 +347,11 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_2sdp"
-                    android:text="Trung bình 1h 10p / ngày"
                     tools:text="Trung bình 1h 10p / ngày"
                     android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:tag="422:1562"
                     app:layout_constraintStart_toStartOf="@id/tv_state_week_history_title"
                     app:layout_constraintEnd_toEndOf="@id/tv_state_week_history_title"
                     app:layout_constraintTop_toBottomOf="@id/tv_state_week_history_title"
@@ -407,12 +364,12 @@
                     android:src="@drawable/ic_chevron_right"
                     android:scaleType="fitCenter"
                     android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1563"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
     </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -12,9 +12,9 @@
         android:id="@+id/tv_mission_recurrence_explanation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Khi bật: Thiết bị sẽ gửi thông báo mỗi khi bạn đạt thời gian mục tiêu, đồng thời tự động đặt lại chu kỳ đếm mới cho lần mở ứng dụng tiếp theo."
+        android:text="@string/tv_mission_recurrence_explanation"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff000000"
+        android:textColor="@color/black"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:lineSpacingExtra="@dimen/_2sdp" />
@@ -24,9 +24,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
-        android:text="Lưu ý: Tổng thời gian học trong ngày vẫn được giữ nguyên và cộng dồn."
+        android:text="@string/tv_mission_recurrence_note"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff18233c"
+        android:textColor="@color/study_navy"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false" />
 </LinearLayout>

@@ -2,14 +2,14 @@
 <TextView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/tv_question_number"
+    android:id="@+id/tv_test_small_box_root"
     android:layout_width="@dimen/_46sdp"
     android:layout_height="@dimen/_34sdp"
     android:layout_gravity="center"
     android:layout_margin="@dimen/_4sdp"
     android:background="@drawable/bg_rectangle_10radius_white_stroke_gray_border_light"
     android:gravity="center"
-    android:text=""
+    
     tools:text="1"
     android:textSize="@dimen/_11ssp"
     android:textColor="#ff19243e"

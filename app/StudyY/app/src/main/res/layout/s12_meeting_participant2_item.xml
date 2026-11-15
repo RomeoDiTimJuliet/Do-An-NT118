@@ -2,53 +2,55 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/node_422_1849"
-    android:layout_width="match_parent"
+    android:id="@+id/ll_meeting_participant_secondary_root"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:minHeight="@dimen/_140sdp"
+    android:minHeight="@dimen/_95sdp"
     android:orientation="vertical"
     android:gravity="center"
-    android:background="@drawable/bg_rectangle_16radius_navy_blue"
-    android:padding="@dimen/_12sdp">
+    android:background="@drawable/bg_rectangle_14radius_navy_blue"
+    android:padding="@dimen/_8sdp"
+    android:longClickable="true"
+    android:focusable="true">
 
     <!-- Avatar / Logo (để trống) -->
     <FrameLayout
-        android:layout_width="@dimen/_64sdp"
-        android:layout_height="@dimen/_64sdp">
+        android:layout_width="@dimen/_44sdp"
+        android:layout_height="@dimen/_44sdp"
+        android:background="@drawable/bg_circle_navy"
+        android:clipToOutline="true">
 
         <ImageView
-            android:id="@+id/node_422_1850"
+            android:id="@+id/iv_meeting_participant_avatar"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:src="@null"
-            android:scaleType="fitCenter"
-            android:contentDescription="Focused avatar" />
+            tools:src="@drawable/sample"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/desc_meeting_avatar" />
 
         <TextView
-            android:id="@+id/node_422_1851"
+            android:id="@+id/tv_meeting_participant_initials"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="ĐN"
-            tools:text="ĐN"
-            android:textSize="@dimen/_22ssp"
+            tools:text="TM"
+            android:textSize="@dimen/_15ssp"
             android:textColor="#ffffffff"
             android:textStyle="bold"
+            android:visibility="gone"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false" />
     </FrameLayout>
 
     <!-- Tên người tham gia (để trống) -->
     <TextView
-        android:id="@+id/node_422_1852"
+        android:id="@+id/tv_meeting_participant_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:text="Đoàn (Bạn)"
-        tools:text="Đoàn (Bạn)"
-        android:textSize="@dimen/_13ssp"
+        android:layout_marginTop="@dimen/_6sdp"
+        tools:text="Tuấn Minh"
+        android:textSize="@dimen/_10ssp"
         android:textColor="#fff5f7ff"
-        android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false" />
 

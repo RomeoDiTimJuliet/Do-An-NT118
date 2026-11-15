@@ -1,6 +1,13 @@
 package com.doan.studyy.features.group.ui;
 
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S09StateMemberInfoFragmentBinding;
 
 /**
  * Màn hình "Thông tin thành viên" (module 9).
@@ -12,6 +19,20 @@ import com.doan.studyy.core.base.BaseScreenFragment;
  */
 public final class StateMemberInfoFragment extends BaseScreenFragment {
 
+    private S09StateMemberInfoFragmentBinding binding;
+
     public StateMemberInfoFragment() {
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding = S09StateMemberInfoFragmentBinding.bind(view);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

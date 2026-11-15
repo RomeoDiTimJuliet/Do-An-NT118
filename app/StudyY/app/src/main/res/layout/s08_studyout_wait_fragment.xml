@@ -2,8 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/cl_studyout_waiting_root"
+    android:id="@+id/cl_studyout_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_28radius_navy_black"
@@ -46,61 +45,71 @@
         app:layout_constraintTop_toTopOf="@id/btn_studyout_back"
         app:layout_constraintBottom_toBottomOf="@id/btn_studyout_back" />
 
-    <!-- Center Content: Prompt, Action Guidance, and Status Pill -->
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_studyout_wait_content"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_16sdp"
         app:layout_constraintTop_toBottomOf="@id/btn_studyout_back"
         app:layout_constraintBottom_toTopOf="@id/btn_studyout_exit"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Title description -->
-        <TextView
+        <!-- Center Content: Prompt, Action Guidance, and Status Pill nằm ở giữa -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/roboto"
+            android:layout_gravity="center"
+            android:orientation="vertical"
             android:gravity="center"
-            android:letterSpacing="0"
-            android:text="@string/tv_studyout_record_time_flip_phone_desc"
-            android:textColor="#ffffffff"
-            android:textSize="@dimen/_18ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
+            android:layout_marginStart="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_24sdp">
 
-        <!-- Highlight action callout -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_24sdp"
-            android:fontFamily="@font/roboto"
-            android:gravity="center"
-            android:letterSpacing="0"
-            android:text="@string/tv_studyout_flip_phone_start_timing_callout"
-            android:textColor="#ffa6e4d8"
-            android:textSize="@dimen/_16ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
+            <!-- Title description -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_record_time_flip_phone_desc"
+                android:textColor="#ffffffff"
+                android:textSize="@dimen/_18ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
 
-        <!-- Subtitle note -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_20sdp"
-            android:fontFamily="@font/roboto"
-            android:gravity="center"
-            android:letterSpacing="0"
-            android:text="@string/tv_studyout_reopen_to_check_time_note"
-            android:textColor="#ff8590a2"
-            android:textSize="@dimen/_11ssp"
-            android:includeFontPadding="false" />
-    </LinearLayout>
+            <!-- Highlight action callout (Chữ trong ô thứ 2 nằm ở giữa) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_flip_phone_start_timing_callout"
+                android:textColor="#ffa6e4d8"
+                android:textSize="@dimen/_16ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
 
-    <!-- Bottom CTA: ThoĂ¡t há»c ngoĂ i app (route btn_studyout_exit -> 422:2507, gá»™p FrameLayout vĂ  TextView theo B4/B2) -->
+            <!-- Subtitle note -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_reopen_to_check_time_note"
+                android:textColor="#ff8590a2"
+                android:textSize="@dimen/_11ssp"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom CTA: Thoát học ngoài app -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_studyout_exit"
         android:layout_width="0dp"
@@ -125,5 +134,3 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-

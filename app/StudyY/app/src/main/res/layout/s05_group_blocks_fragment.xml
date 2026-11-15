@@ -10,20 +10,20 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Back button (route node_422_3296 -> back, gộp FrameLayout và ImageView theo B4) -->
+    <!-- Back button -->
     <ImageView
-        android:id="@+id/btn_group_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
         android:layout_marginTop="@dimen/_16sdp"
         android:padding="@dimen/_8sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
         android:src="@drawable/ic_chevron_left"
         android:scaleType="fitCenter"
         android:clickable="true"
         android:focusable="true"
-        android:contentDescription="Icon / chevron-left"
-        android:tag="422:3296"
+        android:contentDescription="@string/btn_group_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -34,16 +34,15 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:text="Danh sách chặn"
+        android:text="@string/tv_group_title"
         android:textSize="@dimen/_18ssp"
-        android:textColor="#ff19243e"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:3297"
-        app:layout_constraintStart_toEndOf="@id/btn_group_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_group_back" />
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
 
     <TextView
         android:id="@+id/tv_group_subtitle"
@@ -51,34 +50,63 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_2sdp"
-        android:text="Danh sách những người bị chặn khỏi nhóm"
+        android:text="@string/tv_group_subtitle"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff5f6b84"
+        android:textColor="@color/study_muted"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:3298"
         app:layout_constraintStart_toStartOf="@id/tv_group_title"
         app:layout_constraintEnd_toEndOf="@id/tv_group_title"
         app:layout_constraintTop_toBottomOf="@id/tv_group_title" />
 
-    <!-- Centered Empty State Message -->
-    <TextView
-        android:id="@+id/tv_group_empty_text"
+    <!-- Scrollable content below the fixed header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_group_blocks_content"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
-        android:gravity="center"
-        android:text="Hiện tại chưa có ai bị chặn khỏi nhóm."
-        android:textSize="@dimen/_13ssp"
-        android:textColor="#ff475469"
-        android:textStyle="bold"
-        android:fontFamily="@font/roboto"
-        android:includeFontPadding="false"
-        android:tag="422:3299"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
         app:layout_constraintTop_toBottomOf="@id/tv_group_subtitle"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:id="@+id/ll_group_blocks_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingEnd="@dimen/_16sdp"
+            android:paddingBottom="@dimen/_24sdp">
+
+            <!-- Thẻ danh sách người bị chặn -->
+            <include
+                android:id="@+id/v_group_member_item"
+                layout="@layout/s05_group_member_box_item"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <!-- Text mô tả trạng thái rỗng -->
+            <TextView
+                android:id="@+id/tv_group_empty_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="@dimen/_24sdp"
+                android:layout_marginEnd="@dimen/_24sdp"
+                android:gravity="center"
+                android:text="@string/tv_group_empty_text"
+                android:textSize="@dimen/_13ssp"
+                android:textColor="@color/study_gray_slate"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false"
+                android:layout_marginTop="@dimen/_24sdp"
+                android:layout_marginBottom="@dimen/_24sdp" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

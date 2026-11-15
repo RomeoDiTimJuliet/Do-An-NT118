@@ -110,7 +110,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             saveTextFields();
             openRecurrence(navController);
         });
-        binding.btnCalendarBack.setOnClickListener(v -> navController.popBackStack());
+        binding.btnBack.setOnClickListener(v -> navController.popBackStack());
         binding.btnCalendarSave.setOnClickListener(v -> saveEvent(navController));
     }
 

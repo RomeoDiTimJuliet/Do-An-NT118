@@ -11,9 +11,9 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Back button (route node_422_1509 -> back) -->
+    <!-- Back button -->
     <ImageView
-        android:id="@+id/btn_state_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -24,7 +24,6 @@
         android:contentDescription="Icon / chevron-left"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:1509"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -35,16 +34,15 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:text="Trạng thái thành viên"
+        android:text="@string/tv_state_members_title"
         android:textSize="@dimen/_18ssp"
-        android:textColor="#ff18233c"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1479"
-        app:layout_constraintStart_toEndOf="@id/btn_state_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_state_back" />
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
 
     <!-- Subtitle (Start-aligned with Title per Rule B2) -->
     <TextView
@@ -53,12 +51,11 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_2sdp"
-        android:text="Trực tuyến · Ngoại tuyến"
+        android:text="@string/tv_state_members_subtitle"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff5f6b84"
+        android:textColor="@color/study_muted"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1480"
         app:layout_constraintStart_toStartOf="@id/tv_state_title"
         app:layout_constraintEnd_toEndOf="@id/tv_state_title"
         app:layout_constraintTop_toBottomOf="@id/tv_state_title" />
@@ -74,14 +71,13 @@
         android:gravity="center"
         android:paddingStart="@dimen/_12sdp"
         android:paddingEnd="@dimen/_12sdp"
-        android:text="Trực tuyến 3 / 4"
+        android:text="@string/tv_state_online_count_sample"
         tools:text="Trực tuyến 3 / 4"
         android:textSize="@dimen/_9ssp"
         android:textColor="@color/study_blue"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1482"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_state_subtitle" />
 
@@ -93,13 +89,12 @@
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_14sdp"
-        android:text="Hoạt động thành viên"
+        android:text="@string/tv_state_members_section_title"
         android:textSize="@dimen/_13ssp"
-        android:textColor="#ff18233c"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1483"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_state_online_count" />
@@ -127,365 +122,25 @@
             android:paddingEnd="@dimen/_16sdp"
             android:paddingBottom="@dimen/_24sdp">
 
-            <!-- Member 1 Card (route node_422_1508 -> 422:1526) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <!-- Member 1 Card -->
+            <include
                 android:id="@+id/btn_state_member_1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/_54sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_10sdp"
-                android:clickable="true"
-                android:focusable="true"
-                android:tag="422:1508">
+                layout="@layout/s09_state_member_state_item" />
 
-                <!-- Thanh vạch trang trí dọc -->
-                <View
-                    android:id="@+id/v_state_member_1_bar"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_rectangle_2radius_teal_dark"
-                    android:tag="422:1522"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <!-- Avatar icon (Simplified per Rule B4) -->
-                <ImageView
-                    android:id="@+id/iv_state_member_1_avatar"
-                    android:layout_width="@dimen/_32sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:layout_marginStart="@dimen/_8sdp"
-                    android:background="@drawable/bg_rectangle_12radius_mint_light"
-                    android:padding="@dimen/_7sdp"
-                    android:src="@drawable/ic_user_profile"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / user"
-                    android:tag="422:1485"
-                    app:layout_constraintStart_toEndOf="@id/v_state_member_1_bar"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_1_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="Đoàn Đăng Nguyên (chủ phòng)"
-                    tools:text="Đoàn Đăng Nguyên (chủ phòng)"
-                    android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1486"
-                    app:layout_constraintStart_toEndOf="@id/iv_state_member_1_avatar"
-                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_1_chevron"
-                    app:layout_constraintTop_toTopOf="@id/iv_state_member_1_avatar"
-                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_1_status"
-                    app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_1_status"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:text="Trực tuyến · 1h 18p"
-                    tools:text="Trực tuyến · 1h 18p"
-                    android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1487"
-                    app:layout_constraintStart_toStartOf="@id/tv_state_member_1_name"
-                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_1_name"
-                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_1_name"
-                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_1_avatar" />
-
-                <ImageView
-                    android:id="@+id/iv_state_member_1_chevron"
-                    android:layout_width="@dimen/_16sdp"
-                    android:layout_height="@dimen/_16sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1488"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Member 2 Card (route node_422_1490 -> 422:1526) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <!-- Member 2 Card -->
+            <include
                 android:id="@+id/btn_state_member_2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/_54sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_10sdp"
-                android:clickable="true"
-                android:focusable="true"
-                android:tag="422:1490">
-
-                <!-- Thanh vạch trang trí dọc -->
-                <View
-                    android:id="@+id/v_state_member_2_bar"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_rectangle_2radius_teal_dark"
-                    android:tag="422:1523"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <!-- Avatar icon (Simplified per Rule B4) -->
-                <ImageView
-                    android:id="@+id/iv_state_member_2_avatar"
-                    android:layout_width="@dimen/_32sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:layout_marginStart="@dimen/_8sdp"
-                    android:background="@drawable/bg_rectangle_12radius_mint_light"
-                    android:padding="@dimen/_7sdp"
-                    android:src="@drawable/ic_user_profile"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / user"
-                    android:tag="422:1491"
-                    app:layout_constraintStart_toEndOf="@id/v_state_member_2_bar"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_2_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="Tuấn Anh"
-                    tools:text="Tuấn Anh"
-                    android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1492"
-                    app:layout_constraintStart_toEndOf="@id/iv_state_member_2_avatar"
-                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_2_chevron"
-                    app:layout_constraintTop_toTopOf="@id/iv_state_member_2_avatar"
-                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_2_status"
-                    app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_2_status"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:text="Trực tuyến · 55 phút"
-                    tools:text="Trực tuyến · 55 phút"
-                    android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1493"
-                    app:layout_constraintStart_toStartOf="@id/tv_state_member_2_name"
-                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_2_name"
-                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_2_name"
-                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_2_avatar" />
-
-                <ImageView
-                    android:id="@+id/iv_state_member_2_chevron"
-                    android:layout_width="@dimen/_16sdp"
-                    android:layout_height="@dimen/_16sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1494"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                layout="@layout/s09_state_member_state_item" />
 
             <!-- Member 3 Card -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <include
                 android:id="@+id/btn_state_member_3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/_54sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_10sdp"
-                android:clickable="true"
-                android:focusable="true"
-                android:tag="422:1496">
-
-                <!-- Thanh vạch trang trí dọc -->
-                <View
-                    android:id="@+id/v_state_member_3_bar"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_rectangle_2radius_teal_dark"
-                    android:tag="422:1524"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <!-- Avatar icon (Simplified per Rule B4) -->
-                <ImageView
-                    android:id="@+id/iv_state_member_3_avatar"
-                    android:layout_width="@dimen/_32sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:layout_marginStart="@dimen/_8sdp"
-                    android:background="@drawable/bg_rectangle_12radius_blue_light"
-                    android:padding="@dimen/_7sdp"
-                    android:src="@drawable/ic_user_profile"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / user"
-                    android:tag="422:1497"
-                    app:layout_constraintStart_toEndOf="@id/v_state_member_3_bar"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_3_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="Dương"
-                    tools:text="Dương"
-                    android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1498"
-                    app:layout_constraintStart_toEndOf="@id/iv_state_member_3_avatar"
-                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_3_chevron"
-                    app:layout_constraintTop_toTopOf="@id/iv_state_member_3_avatar"
-                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_3_status"
-                    app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_3_status"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:text="Trực tuyến · 42 phút"
-                    tools:text="Trực tuyến · 42 phút"
-                    android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1499"
-                    app:layout_constraintStart_toStartOf="@id/tv_state_member_3_name"
-                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_3_name"
-                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_3_name"
-                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_3_avatar" />
-
-                <ImageView
-                    android:id="@+id/iv_state_member_3_chevron"
-                    android:layout_width="@dimen/_16sdp"
-                    android:layout_height="@dimen/_16sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1500"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                layout="@layout/s09_state_member_state_item" />
 
             <!-- Member 4 Card -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <include
                 android:id="@+id/btn_state_member_4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/_54sdp"
-                android:layout_marginBottom="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
-                android:padding="@dimen/_10sdp"
-                android:clickable="true"
-                android:focusable="true"
-                android:tag="422:1502">
-
-                <!-- Thanh vạch trang trí dọc -->
-                <View
-                    android:id="@+id/v_state_member_4_bar"
-                    android:layout_width="@dimen/_3sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_rectangle_2radius_slate_400"
-                    android:tag="422:1525"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <!-- Avatar icon (Simplified per Rule B4) -->
-                <ImageView
-                    android:id="@+id/iv_state_member_4_avatar"
-                    android:layout_width="@dimen/_32sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:layout_marginStart="@dimen/_8sdp"
-                    android:background="@drawable/bg_rectangle_12radius_blue_light"
-                    android:padding="@dimen/_7sdp"
-                    android:src="@drawable/ic_user_profile"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / user"
-                    android:tag="422:1503"
-                    app:layout_constraintStart_toEndOf="@id/v_state_member_4_bar"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_4_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_10sdp"
-                    android:layout_marginEnd="@dimen/_8sdp"
-                    android:text="Nhựt Tân"
-                    tools:text="Nhựt Tân"
-                    android:textSize="@dimen/_12ssp"
-                    android:textColor="#ff19243e"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1504"
-                    app:layout_constraintStart_toEndOf="@id/iv_state_member_4_avatar"
-                    app:layout_constraintEnd_toStartOf="@id/iv_state_member_4_chevron"
-                    app:layout_constraintTop_toTopOf="@id/iv_state_member_4_avatar"
-                    app:layout_constraintBottom_toTopOf="@id/tv_state_member_4_status"
-                    app:layout_constraintVertical_chainStyle="packed" />
-
-                <TextView
-                    android:id="@+id/tv_state_member_4_status"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:text="Ngoại tuyến · 0 phút"
-                    tools:text="Ngoại tuyến · 0 phút"
-                    android:textSize="@dimen/_9ssp"
-                    android:textColor="#ff5f6b84"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1505"
-                    app:layout_constraintStart_toStartOf="@id/tv_state_member_4_name"
-                    app:layout_constraintEnd_toEndOf="@id/tv_state_member_4_name"
-                    app:layout_constraintTop_toBottomOf="@id/tv_state_member_4_name"
-                    app:layout_constraintBottom_toBottomOf="@id/iv_state_member_4_avatar" />
-
-                <ImageView
-                    android:id="@+id/iv_state_member_4_chevron"
-                    android:layout_width="@dimen/_16sdp"
-                    android:layout_height="@dimen/_16sdp"
-                    android:src="@drawable/ic_chevron_right"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / chevron-right"
-                    android:tag="422:1506"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                layout="@layout/s09_state_member_state_item" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

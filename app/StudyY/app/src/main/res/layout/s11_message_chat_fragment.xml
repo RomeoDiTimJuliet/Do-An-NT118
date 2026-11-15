@@ -13,13 +13,14 @@
 
     <!-- Top App Bar: Back button -->
     <ImageView
-        android:id="@+id/node_422_2070"
-        android:layout_width="@dimen/_24sdp"
-        android:layout_height="@dimen/_24sdp"
-        android:layout_marginStart="@dimen/_16sdp"
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:layout_marginStart="@dimen/_12sdp"
         android:layout_marginTop="@dimen/_24sdp"
+        android:padding="@dimen/_8sdp"
         android:src="@drawable/ic_chevron_left_dark"
-        android:scaleType="fitXY"
+        android:scaleType="fitCenter"
         android:contentDescription="Back"
         android:clickable="true"
         android:focusable="true"
@@ -28,41 +29,41 @@
 
     <!-- Channel Title -->
     <TextView
-        android:id="@+id/node_422_2042"
+        android:id="@+id/tv_message_chat_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_12sdp"
+        android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_12sdp"
-        android:text="Kênh trò chuyện"
+        android:text="@string/tv_message_chat_title"
         android:textSize="@dimen/_16ssp"
-        android:textColor="#ff17213b"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/node_422_2070"
-        app:layout_constraintEnd_toStartOf="@id/node_422_2044"
-        app:layout_constraintTop_toTopOf="@id/node_422_2070" />
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintEnd_toStartOf="@id/iv_message_chat_settings"
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
 
     <!-- Subtitle: Member status -->
     <TextView
-        android:id="@+id/node_422_2043"
+        android:id="@+id/tv_message_chat_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_2sdp"
-        android:text="5 thành viên · 3 trực tuyến"
+        android:text="@string/tv_message_chat_subtitle_sample"
         tools:text="5 thành viên · 3 trực tuyến"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff637594"
+        android:textColor="@color/study_slate_500"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toStartOf="@id/node_422_2042"
-        app:layout_constraintEnd_toEndOf="@id/node_422_2042"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2042" />
+        app:layout_constraintStart_toStartOf="@id/tv_message_chat_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_message_chat_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_message_chat_title" />
 
     <!-- More actions button (3 dots) -->
     <ImageView
-        android:id="@+id/node_422_2044"
+        android:id="@+id/iv_message_chat_settings"
         android:layout_width="@dimen/_20sdp"
         android:layout_height="@dimen/_20sdp"
         android:layout_marginEnd="@dimen/_16sdp"
@@ -72,8 +73,8 @@
         android:clickable="true"
         android:focusable="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/node_422_2070"
-        app:layout_constraintBottom_toBottomOf="@id/node_422_2043" />
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/tv_message_chat_subtitle" />
 
     <!-- Messages list: ScrollView + LinearLayout -->
     <ScrollView
@@ -84,7 +85,7 @@
         android:clipToPadding="false"
         android:paddingTop="@dimen/_6sdp"
         android:paddingBottom="@dimen/_6sdp"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2043"
+        app:layout_constraintTop_toBottomOf="@id/tv_message_chat_subtitle"
         app:layout_constraintBottom_toTopOf="@id/bottom_input_bar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -134,7 +135,7 @@
 
             <!-- Attachment icon "+" -->
             <ImageView
-                android:id="@+id/node_422_2076"
+                android:id="@+id/iv_message_attach"
                 android:layout_width="@dimen/_18sdp"
                 android:layout_height="@dimen/_18sdp"
                 android:src="@drawable/ic_add_attachment"
@@ -145,16 +146,16 @@
 
             <!-- Input message EditText -->
             <EditText
-                android:id="@+id/node_422_2077"
+                android:id="@+id/et_message_input"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginStart="@dimen/_8sdp"
                 android:layout_marginEnd="@dimen/_8sdp"
                 android:background="@null"
-                android:hint="Nhập tin nhắn..."
-                android:textColor="#ff17213b"
-                android:textColorHint="#ff637594"
+                android:hint="@string/hint_message_input"
+                android:textColor="@color/study_navy"
+                android:textColorHint="@color/study_slate_500"
                 android:textSize="@dimen/_12ssp"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
@@ -164,7 +165,7 @@
 
             <!-- Send button -->
             <ImageView
-                android:id="@+id/node_422_2078"
+                android:id="@+id/iv_message_send"
                 android:layout_width="@dimen/_22sdp"
                 android:layout_height="@dimen/_22sdp"
                 android:src="@drawable/ic_send_message"
@@ -175,21 +176,6 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Preserved navigation routes for screen 422:2038 -->
-    <View
-        android:id="@+id/node_422_2054"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <View
-        android:id="@+id/node_422_2062"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    <!-- Preserved navigation routes for screen -->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

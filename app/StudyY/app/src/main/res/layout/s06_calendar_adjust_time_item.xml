@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_calendar_adjust_time_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="0dp"
+    android:paddingTop="0dp"
+    android:paddingEnd="0dp"
+    android:paddingBottom="0dp">
+
+    <!-- Khung chọn thời gian sử dụng NumberPicker -->
+    <LinearLayout
+        android:id="@+id/ll_calendar_time_picker_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_e4"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:baselineAligned="false"
+        android:paddingStart="@dimen/_12sdp"
+        android:paddingTop="@dimen/_10sdp"
+        android:paddingEnd="@dimen/_12sdp"
+        android:paddingBottom="@dimen/_10sdp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Cột giờ -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <NumberPicker
+                android:id="@+id/np_calendar_hour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:scaleX="1.1"
+                android:scaleY="1.1" />
+
+            <TextView
+                android:id="@+id/tv_calendar_hour_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:text="@string/tv_calendar_unit_hour"
+                android:textSize="@dimen/_14ssp"
+                android:textColor="@color/study_medium_gray"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+        </LinearLayout>
+
+        <!-- Cột phút -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <NumberPicker
+                android:id="@+id/np_calendar_minute"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:scaleX="1.1"
+                android:scaleY="1.1" />
+
+            <TextView
+                android:id="@+id/tv_calendar_minute_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:text="@string/tv_calendar_unit_minute"
+                android:textSize="@dimen/_14ssp"
+                android:textColor="@color/study_medium_gray"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+        </LinearLayout>
+
+        <!-- Cột giây -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <NumberPicker
+                android:id="@+id/np_calendar_second"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:scaleX="1.1"
+                android:scaleY="1.1" />
+
+            <TextView
+                android:id="@+id/tv_calendar_second_unit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:text="@string/tv_calendar_unit_second"
+                android:textSize="@dimen/_14ssp"
+                android:textColor="@color/study_medium_gray"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Nút Lưu thời gian (đồng bộ với route btn_calendar_save trong ScreenRegistry) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_calendar_save"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:background="@drawable/bg_rectangle_14radius_blue"
+        android:fontFamily="@font/roboto"
+        android:text="@string/btn_calendar_time_confirm"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/ll_calendar_time_picker_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

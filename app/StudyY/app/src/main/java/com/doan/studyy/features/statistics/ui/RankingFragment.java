@@ -53,4 +53,10 @@ public final class RankingFragment extends StatisticsFragment {
     private String getGroupAverageTime() {
         return "1h 34p / ngày";
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

@@ -10,22 +10,11 @@
     android:paddingTop="@dimen/_4sdp"
     android:paddingBottom="@dimen/_4sdp">
 
-    <!-- Preserved routes for screen 422:234 -->
-    <View
-        android:id="@+id/node_422_236"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
+    
 
-    <View
-        android:id="@+id/node_422_239"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <!-- Option 1: Thành viên (route node_422_295 -> 422:1423) -->
+    <!-- Option 1: Thành viên -->
     <TextView
-        android:id="@+id/node_422_295"
+        android:id="@+id/tv_meeting_menu_participants"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_32sdp"
         android:gravity="center_vertical"
@@ -41,14 +30,14 @@
 
     <!-- Divider -->
     <View
-        android:id="@+id/node_422_294"
+        android:id="@+id/v_meeting_menu_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@drawable/bg_rectangle_navy_blue" />
 
-    <!-- Option 2: Thiết bị (route node_422_297 -> 422:1992) -->
+    <!-- Option 2: Thiết bị -->
     <TextView
-        android:id="@+id/node_422_297"
+        android:id="@+id/tv_meeting_menu_devices"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_32sdp"
         android:gravity="center_vertical"

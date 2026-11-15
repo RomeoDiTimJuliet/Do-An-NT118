@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,32 +8,40 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_white">
 
-    <LinearLayout
-        android:id="@+id/ll_mission_top_content"
-        android:layout_width="match_parent"
+    <!-- Top Drag Handle & Header Section Container -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_mission_top_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:orientation="vertical"
         android:paddingStart="@dimen/_16sdp"
         android:paddingEnd="@dimen/_16sdp"
-        android:paddingTop="@dimen/_8sdp">
+        android:paddingTop="@dimen/_8sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <View
             android:id="@+id/btn_mission_drag_handle"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_4sdp"
-            android:layout_gravity="center_horizontal"
             android:background="@drawable/bg_rectangle_2_5radius_slate_300"
             android:clickable="true"
-            android:focusable="true" />
+            android:focusable="true"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/ll_mission_header_card"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@drawable/bg_rectangle_16radius_offwhite_blue_stroke_slate_200_alt"
             android:padding="@dimen/_12sdp"
-            android:layout_marginTop="@dimen/_12sdp">
+            android:layout_marginTop="@dimen/_12sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btn_mission_drag_handle">
 
             <TextView
                 android:id="@+id/btn_mission_month"
@@ -41,7 +49,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:background="@drawable/bg_rectangle_13radius_mint"
-                android:text="MỤC TIÊU THÁNG 11 / 2026"
+                tools:text="THÁNG 11 / 2026"
                 android:textColor="@color/study_blue"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold"
@@ -63,9 +71,9 @@
                     android:layout_height="@dimen/_26sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_200_alt"
-                    android:text="Hàng ngày"
+                    android:text="@string/btn_mission_period_daily"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -77,9 +85,9 @@
                     android:layout_marginStart="@dimen/_6sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_200_alt"
-                    android:text="Hàng tuần"
+                    android:text="@string/btn_mission_period_weekly"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
             </LinearLayout>
@@ -97,9 +105,9 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="T2"
+                    android:text="@string/btn_mission_day_mon"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -111,9 +119,9 @@
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="T3"
+                    android:text="@string/btn_mission_day_tue"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -125,9 +133,9 @@
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="T4"
+                    android:text="@string/btn_mission_day_wed"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -139,9 +147,9 @@
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="T5"
+                    android:text="@string/btn_mission_day_thu"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -153,9 +161,9 @@
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="T6"
+                    android:text="@string/btn_mission_day_fri"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -167,9 +175,9 @@
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="T7"
+                    android:text="@string/btn_mission_day_sat"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
 
@@ -181,201 +189,295 @@
                     android:layout_marginStart="@dimen/_3sdp"
                     android:gravity="center"
                     android:background="@drawable/bg_rectangle_8radius_slate_50_stroke_slate_200_alt"
-                    android:text="CN"
+                    android:text="@string/btn_mission_day_sun"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
             </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <!-- Form Section: Type, Quantity, Target Time & Presets -->
+        <TextView
+            android:id="@+id/tv_mission_type_title"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_marginTop="@dimen/_14sdp"
+            android:text="@string/tv_mission_type_title"
+            android:textSize="@dimen/_12ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_mission_header_card" />
 
+        <LinearLayout
+            android:id="@+id/ll_mission_type_quantity_row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_mission_type_title">
+
+            <!-- Exposed Dropdown Menu -->
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                app:boxCornerRadiusTopStart="@dimen/_8sdp"
+                app:boxCornerRadiusTopEnd="@dimen/_8sdp"
+                app:boxCornerRadiusBottomStart="@dimen/_8sdp"
+                app:boxCornerRadiusBottomEnd="@dimen/_8sdp"
+                app:hintEnabled="false">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actv_mission_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:text="@string/actv_mission_type_hint"
+                    android:textColor="@color/study_navy"
+                    android:textSize="@dimen/_11ssp"
+                    android:fontFamily="@font/roboto" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Dấu chấm nhỏ -->
             <TextView
-                android:id="@+id/tv_mission_daily_target_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_14sdp"
-                android:text="Thời gian mục tiêu trong ngày"
-                android:textSize="@dimen/_12ssp"
-                android:textColor="#ff18233c"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_10sdp"
+                android:text="@string/tv_mission_bullet"
+                android:textSize="@dimen/_16ssp"
+                android:textColor="@color/study_slate_500"
+                android:includeFontPadding="false" />
+
+            <!-- Số lượng Label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tv_mission_quantity_title"
+                android:textSize="@dimen/_11ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false"
+                android:layout_marginEnd="@dimen/_8sdp" />
+
+            <!-- Số lượng EditText -->
+            <EditText
+                android:id="@+id/et_mission_quantity"
+                android:layout_width="@dimen/_40sdp"
+                android:layout_height="@dimen/_34sdp"
+                android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_200_alt"
+                android:gravity="center"
+                android:hint="@string/hint_zero"
+                android:textColorHint="@color/study_slate_500"
+                android:inputType="number"
+                android:textColor="@color/study_navy"
+                android:textSize="@dimen/_11ssp"
+                android:fontFamily="@font/roboto"
+                android:importantForAutofill="no" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_mission_daily_target_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:text="@string/tv_mission_daily_target_title"
+            android:textSize="@dimen/_12ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_mission_type_quantity_row" />
+
+        <LinearLayout
+            android:id="@+id/ll_mission_daily_target_container"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_46sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/bg_rectangle_16radius_slate_50_stroke_slate_200_alt"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/_12sdp"
+            android:paddingEnd="@dimen/_12sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_mission_daily_target_title">
+
+            <FrameLayout
+                android:id="@+id/btn_mission_decrease_time"
+                android:layout_width="@dimen/_28sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_200_alt"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/v_mission_decrease_icon"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_2sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_mission_target_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                tools:text="00 giờ 00 phút"
+                android:textSize="@dimen/_16ssp"
+                android:textColor="@color/study_navy"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false" />
 
-            <LinearLayout
-                android:id="@+id/ll_mission_daily_target_container"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_46sdp"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:background="@drawable/bg_rectangle_16radius_slate_50_stroke_slate_200_alt"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:paddingStart="@dimen/_12sdp"
-                android:paddingEnd="@dimen/_12sdp">
+            <FrameLayout
+                android:id="@+id/btn_mission_increase_time"
+                android:layout_width="@dimen/_28sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_200_alt"
+                android:clickable="true"
+                android:focusable="true">
 
-                <FrameLayout
-                    android:id="@+id/btn_mission_decrease_time"
-                    android:layout_width="@dimen/_28sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_200_alt"
-                    android:clickable="true"
-                    android:focusable="true">
+                <View
+                    android:id="@+id/v_mission_increase_icon_horizontal"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_2sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
 
-                    <View
-                        android:id="@+id/v_mission_decrease_icon"
-                        android:layout_width="@dimen/_12sdp"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
-                </FrameLayout>
-
-                <TextView
-                    android:id="@+id/tv_mission_target_time"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="02 giờ 00 phút"
-                    tools:text="02 giờ 00 phút"
-                    android:textSize="@dimen/_16ssp"
-                    android:textColor="#ff18233c"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-
-                <FrameLayout
-                    android:id="@+id/btn_mission_increase_time"
-                    android:layout_width="@dimen/_28sdp"
-                    android:layout_height="@dimen/_28sdp"
-                    android:background="@drawable/bg_rectangle_10radius_white_stroke_slate_200_alt"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <View
-                        android:id="@+id/v_mission_increase_icon_horizontal"
-                        android:layout_width="@dimen/_12sdp"
-                        android:layout_height="@dimen/_2sdp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
-
-                    <View
-                        android:id="@+id/v_mission_increase_icon_vertical"
-                        android:layout_width="@dimen/_2sdp"
-                        android:layout_height="@dimen/_12sdp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
-                </FrameLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_8sdp"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/btn_mission_preset_1h"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_26sdp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:background="@drawable/bg_rectangle_16radius_slate_100"
-                    android:text="1 giờ"
-                    android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff18233c"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/btn_mission_preset_2h"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_26sdp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_rectangle_16radius_slate_100"
-                    android:text="2 giờ"
-                    android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff18233c"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/btn_mission_preset_3h"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_26sdp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_rectangle_16radius_slate_100"
-                    android:text="3 giờ"
-                    android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff18233c"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/btn_mission_preset_4h"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_26sdp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_rectangle_16radius_slate_100"
-                    android:text="4 giờ"
-                    android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff18233c"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/btn_mission_preset_5h"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_26sdp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_rectangle_16radius_slate_100"
-                    android:text="5 giờ"
-                    android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff18233c"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-
-                <TextView
-                    android:id="@+id/btn_mission_preset_6h"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_26sdp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_4sdp"
-                    android:gravity="center"
-                    android:background="@drawable/bg_rectangle_16radius_slate_100"
-                    android:text="6 giờ"
-                    android:textSize="@dimen/_10ssp"
-                    android:textColor="#ff18233c"
-                    android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false" />
-            </LinearLayout>
+                <View
+                    android:id="@+id/v_mission_increase_icon_vertical"
+                    android:layout_width="@dimen/_2sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_rectangle_1_5radius_slate_600" />
+            </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:id="@+id/ll_mission_preset_row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_mission_daily_target_container">
+
+            <TextView
+                android:id="@+id/btn_mission_preset_1h"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:background="@drawable/bg_rectangle_16radius_slate_100"
+                android:text="@string/btn_mission_preset_1h"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/btn_mission_preset_2h"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:gravity="center"
+                android:background="@drawable/bg_rectangle_16radius_slate_100"
+                android:text="@string/btn_mission_preset_2h"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/btn_mission_preset_3h"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:gravity="center"
+                android:background="@drawable/bg_rectangle_16radius_slate_100"
+                android:text="@string/btn_mission_preset_3h"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/btn_mission_preset_4h"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:gravity="center"
+                android:background="@drawable/bg_rectangle_16radius_slate_100"
+                android:text="@string/btn_mission_preset_4h"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/btn_mission_preset_5h"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:gravity="center"
+                android:background="@drawable/bg_rectangle_16radius_slate_100"
+                android:text="@string/btn_mission_preset_5h"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/btn_mission_preset_6h"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:gravity="center"
+                android:background="@drawable/bg_rectangle_16radius_slate_100"
+                android:text="@string/btn_mission_preset_6h"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+
+        <!-- Repeat Row -->
+        <LinearLayout
+            android:id="@+id/ll_mission_repeat_row"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_12sdp"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_mission_preset_row">
 
             <TextView
                 android:id="@+id/tv_mission_repeat_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Cho phép lặp lại trong ngày"
+                android:text="@string/tv_mission_repeat_label"
                 android:textSize="@dimen/_11ssp"
-                android:textColor="#ff18233c"
+                android:textColor="@color/study_navy"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false" />
 
@@ -387,7 +489,8 @@
                 android:src="@drawable/ic_help_circle"
                 android:scaleType="fitCenter"
                 android:clickable="true"
-                android:focusable="true" />
+                android:focusable="true"
+                tools:ignore="ContentDescription" />
 
             <Space
                 android:layout_width="0dp"
@@ -399,39 +502,47 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="false"
-                app:thumbTint="#FFFFFF"
+                app:thumbTint="@color/white"
                 app:trackTint="#9E9E9E"
                 android:showText="false"
                 android:text=""
                 android:contentDescription="Switch / Cho phép lặp lại trong ngày" />
         </LinearLayout>
 
+        <!-- Section Title: Goal List -->
         <TextView
             android:id="@+id/tv_mission_goal_list_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_14sdp"
-            android:text="Danh sách mục tiêu"
+            android:text="@string/tv_mission_goal_list_title"
             android:textSize="@dimen/_12ssp"
-            android:textColor="#ff18233c"
+            android:textColor="@color/study_navy"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
-    </LinearLayout>
+            android:includeFontPadding="false"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ll_mission_repeat_row" />
 
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable Goal List Area -->
     <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/ll_mission_top_content"
-        android:layout_alignParentBottom="true"
-        android:fillViewport="true">
+        android:id="@+id/nsv_mission_goals_scroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cl_mission_top_content"
+        app:layout_constraintBottom_toTopOf="@id/ll_mission_bottom_action_bar">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:paddingStart="@dimen/_16sdp"
             android:paddingEnd="@dimen/_16sdp"
-            android:paddingBottom="@dimen/_80sdp"
+            android:paddingBottom="@dimen/_16sdp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -452,15 +563,16 @@
                     android:layout_height="@dimen/_18sdp"
                     android:layout_marginEnd="@dimen/_6sdp"
                     android:src="@drawable/ic_empty_target"
-                    android:scaleType="fitCenter" />
+                    android:scaleType="fitCenter"
+                    tools:ignore="ContentDescription" />
 
                 <TextView
                     android:id="@+id/tv_mission_empty_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hiện tại chưa có mục tiêu trong ngày"
+                    android:text="@string/tv_mission_empty_text"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff637594"
+                    android:textColor="@color/study_slate_500"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false" />
             </LinearLayout>
@@ -468,17 +580,20 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Bottom Action Bar (Save & Add buttons) -->
     <LinearLayout
         android:id="@+id/ll_mission_bottom_action_bar"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_marginTop="@dimen/_16sdp"
         android:paddingBottom="@dimen/_16sdp"
+        android:paddingTop="@dimen/_8sdp"
         android:paddingEnd="@dimen/_16sdp"
         android:paddingStart="@dimen/_16sdp"
         android:orientation="horizontal"
-        android:gravity="end|center_vertical">
+        android:gravity="end|center_vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <TextView
             android:id="@+id/btn_mission_save"
@@ -487,9 +602,9 @@
             android:layout_marginEnd="@dimen/_10sdp"
             android:background="@drawable/ic_status_dot_green"
             android:gravity="center"
-            android:text="Lưu"
+            android:text="@string/btn_mission_save"
             android:textSize="@dimen/_12ssp"
-            android:textColor="#ffffffff"
+            android:textColor="@color/white"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
@@ -502,13 +617,13 @@
             android:layout_height="@dimen/_40sdp"
             android:background="@drawable/ic_status_dot_inactive"
             android:gravity="center"
-            android:text="+"
+            android:text="@string/btn_mission_add_goal"
             android:textSize="@dimen/_22ssp"
-            android:textColor="#ffffffff"
+            android:textColor="@color/white"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
             android:focusable="true" />
     </LinearLayout>
 
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

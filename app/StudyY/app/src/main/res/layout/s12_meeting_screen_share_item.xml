@@ -12,46 +12,11 @@
     android:paddingTop="@dimen/_16sdp"
     android:paddingBottom="@dimen/_16sdp">
 
-    <!-- Preserved routes for screen 422:1916 -->
-    <View
-        android:id="@+id/node_422_1918"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <View
-        android:id="@+id/node_422_1921"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <View
-        android:id="@+id/node_422_1933"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <View
-        android:id="@+id/node_422_1942"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <View
-        android:id="@+id/node_422_1943"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
-
-    <View
-        android:id="@+id/node_422_1952"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone" />
+    
 
     <!-- Label: ĐANG CHIA SẺ MÀN HÌNH -->
     <TextView
-        android:id="@+id/node_422_1926"
+        android:id="@+id/tv_meeting_share_status_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center"
@@ -64,7 +29,7 @@
 
     <!-- Title: Màn hình của bạn đang được chia sẻ -->
     <TextView
-        android:id="@+id/node_422_1927"
+        android:id="@+id/tv_meeting_share_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_8sdp"
@@ -78,7 +43,7 @@
 
     <!-- Subtitle: Người khác đang xem nội dung này -->
     <TextView
-        android:id="@+id/node_422_1928"
+        android:id="@+id/tv_meeting_share_subtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"

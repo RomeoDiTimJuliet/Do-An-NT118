@@ -12,7 +12,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S06CalendarAdjustTimeFragmentBinding;
+import com.doan.studyy.databinding.S06CalendarAdjustTimeItemBinding;
 
 /**
  * Man hinh chon gio (module 6).
@@ -34,7 +34,7 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
     private static final String STATE_MINUTE = "wheelMinute";
     private static final String STATE_SECOND = "wheelSecond";
 
-    private S06CalendarAdjustTimeFragmentBinding binding;
+    private S06CalendarAdjustTimeItemBinding binding;
 
     @Nullable
     private SavedStateHandle handle;
@@ -52,7 +52,7 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        binding = S06CalendarAdjustTimeFragmentBinding.bind(view);
+        binding = S06CalendarAdjustTimeItemBinding.bind(view);
 
         NavController navController = NavHostFragment.findNavController(this);
         handle = CalendarHandles.find(navController, R.id.cl_calendar_adjust_time_root);
@@ -66,13 +66,6 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
         restoreState();
         render();
         setupListeners();
-
-        // Tieu de noi ro dang chon gio bat dau hay ket thuc: layout goc chi co
-        // mot tieu de chung nen nguoi dung khong biet minh dang sua truong nao.
-        binding.tvCalendarPickTimeTitle.setText(
-                CalendarNavArgs.TIME_TARGET_END.equals(target)
-                        ? R.string.tv_calendar_pick_end_time_title
-                        : R.string.tv_calendar_pick_start_time_title);
     }
 
     @Override
@@ -119,39 +112,22 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
     // ------------------------------------------------------------------ setup
 
     private void setupListeners() {
-        // Cot gio: so tren = -1, so duoi = +1, so giua mo TimePicker.
-        binding.tvCalendarHourPrev.setOnClickListener(v -> changeHour(-1));
-        binding.tvCalendarHourNext.setOnClickListener(v -> changeHour(1));
-        binding.tvCalendarHourValue.setOnClickListener(v -> showTimePicker());
+        binding.npCalendarHour.setMinValue(0);
+        binding.npCalendarHour.setMaxValue(23);
+        binding.npCalendarHour.setFormatter(CalendarAdjustTimeFragment::twoDigits);
+        binding.npCalendarHour.setOnValueChangedListener((picker, oldVal, newVal) -> hour = newVal);
 
-        // Cot phut: buoc 5 phut de di chuyen nhanh tren man hinh nho.
-        binding.tvCalendarMinutePrev.setOnClickListener(v -> changeMinute(-5));
-        binding.tvCalendarMinuteNext.setOnClickListener(v -> changeMinute(5));
-        binding.tvCalendarMinuteValue.setOnClickListener(v -> showTimePicker());
+        binding.npCalendarMinute.setMinValue(0);
+        binding.npCalendarMinute.setMaxValue(59);
+        binding.npCalendarMinute.setFormatter(CalendarAdjustTimeFragment::twoDigits);
+        binding.npCalendarMinute.setOnValueChangedListener((picker, oldVal, newVal) -> minute = newVal);
 
-        // Cot giay: su kien chi can phut, nhung layout co san nen van cho chinh.
-        binding.tvCalendarSecondPrev.setOnClickListener(v -> changeSecond(-1));
-        binding.tvCalendarSecondNext.setOnClickListener(v -> changeSecond(1));
-        binding.tvCalendarSecondValue.setOnClickListener(v -> showTimePicker());
+        binding.npCalendarSecond.setMinValue(0);
+        binding.npCalendarSecond.setMaxValue(59);
+        binding.npCalendarSecond.setFormatter(CalendarAdjustTimeFragment::twoDigits);
+        binding.npCalendarSecond.setOnValueChangedListener((picker, oldVal, newVal) -> second = newVal);
 
         binding.btnCalendarSave.setOnClickListener(v -> deliverResult());
-        binding.btnCalendarTimeBack.setOnClickListener(v ->
-                NavHostFragment.findNavController(this).popBackStack());
-    }
-
-    private void showTimePicker() {
-        android.app.TimePickerDialog dialog = new android.app.TimePickerDialog(
-                requireContext(),
-                (view, pickedHour, pickedMinute) -> {
-                    hour = clamp(pickedHour, 0, 23);
-                    minute = clamp(pickedMinute, 0, 59);
-                    render();
-                },
-                hour,
-                minute,
-                true
-        );
-        dialog.show();
     }
 
     // ----------------------------------------------------------------- render
@@ -161,33 +137,9 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
             return;
         }
 
-        binding.tvCalendarHourValue.setText(twoDigits(hour));
-        binding.tvCalendarMinuteValue.setText(twoDigits(minute));
-        binding.tvCalendarSecondValue.setText(twoDigits(second));
-
-        binding.tvCalendarHourPrev.setText(twoDigits(shiftHour(hour, -1)));
-        binding.tvCalendarHourNext.setText(twoDigits(shiftHour(hour, 1)));
-
-        binding.tvCalendarMinutePrev.setText(twoDigits(shiftMinute(minute, -5)));
-        binding.tvCalendarMinuteNext.setText(twoDigits(shiftMinute(minute, 5)));
-
-        binding.tvCalendarSecondPrev.setText(twoDigits(shiftSecond(second, -1)));
-        binding.tvCalendarSecondNext.setText(twoDigits(shiftSecond(second, 1)));
-    }
-
-    private void changeHour(int delta) {
-        hour = shiftHour(hour, delta);
-        render();
-    }
-
-    private void changeMinute(int delta) {
-        minute = shiftMinute(minute, delta);
-        render();
-    }
-
-    private void changeSecond(int delta) {
-        second = shiftSecond(second, delta);
-        render();
+        binding.npCalendarHour.setValue(hour);
+        binding.npCalendarMinute.setValue(minute);
+        binding.npCalendarSecond.setValue(second);
     }
 
     // ---------------------------------------------------------------- result
@@ -213,18 +165,6 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
     }
 
     // ------------------------------------------------------------------ wheel
-
-    private static int shiftHour(int value, int delta) {
-        return Math.floorMod(value + delta, 24);
-    }
-
-    private static int shiftMinute(int value, int delta) {
-        return Math.floorMod(value + delta, 60);
-    }
-
-    private static int shiftSecond(int value, int delta) {
-        return Math.floorMod(value + delta, 60);
-    }
 
     private static int clamp(int value, int min, int max) {
         return value < min ? min : Math.min(value, max);

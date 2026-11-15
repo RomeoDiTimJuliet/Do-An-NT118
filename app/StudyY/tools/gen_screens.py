@@ -47,7 +47,7 @@ MODULES = {
 # ---------------------------------------------------------------------------
 SCREENS = [
     # ---- 3. Flashcard -----------------------------------------------------
-    ("cl_flashcard_lib_root", "s03_flashcard_lib_fragment", 3, "Thư viện thẻ"),
+    ("cl_flashcard_lib_root", "s03_flashcard_base_fragment", 3, "Thư viện thẻ"),
     ("cl_flashcard_set_root", "s03_flashcard_set_fragment", 3, "Chi tiết bộ thẻ"),
     ("cl_flashcard_create_root", "s03_flashcard_create_fragment", 3, "Tạo bộ thẻ"),
     ("cl_flashcard_import_root", "s03_flashcard_import_fragment", 3, "Nhập thẻ"),
@@ -94,13 +94,13 @@ SCREENS = [
     # ---- 11. Tin nhắn -----------------------------------------------------
     ("cl_message_chat_root", "s11_message_chat_fragment", 11, "Trò chuyện"),
     ("cl_message_reply_root", "s11_message_reply_fragment", 11, "Trả lời"),
-    ("cl_message_state_root", "s11_message_state_fragment", 11, "Trạng thái chat"),
+    ("cl_message_state_root", "s11_message_state_item", 11, "Trạng thái chat"),
 
     # ---- 12. Cuộc gọi -----------------------------------------------------
     ("cl_meeting_room_root", "s12_meeting_room_fragment", 12, "Phòng gọi"),
     ("cl_meeting_devices_root", "s12_meeting_devices_fragment", 12, "Thiết bị"),
-    ("cl_meeting_menu_root", "s12_meeting_menu_fragment", 12, "Menu cuộc gọi"),
-    ("cl_meeting_screen_share_root", "s12_meeting_screen_share_fragment", 12, "Chia sẻ màn hình"),
+    ("cl_meeting_menu_root", "s12_meeting_menu_item", 12, "Menu cuộc gọi"),
+    ("cl_meeting_screen_share_root", "s12_meeting_screen_share_item", 12, "Chia sẻ màn hình"),
 
     # ---- 13. Thông báo ----------------------------------------------------
     ("cl_notifications_center_root", "s13_notifications_center_fragment", 13, "Trung tâm thông báo"),

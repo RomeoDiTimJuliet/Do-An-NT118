@@ -11,7 +11,7 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Back Button (route btn_home_back -> back) -->
+    <!-- Header: Back Button -->
     <ImageView
         android:id="@+id/btn_home_back"
         android:layout_width="@dimen/_36sdp"
@@ -24,7 +24,6 @@
         android:src="@drawable/ic_chevron_left_dark"
         android:scaleType="fitCenter"
         android:contentDescription="@string/desc_home_back"
-        android:tag="422:2594"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -41,7 +40,6 @@
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2596"
         app:layout_constraintStart_toEndOf="@id/btn_home_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/btn_home_back" />
@@ -58,7 +56,6 @@
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2597"
         app:layout_constraintStart_toStartOf="@id/tv_home_view_all_title"
         app:layout_constraintEnd_toEndOf="@id/tv_home_view_all_title"
         app:layout_constraintTop_toBottomOf="@id/tv_home_view_all_title" />
@@ -92,12 +89,11 @@
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:tag="422:2598"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Card 1: Bắt đầu học ngoài (route btn_home_study_outside -> 422:688) -->
+    <!-- Card 1: Bắt đầu học ngoài -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/btn_home_study_outside"
         android:layout_width="0dp"
@@ -113,7 +109,6 @@
         android:paddingBottom="@dimen/_8sdp"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:2599"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_home_all_features_label">
@@ -126,7 +121,6 @@
             android:gravity="center"
             app:drawableTopCompat="@drawable/ic_timer_feature"
             android:paddingTop="@dimen/_9sdp"
-            android:tag="422:2600"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -143,7 +137,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2601"
             app:layout_constraintStart_toEndOf="@id/tv_home_study_outside_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_home_study_outside_chevron"
             app:layout_constraintTop_toTopOf="@id/tv_home_study_outside_icon"
@@ -161,7 +154,6 @@
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2602"
             app:layout_constraintStart_toStartOf="@id/tv_home_study_outside_title"
             app:layout_constraintEnd_toEndOf="@id/tv_home_study_outside_title"
             app:layout_constraintTop_toBottomOf="@id/tv_home_study_outside_title"
@@ -174,14 +166,13 @@
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="@string/desc_home_chevron_right"
-            android:tag="422:2603"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Card 2: Lịch học (route btn_home_schedule -> 422:1621) -->
+    <!-- Card 2: Lịch học -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/btn_home_schedule"
         android:layout_width="0dp"
@@ -197,7 +188,6 @@
         android:paddingBottom="@dimen/_8sdp"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:2605"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_home_study_outside">
@@ -210,7 +200,6 @@
             android:gravity="center"
             app:drawableTopCompat="@drawable/ic_calendar_item"
             android:paddingTop="@dimen/_9sdp"
-            android:tag="422:2606"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -227,7 +216,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2607"
             app:layout_constraintStart_toEndOf="@id/tv_home_schedule_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_home_schedule_chevron"
             app:layout_constraintTop_toTopOf="@id/tv_home_schedule_icon"
@@ -245,7 +233,6 @@
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2608"
             app:layout_constraintStart_toStartOf="@id/tv_home_schedule_title"
             app:layout_constraintEnd_toEndOf="@id/tv_home_schedule_title"
             app:layout_constraintTop_toBottomOf="@id/tv_home_schedule_title"
@@ -258,14 +245,13 @@
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="@string/desc_home_chevron_right"
-            android:tag="422:2609"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Card 3: Mục tiêu học tập (route btn_home_goals -> 422:4205) -->
+    <!-- Card 3: Mục tiêu học tập -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/btn_home_goals"
         android:layout_width="0dp"
@@ -281,7 +267,6 @@
         android:paddingBottom="@dimen/_8sdp"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:2611"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_home_schedule">
@@ -294,7 +279,6 @@
             android:gravity="center"
             app:drawableTopCompat="@drawable/ic_target_feature"
             android:paddingTop="@dimen/_9sdp"
-            android:tag="422:2612"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -311,7 +295,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2613"
             app:layout_constraintStart_toEndOf="@id/tv_home_goals_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_home_goals_chevron"
             app:layout_constraintTop_toTopOf="@id/tv_home_goals_icon"
@@ -329,7 +312,6 @@
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2614"
             app:layout_constraintStart_toStartOf="@id/tv_home_goals_title"
             app:layout_constraintEnd_toEndOf="@id/tv_home_goals_title"
             app:layout_constraintTop_toBottomOf="@id/tv_home_goals_title"
@@ -342,14 +324,13 @@
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="@string/desc_home_chevron_right"
-            android:tag="422:2615"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Card 4: Thống kê thời gian (route btn_home_statistics -> 422:2167) -->
+    <!-- Card 4: Thống kê thời gian -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/btn_home_statistics"
         android:layout_width="0dp"
@@ -365,7 +346,6 @@
         android:paddingBottom="@dimen/_8sdp"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:2617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_home_goals">
@@ -378,7 +358,6 @@
             android:gravity="center"
             app:drawableTopCompat="@drawable/ic_chart_item"
             android:paddingTop="@dimen/_9sdp"
-            android:tag="422:2618"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -395,7 +374,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2619"
             app:layout_constraintStart_toEndOf="@id/tv_home_statistics_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_home_statistics_chevron"
             app:layout_constraintTop_toTopOf="@id/tv_home_statistics_icon"
@@ -413,7 +391,6 @@
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2620"
             app:layout_constraintStart_toStartOf="@id/tv_home_statistics_title"
             app:layout_constraintEnd_toEndOf="@id/tv_home_statistics_title"
             app:layout_constraintTop_toBottomOf="@id/tv_home_statistics_title"
@@ -426,14 +403,13 @@
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="@string/desc_home_chevron_right"
-            android:tag="422:2621"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Card 5: Thông báo (route btn_home_notifications -> 422:2351) -->
+    <!-- Card 5: Thông báo -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/btn_home_notifications"
         android:layout_width="0dp"
@@ -449,7 +425,6 @@
         android:paddingBottom="@dimen/_8sdp"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:2623"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_home_statistics">
@@ -462,7 +437,6 @@
             android:gravity="center"
             app:drawableTopCompat="@drawable/ic_bell_feature"
             android:paddingTop="@dimen/_9sdp"
-            android:tag="422:2624"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -479,7 +453,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2625"
             app:layout_constraintStart_toEndOf="@id/tv_home_notifications_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_home_notifications_chevron"
             app:layout_constraintTop_toTopOf="@id/tv_home_notifications_icon"
@@ -497,7 +470,6 @@
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2626"
             app:layout_constraintStart_toStartOf="@id/tv_home_notifications_title"
             app:layout_constraintEnd_toEndOf="@id/tv_home_notifications_title"
             app:layout_constraintTop_toBottomOf="@id/tv_home_notifications_title"
@@ -510,14 +482,13 @@
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="@string/desc_home_chevron_right"
-            android:tag="422:2627"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Card 6: Hoạt động nhóm (route btn_home_group_activity -> 422:1475) -->
+    <!-- Card 6: Hoạt động nhóm -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/btn_home_group_activity"
         android:layout_width="0dp"
@@ -534,7 +505,6 @@
         android:paddingBottom="@dimen/_8sdp"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:2629"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_home_notifications">
@@ -547,7 +517,6 @@
             android:gravity="center"
             app:drawableTopCompat="@drawable/ic_users_group"
             android:paddingTop="@dimen/_9sdp"
-            android:tag="422:2630"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -564,7 +533,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2631"
             app:layout_constraintStart_toEndOf="@id/tv_home_group_activity_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_home_group_activity_chevron"
             app:layout_constraintTop_toTopOf="@id/tv_home_group_activity_icon"
@@ -582,7 +550,6 @@
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2632"
             app:layout_constraintStart_toStartOf="@id/tv_home_group_activity_title"
             app:layout_constraintEnd_toEndOf="@id/tv_home_group_activity_title"
             app:layout_constraintTop_toBottomOf="@id/tv_home_group_activity_title"
@@ -595,7 +562,6 @@
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="@string/desc_home_chevron_right"
-            android:tag="422:2633"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />

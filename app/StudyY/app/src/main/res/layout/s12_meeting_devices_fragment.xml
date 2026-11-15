@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cl_meeting_devices_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@drawable/bg_rectangle_27radius_navy_dark"
     android:paddingStart="@dimen/_16sdp"
     android:paddingEnd="@dimen/_16sdp"
@@ -13,70 +13,78 @@
     android:paddingBottom="@dimen/_24sdp"
     android:clipToPadding="false">
 
-    <!-- Top App Bar -->
+    <!-- Back Button -->
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_48sdp"
+        android:layout_height="@dimen/_48sdp"
+        android:padding="@dimen/_14sdp"
+        android:src="@drawable/ic_chevron_left_white"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_meeting_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Screen Title -->
+    <TextView
+        android:id="@+id/tv_meeting_devices_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="@string/tv_meeting_devices_title"
+        android:textSize="@dimen/_16ssp"
+        android:textColor="#fff5f7ff"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
+
+    <!-- Subtitle -->
+    <TextView
+        android:id="@+id/tv_meeting_devices_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:text="@string/tv_meeting_devices_subtitle"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ffb8c2e0"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_meeting_devices_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_meeting_devices_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_meeting_devices_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_meeting_devices_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:layout_marginBottom="@dimen/_12sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/tv_meeting_devices_subtitle"
+        app:layout_constraintBottom_toTopOf="@id/btn_meeting_save_return"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <!-- Back Button (route node_422_2037 -> 422:1764) -->
-        <FrameLayout
-            android:id="@+id/node_422_2037"
-            android:layout_width="@dimen/_32sdp"
-            android:layout_height="@dimen/_32sdp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:id="@+id/node_422_1994"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_chevron_left_white"
-                android:scaleType="fitCenter"
-                android:contentDescription="Back" />
-        </FrameLayout>
-
-        <!-- Title & Subtitle Block -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/node_422_1996"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Thiết bị &amp; kết nối"
-                android:textSize="@dimen/_16ssp"
-                android:textColor="#fff5f7ff"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-
-            <TextView
-                android:id="@+id/node_422_1997"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
-                android:text="Mic / Camera / Loa / Network"
-                android:textSize="@dimen/_10ssp"
-                android:textColor="#ffb8c2e0"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-        </LinearLayout>
-    </LinearLayout>
+        android:orientation="vertical">
 
     <!-- Section Title: Thiết bị của bạn -->
     <TextView
-        android:id="@+id/node_422_1998"
+        android:id="@+id/tv_meeting_devices_section_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_16sdp"
-        android:text="Thiết bị của bạn"
+        android:text="@string/tv_meeting_devices_section_title"
         android:textSize="@dimen/_14ssp"
         android:textColor="#fff5f7ff"
         android:textStyle="bold"
@@ -85,7 +93,7 @@
 
     <!-- Card 1: Microphone -->
     <LinearLayout
-        android:id="@+id/node_422_1999"
+        android:id="@+id/ll_meeting_mic_card"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_10sdp"
@@ -98,21 +106,15 @@
         android:focusable="true">
 
         <!-- Squircle Icon Box -->
-        <FrameLayout
-            android:id="@+id/node_422_2000"
+        <ImageView
+            android:id="@+id/iv_meeting_mic_icon"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_rectangle_12radius_blue_light">
-
-            <ImageView
-                android:id="@+id/node_422_2001"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_radio_device_checked"
-                android:scaleType="fitCenter"
-                android:contentDescription="Icon / Mic" />
-        </FrameLayout>
+            android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_radio_device_checked"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_meeting_mic" />
 
         <!-- Texts -->
         <LinearLayout
@@ -124,7 +126,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/node_422_2002"
+                android:id="@+id/tv_meeting_mic_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Microphone"
@@ -135,11 +137,10 @@
                 android:includeFontPadding="false" />
 
             <TextView
-                android:id="@+id/node_422_2003"
+                android:id="@+id/tv_meeting_mic_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:text="Đang bật · Có thể đổi thiết bị"
                 tools:text="Đang bật · Có thể đổi thiết bị"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ffb8c2e0"
@@ -149,17 +150,17 @@
 
         <!-- Chevron Right -->
         <ImageView
-            android:id="@+id/node_422_2004"
+            android:id="@+id/iv_meeting_mic_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right_device"
             android:scaleType="fitCenter"
-            android:contentDescription="Next" />
+            android:contentDescription="@string/desc_meeting_next" />
     </LinearLayout>
 
     <!-- Card 2: Camera -->
     <LinearLayout
-        android:id="@+id/node_422_2006"
+        android:id="@+id/ll_meeting_camera_card"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_8sdp"
@@ -172,21 +173,15 @@
         android:focusable="true">
 
         <!-- Squircle Icon Box -->
-        <FrameLayout
-            android:id="@+id/node_422_2007"
+        <ImageView
+            android:id="@+id/iv_meeting_camera_icon"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_rectangle_12radius_blue_light">
-
-            <ImageView
-                android:id="@+id/node_422_2008"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_camera_device"
-                android:scaleType="fitCenter"
-                android:contentDescription="Icon / Camera" />
-        </FrameLayout>
+            android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_camera_device"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_meeting_camera" />
 
         <!-- Texts -->
         <LinearLayout
@@ -198,7 +193,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/node_422_2011"
+                android:id="@+id/tv_meeting_camera_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Camera"
@@ -209,11 +204,10 @@
                 android:includeFontPadding="false" />
 
             <TextView
-                android:id="@+id/node_422_2012"
+                android:id="@+id/tv_meeting_camera_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:text="Đang bật · Trước / Sau"
                 tools:text="Đang bật · Trước / Sau"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ffb8c2e0"
@@ -223,17 +217,17 @@
 
         <!-- Chevron Right -->
         <ImageView
-            android:id="@+id/node_422_2013"
+            android:id="@+id/iv_meeting_camera_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right_device"
             android:scaleType="fitCenter"
-            android:contentDescription="Next" />
+            android:contentDescription="@string/desc_meeting_next" />
     </LinearLayout>
 
     <!-- Card 3: Loa ngoài -->
     <LinearLayout
-        android:id="@+id/node_422_2015"
+        android:id="@+id/ll_meeting_speaker_card"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_8sdp"
@@ -246,21 +240,15 @@
         android:focusable="true">
 
         <!-- Squircle Icon Box -->
-        <FrameLayout
-            android:id="@+id/node_422_2016"
+        <ImageView
+            android:id="@+id/iv_meeting_speaker_icon"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_rectangle_12radius_blue_light">
-
-            <ImageView
-                android:id="@+id/node_422_2018"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_speaker_volume"
-                android:scaleType="fitCenter"
-                android:contentDescription="Speaker / Volume" />
-        </FrameLayout>
+            android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_speaker_volume"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_meeting_speaker" />
 
         <!-- Texts -->
         <LinearLayout
@@ -272,7 +260,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/node_422_2022"
+                android:id="@+id/tv_meeting_speaker_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Loa ngoài"
@@ -283,11 +271,10 @@
                 android:includeFontPadding="false" />
 
             <TextView
-                android:id="@+id/node_422_2023"
+                android:id="@+id/tv_meeting_speaker_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:text="Đang bật"
                 tools:text="Đang bật"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ffb8c2e0"
@@ -297,17 +284,17 @@
 
         <!-- Chevron Right -->
         <ImageView
-            android:id="@+id/node_422_2024"
+            android:id="@+id/iv_meeting_speaker_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right_device"
             android:scaleType="fitCenter"
-            android:contentDescription="Next" />
+            android:contentDescription="@string/desc_meeting_next" />
     </LinearLayout>
 
     <!-- Card 4: Chất lượng kết nối -->
     <LinearLayout
-        android:id="@+id/node_422_2026"
+        android:id="@+id/ll_meeting_network_card"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_8sdp"
@@ -320,21 +307,15 @@
         android:focusable="true">
 
         <!-- Squircle Icon Box -->
-        <FrameLayout
-            android:id="@+id/node_422_2027"
+        <ImageView
+            android:id="@+id/iv_meeting_network_icon"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:background="@drawable/bg_rectangle_12radius_blue_light">
-
-            <ImageView
-                android:id="@+id/node_422_2028"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_radio_device_unchecked"
-                android:scaleType="fitCenter"
-                android:contentDescription="Icon / radio" />
-        </FrameLayout>
+            android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_8sdp"
+            android:src="@drawable/ic_radio_device_unchecked"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_meeting_network" />
 
         <!-- Texts -->
         <LinearLayout
@@ -346,7 +327,7 @@
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/node_422_2029"
+                android:id="@+id/tv_meeting_network_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chất lượng kết nối"
@@ -357,11 +338,10 @@
                 android:includeFontPadding="false" />
 
             <TextView
-                android:id="@+id/node_422_2030"
+                android:id="@+id/tv_meeting_network_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_2sdp"
-                android:text="Ổn định · 4G / Wi-Fi"
                 tools:text="Ổn định · 4G / Wi-Fi"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ffb8c2e0"
@@ -371,61 +351,48 @@
 
         <!-- Chevron Right -->
         <ImageView
-            android:id="@+id/node_422_2031"
+            android:id="@+id/iv_meeting_network_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right_device"
             android:scaleType="fitCenter"
-            android:contentDescription="Next" />
+            android:contentDescription="@string/desc_meeting_next" />
     </LinearLayout>
 
     <!-- Call Participants Status Card -->
-    <FrameLayout
-        android:id="@+id/node_422_2033"
+    <TextView
+        android:id="@+id/tv_meeting_participants_status"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_54sdp"
         android:layout_marginTop="@dimen/_10sdp"
-        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue">
+        android:background="@drawable/bg_rectangle_15radius_navy_blue_stroke_navy_blue"
+        android:gravity="center"
+        tools:text="4 người trong cuộc gọi"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="#ff53ddb8"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false" />
 
-        <TextView
-            android:id="@+id/node_422_2034"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="4 người trong cuộc gọi"
-            tools:text="4 người trong cuộc gọi"
-            android:textSize="@dimen/_12ssp"
-            android:textColor="#ff53ddb8"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
-    </FrameLayout>
+    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-    <!-- Flexible space to push CTA button to bottom -->
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <!-- Pinned CTA Button: Lưu và quay lại phòng (route node_422_2035 -> 422:1764) -->
-    <FrameLayout
-        android:id="@+id/node_422_2035"
-        android:layout_width="match_parent"
+    <!-- Pinned CTA Button: Lưu và quay lại phòng -->
+    <TextView
+        android:id="@+id/btn_meeting_save_return"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_44sdp"
         android:background="@drawable/bg_rectangle_14radius_blue"
         android:clickable="true"
-        android:focusable="true">
+        android:focusable="true"
+        android:gravity="center"
+        android:text="@string/btn_meeting_save_return"
+        android:textSize="@dimen/_13ssp"
+        android:textColor="#ffffffff"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
-        <TextView
-            android:id="@+id/node_422_2036"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="Lưu và quay lại phòng"
-            android:textSize="@dimen/_13ssp"
-            android:textColor="#ffffffff"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
-    </FrameLayout>
-
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

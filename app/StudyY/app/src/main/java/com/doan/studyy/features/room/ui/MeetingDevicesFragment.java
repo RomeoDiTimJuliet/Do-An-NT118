@@ -1,6 +1,13 @@
 package com.doan.studyy.features.room.ui;
 
+import android.os.Bundle;
+import android.view.View;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S12MeetingDevicesFragmentBinding;
 
 /**
  * Màn hình "Thiết bị" (module 12).
@@ -12,6 +19,20 @@ import com.doan.studyy.core.base.BaseScreenFragment;
  */
 public final class MeetingDevicesFragment extends BaseScreenFragment {
 
+    private S12MeetingDevicesFragmentBinding binding;
+
     public MeetingDevicesFragment() {
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding = S12MeetingDevicesFragmentBinding.bind(view);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

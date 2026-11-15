@@ -47,17 +47,27 @@ public final class ProfileFragment extends AuthFragment {
             binding.etAuthUsername.setText(name);
         });
 
-        profileViewModel.getInitialsLiveData().observe(getViewLifecycleOwner(), initials ->
-                binding.tvAuthAvatarInitials.setText(initials));
+        profileViewModel.getInitialsLiveData().observe(getViewLifecycleOwner(), initials -> {
+            android.widget.TextView tvInitials = binding.flAvatar.findViewById(R.id.tv_auth_avatar_initials);
+            if (tvInitials != null) {
+                tvInitials.setText(initials);
+            }
+        });
 
         profileViewModel.getEmailLiveData().observe(getViewLifecycleOwner(), email ->
                 binding.tvAuthUserEmail.setText(email));
 
         profileViewModel.getAvatarLiveData().observe(getViewLifecycleOwner(), uri -> {
             if (uri != null && !uri.isEmpty()) {
-                binding.ivAvatarImage.setImageURI(Uri.parse(uri));
-                binding.ivAvatarImage.setVisibility(View.VISIBLE);
-                binding.tvAuthAvatarInitials.setVisibility(View.GONE);
+                android.widget.ImageView ivAvatar = binding.flAvatar.findViewById(R.id.iv_avatar_image);
+                android.widget.TextView tvInitials = binding.flAvatar.findViewById(R.id.tv_auth_avatar_initials);
+                if (ivAvatar != null) {
+                    ivAvatar.setImageURI(Uri.parse(uri));
+                    ivAvatar.setVisibility(View.VISIBLE);
+                }
+                if (tvInitials != null) {
+                    tvInitials.setVisibility(View.GONE);
+                }
             }
         });
 

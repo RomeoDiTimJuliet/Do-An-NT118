@@ -45,75 +45,87 @@
         app:layout_constraintTop_toTopOf="@id/btn_studyout_back"
         app:layout_constraintBottom_toBottomOf="@id/btn_studyout_back" />
 
-    <!-- Center Content: Status, Timer, Phone Face-down Instruction -->
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_studyout_studying_content"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_24sdp"
         app:layout_constraintTop_toBottomOf="@id/btn_studyout_back"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Status label -->
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Center Content: Status, Timer nằm ở giữa -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text="@string/tv_studyout_recording_status"
-            android:textColor="#ff71d7c5"
-            android:textSize="@dimen/_12ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
-
-        <!-- Timer Duration (Empty in Zero-Data Base Case, clickable prototype route to 422:740) -->
-        <TextView
-            android:id="@+id/btn_studyout_studying_timer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text=""
-            tools:text="00:35:42"
-            android:textColor="#ffffffff"
-            android:textSize="@dimen/_36ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <!-- Subtitle -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_20sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text="@string/tv_studyout_phone_face_down_status"
-            android:textColor="#ff80bcb1"
-            android:textSize="@dimen/_12ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
-
-        <!-- Instruction hint -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_12sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
+            android:layout_gravity="center"
+            android:orientation="vertical"
             android:gravity="center"
-            android:text="@string/tv_studyout_keep_phone_face_down_desc"
-            android:textColor="#ffabb4c3"
-            android:textSize="@dimen/_12ssp"
-            android:includeFontPadding="false" />
-    </LinearLayout>
+            android:layout_marginStart="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_24sdp">
+
+            <!-- Status label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_recording_status"
+                android:textColor="#ff71d7c5"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <!-- Timer Duration (Nằm ở giữa) -->
+            <TextView
+                android:id="@+id/btn_studyout_studying_timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text=""
+                tools:text="00:35:42"
+                android:textColor="#ffffffff"
+                android:textSize="@dimen/_36ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Subtitle -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_phone_face_down_status"
+                android:textColor="#ff80bcb1"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <!-- Instruction hint -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:gravity="center"
+                android:text="@string/tv_studyout_keep_phone_face_down_desc"
+                android:textColor="#ffabb4c3"
+                android:textSize="@dimen/_12ssp"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-

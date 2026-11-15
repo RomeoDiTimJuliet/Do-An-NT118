@@ -48,9 +48,6 @@ public final class OtpFragment extends AuthFragment {
         otpViewModel = new ViewModelProvider(this).get(OtpViewModel.class);
         timerViewModel = new ViewModelProvider(this).get(TimerViewModel.class);
 
-        // Nút back
-        binding.btnAuthBack.setOnClickListener(v -> navController.navigateUp());
-
         // Lắng nghe thời gian đếm ngược từ TimerViewModel
         timerViewModel.getTimeLeft().observe(getViewLifecycleOwner(), seconds -> {
             if (seconds == null) return;

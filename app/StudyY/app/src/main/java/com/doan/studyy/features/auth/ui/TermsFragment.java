@@ -27,7 +27,7 @@ public final class TermsFragment extends AuthFragment {
             tvContent.setMovementMethod(LinkMovementMethod.getInstance());
         }
 
-        View btnUnderstand = view.findViewById(R.id.node_422_3517);
+        View btnUnderstand = view.findViewById(R.id.btn_auth_terms_agree);
         if (btnUnderstand != null) {
             btnUnderstand.setOnClickListener(v ->
                     NavHostFragment.findNavController(this).popBackStack()

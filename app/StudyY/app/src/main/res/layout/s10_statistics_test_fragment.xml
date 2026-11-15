@@ -93,7 +93,7 @@
         <TextView
             android:id="@+id/btn_statistics_date_picker"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/_28sdp"
+            android:layout_height="@dimen/_36sdp"
             android:gravity="center"
             android:background="@drawable/bg_rectangle_13radius_blue_light"
             android:paddingStart="@dimen/_16sdp"
@@ -127,7 +127,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nsv_statistics_test"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
         android:clipToPadding="false"
@@ -155,7 +155,7 @@
             <!-- Dynamic Test Stat List Container -->
             <LinearLayout
                 android:id="@+id/ll_statistics_test_list"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_1sdp"
                 android:layout_marginStart="@dimen/_16sdp"

@@ -55,7 +55,7 @@ public class HomeFragment extends BaseScreenFragment {
 
         // Observe user avatar initials
         homeViewModel.getAvatar().observe(getViewLifecycleOwner(), avatar ->
-                binding.btnHomeAvatar.setText(avatar));
+                binding.btnHomeAvatar.tvAuthAvatarInitials.setText(avatar));
 
         observeUpcomingEvent(homeViewModel);
     }

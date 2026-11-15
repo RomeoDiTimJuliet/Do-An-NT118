@@ -38,8 +38,6 @@ public final class ChangePasswordFragment extends AuthFragment {
 
         NavController navController = NavHostFragment.findNavController(this);
 
-        binding.btnAuthBack.setOnClickListener(v -> navController.navigateUp());
-
         // Con mắt: đổi giữa chữ thường và dấu chấm. Ba ô độc lập nhau.
         binding.btnAuthToggleCurrentPassword.setOnClickListener(v ->
                 togglePassword(

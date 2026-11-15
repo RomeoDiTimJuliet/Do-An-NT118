@@ -75,7 +75,7 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
         setupChips();
         setupMonthCalendar();
 
-        binding.btnCalendarBack.setOnClickListener(v -> navController.popBackStack());
+        binding.btnBack.setOnClickListener(v -> navController.popBackStack());
         binding.btnCalendarSaveRecurrence.setOnClickListener(v -> deliverResult());
 
         hideStaticTimePicker();
@@ -181,7 +181,7 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
         int gone = View.GONE;
         binding.tvCalendarAdjustTimeTitle.setVisibility(gone);
         binding.tvCalendarAdjustTimeSubtitle.setVisibility(gone);
-        binding.clCalendarTimePickerCard.setVisibility(gone);
+        binding.clCalendarTimePickerCard.getRoot().setVisibility(gone);
     }
 
     private void setupTabs() {
@@ -217,9 +217,9 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
         monthAdapter = new CalendarWeekdayMonthAdapter(month, selectedWeekdays);
         monthAdapter.setListener(this::toggleWeekdayValue);
 
-        binding.rvCalendarRecurrenceDays.setLayoutManager(
+        binding.rvCalendarRecurrenceDays.rvCalendarDays.setLayoutManager(
                 new GridLayoutManager(requireContext(), 7));
-        binding.rvCalendarRecurrenceDays.setAdapter(monthAdapter);
+        binding.rvCalendarRecurrenceDays.rvCalendarDays.setAdapter(monthAdapter);
     }
 
     private void selectMode(@NonNull CalendarEvent.Recurrence newMode) {

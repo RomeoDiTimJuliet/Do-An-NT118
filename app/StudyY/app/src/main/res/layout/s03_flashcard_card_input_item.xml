@@ -19,9 +19,8 @@
         android:layout_height="wrap_content"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text=""
         tools:text="Thẻ mới"
-        android:textColor="#ff19243e"
+        android:textColor="@color/study_title_dark"
         android:textSize="@dimen/_13ssp"
         android:textStyle="bold"
         android:includeFontPadding="false"
@@ -31,11 +30,12 @@
 
     <ImageView
         android:id="@+id/btn_flashcard_delete_card"
-        android:layout_width="@dimen/_16sdp"
-        android:layout_height="@dimen/_16sdp"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:padding="@dimen/_8sdp"
         android:src="@drawable/ic_trash_delete"
         android:scaleType="fitCenter"
-        android:contentDescription="Icon / trash"
+        android:contentDescription="@string/btn_flashcard_delete_card"
         android:clickable="true"
         android:focusable="true"
         app:layout_constraintEnd_toEndOf="parent"
@@ -50,7 +50,7 @@
         android:layout_marginTop="@dimen/_12sdp"
         android:src="@drawable/ic_dot_indicator"
         android:scaleType="fitCenter"
-        android:contentDescription="Dot / indicator"
+        android:contentDescription="@string/iv_flashcard_dot_front"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_flashcard_card_label" />
 
@@ -61,8 +61,8 @@
         android:layout_marginStart="@dimen/_6sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Mặt trước"
-        android:textColor="#ff5f6b84"
+        android:text="@string/tv_flashcard_label_front"
+        android:textColor="@color/study_muted"
         android:textSize="@dimen/_10ssp"
         android:includeFontPadding="false"
         app:layout_constraintStart_toEndOf="@id/iv_flashcard_dot_front"
@@ -72,7 +72,7 @@
     <!-- Card Front: Input + Image Button -->
     <LinearLayout
         android:id="@+id/ll_flashcard_front"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_32sdp"
         android:layout_marginTop="@dimen/_6sdp"
         android:orientation="horizontal"
@@ -89,10 +89,9 @@
             android:backgroundTint="@null"
             android:fontFamily="@font/roboto"
             android:gravity="center_vertical"
-            android:hint="Nhập thuật ngữ / câu hỏi"
-            android:text=""
-            android:textColor="#ff18233c"
-            android:textColorHint="#ff5f6b84"
+            android:hint="@string/et_flashcard_front_term"
+            android:textColor="@color/study_navy"
+            android:textColorHint="@color/study_muted"
             android:textSize="@dimen/_11ssp"
             android:paddingStart="@dimen/_8sdp"
             android:paddingEnd="@dimen/_8sdp"
@@ -100,23 +99,18 @@
             android:inputType="text"
             android:importantForAutofill="no" />
 
-        <FrameLayout
+        <ImageView
             android:id="@+id/btn_flashcard_image_front"
             android:layout_width="@dimen/_32sdp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_6sdp"
             android:background="@drawable/bg_rectangle_8radius_blue_tint_stroke_blue_tint"
             android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="@dimen/_18sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_image_picker"
-                android:scaleType="fitCenter"
-                android:contentDescription="Icon / image" />
-        </FrameLayout>
+            android:focusable="true"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_image_picker"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/btn_flashcard_image_front" />
     </LinearLayout>
 
     <!-- Card Back: Dot & Label -->
@@ -127,7 +121,7 @@
         android:layout_marginTop="@dimen/_12sdp"
         android:src="@drawable/ic_dot_indicator"
         android:scaleType="fitCenter"
-        android:contentDescription="Dot / indicator"
+        android:contentDescription="@string/iv_flashcard_dot_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/ll_flashcard_front" />
 
@@ -138,8 +132,8 @@
         android:layout_marginStart="@dimen/_6sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Mặt sau"
-        android:textColor="#ff5f6b84"
+        android:text="@string/tv_flashcard_label_back"
+        android:textColor="@color/study_muted"
         android:textSize="@dimen/_10ssp"
         android:includeFontPadding="false"
         app:layout_constraintStart_toEndOf="@id/iv_flashcard_dot_back"
@@ -149,7 +143,7 @@
     <!-- Card Back: Input + Image Button -->
     <LinearLayout
         android:id="@+id/ll_flashcard_back"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_32sdp"
         android:layout_marginTop="@dimen/_6sdp"
         android:orientation="horizontal"
@@ -166,10 +160,9 @@
             android:backgroundTint="@null"
             android:fontFamily="@font/roboto"
             android:gravity="center_vertical"
-            android:hint="Nhập định nghĩa / đáp án"
-            android:text=""
-            android:textColor="#ff18233c"
-            android:textColorHint="#ff5f6b84"
+            android:hint="@string/et_flashcard_back_definition"
+            android:textColor="@color/study_navy"
+            android:textColorHint="@color/study_muted"
             android:textSize="@dimen/_11ssp"
             android:paddingStart="@dimen/_8sdp"
             android:paddingEnd="@dimen/_8sdp"
@@ -177,23 +170,18 @@
             android:inputType="text"
             android:importantForAutofill="no" />
 
-        <FrameLayout
+        <ImageView
             android:id="@+id/btn_flashcard_image_back"
             android:layout_width="@dimen/_32sdp"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/_6sdp"
             android:background="@drawable/bg_rectangle_8radius_blue_tint_stroke_blue_tint"
             android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="@dimen/_18sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_image_picker"
-                android:scaleType="fitCenter"
-                android:contentDescription="Icon / image" />
-        </FrameLayout>
+            android:focusable="true"
+            android:padding="@dimen/_7sdp"
+            android:src="@drawable/ic_image_picker"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/btn_flashcard_image_back" />
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

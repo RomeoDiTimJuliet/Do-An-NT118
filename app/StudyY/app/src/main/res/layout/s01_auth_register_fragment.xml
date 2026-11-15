@@ -19,7 +19,7 @@
         android:layout_marginTop="@dimen/_24sdp"
         android:layout_marginEnd="@dimen/_16sdp">
 
-        <!-- Nút Back (route btn_back -> 422:511) - Chuẩn hóa ic_chevron_left -->
+        <!-- Nút Back - Chuẩn hóa ic_chevron_left -->
         <ImageView
             android:id="@+id/btn_back"
             android:layout_width="@dimen/_36sdp"

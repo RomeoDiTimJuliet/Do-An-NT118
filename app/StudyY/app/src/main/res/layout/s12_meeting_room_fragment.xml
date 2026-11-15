@@ -15,144 +15,94 @@
     android:focusableInTouchMode="true">
 
     <!-- Back Button -->
-    <FrameLayout
-        android:id="@+id/fl_back_button"
-        android:layout_width="@dimen/_32sdp"
-        android:layout_height="@dimen/_32sdp"
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_48sdp"
+        android:layout_height="@dimen/_48sdp"
+        android:padding="@dimen/_14sdp"
+        android:src="@drawable/ic_arrow_back_room"
+        android:scaleType="fitCenter"
         android:clickable="true"
         android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_meeting_back"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/node_422_1842"
-            android:layout_width="@dimen/_20sdp"
-            android:layout_height="@dimen/_20sdp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_arrow_back_room"
-            android:scaleType="fitCenter"
-            android:contentDescription="Icon / back" />
-    </FrameLayout>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Settings Button -->
-    <FrameLayout
-        android:id="@+id/node_422_1845"
-        android:layout_width="@dimen/_32sdp"
-        android:layout_height="@dimen/_32sdp"
+    <ImageView
+        android:id="@+id/iv_meeting_settings"
+        android:layout_width="@dimen/_48sdp"
+        android:layout_height="@dimen/_48sdp"
+        android:padding="@dimen/_15sdp"
+        android:src="@drawable/ic_meeting_settings"
+        android:scaleType="fitCenter"
         android:clickable="true"
         android:focusable="true"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_meeting_settings"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/node_422_1846"
-            android:layout_width="@dimen/_18sdp"
-            android:layout_height="@dimen/_18sdp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_meeting_settings"
-            android:scaleType="fitCenter"
-            android:contentDescription="settings" />
-    </FrameLayout>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Room Title -->
     <TextView
-        android:id="@+id/node_422_1844"
+        android:id="@+id/tv_meeting_room_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_8sdp"
-        android:text="NT118 · Đồ án nhóm 15"
         tools:text="NT118 · Đồ án nhóm 15"
         android:textSize="@dimen/_16ssp"
         android:textColor="#fff5f7ff"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/fl_back_button"
-        app:layout_constraintEnd_toStartOf="@id/node_422_1845"
-        app:layout_constraintTop_toTopOf="@id/fl_back_button"
-        app:layout_constraintBottom_toBottomOf="@id/fl_back_button" />
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintEnd_toStartOf="@id/iv_meeting_settings"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
 
     <!-- Subtitle (Phần mô tả neo Start trùng với Title) -->
     <TextView
-        android:id="@+id/node_422_1848"
+        android:id="@+id/tv_meeting_room_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
         android:layout_marginStart="0dp"
         android:layout_marginEnd="@dimen/_8sdp"
-        android:text="Phòng cố định · Bạn đang tham gia"
         tools:text="Phòng cố định · Bạn đang tham gia"
         android:textSize="@dimen/_10ssp"
         android:textColor="#ffb8c2e0"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1844"
-        app:layout_constraintStart_toStartOf="@id/node_422_1844"
+        app:layout_constraintTop_toBottomOf="@id/tv_meeting_room_title"
+        app:layout_constraintStart_toStartOf="@id/tv_meeting_room_title"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Scrollable participant content below the fixed room header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_meeting_participants"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_meeting_room_subtitle"
+        app:layout_constraintBottom_toTopOf="@id/ll_bottom_controls">
 
     <!-- Container for meeting participants (holding meeting_participant1_fragment / meeting_participant2_fragment) -->
     <LinearLayout
         android:id="@+id/ll_participants_container"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
         android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:layout_marginBottom="@dimen/_12sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1848"
-        app:layout_constraintBottom_toTopOf="@id/ll_bottom_controls">
-
-        <!-- Route view node_422_1781 preserved for screen_registry audit -->
-        <View
-            android:id="@+id/node_422_1781"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"
-            android:tag="422:1781" />
-
-        <!-- Route views preserved for 422:1764 (Chủ phòng họp) navigation audit -->
-        <View
-            android:id="@+id/node_422_1766"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"
-            android:tag="422:1766" />
-
-        <View
-            android:id="@+id/node_422_1769"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"
-            android:tag="422:1769" />
-
-        <View
-            android:id="@+id/node_422_1824"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"
-            android:tag="422:1824" />
-
-        <View
-            android:id="@+id/node_422_1829"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"
-            android:tag="422:1829" />
-
-        <View
-            android:id="@+id/node_422_1835"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone"
-            android:tag="422:1835" />
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
         <!-- Top Participant (Featured) -->
         <include
             android:id="@+id/participant_featured"
-            layout="@layout/s12_meeting_participant1_fragment"
+            layout="@layout/s12_meeting_participant1_item"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/_10sdp" />
@@ -160,17 +110,16 @@
         <!-- 2x2 Participants (Secondary) -->
         <include
             android:id="@+id/participant_secondary"
-            layout="@layout/s12_meeting_participant2_fragment"
+            layout="@layout/s12_meeting_participant2_item"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
         <!-- Member Count -->
         <TextView
-            android:id="@+id/node_422_1889"
+            android:id="@+id/tv_meeting_participant_count"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_10sdp"
-            android:text="4 người đang tham gia"
             tools:text="4 người đang tham gia"
             android:textSize="@dimen/_11ssp"
             android:textColor="#ffb8c2e0"
@@ -178,6 +127,7 @@
             android:includeFontPadding="false" />
 
     </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
     <!-- Bottom Control Bar -->
     <LinearLayout
@@ -198,26 +148,20 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <FrameLayout
-                android:id="@+id/node_422_1890"
+            <ImageView
+                android:id="@+id/btn_meeting_mic"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
+                android:padding="@dimen/_11sdp"
                 android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
-                android:focusable="true">
-
-                <ImageView
-                    android:id="@+id/node_422_1891"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_mic_microphone"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / Mic" />
-            </FrameLayout>
+                android:focusable="true"
+                android:src="@drawable/ic_mic_microphone"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_meeting_mic" />
 
             <TextView
-                android:id="@+id/node_422_1894"
+                android:id="@+id/tv_meeting_mic_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"
@@ -236,26 +180,20 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <FrameLayout
-                android:id="@+id/node_422_1895"
+            <ImageView
+                android:id="@+id/btn_meeting_camera"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
+                android:padding="@dimen/_11sdp"
                 android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
-                android:focusable="true">
-
-                <ImageView
-                    android:id="@+id/node_422_1896"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_camera_room"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / Camera" />
-            </FrameLayout>
+                android:focusable="true"
+                android:src="@drawable/ic_camera_room"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_meeting_camera" />
 
             <TextView
-                android:id="@+id/node_422_1899"
+                android:id="@+id/tv_meeting_camera_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"
@@ -274,26 +212,20 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <FrameLayout
-                android:id="@+id/node_422_1900"
+            <ImageView
+                android:id="@+id/btn_meeting_share"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
+                android:padding="@dimen/_11sdp"
                 android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
-                android:focusable="true">
-
-                <ImageView
-                    android:id="@+id/node_422_1901"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_share_screen"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Icon / Chia sẻ" />
-            </FrameLayout>
+                android:focusable="true"
+                android:src="@drawable/ic_share_screen"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_meeting_share" />
 
             <TextView
-                android:id="@+id/node_422_1904"
+                android:id="@+id/tv_meeting_share_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"
@@ -312,32 +244,20 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <FrameLayout
-                android:id="@+id/node_422_1905"
+            <ImageView
+                android:id="@+id/btn_meeting_chat"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
+                android:padding="@dimen/_11sdp"
                 android:background="@drawable/bg_rectangle_24radius_navy_blue"
                 android:clickable="true"
-                android:focusable="true">
-
-                <View
-                    android:id="@+id/node_422_1906"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone" />
-
-                <ImageView
-                    android:id="@+id/node_422_1907"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_chat_bubble_room"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="Chat bubble" />
-            </FrameLayout>
+                android:focusable="true"
+                android:src="@drawable/ic_chat_bubble_room"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_meeting_chat" />
 
             <TextView
-                android:id="@+id/node_422_1910"
+                android:id="@+id/tv_meeting_chat_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"
@@ -356,26 +276,20 @@
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
-            <FrameLayout
-                android:id="@+id/node_422_1911"
+            <ImageView
+                android:id="@+id/btn_meeting_leave"
                 android:layout_width="@dimen/_42sdp"
                 android:layout_height="@dimen/_42sdp"
+                android:padding="@dimen/_11sdp"
                 android:background="@drawable/bg_rectangle_24radius_rose"
                 android:clickable="true"
-                android:focusable="true">
-
-                <ImageView
-                    android:id="@+id/node_422_1913"
-                    android:layout_width="@dimen/_20sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_end_call"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="End call" />
-            </FrameLayout>
+                android:focusable="true"
+                android:src="@drawable/ic_end_call"
+                android:scaleType="fitCenter"
+                android:contentDescription="@string/desc_meeting_leave" />
 
             <TextView
-                android:id="@+id/node_422_1915"
+                android:id="@+id/tv_meeting_leave_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_4sdp"

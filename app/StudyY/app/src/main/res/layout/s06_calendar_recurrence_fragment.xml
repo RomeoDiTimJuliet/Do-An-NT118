@@ -8,12 +8,51 @@
     android:background="@drawable/bg_rectangle_27radius_app_bg_light"
     android:focusableInTouchMode="true">
 
+    <LinearLayout
+        android:id="@+id/cl_calendar_recurrence_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_18sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_18sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:padding="@dimen/_6sdp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_chevron_left_dark"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/btn_back"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/tv_calendar_recurrence_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:text="@string/tv_calendar_recurrence_screen_title"
+            android:textSize="@dimen/_18ssp"
+            android:textColor="@color/study_navy"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto" />
+    </LinearLayout>
+
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_calendar_recurrence_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
         android:overScrollMode="never"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cl_calendar_recurrence_header"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -26,42 +65,156 @@
             android:paddingTop="@dimen/_16sdp"
             android:paddingBottom="@dimen/_24sdp">
 
-            <!-- Header: Back Button & Title -->
-            <ImageView
-                android:id="@+id/btn_calendar_back"
-                android:layout_width="@dimen/_24sdp"
-                android:layout_height="@dimen/_24sdp"
-                app:layout_constraintTop_toTopOf="@id/tv_calendar_recurrence_title"
-                app:layout_constraintBottom_toBottomOf="@id/tv_calendar_recurrence_title"
-                app:layout_constraintStart_toStartOf="parent"
-                android:src="@drawable/ic_chevron_left_dark"
-                android:scaleType="fitCenter"
-                android:contentDescription="Icon / chevron-left"
-                android:clickable="true"
-                android:focusable="true" />
-
-            <TextView
-                android:id="@+id/tv_calendar_recurrence_title"
+            <!-- 1. Ô tháng (Month Calendar Card) đặt ở đầu -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_calendar_month_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_10sdp"
+                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_e4"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingTop="@dimen/_12sdp"
+                android:paddingBottom="@dimen/_12sdp"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toEndOf="@id/btn_calendar_back"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:text="Lặp lại sự kiện"
-                android:textSize="@dimen/_18ssp"
-                android:textColor="#ff18233c"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto" />
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
-            <!-- Tabs: Hằng ngày, Hằng tuần, Tùy chọn (Được đưa lên trên) -->
+                <TextView
+                    android:id="@+id/tv_calendar_month_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    android:gravity="center"
+                    tools:text="Tháng 10, 2026"
+                    android:textSize="@dimen/_14ssp"
+                    android:textColor="@color/study_navy"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto" />
+
+                <View
+                    android:id="@+id/v_calendar_month_divider"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:background="@color/study_divider_light"
+                    app:layout_constraintTop_toBottomOf="@id/tv_calendar_month_title"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!-- Weekday Header Row -->
+                <LinearLayout
+                    android:id="@+id/ll_calendar_weekdays_header"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_8sdp"
+                    android:orientation="horizontal"
+                    android:weightSum="7"
+                    app:layout_constraintTop_toBottomOf="@id/v_calendar_month_divider"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_mon"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_mon"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_tue"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_tue"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_wed"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_wed"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_thu"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_thu"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_fri"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_fri"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_sat"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_sat"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_weekday_sun"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/tv_calendar_weekday_sun"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_11ssp"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
+
+                <!-- Include Day Numbers Grid (s06_calendar_days_item) -->
+                <include
+                    android:id="@+id/rv_calendar_recurrence_days"
+                    layout="@layout/s06_calendar_days_item"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_6sdp"
+                    app:layout_constraintTop_toBottomOf="@id/ll_calendar_weekdays_header"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- 2. Ô chọn các Hằng ngày Hàng tuần và Tùy chọn (Tabs) -->
             <LinearLayout
                 android:id="@+id/ll_calendar_recurrence_tabs"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_14sdp"
                 android:orientation="horizontal"
-                app:layout_constraintTop_toBottomOf="@id/tv_calendar_recurrence_title"
+                app:layout_constraintTop_toBottomOf="@id/cl_calendar_month_card"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
@@ -74,7 +227,7 @@
                     android:background="@drawable/bg_rectangle_13radius_white"
                     android:gravity="center"
                     android:text="@string/tv_calendar_tab_daily"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:textSize="@dimen/_11ssp"
                     android:fontFamily="@font/roboto"
                     android:clickable="true"
@@ -90,7 +243,7 @@
                     android:background="@drawable/bg_rectangle_13radius_white"
                     android:gravity="center"
                     android:text="@string/tv_calendar_tab_weekly"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:textSize="@dimen/_11ssp"
                     android:fontFamily="@font/roboto"
                     android:clickable="true"
@@ -105,14 +258,14 @@
                     android:background="@drawable/bg_rectangle_13radius_white"
                     android:gravity="center"
                     android:text="@string/tv_calendar_tab_custom"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:textSize="@dimen/_11ssp"
                     android:fontFamily="@font/roboto"
                     android:clickable="true"
                     android:focusable="true" />
             </LinearLayout>
 
-            <!-- Card: Chọn các ngày lặp -->
+            <!-- 3. Ô Chọn các ngày lặp có thêm thuộc tính visibility -->
             <LinearLayout
                 android:id="@+id/ll_calendar_weekday_card"
                 android:layout_width="0dp"
@@ -124,6 +277,7 @@
                 android:paddingEnd="@dimen/_12sdp"
                 android:paddingTop="@dimen/_12sdp"
                 android:paddingBottom="@dimen/_12sdp"
+                android:visibility="visible"
                 app:layout_constraintTop_toBottomOf="@id/ll_calendar_recurrence_tabs"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
@@ -132,8 +286,8 @@
                     android:id="@+id/tv_calendar_select_days_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chọn các ngày lặp"
-                    android:textColor="#ff18233c"
+                    android:text="@string/tv_calendar_select_days_label"
+                    android:textColor="@color/study_navy"
                     android:textSize="@dimen/_12ssp"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto" />
@@ -154,8 +308,8 @@
                         android:layout_marginEnd="@dimen/_3sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="T2"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_mon"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
 
@@ -168,8 +322,8 @@
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="T3"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_tue"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
 
@@ -182,8 +336,8 @@
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="T4"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_wed"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
 
@@ -196,8 +350,8 @@
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="T5"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_thu"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
 
@@ -210,8 +364,8 @@
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="T6"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_fri"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
 
@@ -224,8 +378,8 @@
                         android:layout_marginEnd="@dimen/_2sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="T7"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_sat"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
 
@@ -237,171 +391,25 @@
                         android:layout_marginStart="@dimen/_3sdp"
                         android:background="@drawable/bg_rectangle_13radius_app_bg_light"
                         android:gravity="center"
-                        android:text="CN"
-                        android:textColor="#ff5f6b84"
+                        android:text="@string/tv_calendar_weekday_sun"
+                        android:textColor="@color/study_muted"
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Month Calendar Card -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/cl_calendar_month_card"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_14sdp"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_e4"
-                android:paddingStart="@dimen/_12sdp"
-                android:paddingEnd="@dimen/_12sdp"
-                android:paddingTop="@dimen/_12sdp"
-                android:paddingBottom="@dimen/_12sdp"
-                app:layout_constraintTop_toBottomOf="@id/ll_calendar_weekday_card"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <TextView
-                    android:id="@+id/tv_calendar_month_title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    android:gravity="center"
-                    android:text="Tháng 10, 2026"
-                    android:textSize="@dimen/_14ssp"
-                    android:textColor="#ff18233c"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/roboto" />
-
-                <View
-                    android:id="@+id/v_calendar_month_divider"
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="@dimen/_10sdp"
-                    android:background="#ffe5eaf3"
-                    app:layout_constraintTop_toBottomOf="@id/tv_calendar_month_title"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-                <!-- Weekday Row -->
-                <LinearLayout
-                    android:id="@+id/ll_calendar_weekdays_header"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_8sdp"
-                    android:orientation="horizontal"
-                    android:weightSum="7"
-                    app:layout_constraintTop_toBottomOf="@id/v_calendar_month_divider"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_mon"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="T2"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_tue"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="T3"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_wed"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="T4"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_thu"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="T5"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_fri"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="T6"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_sat"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="T7"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_weekday_sun"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:text="CN"
-                        android:textColor="#ff5f6b84"
-                        android:textSize="@dimen/_11ssp"
-                        android:fontFamily="@font/roboto" />
-                </LinearLayout>
-
-                <!-- RecyclerView for Day numbers -->
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rv_calendar_recurrence_days"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_6sdp"
-                    android:overScrollMode="never"
-                    android:nestedScrollingEnabled="false"
-                    app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                    app:spanCount="7"
-                    app:layout_constraintTop_toBottomOf="@id/ll_calendar_weekdays_header"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- Adjust Time & Recurrence Options Section (Được đưa xuống dưới) -->
+            <!-- 4. Ô điều chỉnh thời gian cuối cùng -->
             <TextView
                 android:id="@+id/tv_calendar_adjust_time_title"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_18sdp"
-                app:layout_constraintTop_toBottomOf="@id/cl_calendar_month_card"
+                app:layout_constraintTop_toBottomOf="@id/ll_calendar_weekday_card"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:text="Điều chỉnh thời gian"
+                android:text="@string/tv_calendar_adjust_time_title"
                 android:textSize="@dimen/_14ssp"
-                android:textColor="#ff18233c"
+                android:textColor="@color/study_navy"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto" />
 
@@ -412,226 +420,39 @@
                 android:layout_marginTop="@dimen/_3sdp"
                 app:layout_constraintTop_toBottomOf="@id/tv_calendar_adjust_time_title"
                 app:layout_constraintStart_toStartOf="@id/tv_calendar_adjust_time_title"
-                android:layout_marginStart="0dp"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:text="Chọn các ngày muốn lặp và có thể điều chỉnh lại thời gian"
+                android:text="@string/tv_calendar_adjust_time_subtitle"
                 android:textSize="@dimen/_10ssp"
-                android:textColor="#ff5f6b84"
+                android:textColor="@color/study_muted"
                 android:fontFamily="@font/roboto" />
 
-            <!-- Time Picker Card (Được đưa xuống dưới cùng) -->
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <include
                 android:id="@+id/cl_calendar_time_picker_card"
+                layout="@layout/s06_calendar_adjust_time_item"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_1sdp"
-                android:background="@drawable/bg_rectangle_10_62radius_offwhite"
-                android:paddingStart="@dimen/_14sdp"
-                android:paddingTop="@dimen/_14sdp"
-                android:paddingEnd="@dimen/_14sdp"
-                android:paddingBottom="@dimen/_14sdp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
+                android:layout_marginTop="@dimen/_8sdp"
+                app:layout_constraintTop_toBottomOf="@id/tv_calendar_adjust_time_subtitle"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tv_calendar_adjust_time_subtitle">
+                app:layout_constraintEnd_toEndOf="parent" />
 
-                <LinearLayout
-                    android:id="@+id/ll_calendar_time_wheels"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <!-- Hour Column -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tv_calendar_hour_prev"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/roboto"
-                            android:text="23"
-                            android:textColor="#ffa6a6a6"
-                            android:textSize="@dimen/_13ssp" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_4sdp"
-                            android:layout_marginBottom="@dimen/_4sdp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/tv_calendar_hour_selected"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/roboto"
-                                android:text="00"
-                                android:textColor="#ff1a1a1a"
-                                android:textSize="@dimen/_22ssp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tv_calendar_hour_unit"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_2sdp"
-                                android:fontFamily="@font/roboto"
-                                android:text="H"
-                                android:textColor="#ff737373"
-                                android:textSize="@dimen/_11ssp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tv_calendar_hour_next"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/roboto"
-                            android:text="01"
-                            android:textColor="#ffa6a6a6"
-                            android:textSize="@dimen/_13ssp" />
-                    </LinearLayout>
-
-                    <!-- Minute Column -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tv_calendar_minute_prev"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/roboto"
-                            android:text="09"
-                            android:textColor="#ffa6a6a6"
-                            android:textSize="@dimen/_13ssp" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_4sdp"
-                            android:layout_marginBottom="@dimen/_4sdp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/tv_calendar_minute_selected"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/roboto"
-                                android:text="10"
-                                android:textColor="#ff1a1a1a"
-                                android:textSize="@dimen/_22ssp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tv_calendar_minute_unit"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_2sdp"
-                                android:fontFamily="@font/roboto"
-                                android:text="M"
-                                android:textColor="#ff737373"
-                                android:textSize="@dimen/_11ssp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tv_calendar_minute_next"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/roboto"
-                            android:text="11"
-                            android:textColor="#ffa6a6a6"
-                            android:textSize="@dimen/_13ssp" />
-                    </LinearLayout>
-
-                    <!-- Second Column -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tv_calendar_second_prev"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/roboto"
-                            android:text="29"
-                            android:textColor="#ffa6a6a6"
-                            android:textSize="@dimen/_13ssp" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_4sdp"
-                            android:layout_marginBottom="@dimen/_4sdp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/tv_calendar_second_selected"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/roboto"
-                                android:text="30"
-                                android:textColor="#ff1a1a1a"
-                                android:textSize="@dimen/_22ssp"
-                                android:textStyle="bold" />
-
-                            <TextView
-                                android:id="@+id/tv_calendar_second_unit"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/_2sdp"
-                                android:fontFamily="@font/roboto"
-                                android:text="S"
-                                android:textColor="#ff737373"
-                                android:textSize="@dimen/_11ssp" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/tv_calendar_second_next"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/roboto"
-                            android:text="31"
-                            android:textColor="#ffa6a6a6"
-                            android:textSize="@dimen/_13ssp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btn_calendar_save_recurrence"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/_38sdp"
-                    android:layout_marginTop="@dimen/_14sdp"
-                    android:background="@drawable/bg_rectangle_14radius_blue"
-                    android:fontFamily="@font/roboto"
-                    android:text="Lưu tùy chọn"
-                    android:textAllCaps="false"
-                    android:textColor="#ffffffff"
-                    android:textSize="@dimen/_12ssp"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/ll_calendar_time_wheels" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
+            <!-- Nút Lưu tùy chọn nằm cuối container -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_calendar_save_recurrence"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_38sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:background="@drawable/bg_rectangle_14radius_blue"
+                android:fontFamily="@font/roboto"
+                android:text="@string/btn_calendar_save_recurrence"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_12ssp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/cl_calendar_time_picker_card"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>

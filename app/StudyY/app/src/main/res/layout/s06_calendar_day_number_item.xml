@@ -6,5 +6,5 @@
     android:layout_height="@dimen/_32sdp"
     android:gravity="center"
     android:textSize="@dimen/_12ssp"
-    android:textColor="#ff19243e"
+    android:textColor="@color/study_navy"
     android:fontFamily="@font/roboto" />

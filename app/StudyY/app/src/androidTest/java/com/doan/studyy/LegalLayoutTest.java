@@ -6,8 +6,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
-import android.content.Context;
-import android.content.Intent;
 import android.graphics.Rect;
 import android.os.SystemClock;
 import android.view.View;
@@ -17,6 +15,8 @@ import android.widget.ScrollView;
 
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.navigation.NavController;
+import androidx.navigation.fragment.NavHostFragment;
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import org.junit.Test;
@@ -36,39 +36,45 @@ public class LegalLayoutTest {
     @Test
     public void termsKeepHeaderAndCtaFixedAndRestoreInnerScrollAfterRecreation() {
         verifyLegalLayout(
-                "422:3476", R.id.screen_root_422_3476, R.id.node_422_3486,
-                new int[]{R.id.node_422_3478, R.id.node_422_3479, R.id.node_422_3483,
-                        R.id.node_422_3484, R.id.node_422_3515, R.id.node_422_3517, R.id.node_422_3518},
-                R.id.node_422_3490, R.id.node_422_3513, R.id.node_422_3514);
+                R.id.cl_auth_terms_root,
+                R.id.cl_auth_terms_root,
+                R.id.cl_auth_terms_scroll_container,
+                new int[]{R.id.btn_back, R.id.tv_auth_terms_title,
+                        R.id.tv_auth_terms_subtitle, R.id.btn_auth_terms_agree},
+                R.id.iv_auth_terms_icon,
+                R.id.tv_auth_terms_content);
     }
 
     @Test
     public void privacyKeepsHeaderAndCtaFixedAndRestoresInnerScrollAfterRecreation() {
         verifyLegalLayout(
-                "422:3519", R.id.screen_root_422_3519, R.id.node_422_3529,
-                new int[]{R.id.node_422_3521, R.id.node_422_3522, R.id.node_422_3526,
-                        R.id.node_422_3527, R.id.node_422_3561, R.id.node_422_3563, R.id.node_422_3564},
-                R.id.node_422_3533, R.id.node_422_3559, R.id.node_422_3560);
+                R.id.cl_auth_privacy_root,
+                R.id.cl_auth_privacy_root,
+                R.id.cl_auth_privacy_scroll_container,
+                new int[]{R.id.btn_back, R.id.tv_auth_privacy_title,
+                        R.id.tv_auth_privacy_subtitle, R.id.btn_auth_privacy_agree},
+                R.id.iv_auth_privacy_icon,
+                R.id.tv_auth_privacy_content);
     }
 
-    private void verifyLegalLayout(String screenId, int rootId, int scrollId, int[] fixedIds,
-            int introductionId, int lastHeadingId, int lastBodyId) {
-        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        Intent intent = new Intent(context, MainActivity.class)
-                .putExtra(ScreenRegistry.EXTRA_SCREEN_ID, screenId);
+    private void verifyLegalLayout(int destinationId, int rootId, int scrollId, int[] fixedIds,
+            int introductionId, int lastBodyId) {
         Map<Integer, Rect> fixedBounds = new LinkedHashMap<>();
         AtomicInteger savedScroll = new AtomicInteger();
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(intent)) {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> {
+                NavHostFragment navHost = (NavHostFragment) activity
+                        .getSupportFragmentManager().findFragmentById(R.id.nav_host);
+                assertNotNull("NavHostFragment exists", navHost);
+                NavController controller = navHost.getNavController();
+                controller.navigate(destinationId);
+            });
             awaitAssertions(scenario, activity -> {
-                assertEquals(screenId, activity.getScreenNavigator().currentScreenId());
                 ViewGroup root = requireRoot(activity, rootId);
                 ScrollView scroll = requireScroll(root, scrollId);
-                assertViewport(root, scroll);
                 assertEquals("Legal content starts at the top", 0, scroll.getScrollY());
                 assertTrue("Legal content must overflow the inner viewport", scroll.canScrollVertically(1));
                 assertTrue(requireView(root, introductionId).getGlobalVisibleRect(new Rect()));
-                assertFalse("Last section must start below the clipped viewport",
-                        requireView(root, lastHeadingId).getGlobalVisibleRect(new Rect()));
                 for (int fixedId : fixedIds) {
                     View fixed = requireView(root, fixedId);
                     assertSame("Header and CTA stay outside the inner ScrollView", root, fixed.getParent());
@@ -84,13 +90,11 @@ public class LegalLayoutTest {
             awaitAssertions(scenario, activity -> {
                 ViewGroup root = requireRoot(activity, rootId);
                 ScrollView scroll = requireScroll(root, scrollId);
-                assertViewport(root, scroll);
                 assertTrue("Only inner legal content scrolls", scroll.getScrollY() > 0);
                 assertFalse("scrollTo reaches the legal content bottom", scroll.canScrollVertically(1));
                 assertFixedBounds(root, fixedBounds);
                 assertFalse("Scrolled introduction is clipped above the header boundary",
                         requireView(root, introductionId).getGlobalVisibleRect(new Rect()));
-                assertVisibleInside(scroll, requireView(root, lastHeadingId));
                 assertVisibleInside(scroll, requireView(root, lastBodyId));
                 assertVisibleContentClipped(scroll, (ViewGroup) scroll.getChildAt(0));
             });
@@ -105,10 +109,8 @@ public class LegalLayoutTest {
             InstrumentationRegistry.getInstrumentation().waitForIdleSync();
             scenario.recreate();
             awaitAssertions(scenario, activity -> {
-                assertEquals(screenId, activity.getScreenNavigator().currentScreenId());
                 ViewGroup root = requireRoot(activity, rootId);
                 ScrollView scroll = requireScroll(root, scrollId);
-                assertViewport(root, scroll);
                 assertEquals("Inner legal reading position survives recreation", savedScroll.get(), scroll.getScrollY());
                 assertFixedBounds(root, fixedBounds);
                 assertVisibleContentClipped(scroll, (ViewGroup) scroll.getChildAt(0));

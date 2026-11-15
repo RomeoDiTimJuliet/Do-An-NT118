@@ -11,73 +11,75 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Back Button (route node_422_2117 -> back) -->
-    <FrameLayout
+    <!-- Header: Back Button -->
+    <ImageView
         android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
         android:layout_marginTop="@dimen/_24sdp"
+        android:padding="@dimen/_9sdp"
+        android:src="@drawable/ic_chevron_left_dark"
+        android:scaleType="fitCenter"
+        android:contentDescription="Icon / chevron-left"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/node_422_2083"
-            android:layout_width="@dimen/_18sdp"
-            android:layout_height="@dimen/_18sdp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_chevron_left_dark"
-            android:scaleType="fitCenter"
-            android:contentDescription="Icon / chevron-left"
-            android:tag="422:2083" />
-
-        <View
-            android:id="@+id/node_422_2117"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:focusable="true"
-            android:tag="422:2117" />
-    </FrameLayout>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Header: Title -->
     <TextView
-        android:id="@+id/node_422_2085"
+        android:id="@+id/tv_message_reply_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:text="Tệp &amp; trả lời"
+        android:text="@string/tv_message_reply_title"
         android:textSize="@dimen/_18ssp"
-        android:textColor="#ff18233c"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2085"
         app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/btn_back" />
 
     <!-- Header: Subtitle (Start-aligned with Title, marginStart=0dp) -->
     <TextView
-        android:id="@+id/node_422_2086"
+        android:id="@+id/tv_message_reply_subtitle"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_2sdp"
-        android:text="Đính kèm, trả lời, thu hồi"
+        android:text="@string/tv_message_reply_subtitle"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff5f6b84"
+        android:textColor="@color/study_muted"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2086"
-        app:layout_constraintStart_toStartOf="@id/node_422_2085"
-        app:layout_constraintEnd_toEndOf="@id/node_422_2085"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2085" />
+        app:layout_constraintStart_toStartOf="@id/tv_message_reply_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_message_reply_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_message_reply_title" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_message_reply_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_72sdp"
+        app:layout_constraintTop_toBottomOf="@id/tv_message_reply_subtitle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
     <!-- Quoted / Preview Message Card -->
     <LinearLayout
-        android:id="@+id/node_422_2087"
+        android:id="@+id/ll_message_quoted_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -89,42 +91,39 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_12sdp"
         android:paddingBottom="@dimen/_12sdp"
-        android:tag="422:2087"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2086">
+        app:layout_constraintTop_toTopOf="parent">
 
         <!-- Sender · Time (Dynamic Data) -->
         <TextView
-            android:id="@+id/node_422_2088"
+            android:id="@+id/tv_message_quoted_sender_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Dương · 09:24"
+            android:text="@string/tv_message_quoted_sender_time_sample"
             tools:text="Dương · 09:24"
             android:textColor="@color/study_blue"
             android:textSize="@dimen/_10ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:tag="422:2088" />
+            android:includeFontPadding="false" />
 
         <!-- Message Content (Dynamic Data) -->
         <TextView
-            android:id="@+id/node_422_2089"
+            android:id="@+id/tv_message_quoted_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_6sdp"
-            android:text="Đây là file báo cáo mới."
+            android:text="@string/tv_message_quoted_content_sample"
             tools:text="Đây là file báo cáo mới."
-            android:textColor="#ff18233c"
+            android:textColor="@color/study_navy"
             android:textSize="@dimen/_12ssp"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:tag="422:2089" />
+            android:includeFontPadding="false" />
 
         <!-- Tag / Attachment File Pill (Dynamic Data) -->
         <TextView
-            android:id="@+id/node_422_2091"
+            android:id="@+id/tv_message_quoted_attachment"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_22sdp"
             android:layout_marginTop="@dimen/_8sdp"
@@ -132,37 +131,35 @@
             android:gravity="center_vertical"
             android:paddingStart="@dimen/_10sdp"
             android:paddingEnd="@dimen/_10sdp"
-            android:text="▤  Report_NT118.pdf"
+            android:text="@string/tv_message_quoted_attachment_sample"
             tools:text="▤  Report_NT118.pdf"
-            android:textColor="#ff459ee1"
+            android:textColor="@color/study_sky_blue"
             android:textSize="@dimen/_10ssp"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:tag="422:2091" />
+            android:includeFontPadding="false" />
     </LinearLayout>
 
     <!-- Section Title: Thao tác với tin nhắn -->
     <TextView
-        android:id="@+id/node_422_2092"
+        android:id="@+id/tv_message_actions_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_20sdp"
-        android:text="Thao tác với tin nhắn"
+        android:text="@string/tv_message_actions_title"
         android:textSize="@dimen/_14ssp"
-        android:textColor="#ff18233c"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2092"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2087" />
+        app:layout_constraintTop_toBottomOf="@id/ll_message_quoted_card" />
 
     <!-- Card 1: Trả lời tin nhắn -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2093"
+        android:id="@+id/cl_message_action_reply"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -174,76 +171,70 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2093"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2092">
+        app:layout_constraintTop_toBottomOf="@id/tv_message_actions_title">
 
         <FrameLayout
-            android:id="@+id/node_422_2094"
+            android:id="@+id/fl_message_action_reply_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2094"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
-                android:id="@+id/node_422_2095"
+                android:id="@+id/iv_message_action_reply_icon"
                 android:layout_width="@dimen/_20sdp"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_radio_unselected"
                 android:scaleType="fitCenter"
-                android:contentDescription="Icon / radio"
-                android:tag="422:2095" />
+                android:contentDescription="Icon / radio" />
         </FrameLayout>
 
         <TextView
-            android:id="@+id/node_422_2096"
+            android:id="@+id/tv_message_action_reply_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Trả lời tin nhắn"
+            android:text="@string/tv_message_action_reply_title"
             android:textSize="@dimen/_13ssp"
-            android:textColor="#ff18233c"
+            android:textColor="@color/study_navy"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2096"
-            app:layout_constraintStart_toEndOf="@id/node_422_2094"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2098"
-            app:layout_constraintTop_toTopOf="@id/node_422_2094"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2097"
+            app:layout_constraintStart_toEndOf="@id/fl_message_action_reply_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_message_action_reply_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_message_action_reply_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_message_action_reply_desc"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
-            android:id="@+id/node_422_2097"
+            android:id="@+id/tv_message_action_reply_desc"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Trích dẫn và trả lời nội dung"
+            android:text="@string/tv_message_action_reply_desc"
             android:textSize="@dimen/_10ssp"
-            android:textColor="#ff5f6b84"
+            android:textColor="@color/study_muted"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2097"
-            app:layout_constraintStart_toStartOf="@id/node_422_2096"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2096"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2096"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2094" />
+            app:layout_constraintStart_toStartOf="@id/tv_message_action_reply_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_message_action_reply_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_message_action_reply_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_message_action_reply_icon_bg" />
 
         <ImageView
-            android:id="@+id/node_422_2098"
+            android:id="@+id/iv_message_action_reply_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="Icon / chevron-right"
-            android:tag="422:2098"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -251,7 +242,7 @@
 
     <!-- Card 2: Đính kèm tài liệu -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2100"
+        android:id="@+id/cl_message_action_attach"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -263,76 +254,70 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2100"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2093">
+        app:layout_constraintTop_toBottomOf="@id/cl_message_action_reply">
 
         <FrameLayout
-            android:id="@+id/node_422_2101"
+            android:id="@+id/fl_message_action_attach_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2101"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
-                android:id="@+id/node_422_2102"
+                android:id="@+id/iv_message_action_attach_icon"
                 android:layout_width="@dimen/_20sdp"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_radio_selected"
                 android:scaleType="fitCenter"
-                android:contentDescription="Icon / radio"
-                android:tag="422:2102" />
+                android:contentDescription="Icon / radio" />
         </FrameLayout>
 
         <TextView
-            android:id="@+id/node_422_2103"
+            android:id="@+id/tv_message_action_attach_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Đính kèm tài liệu"
+            android:text="@string/tv_message_action_attach_title"
             android:textSize="@dimen/_13ssp"
-            android:textColor="#ff18233c"
+            android:textColor="@color/study_navy"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2103"
-            app:layout_constraintStart_toEndOf="@id/node_422_2101"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2105"
-            app:layout_constraintTop_toTopOf="@id/node_422_2101"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2104"
+            app:layout_constraintStart_toEndOf="@id/fl_message_action_attach_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_message_action_attach_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_message_action_attach_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_message_action_attach_desc"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
-            android:id="@+id/node_422_2104"
+            android:id="@+id/tv_message_action_attach_desc"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Ảnh · Media · File"
+            android:text="@string/tv_message_action_attach_desc"
             android:textSize="@dimen/_10ssp"
-            android:textColor="#ff5f6b84"
+            android:textColor="@color/study_muted"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2104"
-            app:layout_constraintStart_toStartOf="@id/node_422_2103"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2103"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2103"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2101" />
+            app:layout_constraintStart_toStartOf="@id/tv_message_action_attach_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_message_action_attach_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_message_action_attach_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_message_action_attach_icon_bg" />
 
         <ImageView
-            android:id="@+id/node_422_2105"
+            android:id="@+id/iv_message_action_attach_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="Icon / chevron-right"
-            android:tag="422:2105"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -340,7 +325,7 @@
 
     <!-- Card 3: Sửa / thu hồi -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2107"
+        android:id="@+id/cl_message_action_edit"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -352,76 +337,70 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2107"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2100">
+        app:layout_constraintTop_toBottomOf="@id/cl_message_action_attach">
 
         <FrameLayout
-            android:id="@+id/node_422_2108"
+            android:id="@+id/fl_message_action_edit_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2108"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
-                android:id="@+id/node_422_2110"
+                android:id="@+id/iv_message_action_edit_icon"
                 android:layout_width="@dimen/_20sdp"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_pencil_undo"
                 android:scaleType="fitCenter"
-                android:contentDescription="PencilUndoVector"
-                android:tag="422:2110" />
+                android:contentDescription="PencilUndoVector" />
         </FrameLayout>
 
         <TextView
-            android:id="@+id/node_422_2112"
+            android:id="@+id/tv_message_action_edit_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Sửa / thu hồi"
+            android:text="@string/tv_message_action_edit_title"
             android:textSize="@dimen/_13ssp"
-            android:textColor="#ff18233c"
+            android:textColor="@color/study_navy"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2112"
-            app:layout_constraintStart_toEndOf="@id/node_422_2108"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2114"
-            app:layout_constraintTop_toTopOf="@id/node_422_2108"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2113"
+            app:layout_constraintStart_toEndOf="@id/fl_message_action_edit_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_message_action_edit_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_message_action_edit_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_message_action_edit_desc"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
-            android:id="@+id/node_422_2113"
+            android:id="@+id/tv_message_action_edit_desc"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Chỉ tác động đến tin nhắn được phép"
+            android:text="@string/tv_message_action_edit_desc"
             android:textSize="@dimen/_10ssp"
-            android:textColor="#ff5f6b84"
+            android:textColor="@color/study_muted"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2113"
-            app:layout_constraintStart_toStartOf="@id/node_422_2112"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2112"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2112"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2108" />
+            app:layout_constraintStart_toStartOf="@id/tv_message_action_edit_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_message_action_edit_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_message_action_edit_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_message_action_edit_icon_bg" />
 
         <ImageView
-            android:id="@+id/node_422_2114"
+            android:id="@+id/iv_message_action_edit_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
             android:contentDescription="Icon / chevron-right"
-            android:tag="422:2114"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -429,7 +408,7 @@
 
     <!-- Bottom Action Button: Xác nhận -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_2116"
+        android:id="@+id/btn_message_confirm_action"
         android:layout_width="0dp"
         android:layout_height="@dimen/_40sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -437,17 +416,19 @@
         android:layout_marginTop="@dimen/_28sdp"
         android:layout_marginBottom="@dimen/_24sdp"
         android:background="@drawable/bg_rectangle_14radius_blue"
-        android:text="Xác nhận"
-        android:textColor="#ffffffff"
+        android:text="@string/btn_message_confirm_action"
+        android:textColor="@color/white"
         android:textSize="@dimen/_13ssp"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:textAllCaps="false"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:tag="422:2116"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2107" />
+        app:layout_constraintTop_toBottomOf="@id/cl_message_action_edit" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

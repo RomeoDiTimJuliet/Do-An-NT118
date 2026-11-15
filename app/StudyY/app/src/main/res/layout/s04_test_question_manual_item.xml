@@ -2,7 +2,7 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/item_question_manual_root"
+    android:id="@+id/ll_test_manual_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -18,10 +18,10 @@
         android:gravity="center_vertical">
 
         <TextView
-            android:id="@+id/tv_question_index"
+            android:id="@+id/tv_test_index"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Câu hỏi 01"
+            android:text="@string/tv_question_index"
             tools:text="Câu hỏi 01"
             android:textSize="@dimen/_14ssp"
             android:textColor="#ff18233c"
@@ -30,7 +30,7 @@
             android:includeFontPadding="false" />
 
         <TextView
-            android:id="@+id/tv_question_type"
+            android:id="@+id/tv_test_type"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_8sdp"
@@ -39,7 +39,7 @@
             android:paddingEnd="@dimen/_8sdp"
             android:paddingTop="@dimen/_3sdp"
             android:paddingBottom="@dimen/_3sdp"
-            android:text="Trắc nghiệm · 1 đáp án"
+            android:text="@string/tv_question_type"
             android:textColor="@color/study_blue"
             android:textSize="@dimen/_9ssp"
             android:fontFamily="@font/roboto"
@@ -51,10 +51,10 @@
             android:layout_weight="1" />
 
         <TextView
-            android:id="@+id/btn_delete_question"
+            android:id="@+id/btn_test_delete_question"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Xóa câu"
+            android:text="@string/btn_delete_question"
             android:textSize="@dimen/_11ssp"
             android:textColor="#ffef4444"
             android:fontFamily="@font/roboto"
@@ -69,21 +69,21 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
-        android:text="Tiêu đề / nội dung câu hỏi *"
+        android:text="@string/btn_delete_question_2"
         android:textSize="@dimen/_10ssp"
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false" />
 
     <EditText
-        android:id="@+id/et_question_title"
+        android:id="@+id/et_test_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_40sdp"
         android:layout_marginTop="@dimen/_4sdp"
         android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
-        android:hint="Nhập nội dung câu hỏi *"
-        android:text=""
+        android:hint="@string/et_question_title"
+        
         android:textColor="#ff18233c"
         android:textColorHint="#ff5f6b84"
         android:textSize="@dimen/_11ssp"
@@ -102,7 +102,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
-        android:text="Các câu trả lời"
+        tools:text="Các câu trả lời"
         android:textSize="@dimen/_12ssp"
         android:textColor="#ff18233c"
         android:textStyle="bold"
@@ -113,7 +113,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_2sdp"
-        android:text="Chọn ô bên phải để đánh dấu đáp án đúng."
+        tools:text="Chọn ô bên phải để đánh dấu đáp án đúng."
         android:textSize="@dimen/_9ssp"
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
@@ -135,7 +135,7 @@
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="A"
+            tools:text="A"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -143,14 +143,14 @@
             android:includeFontPadding="false" />
 
         <EditText
-            android:id="@+id/et_choice_a"
+            android:id="@+id/et_test_choice_a"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/_8sdp"
             android:background="@null"
-            android:hint="Nhập đáp án A *"
-            android:text=""
+            android:hint="@string/et_choice_a"
+            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -161,11 +161,11 @@
             android:importantForAutofill="no" />
 
         <CheckBox
-            android:id="@+id/cb_choice_a"
+            android:id="@+id/cb_test_choice_a"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="Chọn đáp án đúng A" />
+            android:contentDescription="@string/cb_choice_a" />
     </LinearLayout>
 
     <!-- Đáp án B -->
@@ -184,7 +184,7 @@
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="B"
+            android:text="@string/cb_choice_a_2"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -192,14 +192,14 @@
             android:includeFontPadding="false" />
 
         <EditText
-            android:id="@+id/et_choice_b"
+            android:id="@+id/et_test_choice_b"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/_8sdp"
             android:background="@null"
-            android:hint="Nhập đáp án B *"
-            android:text=""
+            android:hint="@string/et_choice_b"
+            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -210,11 +210,11 @@
             android:importantForAutofill="no" />
 
         <CheckBox
-            android:id="@+id/cb_choice_b"
+            android:id="@+id/cb_test_choice_b"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="Chọn đáp án đúng B" />
+            android:contentDescription="@string/cb_choice_b" />
     </LinearLayout>
 
     <!-- Đáp án C -->
@@ -233,7 +233,7 @@
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="C"
+            android:text="@string/cb_choice_b_2"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -241,14 +241,14 @@
             android:includeFontPadding="false" />
 
         <EditText
-            android:id="@+id/et_choice_c"
+            android:id="@+id/et_test_choice_c"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/_8sdp"
             android:background="@null"
-            android:hint="Nhập đáp án C *"
-            android:text=""
+            android:hint="@string/et_choice_c"
+            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -259,11 +259,11 @@
             android:importantForAutofill="no" />
 
         <CheckBox
-            android:id="@+id/cb_choice_c"
+            android:id="@+id/cb_test_choice_c"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="Chọn đáp án đúng C" />
+            android:contentDescription="@string/cb_choice_c" />
     </LinearLayout>
 
     <!-- Đáp án D -->
@@ -282,7 +282,7 @@
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="D"
+            android:text="@string/cb_choice_c_2"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -290,14 +290,14 @@
             android:includeFontPadding="false" />
 
         <EditText
-            android:id="@+id/et_choice_d"
+            android:id="@+id/et_test_choice_d"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/_8sdp"
             android:background="@null"
-            android:hint="Nhập đáp án D *"
-            android:text=""
+            android:hint="@string/et_choice_d"
+            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -308,20 +308,20 @@
             android:importantForAutofill="no" />
 
         <CheckBox
-            android:id="@+id/cb_choice_d"
+            android:id="@+id/cb_test_choice_d"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="Chọn đáp án đúng D" />
+            android:contentDescription="@string/cb_choice_d" />
     </LinearLayout>
 
     <!-- Ghi chú đáp án đúng đã chọn -->
     <TextView
-        android:id="@+id/tv_correct_answer_note"
+        android:id="@+id/tv_test_correct_answer_note"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
-        android:text="Đáp án đúng: B · Chỉ chọn một đáp án"
+        android:text="@string/tv_correct_answer_note"
         tools:text="Đáp án đúng: B · Chỉ chọn một đáp án"
         android:textSize="@dimen/_10ssp"
         android:textColor="@color/study_blue"

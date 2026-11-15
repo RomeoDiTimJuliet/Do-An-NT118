@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/screen_root_422_300"
+    android:id="@+id/cl_test_exit_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_rectangle_20radius_white"
@@ -15,30 +15,29 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Dialog Title (node_422_332) -->
+    <!-- Dialog Title -->
     <TextView
-        android:id="@+id/node_422_332"
+        android:id="@+id/tv_test_thoat_bai_kiem_tra"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Thoát bài kiểm tra?"
+        android:text="@string/tv_test_thoat_bai_kiem_tra"
         android:textSize="@dimen/_16ssp"
         android:textColor="#ff18233c"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:gravity="start|center_vertical"
-        android:tag="422:332"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Dialog Message (node_422_333) -->
+    <!-- Dialog Message -->
     <TextView
-        android:id="@+id/node_422_333"
+        android:id="@+id/tv_test_exit_warning"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
-        android:text=""
+        
         tools:text="Bạn vẫn còn 28 phút 16 giây làm bài. Bạn có muốn thoát bài kiểm tra không?"
         android:textSize="@dimen/_12ssp"
         android:textColor="#ff5f6b84"
@@ -46,19 +45,18 @@
         android:includeFontPadding="false"
         android:lineSpacingExtra="@dimen/_3sdp"
         android:gravity="start|center_vertical"
-        android:tag="422:333"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_332" />
+        app:layout_constraintTop_toBottomOf="@id/tv_test_thoat_bai_kiem_tra" />
 
-    <!-- Button: Tiếp tục làm bài (node_422_335 merged with text node_422_336) -->
+    <!-- Button: Tiếp tục làm bài -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_335"
+        android:id="@+id/btn_test_continue_lam_bai"
         android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_18sdp"
         android:background="@drawable/bg_rectangle_14radius_blue"
-        android:text="Tiếp tục làm bài"
+        android:text="@string/tv_test_tiep_tuc_lam_bai"
         android:textColor="#ffffffff"
         android:textSize="@dimen/_12ssp"
         android:textStyle="bold"
@@ -67,19 +65,18 @@
         android:stateListAnimator="@null"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:335"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_333" />
+        app:layout_constraintTop_toBottomOf="@id/tv_test_exit_warning" />
 
-    <!-- Button: Thoát bài (node_422_337 merged with text node_422_338) -->
+    <!-- Button: Thoát bài -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_337"
+        android:id="@+id/btn_test_thoat_bai"
         android:layout_width="0dp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:background="@drawable/bg_rectangle_14radius_blue_light"
-        android:text="Thoát bài"
+        android:text="@string/tv_test_thoat_bai"
         android:textColor="@color/study_blue"
         android:textSize="@dimen/_12ssp"
         android:textStyle="bold"
@@ -88,10 +85,9 @@
         android:stateListAnimator="@null"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:337"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_335"
+        app:layout_constraintTop_toBottomOf="@id/btn_test_continue_lam_bai"
         app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

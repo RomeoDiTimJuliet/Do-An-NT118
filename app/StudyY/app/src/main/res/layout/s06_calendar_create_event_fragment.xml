@@ -10,76 +10,77 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
+    <LinearLayout
+        android:id="@+id/ll_calendar_header"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Nút Back -->
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
+            android:padding="@dimen/_9sdp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_chevron_left_dark"
+            android:scaleType="fitCenter"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/btn_back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_calendar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tv_calendar_create_event_title"
+                android:textSize="@dimen/_18ssp"
+                android:textColor="@color/study_navy"
+                android:fontFamily="@font/roboto"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tv_calendar_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_3sdp"
+                android:text="@string/tv_calendar_create_event_subtitle"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="@color/study_muted"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </LinearLayout>
+
     <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:paddingBottom="@dimen/_24sdp">
+        android:paddingBottom="@dimen/_24sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ll_calendar_header">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-
-            <!-- Header: Back button + Title & Subtitle gom vào LinearLayout ngang theo B4 -->
-            <LinearLayout
-                android:id="@+id/ll_calendar_header"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_10sdp"
-                android:layout_marginTop="@dimen/_24sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <!-- Nút Back (route node_422_1700 -> 422:1621) -->
-                <ImageView
-                    android:id="@+id/btn_calendar_back"
-                    android:layout_width="@dimen/_36sdp"
-                    android:layout_height="@dimen/_36sdp"
-                    android:padding="@dimen/_9sdp"
-                    android:src="@drawable/ic_chevron_left_dark"
-                    android:scaleType="fitCenter"
-                    android:tag="422:1700"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="Icon / chevron-left" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:layout_marginStart="@dimen/_6sdp"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_calendar_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tạo sự kiện/mục tiêu"
-                        android:textSize="@dimen/_18ssp"
-                        android:textColor="#ff18233c"
-                        android:fontFamily="@font/roboto"
-                        android:textStyle="bold"
-                        android:includeFontPadding="false"
-                        android:tag="422:1702" />
-
-                    <TextView
-                        android:id="@+id/tv_calendar_subtitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_3sdp"
-                        android:text="Tạo một sự kiện/mục tiêu mới"
-                        android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff5f6b84"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:1737" />
-                </LinearLayout>
-            </LinearLayout>
 
             <!-- Field 1: Tên sự kiện/mục tiêu -->
             <TextView
@@ -89,13 +90,13 @@
                 android:layout_marginStart="@dimen/_18sdp"
                 android:layout_marginEnd="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_18sdp"
-                android:text="Tên sự kiện/mục tiêu"
+                android:text="@string/tv_calendar_event_name_label"
                 android:textSize="@dimen/_10ssp"
-                android:textColor="#ff5f6b84"
+                android:textColor="@color/study_muted"
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/ll_calendar_header" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <EditText
                 android:id="@+id/et_calendar_event_name"
@@ -106,8 +107,8 @@
                 android:layout_marginTop="@dimen/_4sdp"
                 android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
                 android:hint="@string/hint_calendar_event_name"
-                android:textColor="#ff18233c"
-                android:textColorHint="#ff5f6b84"
+                android:textColor="@color/study_navy"
+                android:textColorHint="@color/study_muted"
                 android:textSize="@dimen/_11ssp"
                 android:gravity="center_vertical"
                 android:paddingStart="@dimen/_12sdp"
@@ -119,7 +120,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_calendar_event_name_label" />
 
-            <!-- Field 2: Ghi chú (thêm mới; layout gốc không có ô ghi chú) -->
+            <!-- Field 2: Ghi chú -->
             <TextView
                 android:id="@+id/tv_calendar_note_label"
                 android:layout_width="0dp"
@@ -129,7 +130,7 @@
                 android:layout_marginTop="@dimen/_12sdp"
                 android:text="@string/tv_calendar_note_label"
                 android:textSize="@dimen/_10ssp"
-                android:textColor="#ff5f6b84"
+                android:textColor="@color/study_muted"
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -138,7 +139,7 @@
             <EditText
                 android:id="@+id/et_calendar_event_note"
                 android:layout_width="0dp"
-                android:layout_height="@dimen/_64sdp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_18sdp"
                 android:layout_marginEnd="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_4sdp"
@@ -152,8 +153,8 @@
                 android:paddingTop="@dimen/_8sdp"
                 android:paddingEnd="@dimen/_12sdp"
                 android:paddingBottom="@dimen/_8sdp"
-                android:textColor="#ff18233c"
-                android:textColorHint="#ff5f6b84"
+                android:textColor="@color/study_navy"
+                android:textColorHint="@color/study_muted"
                 android:textSize="@dimen/_11ssp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -167,9 +168,9 @@
                 android:layout_marginStart="@dimen/_18sdp"
                 android:layout_marginEnd="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_12sdp"
-                android:text="Bắt đầu"
+                android:text="@string/tv_calendar_start_time_label"
                 android:textSize="@dimen/_10ssp"
-                android:textColor="#ff5f6b84"
+                android:textColor="@color/study_muted"
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -186,13 +187,11 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_calendar_start_time_label">
 
-                <!-- Clickable Background (route node_422_1707 -> 422:3044) -->
                 <View
                     android:id="@+id/btn_calendar_start_time"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_e4"
-                    android:tag="422:1707"
                     android:clickable="true"
                     android:focusable="true" />
 
@@ -202,9 +201,10 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp"
                     android:hint="@string/hint_calendar_start_time"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto" />
 
                 <ImageView
@@ -215,10 +215,10 @@
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:src="@drawable/ic_chevron_up"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Icon / calendar" />
+                    android:contentDescription="@string/cd_calendar_icon" />
             </FrameLayout>
 
-            <!-- Field 3: Kết thúc -->
+            <!-- Field 4: Kết thúc -->
             <TextView
                 android:id="@+id/tv_calendar_end_time_label"
                 android:layout_width="0dp"
@@ -226,9 +226,9 @@
                 android:layout_marginStart="@dimen/_18sdp"
                 android:layout_marginEnd="@dimen/_18sdp"
                 android:layout_marginTop="@dimen/_12sdp"
-                android:text="Kết thúc"
+                android:text="@string/tv_calendar_end_time_label"
                 android:textSize="@dimen/_10ssp"
-                android:textColor="#ff5f6b84"
+                android:textColor="@color/study_muted"
                 android:fontFamily="@font/roboto"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -259,9 +259,10 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:paddingStart="@dimen/_12sdp"
+                    android:paddingEnd="@dimen/_12sdp"
                     android:hint="@string/hint_calendar_end_time"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff18233c"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto" />
 
                 <ImageView
@@ -272,12 +273,12 @@
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:src="@drawable/ic_chevron_up"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Icon / calendar" />
+                    android:contentDescription="@string/cd_calendar_icon" />
             </FrameLayout>
 
             <!-- Card 1: Lặp lại sự kiện/mục tiêu -->
             <FrameLayout
-                android:id="@+id/fl_calendar_recurrence_card"
+                android:id="@+id/btn_calendar_recurrence"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_64sdp"
                 android:layout_marginStart="@dimen/_18sdp"
@@ -287,14 +288,12 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/fl_calendar_end_time">
 
-                <!-- Card Background -->
                 <View
                     android:id="@+id/v_calendar_recurrence_card_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4" />
 
-                <!-- Icon Background Square -->
                 <View
                     android:id="@+id/v_calendar_recurrence_icon_bg"
                     android:layout_width="@dimen/_32sdp"
@@ -303,7 +302,6 @@
                     android:layout_gravity="center_vertical"
                     android:background="@drawable/bg_rectangle_12radius_blue_light" />
 
-                <!-- Icon: Repeat -->
                 <ImageView
                     android:id="@+id/iv_calendar_recurrence_icon"
                     android:layout_width="@dimen/_18sdp"
@@ -312,9 +310,8 @@
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_repeat_recurrence"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Icon / repeat" />
+                    android:contentDescription="@string/cd_calendar_repeat_icon" />
 
-                <!-- Text Content -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -327,9 +324,9 @@
                         android:id="@+id/tv_calendar_recurrence_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Lặp lại sự kiện/mục tiêu"
+                        android:text="@string/tv_calendar_recurrence_title"
                         android:textSize="@dimen/_12ssp"
-                        android:textColor="#ff18233c"
+                        android:textColor="@color/study_navy"
                         android:fontFamily="@font/roboto"
                         android:textStyle="bold" />
 
@@ -338,13 +335,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
-                        android:hint="Mỗi thứ bảy hàng tuần"
+                        android:hint="@string/hint_calendar_recurrence_sample"
                         android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff5f6b84"
+                        android:textColor="@color/study_muted"
                         android:fontFamily="@font/roboto" />
                 </LinearLayout>
 
-                <!-- Chevron Right -->
                 <ImageView
                     android:id="@+id/iv_calendar_recurrence_arrow"
                     android:layout_width="@dimen/_16sdp"
@@ -353,16 +349,7 @@
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:src="@drawable/ic_chevron_right"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Icon / chevron-right" />
-
-                <!-- Route Overlay (node_422_1717 -> 422:1738) -->
-                <View
-                    android:id="@+id/btn_calendar_recurrence"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:tag="422:1717"
-                    android:clickable="true"
-                    android:focusable="true" />
+                    android:contentDescription="@string/cd_chevron_right" />
             </FrameLayout>
 
             <!-- Card 2: Nhắc lịch -->
@@ -375,16 +362,14 @@
                 android:layout_marginTop="@dimen/_10sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/fl_calendar_recurrence_card">
+                app:layout_constraintTop_toBottomOf="@+id/btn_calendar_recurrence">
 
-                <!-- Card Background -->
                 <View
                     android:id="@+id/v_calendar_reminder_card_bg"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4" />
 
-                <!-- Icon Background Square -->
                 <View
                     android:id="@+id/v_calendar_reminder_icon_bg"
                     android:layout_width="@dimen/_32sdp"
@@ -393,7 +378,6 @@
                     android:layout_gravity="center_vertical"
                     android:background="@drawable/bg_rectangle_12radius_blue_light" />
 
-                <!-- Icon: Bell -->
                 <ImageView
                     android:id="@+id/iv_calendar_reminder_icon"
                     android:layout_width="@dimen/_18sdp"
@@ -402,9 +386,8 @@
                     android:layout_gravity="center_vertical"
                     android:src="@drawable/ic_bell_feature"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Icon / bell" />
+                    android:contentDescription="@string/cd_calendar_bell_icon" />
 
-                <!-- Text Content -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -417,9 +400,9 @@
                         android:id="@+id/tv_calendar_reminder_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nhắc lịch"
+                        android:text="@string/tv_calendar_reminder_title"
                         android:textSize="@dimen/_12ssp"
-                        android:textColor="#ff18233c"
+                        android:textColor="@color/study_navy"
                         android:fontFamily="@font/roboto"
                         android:textStyle="bold" />
 
@@ -428,13 +411,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
-                        android:hint="Trước khi bắt đầu 15 phút"
+                        android:hint="@string/hint_calendar_reminder_sample"
                         android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff5f6b84"
+                        android:textColor="@color/study_muted"
                         android:fontFamily="@font/roboto" />
                 </LinearLayout>
 
-                <!-- Chevron Right -->
                 <ImageView
                     android:id="@+id/iv_calendar_reminder_arrow"
                     android:layout_width="@dimen/_16sdp"
@@ -443,10 +425,10 @@
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:src="@drawable/ic_chevron_right"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Icon / chevron-right" />
+                    android:contentDescription="@string/cd_chevron_right" />
             </FrameLayout>
 
-            <!-- CTA Button: Lưu sự kiện/mục tiêu (route node_422_1729 -> 422:1621, gộp FrameLayout, View nền, TextView và View click theo B4/A2) -->
+            <!-- CTA Button: Lưu sự kiện/mục tiêu -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_calendar_save"
                 android:layout_width="0dp"
@@ -458,40 +440,18 @@
                 android:background="@drawable/bg_rectangle_14radius_blue"
                 android:stateListAnimator="@null"
                 android:gravity="center"
-                android:text="Lưu sự kiện/mục tiêu"
+                android:text="@string/btn_calendar_save_event"
                 android:textAllCaps="false"
-                android:textColor="#ffffffff"
+                android:textColor="@color/white"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:clickable="true"
                 android:focusable="true"
-                android:tag="422:1729"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/fl_calendar_reminder_card"
                 app:layout_constraintBottom_toBottomOf="parent" />
-
-            <!-- Route views preserved for screen_registry audit & navigation integrity -->
-            <View
-                android:id="@+id/v_calendar_save_label_placeholder"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone"
-                android:tag="422:1732"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <View
-                android:id="@+id/v_calendar_save_bg_placeholder"
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:visibility="gone"
-                android:tag="422:1730"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -47,7 +47,7 @@
     <!-- 3 Segment Tabs -->
     <LinearLayout
         android:id="@+id/ll_statistics_tabs"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_32sdp"
         android:layout_marginTop="@dimen/_12sdp"
         android:orientation="horizontal"
@@ -55,7 +55,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btn_statistics_back">
 
-        <!-- Tab 1: Tổng thời gian (route btn_statistics_tab_total_time -> 422:2167) -->
+        <!-- Tab 1: Tổng thời gian -->
         <TextView
             android:id="@+id/btn_statistics_tab_total_time"
             android:layout_width="0dp"
@@ -89,7 +89,7 @@
             android:clickable="true"
             android:focusable="true" />
 
-        <!-- Tab 3: Trung bình (route btn_statistics_tab_average -> 422:2298) -->
+        <!-- Tab 3: Trung bình -->
         <TextView
             android:id="@+id/btn_statistics_tab_average"
             android:layout_width="0dp"
@@ -110,7 +110,7 @@
     <!-- Date Navigation Row -->
     <LinearLayout
         android:id="@+id/ll_statistics_date_nav"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_14sdp"
         android:orientation="horizontal"
@@ -122,8 +122,8 @@
         <!-- Previous Month -->
         <TextView
             android:id="@+id/btn_statistics_prev_month"
-            android:layout_width="@dimen/_28sdp"
-            android:layout_height="@dimen/_28sdp"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
             android:gravity="center"
             android:text="@string/tv_statistics_prev_arrow"
             android:textSize="@dimen/_18ssp"
@@ -136,14 +136,13 @@
         <TextView
             android:id="@+id/btn_statistics_date_picker"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/_28sdp"
+            android:layout_height="@dimen/_36sdp"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_12sdp"
             android:background="@drawable/bg_rectangle_13radius_blue_light"
             android:gravity="center"
             android:paddingStart="@dimen/_14sdp"
             android:paddingEnd="@dimen/_14sdp"
-            android:text="@string/btn_statistics_date_picker"
             tools:text="THÁNG 10 / 2026"
             android:textSize="@dimen/_11ssp"
             android:textColor="@color/study_blue"
@@ -156,8 +155,8 @@
         <!-- Next Month -->
         <TextView
             android:id="@+id/btn_statistics_next_month"
-            android:layout_width="@dimen/_28sdp"
-            android:layout_height="@dimen/_28sdp"
+            android:layout_width="@dimen/_36sdp"
+            android:layout_height="@dimen/_36sdp"
             android:gravity="center"
             android:text="@string/tv_statistics_next_arrow"
             android:textSize="@dimen/_18ssp"
@@ -202,7 +201,7 @@
     <!-- Distribution Chart Card -->
     <LinearLayout
         android:id="@+id/ll_statistics_chart_card"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
         android:background="@drawable/bg_rectangle_17radius_white_stroke_gray_e4"
@@ -242,7 +241,6 @@
                 android:paddingEnd="@dimen/_8sdp"
                 android:paddingTop="@dimen/_2sdp"
                 android:paddingBottom="@dimen/_2sdp"
-                android:text="@string/tv_statistics_chart_duration"
                 tools:text="2h 05p"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ffff0004"
@@ -322,10 +320,10 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Legend Card 1: Flashcard (route btn_statistics_legend_flashcard -> 422:3403) -->
+    <!-- Legend Card 1: Flashcard -->
     <LinearLayout
         android:id="@+id/btn_statistics_legend_flashcard"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_10sdp"
         android:background="@drawable/bg_rectangle_10radius_white_stroke_gray_e4"
@@ -359,7 +357,6 @@
             android:id="@+id/tv_statistics_flashcard_duration"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tv_statistics_flashcard_duration"
             tools:text="53 phút"
             android:textSize="@dimen/_11ssp"
             android:textColor="#ff5f6b84"
@@ -368,10 +365,10 @@
             android:includeFontPadding="false" />
     </LinearLayout>
 
-    <!-- Legend Card 2: Luyện đề (route btn_statistics_legend_test -> 422:3437) -->
+    <!-- Legend Card 2: Luyện đề -->
     <LinearLayout
         android:id="@+id/btn_statistics_legend_test"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:background="@drawable/bg_rectangle_10radius_white_stroke_gray_e4"
@@ -405,7 +402,6 @@
             android:id="@+id/tv_statistics_test_duration"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tv_statistics_test_duration"
             tools:text="38 phút"
             android:textSize="@dimen/_11ssp"
             android:textColor="#ff5f6b84"
@@ -414,10 +410,10 @@
             android:includeFontPadding="false" />
     </LinearLayout>
 
-    <!-- Legend Card 3: Học nhóm (route btn_statistics_legend_group -> 422:1568) -->
+    <!-- Legend Card 3: Học nhóm -->
     <LinearLayout
         android:id="@+id/btn_statistics_legend_group"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:background="@drawable/bg_rectangle_10radius_white_stroke_gray_e4"
@@ -451,7 +447,6 @@
             android:id="@+id/tv_statistics_group_duration"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tv_statistics_group_duration"
             tools:text="32 phút"
             android:textSize="@dimen/_11ssp"
             android:textColor="#ff5f6b84"
@@ -463,7 +458,7 @@
     <!-- Legend Card 4: Tự học ngoài app -->
     <LinearLayout
         android:id="@+id/ll_statistics_legend_outside"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:background="@drawable/bg_rectangle_10radius_white_stroke_gray_e4"
@@ -475,8 +470,7 @@
         android:focusable="false"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_statistics_legend_group"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/btn_statistics_legend_group">
 
         <View
             android:layout_width="@dimen/_14sdp"
@@ -498,7 +492,6 @@
             android:id="@+id/tv_statistics_outside_duration"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/tv_statistics_outside_duration"
             tools:text="2 phút"
             android:textSize="@dimen/_11ssp"
             android:textColor="#ff5f6b84"

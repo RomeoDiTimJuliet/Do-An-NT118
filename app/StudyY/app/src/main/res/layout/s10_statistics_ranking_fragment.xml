@@ -11,18 +11,7 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Route view btn_statistics_ranking_row preserved for screen_registry navigation -->
-    <View
-        android:id="@+id/btn_statistics_ranking_row"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        android:clickable="true"
-        android:focusable="true"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Header App Bar: Back Button (route btn_statistics_back -> back) -->
+    <!-- Header App Bar: Back Button -->
     <ImageView
         android:id="@+id/btn_statistics_back"
         android:layout_width="@dimen/_36sdp"
@@ -72,161 +61,118 @@
         app:layout_constraintEnd_toEndOf="@id/tv_statistics_title"
         app:layout_constraintTop_toBottomOf="@id/tv_statistics_title" />
 
-    <!-- Week Selector Row -->
-    <LinearLayout
-        android:id="@+id/ll_statistics_week_nav"
-        android:layout_width="wrap_content"
+    <!-- Top Filters and Title directly below Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/cl_statistics_filters_container"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_14sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:paddingBottom="@dimen/_16sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_statistics_subtitle">
 
-        <!-- Left chevron (Previous Week) -->
-        <TextView
-            android:id="@+id/btn_statistics_prev_week"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="@dimen/_8sdp"
-            android:paddingEnd="@dimen/_8sdp"
-            android:text="@string/tv_statistics_prev_arrow"
-            android:textSize="@dimen/_20ssp"
-            android:textColor="@color/study_blue"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <!-- Week pill -->
-        <TextView
-            android:id="@+id/btn_statistics_week_picker"
-            android:layout_width="wrap_content"
-            android:layout_height="@dimen/_28sdp"
-            android:gravity="center"
-            android:background="@drawable/bg_rectangle_13radius_blue_light"
-            android:paddingStart="@dimen/_16sdp"
-            android:paddingEnd="@dimen/_16sdp"
-            android:text="@string/btn_statistics_week_picker"
-            tools:text="TUẦN 2 - THÁNG 10 / 2026"
-            android:textSize="@dimen/_11ssp"
-            android:textColor="@color/study_blue"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <!-- Right chevron (Next Week) -->
-        <TextView
-            android:id="@+id/btn_statistics_next_week"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="@dimen/_8sdp"
-            android:paddingEnd="@dimen/_8sdp"
-            android:text="@string/tv_statistics_next_arrow"
-            android:textSize="@dimen/_20ssp"
-            android:textColor="@color/study_blue"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:clickable="true"
-            android:focusable="true" />
-    </LinearLayout>
-
-    <!-- Group Tabs Horizontal Row -->
-    <HorizontalScrollView
-        android:id="@+id/hsv_statistics_group_tabs"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:scrollbars="none"
-        android:clipToPadding="false"
-        android:paddingStart="@dimen/_16sdp"
-        android:paddingEnd="@dimen/_16sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_statistics_week_nav">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <!-- Tab 1: Selected Group (Merged TextView) -->
-            <TextView
-                android:id="@+id/btn_statistics_group_tab_1"
+            <!-- Week Selector Row -->
+            <LinearLayout
+                android:id="@+id/ll_statistics_week_nav"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/_30sdp"
-                android:gravity="center"
-                android:background="@drawable/bg_rectangle_16radius_blue_primary"
-                android:paddingStart="@dimen/_14sdp"
-                android:paddingEnd="@dimen/_14sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:text="@string/btn_statistics_group_tab_nt118_project"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ffffffff"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:clickable="true"
-                android:focusable="true" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_6sdp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-            <!-- Tab 2: English Speaking (Merged TextView) -->
-            <TextView
-                android:id="@+id/btn_statistics_group_tab_2"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_30sdp"
-                android:gravity="center"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_border"
-                android:paddingStart="@dimen/_14sdp"
-                android:paddingEnd="@dimen/_14sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:text="@string/btn_statistics_group_tab_english_speaking"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff384052"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:clickable="true"
-                android:focusable="true" />
+                <!-- Left chevron (Previous Week) -->
+                <TextView
+                    android:id="@+id/btn_statistics_prev_week"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_8sdp"
+                    android:text="@string/tv_statistics_prev_arrow"
+                    android:textSize="@dimen/_20ssp"
+                    android:textColor="@color/study_blue"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true" />
 
-            <!-- Tab 3: Cùng học tối (Merged TextView) -->
-            <TextView
-                android:id="@+id/btn_statistics_group_tab_3"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_30sdp"
-                android:gravity="center"
-                android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_border"
-                android:paddingStart="@dimen/_14sdp"
-                android:paddingEnd="@dimen/_14sdp"
-                android:text="@string/btn_statistics_group_tab_evening_study"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff384052"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:clickable="true"
-                android:focusable="true" />
-        </LinearLayout>
-    </HorizontalScrollView>
+                <!-- Week pill -->
+                <TextView
+                    android:id="@+id/btn_statistics_week_picker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_36sdp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rectangle_13radius_blue_light"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:text="@string/btn_statistics_week_picker"
+                    tools:text="TUẦN 2 - THÁNG 10 / 2026"
+                    android:textSize="@dimen/_11ssp"
+                    android:textColor="@color/study_blue"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true" />
 
-    <!-- Scrollable Content below Group Tabs -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsv_statistics_ranking_list"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/_8sdp"
-        android:fillViewport="true"
-        android:clipToPadding="false"
-        android:paddingBottom="@dimen/_24sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/hsv_statistics_group_tabs"
-        app:layout_constraintBottom_toBottomOf="parent">
+                <!-- Right chevron (Next Week) -->
+                <TextView
+                    android:id="@+id/btn_statistics_next_week"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/_8sdp"
+                    android:paddingEnd="@dimen/_8sdp"
+                    android:text="@string/tv_statistics_next_arrow"
+                    android:textSize="@dimen/_20ssp"
+                    android:textColor="@color/study_blue"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            <!-- Group Tabs Horizontal Row -->
+            <HorizontalScrollView
+                android:id="@+id/hsv_statistics_group_tabs"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:scrollbars="none"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingEnd="@dimen/_16sdp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ll_statistics_week_nav">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Tab 1: Selected Group (Merged TextView) -->
+                    <TextView
+                        android:id="@+id/btn_statistics_group_tab_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/_30sdp"
+                        android:gravity="center"
+                        android:background="@drawable/bg_rectangle_16radius_blue_primary"
+                        android:paddingStart="@dimen/_14sdp"
+                        android:paddingEnd="@dimen/_14sdp"
+                        android:text="@string/btn_statistics_group_tab_nt118_project"
+                        android:textSize="@dimen/_11ssp"
+                        android:textColor="#ffffffff"
+                        android:fontFamily="@font/roboto"
+                        android:includeFontPadding="false"
+                        android:clickable="true"
+                        android:focusable="true" />
+                </LinearLayout>
+            </HorizontalScrollView>
 
             <!-- Section Title: Bảng xếp hạng tuần -->
             <TextView
@@ -234,6 +180,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:text="@string/tv_statistics_weekly_ranking_section_title"
                 android:textSize="@dimen/_15ssp"
@@ -243,28 +190,51 @@
                 android:includeFontPadding="false"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toBottomOf="@id/hsv_statistics_group_tabs" />
 
-    <!-- Dynamic Member Ranking List Container -->
-    <LinearLayout
-        android:id="@+id/ll_statistics_ranking_list"
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_statistics_ranking_list_dynamic"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:orientation="vertical"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_statistics_section_title" />
+        app:layout_constraintTop_toBottomOf="@id/cl_statistics_filters_container"
+        app:layout_constraintBottom_toTopOf="@id/ll_statistics_average_card">
 
-    <!-- Average Study Time Card -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="@dimen/_16sdp">
+
+            <!-- Dynamic Member Ranking List Container -->
+            <LinearLayout
+                android:id="@+id/ll_statistics_ranking_list"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:orientation="vertical"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Average Study Time Card (Fixed Bottom) -->
     <LinearLayout
         android:id="@+id/ll_statistics_average_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
         android:background="@drawable/bg_rectangle_19radius_blue_light"
@@ -275,7 +245,6 @@
         android:paddingBottom="@dimen/_14sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_statistics_ranking_list"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <TextView
@@ -301,8 +270,5 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false" />
     </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -47,4 +47,10 @@ public final class TestFragment extends StatisticsFragment {
     private String getSelectedMonthYear() {
         return "THÁNG 10 / 2026";
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 }

@@ -11,76 +11,80 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Back Button (route node_422_2506 -> back) -->
-    <FrameLayout
-        android:id="@+id/btn_back"
-        android:layout_width="@dimen/_36sdp"
-        android:layout_height="@dimen/_36sdp"
+    <!-- Header: Back Button -->
+    <ImageView
+        android:id="@+id/iv_notifications_back"
+        android:layout_width="@dimen/_48sdp"
+        android:layout_height="@dimen/_48sdp"
         android:layout_marginStart="@dimen/_12sdp"
-        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginTop="@dimen/_18sdp"
+        android:padding="@dimen/_15sdp"
+        android:src="@drawable/ic_chevron_left_dark"
+        android:scaleType="fitCenter"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/desc_notifications_back"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <ImageView
-            android:id="@+id/node_422_2452"
-            android:layout_width="@dimen/_18sdp"
-            android:layout_height="@dimen/_18sdp"
-            android:layout_gravity="center"
-            android:src="@drawable/ic_chevron_left_dark"
-            android:scaleType="fitCenter"
-            android:contentDescription="Icon / chevron-left"
-            android:tag="422:2452" />
-
-        <View
-            android:id="@+id/node_422_2506"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:focusable="true"
-            android:tag="422:2506" />
-    </FrameLayout>
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Header: Title -->
     <TextView
-        android:id="@+id/node_422_2454"
+        android:id="@+id/tv_notifications_settings_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:text="Cài đặt thông báo"
+        android:text="@string/tv_notifications_settings_title"
         android:textSize="@dimen/_18ssp"
         android:textColor="#ff18233c"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2454"
-        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintStart_toEndOf="@id/iv_notifications_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_back"
-        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
+        app:layout_constraintTop_toTopOf="@id/iv_notifications_back"
+        app:layout_constraintBottom_toBottomOf="@id/iv_notifications_back" />
+
+    <!-- Scrollable notification settings below the fixed header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_notifications_settings_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_24sdp"
+        app:layout_constraintTop_toBottomOf="@id/tv_notifications_settings_title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
 
     <!-- Section Title: Tùy chỉnh thông báo -->
     <TextView
-        android:id="@+id/node_422_2455"
+        android:id="@+id/tv_notifications_custom_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_20sdp"
-        android:text="Tùy chỉnh thông báo"
+        android:text="@string/tv_notifications_custom_title"
         android:textSize="@dimen/_14ssp"
         android:textColor="#ff18233c"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:2455"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_back" />
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Card 1: Tin nhắn nhóm (route node_422_2458 -> 422:2038) -->
+    <!-- Card 1: Tin nhắn nhóm -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2456"
+        android:id="@+id/cl_notifications_group_messages_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -92,93 +96,85 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2456"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2455">
+        app:layout_constraintTop_toBottomOf="@id/tv_notifications_custom_title">
 
         <!-- Icon Container -->
         <FrameLayout
-            android:id="@+id/node_422_2457"
+            android:id="@+id/fl_notifications_group_messages_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2457"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
-                android:id="@+id/node_422_2459"
+                android:id="@+id/iv_notifications_group_messages_icon"
                 android:layout_width="@dimen/_20sdp"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_chat_bubble_notification"
                 android:scaleType="fitCenter"
-                android:contentDescription="Chat bubble"
-                android:tag="422:2459" />
+                android:contentDescription="@string/desc_notifications_icon" />
         </FrameLayout>
 
         <!-- Title -->
         <TextView
-            android:id="@+id/node_422_2462"
+            android:id="@+id/tv_notifications_group_messages_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Tin nhắn nhóm"
+            android:text="@string/tv_notifications_group_messages_title"
             android:textSize="@dimen/_13ssp"
             android:textColor="#ff18233c"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2462"
-            app:layout_constraintStart_toEndOf="@id/node_422_2457"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2464"
-            app:layout_constraintTop_toTopOf="@id/node_422_2457"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2463"
+            app:layout_constraintStart_toEndOf="@id/fl_notifications_group_messages_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_notifications_group_messages_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_notifications_group_messages_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_notifications_group_messages_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <!-- Subtitle (Dynamic: empty android:text, tools:text) -->
         <TextView
-            android:id="@+id/node_422_2463"
+            android:id="@+id/tv_notifications_group_messages_status"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Đang tắt"
             tools:text="Đang tắt"
             android:textSize="@dimen/_10ssp"
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2463"
-            app:layout_constraintStart_toStartOf="@id/node_422_2462"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2462"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2462"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2457" />
+            app:layout_constraintStart_toStartOf="@id/tv_notifications_group_messages_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_notifications_group_messages_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_notifications_group_messages_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_group_messages_icon_bg" />
 
         <!-- Chevron Right -->
         <ImageView
-            android:id="@+id/node_422_2464"
+            android:id="@+id/iv_notifications_group_messages_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
-            android:contentDescription="Icon / chevron-right"
-            android:tag="422:2464"
+            android:contentDescription="@string/desc_notifications_next"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Clickable route overlay for node_422_2458 -->
+        <!-- Clickable route overlay for btn_notifications_action_2458 -->
         <View
-            android:id="@+id/node_422_2458"
+            android:id="@+id/btn_notifications_group_messages_action"
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:clickable="true"
             android:focusable="true"
-            android:tag="422:2458"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -187,7 +183,7 @@
 
     <!-- Card 2: Cuộc gọi & mời họp -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2466"
+        android:id="@+id/cl_notifications_calls_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -199,77 +195,70 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2466"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2456">
+        app:layout_constraintTop_toBottomOf="@id/cl_notifications_group_messages_card">
 
         <FrameLayout
-            android:id="@+id/node_422_2467"
+            android:id="@+id/fl_notifications_calls_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2467"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
-                android:id="@+id/node_422_2468"
+                android:id="@+id/iv_notifications_calls_icon"
                 android:layout_width="@dimen/_20sdp"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_users_notification"
                 android:scaleType="fitCenter"
-                android:contentDescription="Icon / group"
-                android:tag="422:2468" />
+                android:contentDescription="@string/desc_notifications_icon" />
         </FrameLayout>
 
         <TextView
-            android:id="@+id/node_422_2470"
+            android:id="@+id/tv_notifications_calls_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Cuộc gọi &amp; mời họp"
+            android:text="@string/tv_notifications_calls_title"
             android:textSize="@dimen/_13ssp"
             android:textColor="#ff18233c"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2470"
-            app:layout_constraintStart_toEndOf="@id/node_422_2467"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2472"
-            app:layout_constraintTop_toTopOf="@id/node_422_2467"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2471"
+            app:layout_constraintStart_toEndOf="@id/fl_notifications_calls_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_notifications_calls_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_notifications_calls_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_notifications_calls_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
-            android:id="@+id/node_422_2471"
+            android:id="@+id/tv_notifications_calls_status"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Đang tắt"
             tools:text="Đang tắt"
             android:textSize="@dimen/_10ssp"
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2471"
-            app:layout_constraintStart_toStartOf="@id/node_422_2470"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2470"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2470"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2467" />
+            app:layout_constraintStart_toStartOf="@id/tv_notifications_calls_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_notifications_calls_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_notifications_calls_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_calls_icon_bg" />
 
         <ImageView
-            android:id="@+id/node_422_2472"
+            android:id="@+id/iv_notifications_calls_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
-            android:contentDescription="Icon / chevron-right"
-            android:tag="422:2472"
+            android:contentDescription="@string/desc_notifications_next"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -277,7 +266,7 @@
 
     <!-- Card 3: Nhắc lịch học -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2474"
+        android:id="@+id/cl_notifications_schedule_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -289,77 +278,70 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2474"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2466">
+        app:layout_constraintTop_toBottomOf="@id/cl_notifications_calls_card">
 
         <FrameLayout
-            android:id="@+id/node_422_2475"
+            android:id="@+id/fl_notifications_schedule_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2475"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <ImageView
-                android:id="@+id/node_422_2476"
+                android:id="@+id/iv_notifications_schedule_icon"
                 android:layout_width="@dimen/_20sdp"
                 android:layout_height="@dimen/_20sdp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_bell_settings"
                 android:scaleType="fitCenter"
-                android:contentDescription="Icon / bell"
-                android:tag="422:2476" />
+                android:contentDescription="@string/desc_notifications_icon" />
         </FrameLayout>
 
         <TextView
-            android:id="@+id/node_422_2484"
+            android:id="@+id/tv_notifications_schedule_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Nhắc lịch học"
+            android:text="@string/tv_notifications_schedule_title"
             android:textSize="@dimen/_13ssp"
             android:textColor="#ff18233c"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2484"
-            app:layout_constraintStart_toEndOf="@id/node_422_2475"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2486"
-            app:layout_constraintTop_toTopOf="@id/node_422_2475"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2485"
+            app:layout_constraintStart_toEndOf="@id/fl_notifications_schedule_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_notifications_schedule_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_notifications_schedule_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_notifications_schedule_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <TextView
-            android:id="@+id/node_422_2485"
+            android:id="@+id/tv_notifications_schedule_status"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Đang tắt"
             tools:text="Đang tắt"
             android:textSize="@dimen/_10ssp"
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2485"
-            app:layout_constraintStart_toStartOf="@id/node_422_2484"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2484"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2484"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2475" />
+            app:layout_constraintStart_toStartOf="@id/tv_notifications_schedule_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_notifications_schedule_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_notifications_schedule_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_schedule_icon_bg" />
 
         <ImageView
-            android:id="@+id/node_422_2486"
+            android:id="@+id/iv_notifications_schedule_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
-            android:contentDescription="Icon / chevron-right"
-            android:tag="422:2486"
+            android:contentDescription="@string/desc_notifications_next"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -367,7 +349,7 @@
 
     <!-- Card 4: Nhắc flashcard học dở -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_2488"
+        android:id="@+id/cl_notifications_flashcard_card"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -379,18 +361,16 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
-        android:tag="422:2488"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2474">
+        app:layout_constraintTop_toBottomOf="@id/cl_notifications_schedule_card">
 
         <!-- Flashcard Composite Icon Container -->
         <FrameLayout
-            android:id="@+id/node_422_2489"
+            android:id="@+id/fl_notifications_flashcard_icon_bg"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
-            android:tag="422:2489"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
@@ -401,135 +381,124 @@
                 android:layout_gravity="center">
 
                 <View
-                    android:id="@+id/node_422_2492"
+                    android:id="@+id/v_notifications_flashcard_bg_1"
                     android:layout_width="@dimen/_12sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    android:tag="422:2492"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <View
-                    android:id="@+id/node_422_2493"
+                    android:id="@+id/v_notifications_flashcard_bg_2"
                     android:layout_width="@dimen/_12sdp"
                     android:layout_height="@dimen/_18sdp"
                     android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    android:tag="422:2493"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <View
-                    android:id="@+id/node_422_2494"
+                    android:id="@+id/v_notifications_flashcard_bg_3"
                     android:layout_width="@dimen/_15sdp"
                     android:layout_height="@dimen/_20sdp"
                     android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    android:tag="422:2494"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <View
-                    android:id="@+id/node_422_2495"
+                    android:id="@+id/v_notifications_flashcard_bg_4"
                     android:layout_width="@dimen/_17sdp"
                     android:layout_height="@dimen/_22sdp"
                     android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    android:tag="422:2495"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
                 <ImageView
-                    android:id="@+id/node_422_2496"
+                    android:id="@+id/iv_notifications_flashcard_star"
                     android:layout_width="@dimen/_9sdp"
                     android:layout_height="@dimen/_9sdp"
                     android:layout_marginTop="@dimen/_2sdp"
                     android:src="@drawable/ic_star_bookmark"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Star 1"
-                    android:tag="422:2496"
-                    app:layout_constraintStart_toStartOf="@id/node_422_2495"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_2495"
-                    app:layout_constraintTop_toTopOf="@id/node_422_2495" />
+                    android:contentDescription="@string/desc_notifications_icon"
+                    app:layout_constraintStart_toStartOf="@id/v_notifications_flashcard_bg_4"
+                    app:layout_constraintEnd_toEndOf="@id/v_notifications_flashcard_bg_4"
+                    app:layout_constraintTop_toTopOf="@id/v_notifications_flashcard_bg_4" />
 
                 <ImageView
-                    android:id="@+id/node_422_2497"
+                    android:id="@+id/iv_notifications_flashcard_divider"
                     android:layout_width="@dimen/_10sdp"
                     android:layout_height="@dimen/_2sdp"
                     android:layout_marginTop="@dimen/_2sdp"
                     android:src="@drawable/ic_settings_divider_line"
                     android:scaleType="fitXY"
-                    android:contentDescription="Line 1"
-                    android:tag="422:2497"
-                    app:layout_constraintStart_toStartOf="@id/node_422_2495"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_2495"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_2496" />
+                    android:contentDescription="@string/desc_notifications_icon"
+                    app:layout_constraintStart_toStartOf="@id/v_notifications_flashcard_bg_4"
+                    app:layout_constraintEnd_toEndOf="@id/v_notifications_flashcard_bg_4"
+                    app:layout_constraintTop_toBottomOf="@id/iv_notifications_flashcard_star" />
 
                 <TextView
-                    android:id="@+id/node_422_2498"
+                    android:id="@+id/tv_notifications_flashcard_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Abc..."
+                    tools:text="Abc..."
                     android:textSize="3.23sp"
                     android:textColor="#ff141414"
                     android:fontFamily="@font/inter"
                     android:includeFontPadding="false"
-                    android:tag="422:2498"
-                    app:layout_constraintStart_toStartOf="@id/node_422_2495"
-                    app:layout_constraintEnd_toEndOf="@id/node_422_2495"
-                    app:layout_constraintTop_toBottomOf="@id/node_422_2497" />
+                    app:layout_constraintStart_toStartOf="@id/v_notifications_flashcard_bg_4"
+                    app:layout_constraintEnd_toEndOf="@id/v_notifications_flashcard_bg_4"
+                    app:layout_constraintTop_toBottomOf="@id/iv_notifications_flashcard_divider" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </FrameLayout>
 
         <!-- Title -->
         <TextView
-            android:id="@+id/node_422_2499"
+            android:id="@+id/tv_notifications_flashcard_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_12sdp"
             android:layout_marginEnd="@dimen/_8sdp"
-            android:text="Nhắc flashcard học dở"
+            android:text="@string/tv_notifications_flashcard_title"
             android:textSize="@dimen/_13ssp"
             android:textColor="#ff18233c"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2499"
-            app:layout_constraintStart_toEndOf="@id/node_422_2489"
-            app:layout_constraintEnd_toStartOf="@id/node_422_2501"
-            app:layout_constraintTop_toTopOf="@id/node_422_2489"
-            app:layout_constraintBottom_toTopOf="@id/node_422_2500"
+            app:layout_constraintStart_toEndOf="@id/fl_notifications_flashcard_icon_bg"
+            app:layout_constraintEnd_toStartOf="@id/iv_notifications_flashcard_arrow"
+            app:layout_constraintTop_toTopOf="@id/fl_notifications_flashcard_icon_bg"
+            app:layout_constraintBottom_toTopOf="@id/tv_notifications_flashcard_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <!-- Subtitle (Dynamic: empty android:text, tools:text) -->
         <TextView
-            android:id="@+id/node_422_2500"
+            android:id="@+id/tv_notifications_flashcard_status"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
             android:layout_marginTop="@dimen/_2sdp"
-            android:text="Đang tắt"
             tools:text="Đang tắt"
             android:textSize="@dimen/_10ssp"
             android:textColor="#ff5f6b84"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            android:tag="422:2500"
-            app:layout_constraintStart_toStartOf="@id/node_422_2499"
-            app:layout_constraintEnd_toEndOf="@id/node_422_2499"
-            app:layout_constraintTop_toBottomOf="@id/node_422_2499"
-            app:layout_constraintBottom_toBottomOf="@id/node_422_2489" />
+            app:layout_constraintStart_toStartOf="@id/tv_notifications_flashcard_title"
+            app:layout_constraintEnd_toEndOf="@id/tv_notifications_flashcard_title"
+            app:layout_constraintTop_toBottomOf="@id/tv_notifications_flashcard_title"
+            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_flashcard_icon_bg" />
 
         <!-- Chevron Right -->
         <ImageView
-            android:id="@+id/node_422_2501"
+            android:id="@+id/iv_notifications_flashcard_arrow"
             android:layout_width="@dimen/_16sdp"
             android:layout_height="@dimen/_16sdp"
             android:src="@drawable/ic_chevron_right"
             android:scaleType="fitCenter"
-            android:contentDescription="Icon / chevron-right"
-            android:tag="422:2501"
+            android:contentDescription="@string/desc_notifications_next"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
@@ -537,7 +506,7 @@
 
     <!-- Notice Banner: Không làm phiền khi tự học -->
     <LinearLayout
-        android:id="@+id/node_422_2503"
+        android:id="@+id/ll_notifications_dnd_banner"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -550,35 +519,35 @@
         android:paddingEnd="@dimen/_16sdp"
         android:paddingTop="@dimen/_14sdp"
         android:paddingBottom="@dimen/_14sdp"
-        android:tag="422:2503"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/node_422_2488">
+        app:layout_constraintTop_toBottomOf="@id/cl_notifications_flashcard_card">
 
         <TextView
-            android:id="@+id/node_422_2504"
+            android:id="@+id/tv_notifications_dnd_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Không làm phiền khi tự học"
+            android:text="@string/tv_notifications_dnd_title"
             android:textSize="@dimen/_13ssp"
             android:textColor="#ff986016"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:tag="422:2504" />
+            android:includeFontPadding="false" />
 
         <TextView
-            android:id="@+id/node_422_2505"
+            android:id="@+id/tv_notifications_dnd_subtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_4sdp"
-            android:text="Vui lòng cấp đủ quyền để sử dụng được tính năng."
+            android:text="@string/tv_notifications_dnd_subtitle"
             android:textSize="@dimen/_10ssp"
             android:textColor="#ff66ba7a"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:tag="422:2505" />
+            android:includeFontPadding="false" />
     </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

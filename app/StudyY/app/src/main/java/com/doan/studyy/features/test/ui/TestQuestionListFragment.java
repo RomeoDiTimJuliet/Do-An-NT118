@@ -34,7 +34,7 @@ public final class TestQuestionListFragment extends BaseScreenFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        RecyclerView grid = view.findViewById(R.id.rv_question_grid);
+        RecyclerView grid = view.findViewById(R.id.rv_test_question_grid);
 
         if (grid == null) {
             return;

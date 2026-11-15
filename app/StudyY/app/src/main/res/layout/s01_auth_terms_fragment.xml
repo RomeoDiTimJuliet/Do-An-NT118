@@ -13,7 +13,7 @@
 
     <!-- Top Fixed Header -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/node_422_3478"
+        android:id="@+id/iv_auth_terms_back"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_54sdp"
         android:background="@drawable/bg_rectangle_white"
@@ -21,7 +21,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Back Button (route btn_back -> 422:535) -->
+        <!-- Back Button -->
         <ImageView
             android:id="@+id/btn_back"
             android:layout_width="@dimen/_36sdp"
@@ -39,7 +39,7 @@
 
         <!-- Header: Title -->
         <TextView
-            android:id="@+id/node_422_3483"
+            android:id="@+id/tv_auth_terms_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/_6sdp"
@@ -53,12 +53,12 @@
             app:layout_constraintStart_toEndOf="@+id/btn_back"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/node_422_3484"
+            app:layout_constraintBottom_toTopOf="@+id/tv_auth_terms_subtitle"
             app:layout_constraintVertical_chainStyle="packed" />
 
         <!-- Header: Subtitle (Start-aligned with Title) -->
         <TextView
-            android:id="@+id/node_422_3484"
+            android:id="@+id/tv_auth_terms_subtitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="0dp"
@@ -68,26 +68,26 @@
             android:textColor="@color/study_muted"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            app:layout_constraintStart_toStartOf="@+id/node_422_3483"
-            app:layout_constraintEnd_toEndOf="@+id/node_422_3483"
-            app:layout_constraintTop_toBottomOf="@+id/node_422_3483"
+            app:layout_constraintStart_toStartOf="@+id/tv_auth_terms_title"
+            app:layout_constraintEnd_toEndOf="@+id/tv_auth_terms_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_auth_terms_title"
             app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Header Divider Line -->
     <View
-        android:id="@+id/node_422_3485"
+        android:id="@+id/nsv_auth_terms_content"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:background="@drawable/bg_rectangle_slate_200_alt"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/node_422_3478" />
+        app:layout_constraintTop_toBottomOf="@+id/iv_auth_terms_back" />
 
     <!-- Fixed Bottom Bar CTA Button -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_3517"
+        android:id="@+id/btn_auth_terms_agree"
         android:layout_width="0dp"
         android:layout_height="@dimen/_44sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -110,18 +110,18 @@
 
     <!-- Fixed Bottom Bar Divider Line -->
     <View
-        android:id="@+id/node_422_3516"
+        android:id="@+id/btn_auth_terms_decline"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginBottom="@dimen/_10sdp"
         android:background="@drawable/bg_rectangle_slate_200_alt"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/node_422_3517" />
+        app:layout_constraintBottom_toTopOf="@+id/btn_auth_terms_agree" />
 
     <!-- Scrollable Content -->
     <ScrollView
-        android:id="@+id/node_422_3486"
+        android:id="@+id/cl_auth_terms_scroll_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:background="@drawable/bg_rectangle_white"
@@ -130,8 +130,8 @@
         android:paddingBottom="@dimen/_24sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/node_422_3485"
-        app:layout_constraintBottom_toTopOf="@+id/node_422_3516">
+        app:layout_constraintTop_toBottomOf="@+id/nsv_auth_terms_content"
+        app:layout_constraintBottom_toTopOf="@+id/btn_auth_terms_decline">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -143,7 +143,7 @@
 
             <!-- Banner Card: Thỏa thuận pháp lý chính thức -->
             <LinearLayout
-                android:id="@+id/node_422_3487"
+                android:id="@+id/iv_auth_terms_icon"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_rectangle_10radius_slate_50_stroke_slate_200_alt"
@@ -151,7 +151,7 @@
                 android:padding="@dimen/_12sdp">
 
                 <TextView
-                    android:id="@+id/node_422_3489"
+                    android:id="@+id/tv_auth_terms_heading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_rectangle_4radius_indigo_light"
@@ -167,7 +167,7 @@
                     android:includeFontPadding="false" />
 
                 <TextView
-                    android:id="@+id/node_422_3490"
+                    android:id="@+id/tv_auth_terms_last_updated"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"

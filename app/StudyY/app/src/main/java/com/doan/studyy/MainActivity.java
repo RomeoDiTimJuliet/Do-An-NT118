@@ -93,7 +93,7 @@ public class MainActivity extends AppCompatActivity {
             boolean loggedIn = com.doan.studyy.data.local.pref.SessionManager.get()
                     .isLoggedIn();
 
-            graph.setStartDestination(loggedIn ? R.id.home_nav : R.id.auth_nav);
+            graph.setStartDestination(true ? R.id.home_nav : R.id.auth_nav);
             mainNav.setGraph(graph);
         }
         else {

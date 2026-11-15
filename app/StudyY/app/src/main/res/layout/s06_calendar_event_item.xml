@@ -16,7 +16,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text=""
-        android:textColor="#ff18233c"
+        android:textColor="@color/study_navy"
         android:textSize="@dimen/_13ssp"
         android:textStyle="bold"
         android:fontFamily="@font/roboto" />
@@ -27,7 +27,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
         android:text=""
-        android:textColor="#ff5f6b84"
+        android:textColor="@color/study_muted"
         android:textSize="@dimen/_10ssp"
         android:fontFamily="@font/roboto" />
 </LinearLayout>

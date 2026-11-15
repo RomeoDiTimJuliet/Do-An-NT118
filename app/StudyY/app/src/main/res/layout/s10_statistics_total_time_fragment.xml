@@ -47,7 +47,7 @@
     <!-- 3 Segment Tabs -->
     <LinearLayout
         android:id="@+id/ll_statistics_tabs"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_32sdp"
         android:layout_marginTop="@dimen/_12sdp"
         android:orientation="horizontal"
@@ -72,7 +72,7 @@
             android:clickable="true"
             android:focusable="true" />
 
-        <!-- Tab 2: Phân bổ (route btn_statistics_tab_distribution -> 422:2242) -->
+        <!-- Tab 2: Phân bổ -->
         <TextView
             android:id="@+id/btn_statistics_tab_distribution"
             android:layout_width="0dp"
@@ -89,7 +89,7 @@
             android:clickable="true"
             android:focusable="true" />
 
-        <!-- Tab 3: Trung bình (route btn_statistics_tab_average -> 422:2298) -->
+        <!-- Tab 3: Trung bình -->
         <TextView
             android:id="@+id/btn_statistics_tab_average"
             android:layout_width="0dp"
@@ -171,7 +171,7 @@
                     android:includeFontPadding="false" />
             </LinearLayout>
 
-            <!-- Average Per Day Card (route btn_statistics_average_day_card -> 422:2298) -->
+            <!-- Average Per Day Card -->
             <LinearLayout
                 android:id="@+id/btn_statistics_average_day_card"
                 android:layout_width="match_parent"
@@ -221,7 +221,7 @@
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false" />
 
-            <!-- Feature Row 1: Flashcard (route btn_statistics_feature_flashcard -> 422:3403) -->
+            <!-- Feature Row 1: Flashcard -->
             <LinearLayout
                 android:id="@+id/btn_statistics_feature_flashcard"
                 android:layout_width="match_parent"
@@ -259,7 +259,7 @@
                     android:includeFontPadding="false" />
             </LinearLayout>
 
-            <!-- Feature Row 2: Luyện đề (route btn_statistics_feature_test -> 422:3437) -->
+            <!-- Feature Row 2: Luyện đề -->
             <LinearLayout
                 android:id="@+id/btn_statistics_feature_test"
                 android:layout_width="match_parent"
@@ -297,7 +297,7 @@
                     android:includeFontPadding="false" />
             </LinearLayout>
 
-            <!-- Feature Row 3: Học nhóm (route btn_statistics_feature_group -> 422:1568) -->
+            <!-- Feature Row 3: Học nhóm -->
             <LinearLayout
                 android:id="@+id/btn_statistics_feature_group"
                 android:layout_width="match_parent"

@@ -5,8 +5,7 @@
     android:id="@+id/bottom_navigation"
     android:layout_width="match_parent"
     android:layout_height="@dimen/_54sdp"
-    android:background="@drawable/bg_rectangle_white"
-    android:tag="422:2513">
+    android:background="@drawable/bg_rectangle_white">
 
     <!-- Vien pill cua tab dang chon.
          Mau nen #EDEBFF do tren anh Figma. Vi tri that do
@@ -17,8 +16,7 @@
         android:layout_height="@dimen/_22sdp"
         android:layout_gravity="top|start"
         android:layout_marginTop="@dimen/_9sdp"
-        android:background="@drawable/bg_rectangle_14radius_blue_light"
-        android:tag="422:2515" />
+        android:background="@drawable/bg_rectangle_14radius_blue_light" />
 
     <!-- Navigation Tabs Container -->
     <LinearLayout
@@ -55,7 +53,6 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:tag="422:2586"
             android:text="@string/tv_nav_flashcard"
             android:textSize="@dimen/_8ssp"
             android:textColor="@color/study_nav_idle"
@@ -74,7 +71,6 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:tag="422:2587"
             android:text="@string/tv_nav_test"
             android:textSize="@dimen/_8ssp"
             android:textColor="@color/study_nav_idle"
@@ -93,7 +89,6 @@
             android:gravity="center"
             android:clickable="true"
             android:focusable="true"
-            android:tag="422:2591"
             android:text="@string/tv_nav_group"
             android:textSize="@dimen/_8ssp"
             android:textColor="@color/study_nav_idle"

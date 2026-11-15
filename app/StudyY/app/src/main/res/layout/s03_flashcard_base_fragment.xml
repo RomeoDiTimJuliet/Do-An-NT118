@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_flashcard_base_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Title, Subtitle, and Avatar -->
+    <TextView
+        android:id="@+id/tv_flashcard_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_12sdp"
+        android:text="@string/tv_flashcard_title_3"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff19243e"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/fl_flashcard_avatar"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_flashcard_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:text="@string/tv_flashcard_subtitle"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff5f6b84"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_flashcard_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_flashcard_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_title" />
+
+    <include
+        layout="@layout/avatar_item"
+        android:id="@+id/fl_flashcard_avatar"
+        android:layout_width="@dimen/_34sdp"
+        android:layout_height="@dimen/_34sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tv_flashcard_title"
+        app:layout_constraintBottom_toBottomOf="@id/tv_flashcard_subtitle" />
+
+    <!-- Scrollable content below Header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_flashcard_base_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_subtitle"
+        app:layout_constraintBottom_toTopOf="@id/btn_flashcard_create_set">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Search input -->
+            <EditText
+                android:id="@+id/et_flashcard_search"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/_40sdp"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:background="@drawable/bg_rectangle_12radius_white_stroke_gray_border_light"
+                android:backgroundTint="@null"
+                android:fontFamily="@font/roboto"
+                android:hint="@string/et_flashcard_search"
+                android:importantForAutofill="no"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:paddingStart="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_14sdp"
+                android:singleLine="true"
+                android:textColor="#ff18233c"
+                android:textColorHint="#ff5f6b84"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Filter chips -->
+            <LinearLayout
+                android:id="@+id/ll_flashcard_filter_chips"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/et_flashcard_search"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/btn_flashcard_filter_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_26sdp"
+                    android:background="@drawable/bg_rectangle_13radius_blue_light"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/_14sdp"
+                    android:paddingEnd="@dimen/_14sdp"
+                    android:text="@string/btn_flashcard_filter_all"
+                    android:textColor="@color/study_blue"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/roboto"
+                    android:clickable="true"
+                    android:focusable="true" />
+
+                <TextView
+                    android:id="@+id/btn_flashcard_filter_mine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/_26sdp"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:background="@drawable/bg_rectangle_13radius_white"
+                    android:gravity="center"
+                    android:paddingStart="@dimen/_14sdp"
+                    android:paddingEnd="@dimen/_14sdp"
+                    android:text="@string/btn_flashcard_filter_mine"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:fontFamily="@font/roboto"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </LinearLayout>
+
+            <!-- Section title & Sort action -->
+            <RelativeLayout
+                android:id="@+id/rl_flashcard_section_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                app:layout_constraintTop_toBottomOf="@id/ll_flashcard_filter_chips"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:id="@+id/tv_flashcard_section_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:text="@string/tv_flashcard_section_title"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_14ssp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false" />
+
+                <!-- Nút "Sắp xếp" -->
+                <TextView
+                    android:id="@+id/btn_flashcard_sort"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="@string/btn_flashcard_sort"
+                    android:textColor="#ff1a1a1a"
+                    android:textSize="@dimen/_13ssp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:clickable="true"
+                    android:focusable="true" />
+            </RelativeLayout>
+
+            <!-- Include 1: Tất cả bộ thẻ (All Item - visibility="visible") -->
+            <include
+                android:id="@+id/inc_flashcard_all_item"
+                layout="@layout/s03_flashcard_all_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:visibility="visible"
+                app:layout_constraintTop_toBottomOf="@id/rl_flashcard_section_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Include 2: Bộ thẻ của tôi (Mine Item - visibility="gone") -->
+            <include
+                android:id="@+id/inc_flashcard_mine_item"
+                layout="@layout/s03_flashcard_mine_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/rl_flashcard_section_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Nút "Tạo bộ flashcard" - pinned to bottom -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_flashcard_create_set"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:background="@drawable/bg_rectangle_14radius_blue"
+        android:stateListAnimator="@null"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/btn_flashcard_create_set"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Sort menu dropdown (Floating above content) -->
+    <LinearLayout
+        android:id="@+id/ll_flashcard_sort_menu"
+        android:layout_width="wrap_content"
+        android:minWidth="@dimen/_150sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_110sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_rectangle_8radius_white_stroke_gray_light"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_6sdp"
+        android:paddingStart="@dimen/_4sdp"
+        android:paddingEnd="@dimen/_4sdp"
+        android:elevation="8dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/nsv_flashcard_base_content"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Option 1: A->Z -->
+        <CheckBox
+            android:id="@+id/cb_flashcard_sort_az"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            android:checked="true"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_flashcard_sort_az"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ff262626"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <!-- Option 2: Z->A -->
+        <CheckBox
+            android:id="@+id/cb_flashcard_sort_za"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_flashcard_sort_za"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ff262626"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <!-- Option 3: mới nhất->cũ nhất -->
+        <CheckBox
+            android:id="@+id/cb_flashcard_sort_newest"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_flashcard_sort_newest"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ff262626"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <!-- Option 4: cũ nhất->mới nhất -->
+        <CheckBox
+            android:id="@+id/cb_flashcard_sort_oldest"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_flashcard_sort_oldest"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="#ff262626"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

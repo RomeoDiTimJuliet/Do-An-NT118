@@ -44,58 +44,71 @@
         app:layout_constraintTop_toTopOf="@id/btn_studyout_back"
         app:layout_constraintBottom_toBottomOf="@id/btn_studyout_back" />
 
-    <!-- Center Content: Status & Timer -->
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_studyout_pause_content"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_16sdp"
         app:layout_constraintTop_toBottomOf="@id/btn_studyout_back"
         app:layout_constraintBottom_toTopOf="@id/btn_studyout_finish"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text="@string/tv_studyout_paused_status"
-            android:textColor="#fff1c47a"
-            android:textSize="@dimen/_13ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
-
-        <!-- Timer Duration (Empty in Zero-Data Base Case) -->
-        <TextView
-            android:id="@+id/tv_studyout_pause_timer"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_16sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
-            android:text=""
-            android:textColor="#ffffffff"
-            android:textSize="@dimen/_36ssp"
-            android:textStyle="bold"
-            android:includeFontPadding="false" />
-
-        <TextView
+        <!-- Center Content: Status & Timer nằm ở giữa -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_20sdp"
-            android:fontFamily="@font/roboto"
-            android:letterSpacing="0"
+            android:layout_gravity="center"
+            android:orientation="vertical"
             android:gravity="center"
-            android:text="@string/tv_studyout_paused_pickup_phone_desc"
-            android:textColor="#ffaeb6c3"
-            android:textSize="@dimen/_12ssp"
-            android:includeFontPadding="false" />
-    </LinearLayout>
+            android:layout_marginStart="@dimen/_24sdp"
+            android:layout_marginEnd="@dimen/_24sdp">
 
-    <!-- Bottom CTA: Káº¿t thĂºc há»c ngoĂ i app (route btn_studyout_finish -> 422:752, gá»™p FrameLayout vĂ  TextView theo B4/B2) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_studyout_paused_status"
+                android:textColor="#fff1c47a"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <!-- Timer Duration (Nằm ở giữa) -->
+            <TextView
+                android:id="@+id/tv_studyout_pause_timer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text=""
+                android:textColor="#ffffffff"
+                android:textSize="@dimen/_36ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:gravity="center"
+                android:text="@string/tv_studyout_paused_pickup_phone_desc"
+                android:textColor="#ffaeb6c3"
+                android:textSize="@dimen/_12ssp"
+                android:includeFontPadding="false" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom CTA: Kết thúc học ngoài app -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_studyout_finish"
         android:layout_width="0dp"
@@ -120,5 +133,3 @@
         app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-
-

@@ -13,3 +13,4 @@
 .externalNativeBuild
 .cxx
 local.properties
+analysis_report_*.txt

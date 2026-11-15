@@ -143,11 +143,7 @@ public class BaseScreenFragment extends Fragment {
         }
 
         int[] avatarIds = {
-                R.id.tv_flashcard_avatar_text,
-                R.id.btn_group_avatar,
-                R.id.node_422_986,
-                R.id.node_422_3005,
-                R.id.node_422_2962
+                R.id.tv_auth_avatar_initials
         };
 
         for (int id : avatarIds) {

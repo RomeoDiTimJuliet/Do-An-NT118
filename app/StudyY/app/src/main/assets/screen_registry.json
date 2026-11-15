@@ -84,7 +84,7 @@
         "label": "Xác minh xong -> trang chủ"
       },
       {
-        "view": "btn_auth_back",
+        "view": "btn_back",
         "target": "sv_auth_login_root",
         "action": "navigate",
         "label": "Quay lại đăng nhập"
@@ -108,12 +108,6 @@
         "target": "sv_auth_otp_reset_root",
         "action": "navigate",
         "label": "PROTOTYPE / Verify OTP"
-      },
-      {
-        "view": "btn_auth_resend_code",
-        "target": "sv_auth_login_root",
-        "action": "navigate",
-        "label": "‹ Quay lại đăng nhập"
       }
     ],
     "primary": true,
@@ -176,7 +170,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_3517",
+        "view": "btn_auth_terms_agree",
         "target": "ll_auth_register_root",
         "action": "navigate",
         "label": "CTA / Đã hiểu và đồng ý"
@@ -196,7 +190,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_3563",
+        "view": "btn_auth_privacy_agree",
         "target": "ll_auth_register_root",
         "action": "navigate",
         "label": "CTA / Đã hiểu và đồng ý"
@@ -610,28 +604,34 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_calendar_back",
-        "target": "cl_calendar_create_event_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
         "view": "btn_calendar_save",
-        "target": "cl_calendar_create_event_root",
+        "target": "cl_calendar_events_root",
         "action": "navigate",
-        "label": ""
+        "label": "Lưu sự kiện/mục tiêu"
       },
       {
         "view": "btn_calendar_delete",
         "target": "cl_calendar_events_root",
         "action": "navigate",
-        "label": ""
+        "label": "Xóa sự kiện/mục tiêu"
       },
       {
         "view": "btn_calendar_recurrence",
         "target": "cl_calendar_recurrence_root",
         "action": "navigate",
         "label": ""
+      },
+      {
+        "view": "btn_calendar_start_time",
+        "target": "cl_calendar_adjust_time_root",
+        "action": "navigate",
+        "label": "Chọn giờ bắt đầu"
+      },
+      {
+        "view": "btn_calendar_end_time",
+        "target": "cl_calendar_adjust_time_root",
+        "action": "navigate",
+        "label": "Chọn giờ kết thúc"
       }
     ],
     "primary": false,
@@ -643,17 +643,10 @@
     "id": "cl_calendar_adjust_time_root",
     "name": "SCREEN cl_calendar_adjust_time_root | Chọn giờ",
     "module": 6,
-    "layout": "s06_calendar_adjust_time_fragment",
+    "layout": "s06_calendar_adjust_time_item",
     "background": "#fff6f8fd",
     "kind": "page",
-    "routes": [
-      {
-        "view": "btn_calendar_save",
-        "target": "cl_calendar_create_event_root",
-        "action": "navigate",
-        "label": ""
-      }
-    ],
+    "routes": [],
     "primary": false,
     "designWidth": 393,
     "designHeight": 852,
@@ -667,12 +660,6 @@
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
-      {
-        "view": "btn_calendar_back",
-        "target": "cl_calendar_events_root",
-        "action": "navigate",
-        "label": ""
-      },
       {
         "view": "btn_calendar_save",
         "target": "cl_calendar_events_root",
@@ -712,12 +699,6 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_calendar_back",
-        "target": "cl_home_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
         "view": "btn_calendar_create_event",
         "target": "cl_calendar_create_event_root",
         "action": "navigate",
@@ -738,12 +719,6 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_calendar_back",
-        "target": "cl_calendar_create_event_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
         "view": "btn_calendar_save_recurrence",
         "target": "cl_calendar_create_event_root",
         "action": "navigate",
@@ -763,12 +738,6 @@
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
-      {
-        "view": "btn_flashcard_back",
-        "target": "cl_flashcard_lib_root",
-        "action": "navigate",
-        "label": ""
-      },
       {
         "view": "btn_flashcard_rate_good",
         "target": "cl_flashcard_front_root",
@@ -802,18 +771,6 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_flashcard_back",
-        "target": "cl_flashcard_lib_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
-        "view": "btn_flashcard_back_overlay",
-        "target": "cl_flashcard_lib_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
         "view": "btn_flashcard_import",
         "target": "cl_flashcard_import_root",
         "action": "navigate",
@@ -840,28 +797,10 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_flashcard_back",
-        "target": "cl_flashcard_lib_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
         "view": "btn_flashcard_flip",
         "target": "cl_flashcard_back_root",
         "action": "navigate",
-        "label": ""
-      },
-      {
-        "view": "btn_flashcard_next",
-        "target": "cl_flashcard_back_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
-        "view": "btn_flashcard_previous_card",
-        "target": "cl_flashcard_back_root",
-        "action": "navigate",
-        "label": ""
+        "label": "Lật thẻ"
       }
     ],
     "primary": false,
@@ -876,14 +815,7 @@
     "layout": "s03_flashcard_import_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
-    "routes": [
-      {
-        "view": "btn_flashcard_back",
-        "target": "cl_flashcard_create_root",
-        "action": "navigate",
-        "label": ""
-      }
-    ],
+    "routes": [],
     "primary": false,
     "designWidth": 393,
     "designHeight": 852,
@@ -893,7 +825,7 @@
     "id": "cl_flashcard_lib_root",
     "name": "SCREEN cl_flashcard_lib_root | Thư viện thẻ",
     "module": 3,
-    "layout": "s03_flashcard_lib_fragment",
+    "layout": "s03_flashcard_base_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
@@ -904,13 +836,25 @@
         "label": ""
       },
       {
-        "view": "btn_flashcard_avatar",
+        "view": "fl_flashcard_avatar",
         "target": "sv_auth_profile_root",
         "action": "navigate",
         "label": ""
       },
       {
-        "view": "cl_flashcard_set_root",
+        "view": "v_flashcard_set_item_all",
+        "target": "cl_flashcard_front_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "v_flashcard_set_item_mine",
+        "target": "cl_flashcard_front_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "btn_flashcard_set_root",
         "target": "cl_flashcard_front_root",
         "action": "navigate",
         "label": ""
@@ -928,14 +872,7 @@
     "layout": "s05_group_blocks_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
-    "routes": [
-      {
-        "view": "btn_group_back",
-        "target": "cl_group_details_root",
-        "action": "navigate",
-        "label": ""
-      }
-    ],
+    "routes": [],
     "primary": false,
     "designWidth": 393,
     "designHeight": 852,
@@ -949,12 +886,6 @@
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
-      {
-        "view": "btn_group_back",
-        "target": "cl_group_rooms_root",
-        "action": "navigate",
-        "label": ""
-      },
       {
         "view": "btn_group_create",
         "target": "cl_group_details_root",
@@ -975,12 +906,6 @@
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
-      {
-        "view": "btn_group_back",
-        "target": "cl_group_rooms_root",
-        "action": "navigate",
-        "label": ""
-      },
       {
         "view": "btn_group_members",
         "target": "cl_group_members_root",
@@ -1026,12 +951,6 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_group_back",
-        "target": "cl_group_rooms_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
         "view": "btn_group_join_confirm",
         "target": "cl_group_details_root",
         "action": "navigate",
@@ -1052,16 +971,16 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_group_back",
-        "target": "cl_group_details_root",
+        "view": "v_group_member_item",
+        "target": "cl_state_members_root",
         "action": "navigate",
-        "label": ""
+        "label": "Trạng thái online nhóm"
       },
       {
-        "view": "cl_group_member_box_root",
+        "view": "btn_group_member_more",
         "target": "cl_state_member_info_root",
         "action": "navigate",
-        "label": ""
+        "label": "Chi tiết thành viên"
       }
     ],
     "primary": false,
@@ -1090,7 +1009,25 @@
         "label": ""
       },
       {
-        "view": "cl_group_set_root",
+        "view": "v_group_set_item1",
+        "target": "cl_group_details_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "v_group_set_item2",
+        "target": "cl_group_details_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "v_group_set_item3",
+        "target": "cl_group_details_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "v_group_set_item4",
         "target": "cl_group_details_root",
         "action": "navigate",
         "label": ""
@@ -1110,7 +1047,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_2036",
+        "view": "btn_meeting_save_return",
         "target": "cl_meeting_room_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1125,12 +1062,12 @@
     "id": "cl_meeting_menu_root",
     "name": "SCREEN cl_meeting_menu_root | Menu cuộc gọi",
     "module": 12,
-    "layout": "s12_meeting_menu_fragment",
+    "layout": "s12_meeting_menu_item",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_297",
+        "view": "tv_meeting_menu_devices",
         "target": "cl_meeting_devices_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1150,19 +1087,19 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1846",
+        "view": "iv_meeting_settings",
         "target": "cl_meeting_menu_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1900",
+        "view": "btn_meeting_share",
         "target": "cl_meeting_screen_share_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1911",
+        "view": "btn_meeting_leave",
         "target": "cl_group_details_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1177,7 +1114,7 @@
     "id": "cl_meeting_screen_share_root",
     "name": "SCREEN cl_meeting_screen_share_root | Chia sẻ màn hình",
     "module": 12,
-    "layout": "s12_meeting_screen_share_fragment",
+    "layout": "s12_meeting_screen_share_item",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [],
@@ -1195,7 +1132,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_2044",
+        "view": "iv_message_chat_settings",
         "target": "cl_message_state_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1223,12 +1160,12 @@
     "id": "cl_message_state_root",
     "name": "SCREEN cl_message_state_root | Trạng thái chat",
     "module": 11,
-    "layout": "s11_message_state_fragment",
+    "layout": "s11_message_state_item",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_186",
+        "view": "tv_message_menu_status",
         "target": "cl_message_reply_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1268,10 +1205,16 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_2353",
+        "view": "iv_notifications_back",
+        "target": "cl_home_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "item_notification_1",
         "target": "cl_notifications_settings_root",
         "action": "navigate",
-        "label": "static sample flow"
+        "label": ""
       }
     ],
     "primary": false,
@@ -1288,16 +1231,16 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_back",
+        "view": "iv_notifications_back",
         "target": "cl_notifications_center_root",
         "action": "navigate",
         "label": ""
       },
       {
-        "view": "node_422_2452",
+        "view": "btn_notifications_group_messages_action",
         "target": "cl_notifications_center_root",
         "action": "navigate",
-        "label": "static sample flow"
+        "label": ""
       }
     ],
     "primary": false,
@@ -1312,14 +1255,7 @@
     "layout": "s09_state_member_info_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
-    "routes": [
-      {
-        "view": "btn_state_back",
-        "target": "cl_state_members_root",
-        "action": "navigate",
-        "label": ""
-      }
-    ],
+    "routes": [],
     "primary": false,
     "designWidth": 393,
     "designHeight": 852,
@@ -1333,12 +1269,6 @@
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
-      {
-        "view": "btn_state_back",
-        "target": "cl_group_details_root",
-        "action": "navigate",
-        "label": ""
-      },
       {
         "view": "btn_state_member_1",
         "target": "cl_state_member_info_root",
@@ -1378,10 +1308,10 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1156",
-        "target": "cl_test_review_wrong_root",
+        "view": "btn_test_review_back",
+        "target": "cl_test_results_root",
         "action": "navigate",
-        "label": "static sample flow"
+        "label": "Quay lại màn hình kết quả"
       }
     ],
     "primary": false,
@@ -1393,24 +1323,24 @@
     "id": "cl_test_completed_root",
     "name": "SCREEN cl_test_completed_root | Đã hoàn thành",
     "module": 4,
-    "layout": "s04_test_completed_fragment",
+    "layout": "s04_test_base_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_3010",
+        "view": "tv_test_explore_2",
         "target": "cl_test_explore_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_3012",
+        "view": "btn_test_my_tests_2",
         "target": "cl_test_my_tests_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_3005",
+        "view": "iv_test_settings",
         "target": "sv_auth_profile_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1430,14 +1360,8 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1191",
+        "view": "btn_test_start",
         "target": "cl_test_taking_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_1195",
-        "target": "cl_test_explore_root",
         "action": "navigate",
         "label": "static sample flow"
       }
@@ -1456,19 +1380,13 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_4104",
+        "view": "btn_test_save",
         "target": "cl_test_settings_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_4108",
-        "target": "cl_test_settings_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_4143",
+        "view": "btn_test_publish_test",
         "target": "cl_test_settings_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1488,13 +1406,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_137",
-        "target": "cl_test_enter_questions_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_101",
+        "view": "btn_test_luu",
         "target": "cl_test_enter_questions_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1514,19 +1426,13 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_2801",
-        "target": "cl_test_my_tests_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_2820",
+        "view": "btn_test_manual_questions_2",
         "target": "cl_test_enter_manual_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_2822",
+        "view": "btn_test_continue",
         "target": "cl_test_settings_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1541,24 +1447,24 @@
     "id": "cl_test_explore_root",
     "name": "SCREEN cl_test_explore_root | Khám phá đề",
     "module": 4,
-    "layout": "s04_test_explore_fragment",
+    "layout": "s04_test_base_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1029",
+        "view": "btn_test_my_tests_2",
         "target": "cl_test_my_tests_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1030",
+        "view": "btn_test_completed_4",
         "target": "cl_test_completed_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1023",
+        "view": "iv_test_settings",
         "target": "sv_auth_profile_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1573,30 +1479,30 @@
     "id": "cl_test_my_tests_root",
     "name": "SCREEN cl_test_my_tests_root | Đề của tôi",
     "module": 4,
-    "layout": "s04_test_my_tests_fragment",
+    "layout": "s04_test_base_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_2967",
+        "view": "tv_test_explore_2",
         "target": "cl_test_explore_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_2971",
+        "view": "btn_test_completed_4",
         "target": "cl_test_completed_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_2999",
+        "view": "btn_test_create_test",
         "target": "cl_test_enter_questions_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_2962",
+        "view": "iv_test_settings",
         "target": "sv_auth_profile_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1616,13 +1522,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1147",
-        "target": "cl_test_taking_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_1148",
+        "view": "btn_test_back_to_test",
         "target": "cl_test_taking_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1642,26 +1542,20 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1246",
+        "view": "btn_test_review_wrong",
         "target": "cl_test_review_wrong_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1249",
+        "view": "btn_test_review_bookmarked",
         "target": "cl_test_bookmarked_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1247",
+        "view": "btn_test_retake_test",
         "target": "cl_test_taking_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_1248",
-        "target": "cl_test_explore_root",
         "action": "navigate",
         "label": "static sample flow"
       }
@@ -1680,14 +1574,8 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1219",
+        "view": "btn_test_retry_wrong",
         "target": "cl_test_taking_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_1220",
-        "target": "cl_test_results_root",
         "action": "navigate",
         "label": "static sample flow"
       }
@@ -1706,19 +1594,13 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_2855",
+        "view": "btn_test_publish_test_2",
         "target": "cl_test_details_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_2886",
-        "target": "cl_test_details_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_2885",
+        "view": "btn_test_draft_questions_2",
         "target": "cl_test_edit_settings_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1738,19 +1620,13 @@
     "kind": "page",
     "routes": [
       {
-        "view": "node_422_1035",
-        "target": "cl_test_details_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "node_422_1048",
+        "view": "btn_test_question_list_2",
         "target": "cl_test_question_list_root",
         "action": "navigate",
         "label": "static sample flow"
       },
       {
-        "view": "node_422_1046",
+        "view": "btn_test_tiep_theo",
         "target": "cl_test_results_root",
         "action": "navigate",
         "label": "static sample flow"
@@ -1773,5 +1649,25 @@
     "designWidth": 393,
     "designHeight": 852,
     "parent": "sv_auth_profile_root"
+  },
+  {
+    "id": "cl_auth_google_onboarding_root",
+    "name": "SCREEN 1 | 09 • Hoàn tất tài khoản Google",
+    "module": 1,
+    "layout": "s01_auth_google_onboarding_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_google_phone_continue",
+        "target": "cl_home_root",
+        "action": "navigate",
+        "label": "Tiếp tục"
+      }
+    ],
+    "primary": false,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
   }
 ]

@@ -11,69 +11,56 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Back button + Title & Subtitle gom vào LinearLayout ngang theo B4 -->
-    <LinearLayout
-        android:id="@+id/ll_group_header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+    <!-- Nút Back -->
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:padding="@dimen/_8sdp"
         android:layout_marginStart="@dimen/_12sdp"
         android:layout_marginTop="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_arrow_back_circle"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/btn_group_back_2"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_group_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="@string/tv_group_title_2"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="@color/study_navy"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
 
-        <!-- Nút Back (route node_422_1343 -> back) -->
-        <ImageView
-            android:id="@+id/btn_group_back"
-            android:layout_width="@dimen/_36sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:padding="@dimen/_8sdp"
-            android:src="@drawable/ic_arrow_back_circle"
-            android:scaleType="fitCenter"
-            android:contentDescription="Icon / back"
-            android:clickable="true"
-            android:focusable="true"
-            android:tag="422:1343" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tv_group_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tạo nhóm"
-                android:textSize="@dimen/_18ssp"
-                android:textColor="#ff17213b"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:tag="422:1345" />
-
-            <TextView
-                android:id="@+id/tv_group_subtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_2sdp"
-                android:text="Chỉnh sửa thông tin khi tạo nhóm"
-                android:textSize="@dimen/_10ssp"
-                android:textColor="#ff5f6b84"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:tag="422:1379" />
-        </LinearLayout>
-    </LinearLayout>
+    <TextView
+        android:id="@+id/tv_group_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        android:text="@string/tv_group_subtitle_2"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="@color/study_muted"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_group_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_group_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_title" />
 
     <!-- Form content in scroll view -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsv_group_content"
+        android:id="@+id/sv_group_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_12sdp"
@@ -81,7 +68,7 @@
         android:fillViewport="true"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        app:layout_constraintTop_toBottomOf="@id/ll_group_header"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_subtitle"
         app:layout_constraintBottom_toTopOf="@id/btn_group_create"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -99,13 +86,12 @@
                 android:id="@+id/tv_group_name_label"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tên nhóm"
+                android:text="@string/tv_group_name_label"
                 android:textSize="@dimen/_11ssp"
-                android:textColor="#ff637594"
+                android:textColor="@color/study_slate_500"
                 android:fontFamily="@font/roboto"
                 android:textStyle="bold"
-                android:includeFontPadding="false"
-                android:tag="422:1346" />
+                android:includeFontPadding="false" />
 
             <EditText
                 android:id="@+id/et_group_name"
@@ -113,11 +99,10 @@
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_border"
-                android:hint="Nhập tên nhóm..."
-                android:text=""
+                android:hint="@string/et_group_name"
                 tools:text="NT118 - Đồ án nhóm 15"
-                android:textColor="#ff18233c"
-                android:textColorHint="#ff5f6b84"
+                android:textColor="@color/study_navy"
+                android:textColorHint="@color/study_muted"
                 android:textSize="@dimen/_12ssp"
                 android:singleLine="true"
                 android:inputType="text"
@@ -125,8 +110,7 @@
                 android:paddingEnd="@dimen/_12sdp"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:importantForAutofill="no"
-                android:tag="422:1347" />
+                android:importantForAutofill="no" />
 
             <!-- Field 2: Mô tả -->
             <TextView
@@ -134,13 +118,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_12sdp"
-                android:text="Mô tả"
+                android:text="@string/tv_group_description_label"
                 android:textSize="@dimen/_11ssp"
-                android:textColor="#ff637594"
+                android:textColor="@color/study_slate_500"
                 android:fontFamily="@font/roboto"
                 android:textStyle="bold"
-                android:includeFontPadding="false"
-                android:tag="422:1349" />
+                android:includeFontPadding="false" />
 
             <EditText
                 android:id="@+id/et_group_description"
@@ -148,11 +131,10 @@
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_border"
-                android:hint="Nhập mô tả nhóm..."
-                android:text=""
+                android:hint="@string/et_group_description"
                 tools:text="Bàn bạc và thực hiện đồ án môn NT118."
-                android:textColor="#ff18233c"
-                android:textColorHint="#ff5f6b84"
+                android:textColor="@color/study_navy"
+                android:textColorHint="@color/study_muted"
                 android:textSize="@dimen/_12ssp"
                 android:singleLine="true"
                 android:inputType="text"
@@ -160,8 +142,7 @@
                 android:paddingEnd="@dimen/_12sdp"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:importantForAutofill="no"
-                android:tag="422:1350" />
+                android:importantForAutofill="no" />
 
             <!-- Field 3: Loại nhóm -->
             <TextView
@@ -169,21 +150,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_14sdp"
-                android:text="Loại nhóm"
+                android:text="@string/tv_group_type_label"
                 android:textSize="@dimen/_12ssp"
-                android:textColor="#ff19243e"
+                android:textColor="@color/study_navy"
                 android:fontFamily="@font/roboto"
                 android:textStyle="bold"
-                android:includeFontPadding="false"
-                android:tag="422:1352" />
+                android:includeFontPadding="false" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
-                <!-- Option 1: Nhóm cố định (Selected by default, simplified ViewGroup) -->
+                <!-- Option 1: Nhóm cố định -->
                 <LinearLayout
                     android:id="@+id/btn_group_type_study"
                     android:layout_width="0dp"
@@ -195,8 +176,7 @@
                     android:padding="@dimen/_10sdp"
                     android:orientation="vertical"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:tag="422:1353">
+                    android:focusable="true">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -210,21 +190,19 @@
                             android:layout_height="@dimen/_18sdp"
                             android:src="@drawable/ic_group_chat"
                             android:scaleType="fitCenter"
-                            android:contentDescription="Icon / group"
-                            android:tag="422:1354" />
+                            android:contentDescription="@string/iv_group_type_study_icon" />
 
                         <TextView
                             android:id="@+id/tv_group_type_study_title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_6sdp"
-                            android:text="Nhóm học tập"
+                            android:text="@string/tv_group_type_study_title"
                             android:textSize="@dimen/_10ssp"
-                            android:textColor="#ff19243e"
+                            android:textColor="@color/study_navy"
                             android:textStyle="bold"
                             android:fontFamily="@font/roboto"
-                            android:includeFontPadding="false"
-                            android:tag="422:1356" />
+                            android:includeFontPadding="false" />
                     </LinearLayout>
 
                     <TextView
@@ -232,15 +210,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_6sdp"
-                        android:text="Tạo 1 nhóm để\ncác mọi người cùng nhau hỗ trợ, học tập, so sánh thành tích, thời gian học tập với nhau"
+                        android:text="@string/tv_group_type_study_desc"
                         android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff637594"
+                        android:textColor="@color/study_slate_500"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:1378" />
+                        android:includeFontPadding="false" />
                 </LinearLayout>
 
-                <!-- Option 2: Nhóm tạm thời (simplified ViewGroup) -->
+                <!-- Option 2: Nhóm tạm thời -->
                 <LinearLayout
                     android:id="@+id/btn_group_type_room"
                     android:layout_width="0dp"
@@ -252,8 +229,7 @@
                     android:padding="@dimen/_10sdp"
                     android:orientation="vertical"
                     android:clickable="true"
-                    android:focusable="true"
-                    android:tag="422:1357">
+                    android:focusable="true">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -267,21 +243,19 @@
                             android:layout_height="@dimen/_18sdp"
                             android:src="@drawable/ic_instant_call"
                             android:scaleType="fitCenter"
-                            android:contentDescription="Icon / instant call"
-                            android:tag="422:1358" />
+                            android:contentDescription="@string/iv_group_type_room_icon" />
 
                         <TextView
                             android:id="@+id/tv_group_type_room_title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/_6sdp"
-                            android:text="Phòng học "
+                            android:text="@string/tv_group_type_room_title"
                             android:textSize="@dimen/_10ssp"
-                            android:textColor="#ff19243e"
+                            android:textColor="@color/study_navy"
                             android:textStyle="bold"
                             android:fontFamily="@font/roboto"
-                            android:includeFontPadding="false"
-                            android:tag="422:1360" />
+                            android:includeFontPadding="false" />
                     </LinearLayout>
 
                     <TextView
@@ -289,12 +263,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_6sdp"
-                        android:text="Tạo cuộc gọi nhanh chóng không lưu vào danh sách phòng học phục vụ cho các cuộc họp nhanh chóng, gọi điện học nhóm"
+                        android:text="@string/tv_group_type_room_desc"
                         android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff637594"
+                        android:textColor="@color/study_slate_500"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:1361" />
+                        android:includeFontPadding="false" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -304,15 +277,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_14sdp"
-                android:text="Số thành viên"
+                android:text="@string/tv_group_max_members_label"
                 android:textSize="@dimen/_11ssp"
-                android:textColor="#ff637594"
+                android:textColor="@color/study_slate_500"
                 android:fontFamily="@font/roboto"
                 android:textStyle="bold"
-                android:includeFontPadding="false"
-                android:tag="422:1366" />
+                android:includeFontPadding="false" />
 
-            <!-- Field 4 container (merged View background into container layout) -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
@@ -327,12 +298,11 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:text="Tối đa 100 thành viên..."
+                    android:text="@string/tv_group_max_members_hint"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff5f6b84"
+                    android:textColor="@color/study_muted"
                     android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1368" />
+                    android:includeFontPadding="false" />
 
                 <EditText
                     android:id="@+id/et_group_max_members"
@@ -342,18 +312,16 @@
                     android:layout_centerVertical="true"
                     android:background="@drawable/bg_rectangle_10radius_gray_50_stroke_slate_border"
                     android:gravity="center"
-                    android:text=""
-                    android:hint="100"
+                    android:hint="@string/et_group_max_members"
                     tools:text="100"
-                    android:textColor="#ff18233c"
-                    android:textColorHint="#ff5f6b84"
+                    android:textColor="@color/study_navy"
+                    android:textColorHint="@color/study_muted"
                     android:textSize="@dimen/_11ssp"
                     android:inputType="number"
                     android:singleLine="true"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
-                    android:importantForAutofill="no"
-                    android:tag="422:1369" />
+                    android:importantForAutofill="no" />
             </RelativeLayout>
 
             <!-- Field 5: Mật khẩu -->
@@ -362,22 +330,24 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_14sdp"
-                android:text="Mật khẩu"
+                android:text="@string/tv_group_password_label"
                 android:textSize="@dimen/_11ssp"
-                android:textColor="#ff637594"
+                android:textColor="@color/study_slate_500"
                 android:fontFamily="@font/roboto"
                 android:textStyle="bold"
-                android:includeFontPadding="false"
-                android:tag="422:1371" />
+                android:includeFontPadding="false" />
 
-            <!-- Field 5 Checkbox container (merged View background into container layout) -->
+            <!-- Field 5 Checkbox container with expanded touch target -->
             <RelativeLayout
+                android:id="@+id/btn_group_password_container"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:background="@drawable/bg_rectangle_8radius_white_stroke_gray_light"
                 android:paddingStart="@dimen/_12sdp"
-                android:paddingEnd="@dimen/_12sdp">
+                android:paddingEnd="@dimen/_8sdp"
+                android:clickable="true"
+                android:focusable="true">
 
                 <TextView
                     android:id="@+id/tv_group_password_toggle_label"
@@ -385,23 +355,22 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:text="Tạo nhóm cùng với mật khẩu"
+                    android:text="@string/tv_group_password_toggle_label"
                     android:textSize="@dimen/_11ssp"
-                    android:textColor="#ff19243e"
+                    android:textColor="@color/study_navy"
                     android:fontFamily="@font/roboto"
-                    android:includeFontPadding="false"
-                    android:tag="422:1373" />
+                    android:includeFontPadding="false" />
 
                 <CheckBox
                     android:id="@+id/cb_group_password"
-                    android:layout_width="@dimen/_22sdp"
-                    android:layout_height="@dimen/_22sdp"
+                    android:layout_width="@dimen/_32sdp"
+                    android:layout_height="@dimen/_32sdp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:checked="true"
+                    android:padding="@dimen/_4sdp"
                     android:buttonTint="@color/study_blue"
-                    android:contentDescription="Checkbox / Tick"
-                    android:tag="422:1374" />
+                    android:checked="false"
+                    android:contentDescription="@string/cb_group_password" />
             </RelativeLayout>
 
             <EditText
@@ -410,10 +379,9 @@
                 android:layout_height="@dimen/_38sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:background="@drawable/bg_rectangle_6radius_white_stroke_gray"
-                android:hint="Nhập mật khẩu"
-                android:text=""
-                android:textColor="#ff18233c"
-                android:textColorHint="#ff5f6b84"
+                android:hint="@string/et_group_password"
+                android:textColor="@color/study_navy"
+                android:textColorHint="@color/study_muted"
                 android:textSize="@dimen/_12ssp"
                 android:inputType="textPassword"
                 android:singleLine="true"
@@ -421,13 +389,12 @@
                 android:paddingEnd="@dimen/_12sdp"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:importantForAutofill="no"
-                android:tag="422:1376" />
+                android:importantForAutofill="no" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Bottom CTA Button (route node_422_1362 -> 422:1380, merged node_422_1365 into AppCompatButton) -->
+    <!-- Bottom CTA Button -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_group_create"
         android:layout_width="0dp"
@@ -436,8 +403,8 @@
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
         android:background="@drawable/bg_rectangle_14radius_blue_primary"
-        android:text="Tạo nhóm"
-        android:textColor="#ffffffff"
+        android:text="@string/btn_group_create"
+        android:textColor="@color/white"
         android:textSize="@dimen/_13ssp"
         android:textStyle="bold"
         android:textAllCaps="false"
@@ -446,10 +413,8 @@
         android:stateListAnimator="@null"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:1362"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

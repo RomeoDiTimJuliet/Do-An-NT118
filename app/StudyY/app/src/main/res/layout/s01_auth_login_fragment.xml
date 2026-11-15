@@ -2,7 +2,7 @@
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/sv_auth_root"
+    android:id="@+id/sv_auth_login_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_28radius_app_bg"
@@ -65,7 +65,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/tv_auth_subtitle"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Hero Banner (Edge-to-Edge full width matching Figma 422:515) -->
+        <!-- Hero Banner (Edge-to-Edge full width matching Figma) -->
         <LinearLayout
             android:id="@+id/ll_auth_banner"
             android:layout_width="0dp"
@@ -202,7 +202,7 @@
                 android:focusable="true" />
         </FrameLayout>
 
-        <!-- Forgot Password Link (route btn_auth_forgot_password -> 422:570) -->
+        <!-- Forgot Password Link -->
         <TextView
             android:id="@+id/btn_auth_forgot_password"
             android:layout_width="wrap_content"

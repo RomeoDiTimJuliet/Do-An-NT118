@@ -71,7 +71,7 @@ final class QuestionGridAdapter extends RecyclerView.Adapter<QuestionGridAdapter
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.s04_test_small_box_fragment, parent, false);
+                .inflate(R.layout.s04_test_small_box_item, parent, false);
         return new Holder(view);
     }
 
@@ -103,7 +103,7 @@ final class QuestionGridAdapter extends RecyclerView.Adapter<QuestionGridAdapter
 
         Holder(@NonNull View itemView) {
             super(itemView);
-            number = itemView.findViewById(R.id.tv_question_number);
+            number = itemView.findViewById(R.id.tv_test_small_box_root);
         }
 
         void bind(int value, @NonNull State state) {

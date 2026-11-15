@@ -7,11 +7,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_rectangle_28radius_app_bg"
-    android:clipChildren="true"
-    android:clipToPadding="true"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Title, Subtitle, and Avatar (Fixed Top) -->
+    <!-- Header: Title, Subtitle, and Avatar -->
     <TextView
         android:id="@+id/tv_group_title"
         android:layout_width="0dp"
@@ -19,13 +19,12 @@
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_24sdp"
         android:layout_marginEnd="@dimen/_12sdp"
-        android:text="Danh sách phòng học"
+        android:text="@string/tv_group_title_5"
         android:textSize="@dimen/_18ssp"
-        android:textColor="#ff19243e"
+        android:textColor="@color/study_navy"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1255"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toStartOf="@id/btn_group_avatar"
         app:layout_constraintTop_toTopOf="parent" />
@@ -36,39 +35,27 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_3sdp"
-        android:text="Nhóm chat và phòng học"
+        android:text="@string/tv_group_subtitle_5"
         android:textSize="@dimen/_10ssp"
-        android:textColor="#ff5f6b84"
+        android:textColor="@color/study_muted"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:tag="422:1256"
         app:layout_constraintStart_toStartOf="@id/tv_group_title"
         app:layout_constraintEnd_toEndOf="@id/tv_group_title"
         app:layout_constraintTop_toBottomOf="@id/tv_group_title" />
 
-    <!-- Avatar Initial Button (merged node_422_1253 & node_422_1254 into node_422_1311 route -> 422:622) -->
-    <TextView
+    <!-- Avatar Initial Button -->
+    <include
+        layout="@layout/avatar_item"
         android:id="@+id/btn_group_avatar"
         android:layout_width="@dimen/_34sdp"
         android:layout_height="@dimen/_34sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:background="@drawable/bg_rectangle_20radius_blue_light"
-        android:gravity="center"
-        android:text="ĐN"
-        tools:text="ĐN"
-        android:textColor="@color/study_blue"
-        android:textSize="@dimen/_12ssp"
-        android:textStyle="bold"
-        android:fontFamily="@font/roboto"
-        android:includeFontPadding="false"
-        android:clickable="true"
-        android:focusable="true"
-        android:tag="422:1311"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tv_group_title"
         app:layout_constraintBottom_toBottomOf="@id/tv_group_subtitle" />
 
-    <!-- Search input (Fixed Top) -->
+    <!-- Search input -->
     <EditText
         android:id="@+id/et_group_search"
         android:layout_width="0dp"
@@ -77,9 +64,9 @@
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_12sdp"
         android:background="@drawable/bg_rectangle_13radius_white_stroke_gray_border_light"
-        android:hint="Tìm phòng học, nhóm..."
-        android:textColor="#ff18233c"
-        android:textColorHint="#ff5f6b84"
+        android:hint="@string/et_group_search"
+        android:textColor="@color/study_navy"
+        android:textColorHint="@color/study_muted"
         android:textSize="@dimen/_11ssp"
         android:singleLine="true"
         android:inputType="text"
@@ -88,12 +75,11 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:importantForAutofill="no"
-        android:tag="422:1280"
         app:layout_constraintTop_toBottomOf="@id/tv_group_subtitle"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Filter chips (Fixed Top, merged FrameLayout + TextView) -->
+    <!-- Filter chips -->
     <LinearLayout
         android:id="@+id/ll_group_filter_chips"
         android:layout_width="0dp"
@@ -106,7 +92,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Tab 1: Phòng của tôi (route node_422_1282 -> 422:1459, merged node_422_1283) -->
+        <!-- Tab 1: Phòng của tôi -->
         <TextView
             android:id="@+id/btn_group_filter_my_rooms"
             android:layout_width="wrap_content"
@@ -115,17 +101,16 @@
             android:paddingStart="@dimen/_12sdp"
             android:paddingEnd="@dimen/_12sdp"
             android:gravity="center"
-            android:text="Phòng của tôi"
+            android:text="@string/btn_group_filter_my_rooms"
             android:textColor="@color/study_blue"
             android:textSize="@dimen/_10ssp"
             android:fontFamily="@font/roboto"
             android:textStyle="bold"
             android:includeFontPadding="false"
             android:clickable="true"
-            android:focusable="true"
-            android:tag="422:1282" />
+            android:focusable="true" />
 
-        <!-- Tab 2: Khám phá (merged node_422_1284 & node_422_1285) -->
+        <!-- Tab 2: Khám phá -->
         <TextView
             android:id="@+id/btn_group_filter_explore"
             android:layout_width="wrap_content"
@@ -135,17 +120,16 @@
             android:paddingStart="@dimen/_12sdp"
             android:paddingEnd="@dimen/_12sdp"
             android:gravity="center"
-            android:text="Khám phá"
-            android:textColor="#ff5f6b84"
+            android:text="@string/btn_group_filter_explore"
+            android:textColor="@color/study_muted"
             android:textSize="@dimen/_10ssp"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
-            android:focusable="true"
-            android:tag="422:1284" />
+            android:focusable="true" />
     </LinearLayout>
 
-    <!-- Section title & Sort action (Fixed Top) -->
+    <!-- Section title & Sort action -->
     <RelativeLayout
         android:id="@+id/rl_group_section_title"
         android:layout_width="0dp"
@@ -163,8 +147,8 @@
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:text="Phòng học đang hoạt động"
-            android:textColor="#ff19243e"
+            android:text="@string/tv_group_section_title"
+            android:textColor="@color/study_navy"
             android:textSize="@dimen/_13ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
@@ -180,227 +164,188 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:gravity="center"
-            android:text="Sắp xếp"
-            android:textColor="#ff1a1a1a"
+            android:text="@string/btn_group_sort"
+            android:textColor="@color/study_navy"
             android:textSize="@dimen/_12ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
             android:focusable="true" />
-
-        <!-- Sort menu dropdown (Inlined from s05_group_sort_item, visibility gone by default) -->
-        <LinearLayout
-            android:id="@+id/ll_group_sort_menu"
-            android:layout_width="wrap_content"
-            android:minWidth="@dimen/_150sdp"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/btn_group_sort"
-            android:layout_alignParentEnd="true"
-            android:layout_marginTop="@dimen/_4sdp"
-            android:orientation="vertical"
-            android:background="@drawable/bg_rectangle_8radius_white_stroke_gray_light"
-            android:paddingTop="@dimen/_6sdp"
-            android:paddingBottom="@dimen/_6sdp"
-            android:paddingStart="@dimen/_4sdp"
-            android:paddingEnd="@dimen/_4sdp"
-            android:visibility="gone">
-
-            <!-- Option 1: A->Z -->
-            <CheckBox
-                android:id="@+id/cb_group_sort_az"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_32sdp"
-                android:gravity="center_vertical"
-                android:layoutDirection="rtl"
-                android:textDirection="ltr"
-                android:checked="true"
-                app:buttonTint="@color/sort_checkbox_tint"
-                android:paddingStart="@dimen/_10sdp"
-                android:paddingEnd="@dimen/_10sdp"
-                android:text="A-&gt;Z"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff262626"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-
-            <!-- Option 2: Z->A -->
-            <CheckBox
-                android:id="@+id/cb_group_sort_za"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_32sdp"
-                android:gravity="center_vertical"
-                android:layoutDirection="rtl"
-                android:textDirection="ltr"
-                app:buttonTint="@color/sort_checkbox_tint"
-                android:paddingStart="@dimen/_10sdp"
-                android:paddingEnd="@dimen/_10sdp"
-                android:text="Z-&gt;A"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff262626"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-
-            <!-- Option 3: mới nhất->cũ nhất -->
-            <CheckBox
-                android:id="@+id/cb_group_sort_newest"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_32sdp"
-                android:gravity="center_vertical"
-                android:layoutDirection="rtl"
-                android:textDirection="ltr"
-                app:buttonTint="@color/sort_checkbox_tint"
-                android:paddingStart="@dimen/_10sdp"
-                android:paddingEnd="@dimen/_10sdp"
-                android:text="mới nhất-&gt;cũ nhất"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff262626"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-
-            <!-- Option 4: cũ nhất->mới nhất -->
-            <CheckBox
-                android:id="@+id/cb_group_sort_oldest"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_32sdp"
-                android:gravity="center_vertical"
-                android:layoutDirection="rtl"
-                android:textDirection="ltr"
-                app:buttonTint="@color/sort_checkbox_tint"
-                android:paddingStart="@dimen/_10sdp"
-                android:paddingEnd="@dimen/_10sdp"
-                android:text="cũ nhất-&gt;mới nhất"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff262626"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-
-            <!-- Option 5: nhiều nhất->ít nhất -->
-            <CheckBox
-                android:id="@+id/cb_group_sort_most"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_32sdp"
-                android:gravity="center_vertical"
-                android:layoutDirection="rtl"
-                android:textDirection="ltr"
-                app:buttonTint="@color/sort_checkbox_tint"
-                android:paddingStart="@dimen/_10sdp"
-                android:paddingEnd="@dimen/_10sdp"
-                android:text="nhiều nhất-&gt;ít nhất"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff262626"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-
-            <!-- Option 6: ít nhất->nhiều nhất -->
-            <CheckBox
-                android:id="@+id/cb_group_sort_least"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_32sdp"
-                android:gravity="center_vertical"
-                android:layoutDirection="rtl"
-                android:textDirection="ltr"
-                app:buttonTint="@color/sort_checkbox_tint"
-                android:paddingStart="@dimen/_10sdp"
-                android:paddingEnd="@dimen/_10sdp"
-                android:text="ít nhất-&gt;nhiều nhất"
-                android:textSize="@dimen/_11ssp"
-                android:textColor="#ff262626"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false" />
-        </LinearLayout>
     </RelativeLayout>
 
-    <!-- Scrollable main content -->
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsv_group_content"
+        android:id="@+id/nsv_group_rooms_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/_6sdp"
-        android:layout_marginBottom="@dimen/_6sdp"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:overScrollMode="never"
+        android:paddingBottom="@dimen/_16sdp"
         app:layout_constraintTop_toBottomOf="@id/rl_group_section_title"
         app:layout_constraintBottom_toTopOf="@id/btn_group_create_room"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/_16sdp"
-            android:paddingEnd="@dimen/_16sdp"
-            android:paddingTop="@dimen/_4sdp"
-            android:paddingBottom="@dimen/_16sdp">
+            android:layout_height="wrap_content">
 
-            <!-- Active group list container (Base Case includes group_set_fragment holding node_422_1307 route -> 422:1380) -->
-            <LinearLayout
-                android:id="@+id/ll_group_list"
+            <include
+                android:id="@+id/inc_group_my_groups"
+                layout="@layout/s05_group_my_groups_item"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:visibility="visible" />
 
-                <include
-                    android:id="@+id/cl_group_set_root"
-                    layout="@layout/s05_group_set_fragment"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-
-            </LinearLayout>
-
-            <!-- Empty state (hidden in Base Case, toggled when list is empty) -->
-            <TextView
-                android:id="@+id/tv_group_empty_list"
+            <include
+                android:id="@+id/inc_group_discover"
+                layout="@layout/s05_group_discover_item"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:paddingTop="@dimen/_24sdp"
-                android:paddingBottom="@dimen/_24sdp"
-                android:text="Bạn chưa có phòng học nào hiện tại"
-                android:textColor="#ff5f6b84"
-                android:textSize="@dimen/_12ssp"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
                 android:visibility="gone" />
 
-        </LinearLayout>
+        </FrameLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Create group CTA button (Fixed Bottom above nav bar: route node_422_1308 -> 422:1341, merged node_422_1305 & node_422_1306) -->
+    <!-- Nút "Tạo phòng học mới" -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/btn_group_create_room"
         android:layout_width="0dp"
         android:layout_height="@dimen/_44sdp"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:layout_marginBottom="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
         android:background="@drawable/bg_rectangle_14radius_blue"
-        android:text="Tạo phòng học mới"
-        android:textColor="#ffffffff"
+        android:text="@string/btn_group_create_room"
+        android:textColor="@color/white"
         android:textSize="@dimen/_12ssp"
         android:textStyle="bold"
         android:textAllCaps="false"
         android:fontFamily="@font/roboto"
         android:gravity="center"
         android:stateListAnimator="@null"
+        android:includeFontPadding="false"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:1308"
-        app:layout_constraintBottom_toTopOf="@id/v_group_bottom_divider"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Bottom navigation divider -->
-    <View
-        android:id="@+id/v_group_bottom_divider"
-        android:layout_width="0dp"
-        android:layout_height="1dp"
-        android:background="@drawable/bg_rectangle_gray_border_light"
-        android:tag="422:1258"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Sort menu dropdown -->
+    <LinearLayout
+        android:id="@+id/ll_group_sort_menu"
+        android:layout_width="wrap_content"
+        android:minWidth="@dimen/_150sdp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_rectangle_8radius_white_stroke_gray_light"
+        android:paddingTop="@dimen/_6sdp"
+        android:paddingBottom="@dimen/_6sdp"
+        android:paddingStart="@dimen/_4sdp"
+        android:paddingEnd="@dimen/_4sdp"
+        android:elevation="8dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/rl_group_section_title"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <CheckBox
+            android:id="@+id/cb_group_sort_az"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            android:checked="true"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_group_sort_az"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_charcoal"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <CheckBox
+            android:id="@+id/cb_group_sort_za"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_group_sort_za"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_charcoal"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <CheckBox
+            android:id="@+id/cb_group_sort_newest"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_group_sort_newest"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_charcoal"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <CheckBox
+            android:id="@+id/cb_group_sort_oldest"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_group_sort_oldest"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_charcoal"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <CheckBox
+            android:id="@+id/cb_group_sort_most"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_group_sort_most"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_charcoal"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <CheckBox
+            android:id="@+id/cb_group_sort_least"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_32sdp"
+            android:gravity="center_vertical"
+            android:layoutDirection="rtl"
+            android:textDirection="ltr"
+            app:buttonTint="@color/sort_checkbox_tint"
+            android:paddingStart="@dimen/_10sdp"
+            android:paddingEnd="@dimen/_10sdp"
+            android:text="@string/cb_group_sort_least"
+            android:textSize="@dimen/_11ssp"
+            android:textColor="@color/study_charcoal"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

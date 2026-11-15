@@ -11,9 +11,9 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Back Button (route node_422_1035 -> 422:300) -->
+    <!-- Header: Back Button -->
     <ImageView
-        android:id="@+id/node_422_1035"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:padding="@dimen/_9sdp"
@@ -23,81 +23,76 @@
         android:scaleType="fitCenter"
         android:clickable="true"
         android:focusable="true"
-        android:contentDescription="Icon / chevron-left"
-        android:tag="422:1035"
+        android:contentDescription="@string/desc_test_icon_chevron_left_5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Header: Title -->
     <TextView
-        android:id="@+id/node_422_1037"
+        android:id="@+id/tv_test_taking_test"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Làm bài kiểm tra"
+        android:text="@string/tv_test_lam_bai_kiem_tra"
         android:textColor="#ff19243e"
         android:textSize="@dimen/_18ssp"
         android:textStyle="bold"
         android:includeFontPadding="false"
-        android:tag="422:1037"
-        app:layout_constraintStart_toEndOf="@id/node_422_1035"
-        app:layout_constraintTop_toTopOf="@id/node_422_1035"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Header: Subtitle (Start-aligned with Title, marginStart=0dp) -->
     <TextView
-        android:id="@+id/node_422_1038"
+        android:id="@+id/tv_test_question_type"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="0dp"
         android:layout_marginTop="@dimen/_3sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Trắc nghiệm / tự luận"
+        android:text="@string/tv_test_trac_nghiem_tu_luan"
         android:textColor="#ff5f6b84"
         android:textSize="@dimen/_10ssp"
         android:includeFontPadding="false"
-        android:tag="422:1038"
-        app:layout_constraintStart_toStartOf="@id/node_422_1037"
-        app:layout_constraintEnd_toEndOf="@id/node_422_1037"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1037" />
+        app:layout_constraintStart_toStartOf="@id/tv_test_taking_test"
+        app:layout_constraintEnd_toEndOf="@id/tv_test_taking_test"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_taking_test" />
 
     <!-- Progress & Timer Row -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/layout_progress_header"
+        android:id="@+id/cl_test_progress_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_16sdp"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1038"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_question_type"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Question Counter (Zero-Data Base Case) -->
+        <!-- Question Counter -->
         <TextView
-            android:id="@+id/node_422_1041"
+            android:id="@+id/tv_test_question_counter"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/roboto"
             android:letterSpacing="0"
-            android:text="Câu 12 / 50"
             tools:text="Câu 12 / 50"
             android:textColor="#ff19243e"
             android:textSize="@dimen/_13ssp"
             android:textStyle="bold"
             android:includeFontPadding="false"
-            android:tag="422:1041"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
 
-        <!-- Timer Pill (Zero-Data Base Case, merged node_422_1039 & node_422_1040) -->
+        <!-- Timer Pill -->
         <TextView
-            android:id="@+id/node_422_1040"
+            android:id="@+id/tv_test_timer"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/_24sdp"
             android:background="@drawable/bg_rectangle_13radius_amber_pale"
@@ -106,56 +101,45 @@
             android:gravity="center"
             android:fontFamily="@font/roboto"
             android:letterSpacing="0"
-            android:text="28:16"
             tools:text="28:16"
             android:textColor="#ffa77221"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
             android:includeFontPadding="false"
-            android:tag="422:1040"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Progress Bar (Track & Fill) -->
-    <FrameLayout
-        android:id="@+id/layout_progress_bar"
-        android:layout_width="match_parent"
+    <!-- Progress Bar -->
+    <ProgressBar
+        android:id="@+id/pb_test_progress_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_6sdp"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_10sdp"
-        app:layout_constraintTop_toBottomOf="@id/layout_progress_header"
+        android:progress="25"
+        android:max="100"
+        android:progressTint="@color/study_blue"
+        android:progressBackgroundTint="#ffe2e8f0"
+        app:layout_constraintTop_toBottomOf="@id/cl_test_progress_header"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <View
-            android:id="@+id/node_422_1042"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_rectangle_4radius_gray_border_light"
-            android:tag="422:1042" />
-
-        <View
-            android:id="@+id/node_422_1043"
-            android:layout_width="@dimen/_80sdp"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_rectangle_4radius_blue"
-            android:tag="422:1043" />
-    </FrameLayout>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Scrollable Question & Options Content -->
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_test_taking_content"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_12sdp"
-        android:layout_marginBottom="@dimen/_12sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
         android:fillViewport="true"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/_16sdp"
-        app:layout_constraintTop_toBottomOf="@id/layout_progress_bar"
-        app:layout_constraintBottom_toTopOf="@id/layout_bottom_buttons"
+        app:layout_constraintTop_toBottomOf="@id/pb_test_progress_bar"
+        app:layout_constraintBottom_toTopOf="@id/btn_test_bookmark"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -168,64 +152,58 @@
 
             <!-- Question Card -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_i422_1051_422_3666"
+                android:id="@+id/cl_test_question_card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_200_alt"
-                android:padding="@dimen/_14sdp"
-                android:tag="I422:1051;422:3666">
+                android:padding="@dimen/_14sdp">
 
                 <View
-                    android:id="@+id/node_i422_1051_422_3667"
+                    android:id="@+id/v_test_question_indicator"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_32sdp"
                     android:background="@drawable/bg_rectangle_2radius_blue"
-                    android:tag="I422:1051;422:3667"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Question Number (Zero-Data Base Case) -->
+                <!-- Question Number -->
                 <TextView
-                    android:id="@+id/node_i422_1051_422_3668"
+                    android:id="@+id/tv_test_question_number"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_8sdp"
                     android:fontFamily="@font/roboto"
                     android:letterSpacing="0"
-                    android:text="Câu hỏi số 12"
                     tools:text="Câu hỏi số 12"
                     android:textColor="#ff5f6b84"
                     android:textSize="@dimen/_12ssp"
                     android:textStyle="bold"
                     android:includeFontPadding="false"
-                    android:tag="I422:1051;422:3668"
-                    app:layout_constraintStart_toEndOf="@id/node_i422_1051_422_3667"
+                    app:layout_constraintStart_toEndOf="@id/v_test_question_indicator"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
 
-                <!-- Question Content (Zero-Data Base Case) -->
+                <!-- Question Content -->
                 <TextView
-                    android:id="@+id/node_i422_1051_422_3669"
+                    android:id="@+id/tv_test_question_content"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_8sdp"
                     android:fontFamily="@font/roboto"
                     android:letterSpacing="0"
-                    android:text="Giao thức nào dùng để thiết lập cuộc gọi VoIP?"
                     tools:text="Giao thức nào dùng để thiết lập cuộc gọi VoIP?"
                     android:textColor="#ff19243e"
                     android:textSize="@dimen/_14ssp"
                     android:textStyle="bold"
                     android:includeFontPadding="false"
-                    android:tag="I422:1051;422:3669"
-                    app:layout_constraintStart_toStartOf="@id/node_i422_1051_422_3668"
-                    app:layout_constraintTop_toBottomOf="@id/node_i422_1051_422_3668"
+                    app:layout_constraintStart_toStartOf="@id/tv_test_question_number"
+                    app:layout_constraintTop_toBottomOf="@id/tv_test_question_number"
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Option A (Zero-Data Base Case, merged node_i422_1051_422_3670 & node_i422_1051_422_3671) -->
+            <!-- Option A -->
             <TextView
-                android:id="@+id/node_i422_1051_422_3671"
+                android:id="@+id/tv_test_option_a"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_42sdp"
@@ -238,18 +216,16 @@
                 android:gravity="center_vertical"
                 android:fontFamily="@font/roboto"
                 android:letterSpacing="0"
-                android:text="A. HTTP"
                 tools:text="A. HTTP"
                 android:textColor="#ff19243e"
                 android:textSize="@dimen/_12ssp"
                 android:includeFontPadding="false"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="I422:1051;422:3671" />
+                android:focusable="true" />
 
-            <!-- Option B (Zero-Data Base Case, merged node_i422_1051_422_3672 & node_i422_1051_422_3673) -->
+            <!-- Option B -->
             <TextView
-                android:id="@+id/node_i422_1051_422_3673"
+                android:id="@+id/tv_test_option_b"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_42sdp"
@@ -262,19 +238,17 @@
                 android:gravity="center_vertical"
                 android:fontFamily="@font/roboto"
                 android:letterSpacing="0"
-                android:text="B. SIP"
                 tools:text="B. SIP"
                 android:textColor="#ff19243e"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold"
                 android:includeFontPadding="false"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="I422:1051;422:3673" />
+                android:focusable="true" />
 
-            <!-- Option C (Zero-Data Base Case, merged node_i422_1051_422_3674 & node_i422_1051_422_3675) -->
+            <!-- Option C -->
             <TextView
-                android:id="@+id/node_i422_1051_422_3675"
+                android:id="@+id/tv_test_option_c"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_42sdp"
@@ -287,18 +261,16 @@
                 android:gravity="center_vertical"
                 android:fontFamily="@font/roboto"
                 android:letterSpacing="0"
-                android:text="C. FTP"
                 tools:text="C. FTP"
                 android:textColor="#ff19243e"
                 android:textSize="@dimen/_12ssp"
                 android:includeFontPadding="false"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="I422:1051;422:3675" />
+                android:focusable="true" />
 
-            <!-- Option D (Zero-Data Base Case, merged node_i422_1051_422_3676 & node_i422_1051_422_3677) -->
+            <!-- Option D -->
             <TextView
-                android:id="@+id/node_i422_1051_422_3677"
+                android:id="@+id/tv_test_option_d"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_42sdp"
@@ -311,39 +283,42 @@
                 android:gravity="center_vertical"
                 android:fontFamily="@font/roboto"
                 android:letterSpacing="0"
-                android:text="D. SMTP"
                 tools:text="D. SMTP"
                 android:textColor="#ff19243e"
                 android:textSize="@dimen/_12ssp"
                 android:includeFontPadding="false"
                 android:clickable="true"
-                android:focusable="true"
-                android:tag="I422:1051;422:3677" />
+                android:focusable="true" />
 
-            <!-- Bookmark Button (route toggle node_i422_1051_422_3678, merged with text node_i422_1051_422_3679) -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/node_i422_1051_422_3678"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/_38sdp"
-                android:layout_marginTop="@dimen/_12sdp"
-                android:background="@drawable/bg_rectangle_14radius_amber_pale"
-                android:text="☆  Đánh dấu câu hỏi"
-                android:textColor="#ff95651a"
-                android:textSize="@dimen/_12ssp"
-                android:textStyle="bold"
-                android:textAllCaps="false"
-                android:stateListAnimator="@null"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:clickable="true"
-                android:focusable="true"
-                android:tag="I422:1051;422:3678" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
+    <!-- Fixed Bookmark Button outside NestedScrollView -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_test_bookmark"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_8sdp"
+        android:background="@drawable/bg_rectangle_14radius_amber_pale"
+        android:text="@string/tv_test_danh_dau_cau_hoi"
+        android:textColor="#ff95651a"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toTopOf="@id/ll_test_bottom_buttons"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <!-- Bottom Buttons Bar (Horizontal pinned to bottom) -->
     <LinearLayout
-        android:id="@+id/layout_bottom_buttons"
+        android:id="@+id/ll_test_bottom_buttons"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_42sdp"
         android:layout_marginStart="@dimen/_16sdp"
@@ -354,15 +329,15 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Button 1: Danh sách câu hỏi (route node_422_1048 -> 422:1052, merged node_422_1044 & node_422_1045) -->
+        <!-- Button 1: Danh sách câu hỏi -->
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/node_422_1048"
+            android:id="@+id/btn_test_question_list_2"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginEnd="@dimen/_6sdp"
             android:background="@drawable/bg_rectangle_14radius_blue_light"
-            android:text="Danh sách câu hỏi"
+            android:text="@string/tv_test_danh_sach_cau_hoi_2"
             android:textColor="#ff19243e"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -371,18 +346,17 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
-            android:focusable="true"
-            android:tag="422:1048" />
+            android:focusable="true" />
 
-        <!-- Button 2: Tiếp theo → (route node_422_1046 / node_422_1049 -> 422:3639, merged with text node_422_1047) -->
+        <!-- Button 2: Tiếp theo → -->
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/node_422_1046"
+            android:id="@+id/btn_test_tiep_theo"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginStart="@dimen/_6sdp"
             android:background="@drawable/bg_rectangle_14radius_blue"
-            android:text="Tiếp theo →"
+            android:text="@string/tv_test_tiep_theo"
             android:textColor="#ffffffff"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
@@ -391,27 +365,7 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:clickable="true"
-            android:focusable="true"
-            android:tag="422:1046" />
+            android:focusable="true" />
     </LinearLayout>
-
-    <!-- Route views preserved for screen_registry audit & navigation integrity -->
-    <View
-        android:id="@+id/node_422_1050"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        android:tag="422:1050"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <View
-        android:id="@+id/node_422_1049"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        android:tag="422:1049"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

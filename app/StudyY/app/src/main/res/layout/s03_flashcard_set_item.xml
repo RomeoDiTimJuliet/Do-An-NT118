@@ -3,7 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/cl_group_set_root"
+    android:id="@+id/btn_flashcard_set_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="@dimen/_64sdp"
@@ -16,7 +16,7 @@
     android:paddingBottom="@dimen/_10sdp">
 
     <View
-        android:id="@+id/v_group_set_indicator"
+        android:id="@+id/v_flashcard_set_indicator"
         android:layout_width="@dimen/_3sdp"
         android:layout_height="@dimen/_36sdp"
         android:background="@drawable/bg_rectangle_2radius_blue"
@@ -25,13 +25,12 @@
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <TextView
-        android:id="@+id/tv_group_set_title"
+        android:id="@+id/tv_flashcard_set_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_10sdp"
         android:layout_marginEnd="@dimen/_8sdp"
-        android:text="NT118 · Đồ án nhóm 15"
-        tools:text="NT118 · Đồ án nhóm 15"
+        tools:text="Thuật ngữ tiếng Anh chuyên ngành"
         android:textSize="@dimen/_13ssp"
         android:textColor="#ff19243e"
         android:textStyle="bold"
@@ -39,37 +38,36 @@
         android:includeFontPadding="false"
         android:singleLine="true"
         android:ellipsize="end"
-        app:layout_constraintStart_toEndOf="@id/v_group_set_indicator"
-        app:layout_constraintEnd_toStartOf="@id/iv_group_set_chevron"
-        app:layout_constraintTop_toTopOf="@id/v_group_set_indicator"
-        app:layout_constraintBottom_toTopOf="@id/tv_group_set_subtitle"
+        app:layout_constraintStart_toEndOf="@id/v_flashcard_set_indicator"
+        app:layout_constraintEnd_toStartOf="@id/iv_flashcard_set_chevron"
+        app:layout_constraintTop_toTopOf="@id/v_flashcard_set_indicator"
+        app:layout_constraintBottom_toTopOf="@id/tv_flashcard_set_count"
         app:layout_constraintVertical_chainStyle="packed" />
 
     <TextView
-        android:id="@+id/tv_group_set_subtitle"
+        android:id="@+id/tv_flashcard_set_count"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_4sdp"
-        android:text="5/8 thành viên · Micro &amp; camera"
-        tools:text="5/8 thành viên · Micro &amp; camera"
+        tools:text="45 thẻ · Tạo 2 ngày trước"
         android:textSize="@dimen/_10ssp"
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:singleLine="true"
         android:ellipsize="end"
-        app:layout_constraintStart_toStartOf="@id/tv_group_set_title"
-        app:layout_constraintEnd_toEndOf="@id/tv_group_set_title"
-        app:layout_constraintTop_toBottomOf="@id/tv_group_set_title"
-        app:layout_constraintBottom_toBottomOf="@id/v_group_set_indicator" />
+        app:layout_constraintStart_toStartOf="@id/tv_flashcard_set_title"
+        app:layout_constraintEnd_toEndOf="@id/tv_flashcard_set_title"
+        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_set_title"
+        app:layout_constraintBottom_toBottomOf="@id/v_flashcard_set_indicator" />
 
     <ImageView
-        android:id="@+id/iv_group_set_chevron"
+        android:id="@+id/iv_flashcard_set_chevron"
         android:layout_width="@dimen/_16sdp"
         android:layout_height="@dimen/_16sdp"
         android:src="@drawable/ic_chevron_right"
         android:scaleType="fitXY"
-        android:contentDescription="Icon / chevron-right"
+        android:contentDescription="@string/iv_flashcard_set_chevron"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />

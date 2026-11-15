@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/btn_state_member_state_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/_54sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
+    android:padding="@dimen/_10sdp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Avatar icon (Dùng 1 ImageView duy nhất) -->
+    <ImageView
+        android:id="@+id/iv_state_user_icon"
+        android:layout_width="@dimen/_32sdp"
+        android:layout_height="@dimen/_32sdp"
+        android:layout_marginStart="@dimen/_4sdp"
+        android:background="@drawable/bg_rectangle_12radius_mint_light"
+        android:padding="@dimen/_7sdp"
+        android:src="@drawable/ic_user_profile"
+        android:scaleType="fitCenter"
+        android:contentDescription="Icon / user"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <!-- Tên thành viên (xóa LinearLayout bao ngoài, neo trực tiếp) -->
+    <TextView
+        android:id="@+id/tv_state_member_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        tools:text="Tên thành viên"
+        android:textSize="@dimen/_12ssp"
+        android:textColor="@color/study_navy"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/iv_state_user_icon"
+        app:layout_constraintEnd_toStartOf="@id/iv_state_chevron_right"
+        app:layout_constraintTop_toTopOf="@id/iv_state_user_icon"
+        app:layout_constraintBottom_toTopOf="@id/tv_state_member_description"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- Mô tả / Trạng thái -->
+    <TextView
+        android:id="@+id/tv_state_member_description"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_2sdp"
+        tools:text="Trạng thái hoạt động"
+        android:textSize="@dimen/_9ssp"
+        android:textColor="@color/study_muted"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_state_member_name"
+        app:layout_constraintEnd_toEndOf="@id/tv_state_member_name"
+        app:layout_constraintTop_toBottomOf="@id/tv_state_member_name"
+        app:layout_constraintBottom_toBottomOf="@id/iv_state_user_icon" />
+
+    <!-- Mũi tên chuyển tiếp -->
+    <ImageView
+        android:id="@+id/iv_state_chevron_right"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:src="@drawable/ic_chevron_right"
+        android:scaleType="fitCenter"
+        android:contentDescription="Icon / chevron-right"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

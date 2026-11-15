@@ -11,9 +11,9 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <!-- Header: Close Button (route node_422_1195 -> back, merged with icon node_422_1193) -->
+    <!-- Header: Close Button -->
     <ImageView
-        android:id="@+id/node_422_1195"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:padding="@dimen/_9sdp"
@@ -23,88 +23,93 @@
         android:scaleType="fitCenter"
         android:clickable="true"
         android:focusable="true"
-        android:contentDescription="Icon / close"
-        android:tag="422:1195"
+        android:contentDescription="@string/desc_test_icon_close"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Header: Title -->
     <TextView
-        android:id="@+id/node_422_1188"
+        android:id="@+id/tv_test_start_test"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:fontFamily="@font/roboto"
         android:letterSpacing="0"
-        android:text="Bắt đầu bộ kiểm tra"
+        android:text="@string/tv_test_bat_dau_bo_kiem_tra"
         android:textColor="#ff19243e"
         android:textSize="@dimen/_18ssp"
         android:textStyle="bold"
         android:includeFontPadding="false"
-        android:tag="422:1188"
-        app:layout_constraintStart_toEndOf="@id/node_422_1195"
-        app:layout_constraintTop_toTopOf="@id/node_422_1195"
-        app:layout_constraintBottom_toBottomOf="@id/node_422_1195"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Center Content: Test Title & Metadata -->
-    <LinearLayout
-        android:id="@+id/layout_test_details"
+    <!-- Scrollable Content below the fixed header -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_test_details_content"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:layout_marginStart="@dimen/_24sdp"
-        android:layout_marginEnd="@dimen/_24sdp"
-        app:layout_constraintTop_toBottomOf="@id/node_422_1195"
-        app:layout_constraintBottom_toTopOf="@id/node_422_1191"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_16sdp"
+        app:layout_constraintTop_toBottomOf="@id/btn_back"
+        app:layout_constraintBottom_toTopOf="@id/btn_test_start"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+    <!-- Center Content: Test Title & Metadata -->
+    <LinearLayout
+        android:id="@+id/ll_test_test_details"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginEnd="@dimen/_24sdp">
+
         <!-- Test Title (Zero-Data Base Case) -->
         <TextView
-            android:id="@+id/node_422_1189"
+            android:id="@+id/tv_test_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/roboto"
             android:gravity="center"
             android:letterSpacing="0"
-            android:text="Cơ sở dữ liệu SQL"
             tools:text="Cơ sở dữ liệu SQL"
             android:textColor="#ff1a243d"
             android:textSize="@dimen/_18ssp"
             android:textStyle="bold"
-            android:includeFontPadding="false"
-            android:tag="422:1189" />
+            android:includeFontPadding="false" />
 
         <!-- Test Metadata (Zero-Data Base Case) -->
         <TextView
-            android:id="@+id/node_422_1190"
+            android:id="@+id/tv_test_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_8sdp"
             android:fontFamily="@font/roboto"
             android:gravity="center"
             android:letterSpacing="0"
-            android:text="50 câu · 40 phút · NT118"
             tools:text="50 câu · 40 phút · NT118"
             android:textColor="#ff5e6b85"
             android:textSize="@dimen/_12ssp"
-            android:includeFontPadding="false"
-            android:tag="422:1190" />
+            android:includeFontPadding="false" />
     </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-    <!-- Bottom CTA Button (route node_422_1191 -> 422:1033, merged node_422_1191 & node_422_1192) -->
+    <!-- Bottom CTA Button -->
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/node_422_1191"
+        android:id="@+id/btn_test_start"
         android:layout_width="match_parent"
         android:layout_height="@dimen/_44sdp"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
         android:background="@drawable/bg_rectangle_14radius_blue_vibrant_stroke_slate_light"
-        android:text="Bắt đầu làm"
+        android:text="@string/tv_test_bat_dau_lam"
         android:textColor="#ffffffff"
         android:textSize="@dimen/_13ssp"
         android:textStyle="bold"
@@ -114,19 +119,10 @@
         android:includeFontPadding="false"
         android:clickable="true"
         android:focusable="true"
-        android:tag="422:1191"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <!-- Route view / icon node_422_1193 preserved for audit -->
-    <View
-        android:id="@+id/node_422_1193"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        android:tag="422:1193"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    
 
 </androidx.constraintlayout.widget.ConstraintLayout>

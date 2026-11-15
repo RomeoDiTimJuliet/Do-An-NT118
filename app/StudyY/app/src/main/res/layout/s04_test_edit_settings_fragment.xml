@@ -11,123 +11,122 @@
     android:clipToPadding="true"
     android:focusableInTouchMode="true">
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <!-- Back Button -->
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_22sdp"
+        android:layout_height="@dimen/_22sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
+        android:src="@drawable/ic_arrow_back_circle"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_test_icon_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tv_test_edit"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_8sdp"
+        android:text="@string/tv_test_chinh_sua"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="#ff17213b"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:gravity="start|center_vertical"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintEnd_toStartOf="@id/btn_test_save"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
+
+    <!-- Save Button -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_test_save"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/_30sdp"
+        android:minWidth="@dimen/_64sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:paddingStart="@dimen/_14sdp"
+        android:paddingEnd="@dimen/_14sdp"
+        android:background="@drawable/bg_rectangle_12radius_green"
+        android:text="@string/tv_test_save"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
+
+    <!-- Subtitle - Aligned to Start of Title -->
+    <TextView
+        android:id="@+id/tv_test_edit_test"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="@dimen/_4sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:text="@string/tv_test_chinh_sua_bo_kiem_tra"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="#ff637594"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toStartOf="@id/tv_test_edit"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_edit" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:paddingBottom="@dimen/_24sdp">
+        android:paddingBottom="@dimen/_24sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_edit_test"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!-- Back Button (node_422_4104) -->
-            <ImageView
-                android:id="@+id/node_422_4104"
-                android:layout_width="@dimen/_22sdp"
-                android:layout_height="@dimen/_22sdp"
+            <!-- Label: Tên bộ kiểm tra -->
+            <TextView
+                android:id="@+id/tv_test_test_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_16sdp"
-                android:src="@drawable/ic_arrow_back_circle"
-                android:scaleType="fitCenter"
-                android:clickable="true"
-                android:focusable="true"
-                android:contentDescription="Icon / back"
-                android:tag="422:4104"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:text="@string/tv_test_ten_bo_kiem_tra"
+                android:textSize="@dimen/_10ssp"
+                android:textColor="#ff637594"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Title (node_422_4106) -->
-            <TextView
-                android:id="@+id/node_422_4106"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_10sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
-                android:text="Chỉnh sửa"
-                android:textSize="@dimen/_18ssp"
-                android:textColor="#ff17213b"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:gravity="start|center_vertical"
-                android:tag="422:4106"
-                app:layout_constraintStart_toEndOf="@id/node_422_4104"
-                app:layout_constraintEnd_toStartOf="@id/node_422_4108"
-                app:layout_constraintTop_toTopOf="@id/node_422_4104"
-                app:layout_constraintBottom_toBottomOf="@id/node_422_4104" />
-
-            <!-- Save Button (node_422_4108 merged with text node_422_4109) -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/node_422_4108"
-                android:layout_width="wrap_content"
-                android:layout_height="@dimen/_30sdp"
-                android:minWidth="@dimen/_64sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:paddingStart="@dimen/_14sdp"
-                android:paddingEnd="@dimen/_14sdp"
-                android:background="@drawable/bg_rectangle_12radius_green"
-                android:text="Save"
-                android:textColor="#ffffffff"
-                android:textSize="@dimen/_13ssp"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto"
-                android:textAllCaps="false"
-                android:stateListAnimator="@null"
-                android:clickable="true"
-                android:focusable="true"
-                android:tag="422:4108"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/node_422_4104"
-                app:layout_constraintBottom_toBottomOf="@id/node_422_4104" />
-
-            <!-- Subtitle (node_422_4107) - Aligned to Start of Title -->
-            <TextView
-                android:id="@+id/node_422_4107"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="0dp"
-                android:layout_marginTop="@dimen/_4sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:text="Chỉnh sửa bộ kiểm tra"
-                android:textSize="@dimen/_10ssp"
-                android:textColor="#ff637594"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:tag="422:4107"
-                app:layout_constraintStart_toStartOf="@id/node_422_4106"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4106" />
-
-            <!-- Label: Tên bộ kiểm tra (node_422_4112) -->
-            <TextView
-                android:id="@+id/node_422_4112"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_16sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:text="Tên bộ kiểm tra"
-                android:textSize="@dimen/_10ssp"
-                android:textColor="#ff637594"
-                android:fontFamily="@font/roboto"
-                android:includeFontPadding="false"
-                android:tag="422:4112"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4107" />
-
-            <!-- Input: Tên bộ kiểm tra (node_422_4113) -->
+            <!-- Input: Tên bộ kiểm tra -->
             <EditText
-                android:id="@+id/node_422_4113"
+                android:id="@+id/et_test_test_computer_test"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_38sdp"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
-                android:hint="Kiểm tra mạng máy tính"
+                android:hint="@string/hint_test_kiem_tra_mang_may_tinh"
                 android:textColor="#ff18233c"
                 android:textColorHint="#ff5f6b84"
                 android:textSize="@dimen/_12ssp"
@@ -143,39 +142,37 @@
                 android:singleLine="true"
                 android:saveEnabled="true"
                 android:importantForAutofill="no"
-                android:tag="422:4113"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4112" />
+                app:layout_constraintTop_toBottomOf="@id/tv_test_test_name" />
 
-            <!-- Label: Thời gian làm bài (node_422_4115) -->
+            <!-- Label: Thời gian làm bài -->
             <TextView
-                android:id="@+id/node_422_4115"
+                android:id="@+id/tv_test_duration"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
-                android:text="Thời gian làm bài"
+                android:text="@string/tv_test_thoi_gian_lam_bai"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ff637594"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:tag="422:4115"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4113" />
+                app:layout_constraintTop_toBottomOf="@id/et_test_test_computer_test" />
 
-            <!-- Input: Thời gian làm bài (node_422_4116) -->
+            <!-- Input: Thời gian làm bài -->
             <EditText
-                android:id="@+id/node_422_4116"
+                android:id="@+id/et_test_test_duration_value"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_38sdp"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
-                android:hint="40 phút"
+                android:hint="@string/hint_test_40_phut"
                 android:textColor="#ff18233c"
                 android:textColorHint="#ff5f6b84"
                 android:textSize="@dimen/_12ssp"
@@ -191,39 +188,37 @@
                 android:singleLine="true"
                 android:saveEnabled="true"
                 android:importantForAutofill="no"
-                android:tag="422:4116"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4115" />
+                app:layout_constraintTop_toBottomOf="@id/tv_test_duration" />
 
-            <!-- Label: Mô tả (node_422_4118) -->
+            <!-- Label: Mô tả -->
             <TextView
-                android:id="@+id/node_422_4118"
+                android:id="@+id/tv_test_mo_ta"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_12sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
-                android:text="Mô tả"
+                android:text="@string/tv_test_mo_ta"
                 android:textSize="@dimen/_10ssp"
                 android:textColor="#ff637594"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:tag="422:4118"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4116" />
+                app:layout_constraintTop_toBottomOf="@id/et_test_test_duration_value" />
 
-            <!-- Input: Mô tả (node_422_4119) -->
+            <!-- Input: Mô tả -->
             <EditText
-                android:id="@+id/node_422_4119"
+                android:id="@+id/et_test_test_group_review"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_38sdp"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_6sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
-                android:hint="Ôn tập dành cho nhóm NT118"
+                android:hint="@string/hint_test_on_tap_danh_cho_nhom_nt118"
                 android:textColor="#ff18233c"
                 android:textColorHint="#ff5f6b84"
                 android:textSize="@dimen/_12ssp"
@@ -239,33 +234,31 @@
                 android:singleLine="false"
                 android:saveEnabled="true"
                 android:importantForAutofill="no"
-                android:tag="422:4119"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4118" />
+                app:layout_constraintTop_toBottomOf="@id/tv_test_mo_ta" />
 
-            <!-- Section Title: Chỉnh sửa câu hỏi (node_422_4121) -->
+            <!-- Section Title: Chỉnh sửa câu hỏi -->
             <TextView
-                android:id="@+id/node_422_4121"
+                android:id="@+id/tv_test_edit_questions"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
-                android:text="Chỉnh sửa câu hỏi"
+                android:text="@string/tv_test_chinh_sua_cau_hoi"
                 android:textSize="@dimen/_15ssp"
                 android:textColor="#ff17213b"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:tag="422:4121"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4119" />
+                app:layout_constraintTop_toBottomOf="@id/et_test_test_group_review" />
 
-            <!-- Card: Câu hỏi 01 (node_422_4122 converted to ViewGroup) -->
+            <!-- Card: Câu hỏi 01 -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_4122"
+                android:id="@+id/cl_test_question_options_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
@@ -277,65 +270,61 @@
                 android:paddingEnd="@dimen/_14sdp"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:tag="422:4122"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4121">
+                app:layout_constraintTop_toBottomOf="@id/tv_test_edit_questions">
 
-                <!-- Red Accent Bar (node_422_4123) -->
+                <!-- Red Accent Bar -->
                 <View
-                    android:id="@+id/node_422_4123"
+                    android:id="@+id/v_test_question_options_indicator"
                     android:layout_width="@dimen/_3sdp"
                     android:layout_height="@dimen/_28sdp"
                     android:background="@drawable/bg_rectangle_2radius_red"
-                    android:tag="422:4123"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
-                <!-- Question Text (node_422_4124) -->
+                <!-- Question Text -->
                 <TextView
-                    android:id="@+id/node_422_4124"
+                    android:id="@+id/tv_test_router_function"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_10sdp"
-                    android:text="Chức năng chính của bộ định tuyến (router) trong mạng máy tính là gì?"
+                    android:text="@string/tv_test_chuc_nang_chinh_cua_bo_dinh_tuyen_router_trong_m"
                     tools:text="Chức năng chính của bộ định tuyến (router) trong mạng máy tính là gì?"
                     android:textSize="@dimen/_12ssp"
                     android:textColor="#ff19243e"
                     android:fontFamily="@font/roboto"
                     android:includeFontPadding="false"
                     android:lineSpacingExtra="@dimen/_2sdp"
-                    android:tag="422:4124"
-                    app:layout_constraintStart_toEndOf="@id/node_422_4123"
+                    app:layout_constraintStart_toEndOf="@id/v_test_question_options_indicator"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Section Title: Tùy chọn câu hỏi (node_422_4125) -->
+            <!-- Section Title: Tùy chọn câu hỏi -->
             <TextView
-                android:id="@+id/node_422_4125"
+                android:id="@+id/tv_test_question_options"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
-                android:text="Tùy chọn câu hỏi"
+                android:text="@string/tv_test_toy_chon_cau_hoi"
                 android:textSize="@dimen/_15ssp"
                 android:textColor="#ff17213b"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:tag="422:4125"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4122" />
+                app:layout_constraintTop_toBottomOf="@id/cl_test_question_options_card" />
 
-            <!-- Option Card 1: Xáo trộn câu hỏi (node_422_4126) -->
+            <!-- Option Card 1: Xáo trộn câu hỏi -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_4126"
+                android:id="@+id/cl_test_shuffle_questions_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_52sdp"
@@ -347,10 +336,9 @@
                 android:paddingEnd="@dimen/_14sdp"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:tag="422:4126"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4125">
+                app:layout_constraintTop_toBottomOf="@id/tv_test_question_options">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -358,54 +346,51 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:orientation="vertical"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_4129"
+                    app:layout_constraintEnd_toStartOf="@id/sw_test_shuffle_questions"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
                     <TextView
-                        android:id="@+id/node_422_4127"
+                        android:id="@+id/tv_test_shuffle_questions"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Xáo trộn câu hỏi"
+                        android:text="@string/tv_test_xao_tron_cau_hoi"
                         android:textSize="@dimen/_13ssp"
                         android:textColor="#ff17213b"
                         android:textStyle="bold"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:4127" />
+                        android:includeFontPadding="false" />
 
                     <TextView
-                        android:id="@+id/node_422_4128"
+                        android:id="@+id/tv_test_random_order"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
-                        android:text="Mỗi lượt làm có thứ tự khác nhau"
+                        android:text="@string/tv_test_moi_luot_lam_co_thu_tu_khac_nhau"
                         android:textSize="@dimen/_10ssp"
                         android:textColor="#ff637594"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:4128" />
+                        android:includeFontPadding="false" />
                 </LinearLayout>
 
                 <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/node_422_4129"
+                    android:id="@+id/sw_test_shuffle_questions"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="false"
                     app:thumbTint="@color/white"
                     android:showText="false"
-                    android:text=""
-                    android:contentDescription="Switch / Xáo trộn câu hỏi"
-                    android:tag="422:4129"
+                    
+                    android:contentDescription="@string/desc_test_switch_xao_tron_cau_hoi"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Option Card 2: Xáo trộn đáp án (node_422_4131) -->
+            <!-- Option Card 2: Xáo trộn đáp án -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_4131"
+                android:id="@+id/cl_test_shuffle_answers_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_52sdp"
@@ -417,10 +402,9 @@
                 android:paddingEnd="@dimen/_14sdp"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:tag="422:4131"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4126">
+                app:layout_constraintTop_toBottomOf="@id/cl_test_shuffle_questions_card">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -428,54 +412,51 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:orientation="vertical"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_4134"
+                    app:layout_constraintEnd_toStartOf="@id/sw_test_shuffle_answers"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
                     <TextView
-                        android:id="@+id/node_422_4132"
+                        android:id="@+id/tv_test_shuffle_answers"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Xáo trộn đáp án"
+                        android:text="@string/tv_test_xao_tron_dap_an"
                         android:textSize="@dimen/_13ssp"
                         android:textColor="#ff17213b"
                         android:textStyle="bold"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:4132" />
+                        android:includeFontPadding="false" />
 
                     <TextView
-                        android:id="@+id/node_422_4133"
+                        android:id="@+id/tv_test_answer_order"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
-                        android:text="Đảo thứ tự A, B, C, D"
+                        android:text="@string/tv_test_dao_thu_tu_a_b_c_d"
                         android:textSize="@dimen/_10ssp"
                         android:textColor="#ff637594"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:4133" />
+                        android:includeFontPadding="false" />
                 </LinearLayout>
 
                 <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/node_422_4134"
+                    android:id="@+id/sw_test_shuffle_answers"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="false"
                     app:thumbTint="@color/white"
                     android:showText="false"
-                    android:text=""
-                    android:contentDescription="Switch / Xáo trộn đáp án"
-                    android:tag="422:4134"
+                    
+                    android:contentDescription="@string/desc_test_switch_xao_tron_dap_an"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Option Card 3: Hiện kết quả sau khi nộp (node_422_4136) -->
+            <!-- Option Card 3: Hiện kết quả sau khi nộp -->
             <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/node_422_4136"
+                android:id="@+id/cl_test_show_results_card"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_52sdp"
@@ -487,10 +468,9 @@
                 android:paddingEnd="@dimen/_14sdp"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:tag="422:4136"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4131">
+                app:layout_constraintTop_toBottomOf="@id/cl_test_shuffle_answers_card">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -498,54 +478,51 @@
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:orientation="vertical"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/node_422_4139"
+                    app:layout_constraintEnd_toStartOf="@id/sw_test_show_results"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
                     <TextView
-                        android:id="@+id/node_422_4137"
+                        android:id="@+id/tv_test_show_results"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Hiện kết quả sau khi nộp"
+                        android:text="@string/tv_test_hien_ket_qua_sau_khi_nop"
                         android:textSize="@dimen/_13ssp"
                         android:textColor="#ff17213b"
                         android:textStyle="bold"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:4137" />
+                        android:includeFontPadding="false" />
 
                     <TextView
-                        android:id="@+id/node_422_4138"
+                        android:id="@+id/tv_test_show_explanations"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/_2sdp"
-                        android:text="Cho phép xem đáp án và giải thích"
+                        android:text="@string/tv_test_cho_phep_xem_dap_an_va_giai_thich"
                         android:textSize="@dimen/_10ssp"
                         android:textColor="#ff637594"
                         android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false"
-                        android:tag="422:4138" />
+                        android:includeFontPadding="false" />
                 </LinearLayout>
 
                 <androidx.appcompat.widget.SwitchCompat
-                    android:id="@+id/node_422_4139"
+                    android:id="@+id/sw_test_show_results"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checked="false"
                     app:thumbTint="@color/white"
                     android:showText="false"
-                    android:text=""
-                    android:contentDescription="Switch / Hiện kết quả sau khi nộp"
-                    android:tag="422:4139"
+                    
+                    android:contentDescription="@string/desc_test_switch_hien_ket_qua_sau_khi_nop"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- Draft Status (node_422_4142 merged with bg_422_4141) -->
+            <!-- Draft Status -->
             <TextView
-                android:id="@+id/node_422_4142"
+                android:id="@+id/tv_test_draft_questions"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_32sdp"
@@ -558,20 +535,19 @@
                 android:paddingEnd="@dimen/_12sdp"
                 android:paddingTop="@dimen/_6sdp"
                 android:paddingBottom="@dimen/_6sdp"
-                android:text="40 câu hỏi · Đã lưu bản nháp"
+                android:text="@string/tv_test_40_cau_hoi_da_luu_ban_nhap"
                 tools:text="40 câu hỏi · Đã lưu bản nháp"
                 android:textColor="#ff0a8569"
                 android:textSize="@dimen/_11ssp"
                 android:fontFamily="@font/roboto"
                 android:includeFontPadding="false"
-                android:tag="422:4142"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4136" />
+                app:layout_constraintTop_toBottomOf="@id/cl_test_show_results_card" />
 
-            <!-- Publish Button (node_422_4143 merged with text node_422_4144) -->
+            <!-- Publish Button -->
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/node_422_4143"
+                android:id="@+id/btn_test_publish_test"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
                 android:layout_marginStart="@dimen/_16sdp"
@@ -579,7 +555,7 @@
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:layout_marginBottom="@dimen/_24sdp"
                 android:background="@drawable/bg_rectangle_14radius_blue_primary"
-                android:text="Xuất bản bộ kiểm tra"
+                android:text="@string/tv_test_xuat_ban_bo_kiem_tra"
                 android:textColor="#ffffffff"
                 android:textSize="@dimen/_12ssp"
                 android:textStyle="bold"
@@ -588,13 +564,12 @@
                 android:stateListAnimator="@null"
                 android:clickable="true"
                 android:focusable="true"
-                android:tag="422:4143"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/node_422_4142"
+                app:layout_constraintTop_toBottomOf="@id/tv_test_draft_questions"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

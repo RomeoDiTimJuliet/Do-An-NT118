@@ -14,7 +14,11 @@ import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
+import com.doan.studyy.core.network.body.DeviceSyncBody;
+import com.doan.studyy.core.network.body.ScheduleEventBody;
 import com.doan.studyy.core.network.body.StudyGoalBody;
+import com.doan.studyy.data.model.DeviceSyncResult;
+import com.doan.studyy.data.model.ScheduleEventRemote;
 import com.doan.studyy.core.network.body.UpdateStudyGoalBody;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
@@ -309,4 +313,32 @@ public interface StudyYApi {
     @NonNull
     @DELETE("study-goals/{id}")
     Call<ApiResponse<Void>> deleteStudyGoal(@Path("id") long id);
+
+    // ================================================================== lich
+
+    /** {@code GET /schedule-events?from=&to=} - su kien goc co the roi vao khoang (toi da 92 ngay). */
+    @NonNull
+    @GET("schedule-events")
+    Call<ApiResponse<List<ScheduleEventRemote>>> scheduleEvents(
+            @NonNull @Query("from") String from,
+            @NonNull @Query("to") String to
+    );
+
+    /** {@code PUT /schedule-events/{id}} - tao hoac sua theo id do client sinh. */
+    @NonNull
+    @PUT("schedule-events/{id}")
+    Call<ApiResponse<ScheduleEventRemote>> upsertScheduleEvent(
+            @NonNull @Path("id") String id,
+            @NonNull @Body ScheduleEventBody body
+    );
+
+    /** {@code DELETE /schedule-events/{id}} - xoa mem; server tra 204 khong body. */
+    @NonNull
+    @DELETE("schedule-events/{id}")
+    Call<ApiResponse<Void>> deleteScheduleEvent(@NonNull @Path("id") String id);
+
+    /** {@code POST /schedule-events/sync} - day su kien tu lich thiet bi len server. */
+    @NonNull
+    @POST("schedule-events/sync")
+    Call<ApiResponse<DeviceSyncResult>> syncScheduleEvents(@NonNull @Body DeviceSyncBody body);
 }

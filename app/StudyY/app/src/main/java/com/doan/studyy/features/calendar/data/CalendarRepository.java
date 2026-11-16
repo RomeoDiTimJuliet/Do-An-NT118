@@ -183,6 +183,8 @@ public final class CalendarRepository {
             writeAll(events);
         }
 
+        CalendarSync.push(event);
+
         return event;
     }
 
@@ -201,6 +203,8 @@ public final class CalendarRepository {
             events.remove(existing);
             writeAll(events);
         }
+
+        CalendarSync.remove(id);
     }
 
     /** Su kien goc theo id, null neu khong con. */

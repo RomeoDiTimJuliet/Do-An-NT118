@@ -14,7 +14,11 @@ import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
+import com.doan.studyy.core.network.body.DeviceSyncBody;
+import com.doan.studyy.core.network.body.ScheduleEventBody;
 import com.doan.studyy.core.network.body.StudyGoalBody;
+import com.doan.studyy.data.model.DeviceSyncResult;
+import com.doan.studyy.data.model.ScheduleEventRemote;
 import com.doan.studyy.core.network.body.UpdateStudyGoalBody;
 import com.doan.studyy.data.model.StudyGoal;
 import com.doan.studyy.data.model.StudyGoalWeekDay;
@@ -405,6 +409,53 @@ public final class ApiService {
     @NonNull
     public ApiCall<Void> deleteStudyGoal(long id) {
         return call("DELETE study-goals/" + id, true, false, () -> api.deleteStudyGoal(id));
+    }
+
+    // ================================================================== lich
+
+    /** {@code GET /schedule-events} - {@code from}/{@code to} la ISO-8601 UTC, toi da 92 ngay. */
+    @NonNull
+    public ApiCall<List<ScheduleEventRemote>> scheduleEvents(
+            @NonNull String from,
+            @NonNull String to
+    ) {
+        return call("GET schedule-events", true, true, () -> api.scheduleEvents(from, to));
+    }
+
+    /** {@code PUT /schedule-events/{id}} - idempotent, goi lai an toan khi mang chap chon. */
+    @NonNull
+    public ApiCall<ScheduleEventRemote> upsertScheduleEvent(
+            @NonNull String id,
+            @NonNull ScheduleEventBody body
+    ) {
+        return call(
+                "PUT schedule-events/" + id,
+                true,
+                true,
+                () -> api.upsertScheduleEvent(id, body)
+        );
+    }
+
+    /** {@code DELETE /schedule-events/{id}} - server tra 204 khong body. */
+    @NonNull
+    public ApiCall<Void> deleteScheduleEvent(@NonNull String id) {
+        return call(
+                "DELETE schedule-events/" + id,
+                true,
+                false,
+                () -> api.deleteScheduleEvent(id)
+        );
+    }
+
+    /** {@code POST /schedule-events/sync} - toi da 500 su kien moi lan. */
+    @NonNull
+    public ApiCall<DeviceSyncResult> syncScheduleEvents(@NonNull DeviceSyncBody body) {
+        return call(
+                "POST schedule-events/sync",
+                true,
+                true,
+                () -> api.syncScheduleEvents(body)
+        );
     }
 
     // ================================================================= helper

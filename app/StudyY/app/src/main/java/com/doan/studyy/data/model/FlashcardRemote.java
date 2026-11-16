@@ -21,6 +21,12 @@ public final class FlashcardRemote {
     @SerializedName("position")
     private int position;
 
+    @SerializedName("hasFrontImage")
+    private boolean hasFrontImage;
+
+    @SerializedName("hasBackImage")
+    private boolean hasBackImage;
+
     public long getId() {
         return id;
     }
@@ -35,5 +41,13 @@ public final class FlashcardRemote {
 
     public int getPosition() {
         return position;
+    }
+
+    public boolean hasFrontImage() {
+        return hasFrontImage;
+    }
+
+    public boolean hasBackImage() {
+        return hasBackImage;
     }
 }

@@ -3,6 +3,7 @@ package com.doan.studyy.features.flashcard.ui;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -19,6 +20,7 @@ import com.doan.studyy.data.model.FlashcardRemote;
 import com.doan.studyy.data.model.FlashcardResultRemote;
 import com.doan.studyy.data.model.FlashcardSetRemote;
 import com.doan.studyy.databinding.S03FlashcardCardBaseFragmentBinding;
+import com.doan.studyy.features.flashcard.data.FlashcardImageLoader;
 import com.doan.studyy.features.flashcard.viewmodel.FlashcardSetViewModel;
 
 import java.util.ArrayList;
@@ -139,7 +141,40 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
         binding.layoutCardFront.tvFlashcardTermText.setText(card.getTerm());
         binding.layoutCardBack.tvFlashcardTermText.setText(card.getTerm());
         binding.layoutCardBack.tvFlashcardDefinitionText.setText(card.getDefinition());
+        showImage(binding.layoutCardFront.ivFlashcardIllustration, card.getId(), "front",
+                card.hasFrontImage());
+        showImage(binding.layoutCardBack.ivFlashcardImage, card.getId(), "back",
+                card.hasBackImage());
         showSide(false);
+    }
+
+    /** Hien anh cua mot mat the; the khong co anh thi an khung anh. */
+    private void showImage(
+            @NonNull ImageView target,
+            long cardId,
+            @NonNull String side,
+            boolean hasImage
+    ) {
+        target.setImageDrawable(null);
+        target.setTag(cardId + "/" + side);
+
+        if (!hasImage) {
+            target.setVisibility(View.GONE);
+            return;
+        }
+
+        target.setVisibility(View.VISIBLE);
+        FlashcardImageLoader.load(cardId, side, bitmap -> {
+            // Bo ket qua cu khi nguoi dung da sang the khac hoac roi man hinh.
+            if (binding == null || !(cardId + "/" + side).equals(target.getTag())) {
+                return;
+            }
+            if (bitmap == null) {
+                target.setVisibility(View.GONE);
+            } else {
+                target.setImageBitmap(bitmap);
+            }
+        });
     }
 
     private void showSide(boolean back) {

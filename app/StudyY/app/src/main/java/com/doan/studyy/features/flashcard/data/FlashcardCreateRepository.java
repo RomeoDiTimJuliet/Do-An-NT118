@@ -28,4 +28,10 @@ public class FlashcardCreateRepository extends FlashcardRepository {
     ) {
         return ApiClient.get().api().importFlashcardSet(filename, name, content);
     }
+
+    /** {@code side}: {@code front} hoac {@code back}; {@code jpeg} la anh da nen. */
+    @NonNull
+    public ApiCall<Void> putImage(long cardId, @NonNull String side, @NonNull byte[] jpeg) {
+        return ApiClient.get().api().putFlashcardImage(cardId, side, jpeg);
+    }
 }

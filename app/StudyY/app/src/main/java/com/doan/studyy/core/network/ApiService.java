@@ -629,6 +629,44 @@ public final class ApiService {
 
     // ================================================================= helper
 
+    /** {@code PUT /flashcards/cards/{id}/images/{side}} - {@code side}: front|back; server tra 204. */
+    @NonNull
+    public ApiCall<Void> putFlashcardImage(long cardId, @NonNull String side, @NonNull byte[] jpeg) {
+        return call(
+                "PUT flashcards/cards/" + cardId + "/images/" + side,
+                true,
+                false,
+                () -> api.putFlashcardImage(
+                        cardId, side, RequestBody.create(jpeg, MediaType.parse("image/jpeg")))
+        );
+    }
+
+    /**
+     * {@code GET /flashcards/cards/{id}/images/{side}} - blocking, goi tu luong nen.
+     *
+     * <p>Tra ve null khi the khong co anh hoac co loi: anh chi de minh hoa nen
+     * khong dung duong refresh token cua {@link ApiCall}.
+     */
+    @Nullable
+    public byte[] flashcardImageBytes(long cardId, @NonNull String side) {
+        try {
+            retrofit2.Response<okhttp3.ResponseBody> response =
+                    api.flashcardImage(cardId, side).execute();
+            okhttp3.ResponseBody body = response.body();
+            if (!response.isSuccessful() || body == null) {
+                return null;
+            }
+            try (okhttp3.ResponseBody opened = body) {
+                if (opened.contentLength() > 2L * 1024 * 1024) {
+                    return null;
+                }
+                return opened.bytes();
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
     @NonNull
     private static <T> ApiCall<T> call(
             @NonNull String description,

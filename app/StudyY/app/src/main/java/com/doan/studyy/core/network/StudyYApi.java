@@ -420,6 +420,23 @@ public interface StudyYApi {
     @DELETE("flashcards/cards/{id}")
     Call<ApiResponse<Void>> deleteFlashcard(@Path("id") long id);
 
+    /** {@code PUT /flashcards/cards/{id}/images/{side}} - anh JPEG/PNG/WebP toi da 1 MB, server tra 204. */
+    @NonNull
+    @PUT("flashcards/cards/{id}/images/{side}")
+    Call<ApiResponse<Void>> putFlashcardImage(
+            @Path("id") long id,
+            @NonNull @Path("side") String side,
+            @NonNull @Body RequestBody content
+    );
+
+    /** {@code GET /flashcards/cards/{id}/images/{side}} - byte anh tho, khong boc envelope. */
+    @NonNull
+    @GET("flashcards/cards/{id}/images/{side}")
+    Call<okhttp3.ResponseBody> flashcardImage(
+            @Path("id") long id,
+            @NonNull @Path("side") String side
+    );
+
     /** {@code POST /flashcards/sets/{id}/results} - ghi ket qua mot luot hoc (201). */
     @NonNull
     @POST("flashcards/sets/{id}/results")

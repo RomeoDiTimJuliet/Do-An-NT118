@@ -1052,6 +1052,11 @@
         <string name="dlg_mission_repeat_help_title">Lặp lại trong ngày</string>
         <string name="dlg_mission_repeat_help_message">Bật để đánh dấu mục tiêu này có thể hoàn thành nhiều lần trong cùng một ngày. Hiện tại tuỳ chọn chỉ được lưu cùng mục tiêu, chưa thay đổi cách tính tiến độ.</string>
         <string name="toast_calendar_reminder_soon">Tính năng nhắc trước sẽ sớm có</string>
+        <string name="toast_flashcard_saved">Đã lưu bộ thẻ</string>
+        <string name="toast_flashcard_image_selected">Đã chọn ảnh. Nhấn giữ nút ảnh để bỏ</string>
+        <string name="toast_flashcard_image_cleared">Đã bỏ ảnh</string>
+        <string name="toast_flashcard_image_unreadable">Không đọc được ảnh này, hãy chọn ảnh khác</string>
+        <string name="toast_flashcard_image_upload_failed">Đã lưu bộ thẻ nhưng %1$d ảnh chưa gửi được</string>
         <string name="toast_calendar_export_empty">Chưa có sự kiện nào để xuất</string>
         <string name="toast_calendar_export_done">Đã xuất lịch ra file .ics</string>
         <string name="toast_calendar_export_failed">Không ghi được file, thử chọn nơi lưu khác</string>

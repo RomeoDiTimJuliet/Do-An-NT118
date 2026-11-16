@@ -435,10 +435,12 @@ class GoogleAuthIntegrationTest {
 
     @Test
     @Order(13)
-    void googleAccountCannotTakeEmailOfPasswordAccount() throws Exception {
+    void verifiedGoogleEmailLinksExistingPasswordAccountAndLogsInDirectly()
+            throws Exception {
 
-        // Email nay da thuoc tai khoan dang ky bang so dien thoai.
-        // Chinh sach: khong tu dong gop tai khoan -> 409, khong tao trung.
+        // Email nay da thuoc tai khoan dang ky bang so dien thoai. Email Google
+        // da duoc verifier xac nhan nen lien ket vao user hien co va cap phien
+        // ngay, khong bat nguoi dung nhap lai mat khau.
         when(googleTokenVerifier.verify("taken-email-token")).thenReturn(
                 new GoogleTokenVerifier.GoogleIdentity(
                         "google-sub-9009",
@@ -450,13 +452,19 @@ class GoogleAuthIntegrationTest {
                 )
         );
 
-        postJson(
+        JsonNode data = postJson(
                 "/api/v1/auth/oauth/google",
                 """
                 {"idToken": "taken-email-token"}
                 """,
-                409
+                200
         );
+
+        assertFalse(data.get("onboardingRequired").asBoolean());
+        assertEquals("DONE", data.get("nextStep").asText());
+        assertNotNull(data.get("session"));
+        assertFalse(data.get("session").get("accessToken").asText().isBlank());
+        assertEquals(TAKEN_EMAIL, data.get("account").get("email").asText());
     }
 
     // ------------------------------------------------------------------

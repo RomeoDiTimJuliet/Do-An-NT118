@@ -6,6 +6,7 @@ import com.example.demo.dto.ResetPasswordRequest;
 import com.example.demo.dto.ChangePasswordRequest;
 
 import com.example.demo.service.PasswordService;
+import com.example.demo.security.RecoveryRateLimiter;
 
 import jakarta.validation.Valid;
 
@@ -14,22 +15,30 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 @RestController
 @RequestMapping("/api/v1/auth/password")
 public class PasswordController {
 
     private final PasswordService passwordService;
+    private final RecoveryRateLimiter recoveryRateLimiter;
 
     public PasswordController(
-            PasswordService passwordService
+            PasswordService passwordService,
+            RecoveryRateLimiter recoveryRateLimiter
     ) {
         this.passwordService = passwordService;
+        this.recoveryRateLimiter = recoveryRateLimiter;
     }
 
     @PostMapping("/forgot")
     public ResponseEntity<ApiResponse<Void>> forgotPassword(
             @Valid @RequestBody ForgotPasswordRequest request
+            , HttpServletRequest httpRequest
     ) {
+
+        recoveryRateLimiter.checkForgot(clientIp(httpRequest), request.phoneNumber());
 
         passwordService.forgotPassword(request);
 
@@ -45,7 +54,10 @@ public class PasswordController {
     @PostMapping("/reset")
     public ResponseEntity<ApiResponse<Void>> resetPassword(
             @Valid @RequestBody ResetPasswordRequest request
+            , HttpServletRequest httpRequest
     ) {
+
+        recoveryRateLimiter.checkReset(clientIp(httpRequest), request.phoneNumber());
 
         var result = passwordService.resetPassword(request);
 
@@ -127,5 +139,19 @@ public class PasswordController {
                         null
                 )
         );
+    }
+
+    private String clientIp(HttpServletRequest request) {
+        String cloudflareIp = request.getHeader("CF-Connecting-IP");
+        if (cloudflareIp != null && !cloudflareIp.isBlank()) {
+            return cloudflareIp.trim();
+        }
+
+        String forwardedFor = request.getHeader("X-Forwarded-For");
+        if (forwardedFor != null && !forwardedFor.isBlank()) {
+            return forwardedFor.split(",")[0].trim();
+        }
+
+        return request.getRemoteAddr();
     }
 }

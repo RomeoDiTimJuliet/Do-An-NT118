@@ -29,6 +29,9 @@ public final class FlashcardImportParser {
     public static final int MAX_CARDS = 500;
     public static final int MAX_BYTES = 5 * 1024 * 1024;
 
+    /** Ô dài hơn mức này chắc chắn vượt giới hạn định nghĩa (2000), nên dừng đọc sớm. */
+    private static final int MAX_CELL = 2001;
+
     private static final Pattern LINE_PREFIX =
             Pattern.compile("^(?:[-*+\\u2022]\\s+|\\d+[).]\\s+)");
     private static final Pattern SPACED_DASH = Pattern.compile("\\s[-\\u2013\\u2014]\\s");
@@ -99,14 +102,20 @@ public final class FlashcardImportParser {
     private static List<FlashcardInput> parseText(String text) {
 
         List<FlashcardInput> cards = new ArrayList<>();
-        String[] lines = text.split("\\R", -1);
+        int lineNumber = 0;
 
-        for (int i = 0; i < lines.length; i++) {
+        for (java.util.Iterator<String> it = text.lines().iterator(); it.hasNext(); ) {
 
-            String line = lines[i].strip();
+            String line = it.next().strip();
+            lineNumber++;
+            int i = lineNumber - 1;
 
             if (line.isEmpty() || line.startsWith("#")) {
                 continue;
+            }
+
+            if (line.length() > 2 * MAX_CELL) {
+                throw new IllegalArgumentException("Dòng " + lineNumber + ": dòng quá dài");
             }
 
             line = LINE_PREFIX.matcher(line).replaceFirst("").strip();
@@ -243,7 +252,7 @@ public final class FlashcardImportParser {
                     if (ch == '\n') {
                         line++;
                     }
-                    cell.append(ch);
+                    appendChecked(cell, ch, line);
                 }
             } else if (ch == '"' && cell.length() == 0) {
                 quoted = true;
@@ -255,21 +264,50 @@ public final class FlashcardImportParser {
             } else if (ch == '\n') {
                 cells.add(cell.toString());
                 cell.setLength(0);
-                rows.add(new Row(rowLine, cells));
+                // Dong trong khong tao Row: tep toan "\n" khong duoc phinh bo nho.
+                if (!isBlankRow(cells)) {
+                    addRow(rows, new Row(rowLine, cells));
+                }
                 cells = new ArrayList<>();
                 line++;
                 rowLine = line;
             } else {
-                cell.append(ch);
+                appendChecked(cell, ch, line);
             }
         }
 
         if (cell.length() > 0 || !cells.isEmpty()) {
             cells.add(cell.toString());
-            rows.add(new Row(rowLine, cells));
+            if (!isBlankRow(cells)) {
+                addRow(rows, new Row(rowLine, cells));
+            }
         }
 
         return rows;
+    }
+
+    private static boolean isBlankRow(List<String> cells) {
+        for (String cell : cells) {
+            if (!cell.isBlank()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** Cho phep them 1 dong tieu de so voi so the toi da. */
+    private static void addRow(List<Row> rows, Row row) {
+        if (rows.size() >= MAX_CARDS + 1) {
+            throw new IllegalArgumentException("Mỗi bộ tối đa " + MAX_CARDS + " thẻ");
+        }
+        rows.add(row);
+    }
+
+    private static void appendChecked(StringBuilder cell, char ch, int line) {
+        if (cell.length() >= MAX_CELL) {
+            throw new IllegalArgumentException("Dòng " + line + ": ô quá dài");
+        }
+        cell.append(ch);
     }
 
     // ---------------------------------------------------------------- chung

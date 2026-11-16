@@ -106,9 +106,7 @@ class StudyProxyControllerTest {
     void forwardsMethodPathAndBearerToken() throws Exception {
 
         ResponseEntity<byte[]> response = controller.forward(
-                request("GET", "/api/v1/study-sessions/active"),
-                null
-        );
+                request("GET", "/api/v1/study-sessions/active"));
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
 
@@ -132,7 +130,7 @@ class StudyProxyControllerTest {
         );
         request.setQueryString("tz=Asia%2FHo_Chi_Minh");
 
-        controller.forward(request, null);
+        controller.forward(request);
 
         Map<String, String> sent = only();
 
@@ -148,15 +146,41 @@ class StudyProxyControllerTest {
         MockHttpServletRequest request = request("POST", "/api/v1/study-sessions/start");
         request.setContentType("application/json");
 
-        controller.forward(
-                request,
-                "{\"activityType\":\"OUTSIDE_STUDY\"}".getBytes(StandardCharsets.UTF_8)
-        );
+        request.setContent("{\"activityType\":\"OUTSIDE_STUDY\"}".getBytes(StandardCharsets.UTF_8));
+
+        controller.forward(request);
 
         Map<String, String> sent = only();
 
         assertEquals("{\"activityType\":\"OUTSIDE_STUDY\"}", sent.get("body"));
         assertTrue(sent.get("contentType").startsWith("application/json"));
+    }
+
+    @Test
+    void oversizedBodyIsRejectedWithoutReachingStudyService() throws Exception {
+
+        MockHttpServletRequest request = request("POST", "/api/v1/flashcards/sets");
+        request.setContentType("application/json");
+        request.setContent(new byte[StudyProxyController.DEFAULT_BODY_LIMIT + 1]);
+
+        ResponseEntity<byte[]> response = controller.forward(request);
+
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, response.getStatusCode());
+        assertTrue(received.isEmpty(), "Study Service không được nhận request quá lớn");
+    }
+
+    @Test
+    void importRouteAllowsLargerBodyThanOtherRoutes() throws Exception {
+
+        MockHttpServletRequest ok = request("POST", "/api/v1/flashcards/sets/import");
+        ok.setContent(new byte[StudyProxyController.DEFAULT_BODY_LIMIT + 1]);
+
+        assertEquals(HttpStatus.OK, controller.forward(ok).getStatusCode());
+
+        MockHttpServletRequest tooBig = request("POST", "/api/v1/flashcards/sets/import");
+        tooBig.setContent(new byte[StudyProxyController.IMPORT_BODY_LIMIT + 1]);
+
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, controller.forward(tooBig).getStatusCode());
     }
 
     @Test
@@ -169,9 +193,7 @@ class StudyProxyControllerTest {
                 """);
 
         ResponseEntity<byte[]> response = controller.forward(
-                request("GET", "/api/v1/study-sessions/active"),
-                null
-        );
+                request("GET", "/api/v1/study-sessions/active"));
 
         assertNotNull(response.getBody());
         String body = new String(response.getBody(), StandardCharsets.UTF_8);
@@ -190,9 +212,7 @@ class StudyProxyControllerTest {
         next.put("body", "");
 
         ResponseEntity<byte[]> response = controller.forward(
-                request("GET", "/api/v1/study-sessions/active"),
-                null
-        );
+                request("GET", "/api/v1/study-sessions/active"));
 
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         assertNull(response.getBody());
@@ -209,9 +229,7 @@ class StudyProxyControllerTest {
                 + "\"data\":null}");
 
         ResponseEntity<byte[]> response = controller.forward(
-                request("POST", "/api/v1/study-sessions/41/pick-up"),
-                null
-        );
+                request("POST", "/api/v1/study-sessions/41/pick-up"));
 
         assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
         assertTrue(new String(response.getBody(), StandardCharsets.UTF_8)
@@ -225,9 +243,7 @@ class StudyProxyControllerTest {
         next.put("body", "{\"success\":false,\"message\":\"Chưa được xác thực\",\"data\":null}");
 
         ResponseEntity<byte[]> response = controller.forward(
-                request("GET", "/api/v1/study-sessions/active"),
-                null
-        );
+                request("GET", "/api/v1/study-sessions/active"));
 
         assertEquals(HttpStatus.UNAUTHORIZED, response.getStatusCode());
     }
@@ -246,9 +262,7 @@ class StudyProxyControllerTest {
         );
 
         ResponseEntity<byte[]> response = offline.forward(
-                request("GET", "/api/v1/study-sessions/active"),
-                null
-        );
+                request("GET", "/api/v1/study-sessions/active"));
 
         assertEquals(HttpStatus.SERVICE_UNAVAILABLE, response.getStatusCode());
         assertNotNull(response.getBody());

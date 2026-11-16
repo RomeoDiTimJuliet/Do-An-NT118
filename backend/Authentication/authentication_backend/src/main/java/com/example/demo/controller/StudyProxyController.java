@@ -9,7 +9,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.ResourceAccessException;
@@ -87,10 +86,21 @@ public class StudyProxyController {
             "/api/v1/schedule-events/**",
             "/api/v1/flashcards/**"
     })
-    public ResponseEntity<byte[]> forward(
-            HttpServletRequest request,
-            @RequestBody(required = false) byte[] body
-    ) {
+    public ResponseEntity<byte[]> forward(HttpServletRequest request) throws IOException {
+
+        int limit = bodyLimit(request);
+
+        // Chan truoc khi doc: neu khong, mot request lon se bi gom het vao heap
+        // cua auth service roi moi toi kiem tra kich thuoc o Study Service.
+        if (request.getContentLengthLong() > limit) {
+            return payloadTooLarge();
+        }
+
+        byte[] body = request.getInputStream().readNBytes(limit + 1);
+
+        if (body.length > limit) {
+            return payloadTooLarge();
+        }
 
         HttpMethod method = HttpMethod.valueOf(request.getMethod());
 
@@ -189,6 +199,30 @@ public class StudyProxyController {
         return URI.create(query == null || query.isEmpty()
                 ? path
                 : path + "?" + query);
+    }
+
+    /** Nhap tep flashcard toi da 5 MB (cong du phong); moi route con lai chi nhan JSON nho. */
+    static final int IMPORT_BODY_LIMIT = 5 * 1024 * 1024 + 1024;
+    static final int DEFAULT_BODY_LIMIT = 256 * 1024;
+
+    private static int bodyLimit(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path != null && path.endsWith("/flashcards/sets/import")
+                ? IMPORT_BODY_LIMIT
+                : DEFAULT_BODY_LIMIT;
+    }
+
+    private static ResponseEntity<byte[]> payloadTooLarge() {
+
+        byte[] body = ("{\"success\":false,"
+                + "\"message\":\"Dữ liệu gửi lên quá lớn.\","
+                + "\"data\":null}")
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+
+        return ResponseEntity
+                .status(HttpStatus.PAYLOAD_TOO_LARGE)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(body);
     }
 
     private static byte[] readAll(InputStream stream) {

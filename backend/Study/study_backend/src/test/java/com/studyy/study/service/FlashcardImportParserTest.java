@@ -82,6 +82,30 @@ class FlashcardImportParserTest {
     }
 
     @Test
+    void blankLinesAreSkippedWithoutBuildingRows() {
+
+        String blanks = "\n".repeat(200_000);
+
+        List<FlashcardInput> cards = parse("a.csv", blanks + "a,b\n" + blanks + "c,d\n");
+
+        assertEquals(2, cards.size());
+        assertThrows(IllegalArgumentException.class, () -> parse("a.csv", blanks));
+    }
+
+    @Test
+    void rejectsOversizedCellAndTooManyCsvRows() {
+
+        String longCell = "x".repeat(5_000);
+        assertThrows(IllegalArgumentException.class, () -> parse("a.csv", "a," + longCell + "\n"));
+
+        StringBuilder rows = new StringBuilder();
+        for (int i = 0; i < FlashcardImportParser.MAX_CARDS + 5; i++) {
+            rows.append("t").append(i).append(",d\n");
+        }
+        assertThrows(IllegalArgumentException.class, () -> parse("a.csv", rows.toString()));
+    }
+
+    @Test
     void rejectsEmptyAndOversizedFiles() {
 
         assertThrows(IllegalArgumentException.class, () -> parse("a.txt", "\n\n"));

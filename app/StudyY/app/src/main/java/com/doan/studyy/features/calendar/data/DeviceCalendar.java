@@ -81,6 +81,7 @@ public final class DeviceCalendar {
                 CalendarContract.Events.DURATION,
                 CalendarContract.Events.ALL_DAY,
                 CalendarContract.Events.RRULE,
+                CalendarContract.Events.ACCESS_LEVEL,
         };
 
         // Bo su kien da huy (STATUS 2) va ban ngoai le cua chuoi lap (ORIGINAL_ID khac null).
@@ -151,6 +152,9 @@ public final class DeviceCalendar {
                 end
         );
         event.setDeviceEventId(String.valueOf(c.getLong(0)));
+        int access = c.isNull(8) ? CalendarContract.Events.ACCESS_DEFAULT : c.getInt(8);
+        event.setLocalOnly(access == CalendarContract.Events.ACCESS_PRIVATE
+                || access == CalendarContract.Events.ACCESS_CONFIDENTIAL);
         event.setFromDevice(true);
         applyRule(event, c.getString(7), start);
         return event;

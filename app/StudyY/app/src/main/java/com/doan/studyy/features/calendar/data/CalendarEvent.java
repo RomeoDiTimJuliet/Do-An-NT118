@@ -49,6 +49,8 @@ public final class CalendarEvent {
     private String deviceEventId;
     /** True khi su kien duoc nhap tu lich thiet bi (khong tao trong app). */
     private boolean fromDevice;
+    /** True khi la su kien rieng tu/bao mat tren may: hien trong app nhung khong len server. */
+    private boolean localOnly;
 
     public CalendarEvent() {
         this.id = UUID.randomUUID().toString();
@@ -93,7 +95,16 @@ public final class CalendarEvent {
         copy.weekdays = new ArrayList<>(getWeekdays());
         copy.deviceEventId = deviceEventId;
         copy.fromDevice = fromDevice;
+        copy.localOnly = localOnly;
         return copy;
+    }
+
+    public boolean isLocalOnly() {
+        return localOnly;
+    }
+
+    public void setLocalOnly(boolean localOnly) {
+        this.localOnly = localOnly;
     }
 
     @Nullable

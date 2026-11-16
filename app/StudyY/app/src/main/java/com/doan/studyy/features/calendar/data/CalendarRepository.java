@@ -32,6 +32,7 @@ public final class CalendarRepository {
 
     private static final String PREF_NAME = "studyy_calendar";
     private static final String KEY_EVENTS = "events";
+    private static final String KEY_SYNC_DEVICE = "sync_device_to_server";
 
     private static final Object LOCK = new Object();
 
@@ -193,8 +194,7 @@ public final class CalendarRepository {
         }
 
         if (event.isFromDevice()) {
-            CalendarSync.syncDevice(
-                    java.util.Collections.singletonList(event), new ArrayList<>(), null);
+            pushDevice(java.util.Collections.singletonList(event), new ArrayList<>());
         } else {
             CalendarSync.push(event);
         }
@@ -211,6 +211,7 @@ public final class CalendarRepository {
     void mergeDeviceEvents(@NonNull List<CalendarEvent> device) {
         List<CalendarEvent> changed = new ArrayList<>();
         List<CalendarEvent> removedEvents = new ArrayList<>();
+        List<String> becamePrivate = new ArrayList<>();
 
         synchronized (LOCK) {
             List<CalendarEvent> events = readAll();
@@ -242,6 +243,11 @@ public final class CalendarRepository {
                     changed.add(incoming);
                     dirty = true;
                 } else if (differs(local, incoming)) {
+                    if (incoming.isLocalOnly() && !local.isLocalOnly()) {
+                        // Vua doi sang rieng tu: go ban da gui len server.
+                        becamePrivate.add(deviceId);
+                    }
+                    local.setLocalOnly(incoming.isLocalOnly());
                     local.setTitle(incoming.getTitle());
                     local.setNote(incoming.getNote());
                     local.setStartMillis(incoming.getStartMillis());
@@ -282,7 +288,7 @@ public final class CalendarRepository {
                 CalendarSync.push(event);
             }
         }
-        List<String> deletedExternalIds = new ArrayList<>();
+        List<String> deletedExternalIds = new ArrayList<>(becamePrivate);
         for (CalendarEvent event : removedEvents) {
             if (event.isFromDevice()) {
                 deletedExternalIds.add(event.getDeviceEventId());
@@ -290,7 +296,57 @@ public final class CalendarRepository {
                 CalendarSync.remove(event.getId());
             }
         }
-        CalendarSync.syncDevice(deviceBatch, deletedExternalIds, null);
+        pushDevice(deviceBatch, deletedExternalIds);
+    }
+
+    /** Dong bo lich thiet bi len server dang bat (mac dinh tat). */
+    public boolean isDeviceSyncEnabled() {
+        return prefs.getBoolean(KEY_SYNC_DEVICE, false);
+    }
+
+    /**
+     * Bat/tat gui su kien nhap tu lich thiet bi len server.
+     *
+     * <p>Bat: gui ngay cac su kien dang co. Tat: go chung khoi server de du
+     * lieu da gui khong nam lai ngoai y muon.
+     */
+    public void setDeviceSyncEnabled(boolean enabled) {
+        List<CalendarEvent> deviceEvents = new ArrayList<>();
+        synchronized (LOCK) {
+            prefs.edit().putBoolean(KEY_SYNC_DEVICE, enabled).apply();
+            for (CalendarEvent event : readAll()) {
+                if (event.isFromDevice() && event.getDeviceEventId() != null) {
+                    deviceEvents.add(event);
+                }
+            }
+        }
+
+        if (enabled) {
+            pushDevice(deviceEvents, new ArrayList<>());
+            return;
+        }
+
+        List<String> ids = new ArrayList<>();
+        for (CalendarEvent event : deviceEvents) {
+            ids.add(event.getDeviceEventId());
+        }
+        CalendarSync.syncDevice(new ArrayList<>(), ids, null);
+    }
+
+    /**
+     * Gui su kien nhap tu may. Chi gui khi nguoi dung da bat dong bo va bo qua
+     * su kien rieng tu; yeu cau xoa luon duoc gui (xoa tren server khong ro ri gi).
+     */
+    private void pushDevice(@NonNull List<CalendarEvent> events, @NonNull List<String> deleted) {
+        List<CalendarEvent> allowed = new ArrayList<>();
+        if (isDeviceSyncEnabled()) {
+            for (CalendarEvent event : events) {
+                if (!event.isLocalOnly()) {
+                    allowed.add(event);
+                }
+            }
+        }
+        CalendarSync.syncDevice(allowed, deleted, null);
     }
 
     /** Gan id su kien tren lich may cho su kien vua duoc ghi xuong may. */
@@ -313,6 +369,7 @@ public final class CalendarRepository {
                 || !java.util.Objects.equals(a.getNote(), b.getNote())
                 || a.getStartMillis() != b.getStartMillis()
                 || a.getEndMillis() != b.getEndMillis()
+                || a.isLocalOnly() != b.isLocalOnly()
                 || a.getRecurrence() != b.getRecurrence()
                 || !a.getWeekdays().equals(b.getWeekdays());
     }
@@ -338,10 +395,7 @@ public final class CalendarRepository {
         }
 
         if (fromDevice && deviceEventId != null) {
-            CalendarSync.syncDevice(
-                    new ArrayList<>(),
-                    java.util.Collections.singletonList(deviceEventId),
-                    null);
+            pushDevice(new ArrayList<>(), java.util.Collections.singletonList(deviceEventId));
         } else {
             CalendarSync.remove(id);
         }

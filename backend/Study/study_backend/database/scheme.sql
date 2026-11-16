@@ -1,10 +1,26 @@
+-- ==============================================================
+-- Schema day du cho Study Service (DB: studyy_dtb, schema: study)
+--
+-- Day la ban chuan (trang thai sau migration v6). Tren production
+-- DUNG chay file nay khi DB da co du lieu — chay migrate_v6_study.sql
+-- (idempotent) de nang cap. File nay dung cho DB moi hoan toan.
+--
+--   sudo -u postgres psql -d studyy_dtb -f scheme.sql
+-- ==============================================================
+
 CREATE SCHEMA IF NOT EXISTS study;
 
+-- --------------------------------------------------------------
+-- Phien hoc
+-- --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS study.study_sessions (
 
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
 
-    -- ID user lấy từ Authentication Service
+    -- Optimistic locking: chan 2 request dong thoi ghi de nhau
+    version BIGINT NOT NULL DEFAULT 0,
+
+    -- ID user lay tu Authentication Service (khong co FK cross-service)
     user_id BIGINT NOT NULL,
 
     activity_type VARCHAR(30) NOT NULL,
@@ -15,7 +31,14 @@ CREATE TABLE IF NOT EXISTS study.study_sessions (
 
     ended_at TIMESTAMPTZ,
 
+    -- Cache doi soat; nguon su that la tong duration_seconds cua segment
     total_active_seconds BIGINT NOT NULL DEFAULT 0,
+
+    -- Lan cuoi client con song (heartbeat). NULL = client chua gui.
+    last_heartbeat_at TIMESTAMPTZ,
+
+    -- MANUAL / LOGOUT / STALE
+    closed_reason VARCHAR(20),
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -46,6 +69,12 @@ CREATE TABLE IF NOT EXISTS study.study_sessions (
     CONSTRAINT chk_study_sessions_total_active_seconds
     CHECK ( total_active_seconds >= 0 ),
 
+    CONSTRAINT chk_study_sessions_closed_reason
+    CHECK (
+        closed_reason IS NULL
+        OR closed_reason IN ('MANUAL', 'LOGOUT', 'STALE')
+    ),
+
     CONSTRAINT chk_study_sessions_time
     CHECK (
               ended_at IS NULL
@@ -64,9 +93,14 @@ CREATE TABLE IF NOT EXISTS study.study_sessions (
     )
 );
 
+-- --------------------------------------------------------------
+-- Segment hoc (moi doan STUDYING lien tuc)
+-- --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS study.study_session_segments (
 
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    version BIGINT NOT NULL DEFAULT 0,
 
     session_id BIGINT NOT NULL,
 
@@ -74,7 +108,11 @@ CREATE TABLE IF NOT EXISTS study.study_session_segments (
 
     ended_at TIMESTAMPTZ,
 
+    -- Giay, lam tron den giay gan nhat (Math.round)
     duration_seconds BIGINT,
+
+    -- MANUAL / LOGOUT / STALE
+    close_reason VARCHAR(20),
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -97,6 +135,12 @@ CREATE TABLE IF NOT EXISTS study.study_session_segments (
               OR duration_seconds >= 0
           ),
 
+    CONSTRAINT chk_study_session_segments_close_reason
+    CHECK (
+              close_reason IS NULL
+              OR close_reason IN ('MANUAL', 'LOGOUT', 'STALE')
+          ),
+
     CONSTRAINT chk_study_session_segments_state
     CHECK ( (
         ended_at IS NULL
@@ -109,6 +153,9 @@ CREATE TABLE IF NOT EXISTS study.study_session_segments (
         )
 );
 
+-- --------------------------------------------------------------
+-- Index
+-- --------------------------------------------------------------
 CREATE INDEX IF NOT EXISTS idx_study_sessions_user_id
     ON study.study_sessions(user_id);
 
@@ -118,6 +165,11 @@ CREATE INDEX IF NOT EXISTS idx_study_sessions_user_started_at
 CREATE INDEX IF NOT EXISTS idx_study_sessions_activity_type
     ON study.study_sessions(activity_type);
 
+-- Job quet phien treo chi quan tam phien STUDYING
+CREATE INDEX IF NOT EXISTS idx_study_sessions_studying_heartbeat
+    ON study.study_sessions(last_heartbeat_at)
+    WHERE status = 'STUDYING';
+
 CREATE INDEX IF NOT EXISTS idx_study_segments_session_id
     ON study.study_session_segments(session_id);
 
@@ -125,7 +177,7 @@ CREATE INDEX IF NOT EXISTS idx_study_segments_started_at
     ON study.study_session_segments(started_at);
 
 
--- Một user chỉ có tối đa 1 Study Session chưa kết thúc
+-- Mot user chi co toi da 1 phien chua ket thuc
 CREATE UNIQUE INDEX IF NOT EXISTS uq_study_sessions_one_active_per_user
     ON study.study_sessions(user_id)
     WHERE status IN (
@@ -134,8 +186,22 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_study_sessions_one_active_per_user
     'PAUSED'
     );
 
--- Một session chỉ có tối đa 1 segment đang chạy
+-- Mot session chi co toi da 1 segment dang chay
 CREATE UNIQUE INDEX IF NOT EXISTS uq_study_segments_one_open_per_session
     ON study.study_session_segments(session_id)
     WHERE ended_at IS NULL;
 
+-- --------------------------------------------------------------
+-- Quyen cho role ung dung
+-- --------------------------------------------------------------
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'studyy_app') THEN
+        GRANT USAGE ON SCHEMA study TO studyy_app;
+        GRANT SELECT, INSERT, UPDATE, DELETE
+            ON ALL TABLES IN SCHEMA study TO studyy_app;
+        GRANT USAGE, SELECT
+            ON ALL SEQUENCES IN SCHEMA study TO studyy_app;
+    END IF;
+END
+$$;

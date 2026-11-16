@@ -1,6 +1,7 @@
 package com.studyy.study.repository;
 
 import com.studyy.study.entity.StudySession;
+import com.studyy.study.enums.StudyActivityType;
 import com.studyy.study.enums.StudySessionStatus;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -36,6 +37,24 @@ public interface StudySessionRepository
      * chi la cache de doc nhanh. Ham nay dung de doi soat sau moi lan dong
      * segment, tranh truong hop mot bug cong don lam sai vinh vien.
      */
+    /** Tổng giây các phiên đã kết thúc của một loại, bắt đầu trong [from, to). */
+    @Query("""
+            SELECT COALESCE(SUM(s.totalActiveSeconds), 0)
+              FROM StudySession s
+             WHERE s.userId = :userId
+               AND s.activityType = :type
+               AND s.status = :status
+               AND s.startedAt >= :from
+               AND s.startedAt < :to
+            """)
+    long sumCompletedSeconds(
+            @Param("userId") Long userId,
+            @Param("type") StudyActivityType type,
+            @Param("status") StudySessionStatus status,
+            @Param("from") java.time.Instant from,
+            @Param("to") java.time.Instant to
+    );
+
     @Query("""
             SELECT COALESCE(SUM(sg.durationSeconds), 0)
               FROM StudySessionSegment sg

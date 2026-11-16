@@ -14,6 +14,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /** Khong tim thay muc tieu hoc tap (hoac khong thuoc user) -> 404. */
+    @ExceptionHandler(StudyGoalNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleGoalNotFound(
+            StudyGoalNotFoundException ex
+    ) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ApiResponse<>(false, ex.getMessage(), null));
+    }
+
     /** Khong tim thay phien hoc (hoac khong thuoc user) → 404. */
     @ExceptionHandler(StudySessionNotFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleNotFound(

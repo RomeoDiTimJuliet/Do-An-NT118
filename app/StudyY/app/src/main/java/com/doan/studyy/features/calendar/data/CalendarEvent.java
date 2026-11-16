@@ -44,6 +44,11 @@ public final class CalendarEvent {
     private Recurrence recurrence;
     @Nullable
     private List<Integer> weekdays;
+    /** Id su kien trong CalendarProvider cua thiet bi; null neu chi ton tai trong app. */
+    @Nullable
+    private String deviceEventId;
+    /** True khi su kien duoc nhap tu lich thiet bi (khong tao trong app). */
+    private boolean fromDevice;
 
     public CalendarEvent() {
         this.id = UUID.randomUUID().toString();
@@ -86,7 +91,26 @@ public final class CalendarEvent {
         copy.colorKey = colorKey;
         copy.recurrence = getRecurrence();
         copy.weekdays = new ArrayList<>(getWeekdays());
+        copy.deviceEventId = deviceEventId;
+        copy.fromDevice = fromDevice;
         return copy;
+    }
+
+    @Nullable
+    public String getDeviceEventId() {
+        return deviceEventId;
+    }
+
+    public void setDeviceEventId(@Nullable String deviceEventId) {
+        this.deviceEventId = deviceEventId;
+    }
+
+    public boolean isFromDevice() {
+        return fromDevice;
+    }
+
+    public void setFromDevice(boolean fromDevice) {
+        this.fromDevice = fromDevice;
     }
 
     @NonNull

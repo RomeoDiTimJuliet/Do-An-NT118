@@ -37,10 +37,12 @@ public final class CalendarRepository {
 
     private static volatile CalendarRepository instance;
 
+    private final Context appContext;
     private final SharedPreferences prefs;
     private final Gson gson = new Gson();
 
-    private CalendarRepository(@NonNull SharedPreferences prefs) {
+    private CalendarRepository(@NonNull Context appContext, @NonNull SharedPreferences prefs) {
+        this.appContext = appContext;
         this.prefs = prefs;
     }
 
@@ -56,9 +58,10 @@ public final class CalendarRepository {
             synchronized (LOCK) {
                 current = instance;
                 if (current == null) {
+                    Context app = context.getApplicationContext();
                     current = new CalendarRepository(
-                            context.getApplicationContext()
-                                    .getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+                            app,
+                            app.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
                     );
                     instance = current;
                 }
@@ -176,6 +179,9 @@ public final class CalendarRepository {
             List<CalendarEvent> events = readAll();
             int existing = indexOf(events, event.getId());
             if (existing >= 0) {
+                if (event.getDeviceEventId() == null) {
+                    event.setDeviceEventId(events.get(existing).getDeviceEventId());
+                }
                 events.set(existing, event);
             } else {
                 events.add(event);
@@ -184,8 +190,107 @@ public final class CalendarRepository {
         }
 
         CalendarSync.push(event);
+        DeviceCalendarSync.mirrorSave(appContext, event.duplicate());
 
         return event;
+    }
+
+    /**
+     * Gop su kien doc tu lich thiet bi: them moi, cap nhat noi dung, va go su
+     * kien da bi xoa tren may. Su kien do app tao (chua co deviceEventId) khong bi dong toi.
+     * Chay o luong nen cua {@link DeviceCalendarSync}.
+     */
+    void mergeDeviceEvents(@NonNull List<CalendarEvent> device) {
+        List<CalendarEvent> changed = new ArrayList<>();
+        List<String> removed = new ArrayList<>();
+
+        synchronized (LOCK) {
+            List<CalendarEvent> events = readAll();
+            boolean dirty = false;
+
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            for (CalendarEvent incoming : device) {
+                String deviceId = incoming.getDeviceEventId();
+                if (deviceId == null) {
+                    continue;
+                }
+                seen.add(deviceId);
+
+                CalendarEvent local = null;
+                for (CalendarEvent candidate : events) {
+                    if (deviceId.equals(candidate.getDeviceEventId())) {
+                        local = candidate;
+                        break;
+                    }
+                }
+
+                if (local == null) {
+                    events.add(incoming);
+                    changed.add(incoming);
+                    dirty = true;
+                } else if (differs(local, incoming)) {
+                    local.setTitle(incoming.getTitle());
+                    local.setNote(incoming.getNote());
+                    local.setStartMillis(incoming.getStartMillis());
+                    local.setEndMillis(incoming.getEndMillis());
+                    local.setRecurrence(incoming.getRecurrence());
+                    local.setWeekdays(incoming.getWeekdays());
+                    changed.add(local);
+                    dirty = true;
+                }
+            }
+
+            // Doc bi cat o MAX_EVENTS hoac ngoai cua so LOOKBACK thi khong the ket luan "da xoa".
+            if (device.size() < DeviceCalendar.MAX_EVENTS) {
+                long cutoff = System.currentTimeMillis() - DeviceCalendar.LOOKBACK_MILLIS;
+                for (int i = events.size() - 1; i >= 0; i--) {
+                    CalendarEvent local = events.get(i);
+                    String deviceId = local.getDeviceEventId();
+                    if (deviceId != null
+                            && !seen.contains(deviceId)
+                            && (local.isRecurring() || local.getStartMillis() >= cutoff)) {
+                        events.remove(i);
+                        removed.add(local.getId());
+                        dirty = true;
+                    }
+                }
+            }
+
+            if (dirty) {
+                writeAll(events);
+            }
+        }
+
+        for (CalendarEvent event : changed) {
+            CalendarSync.push(event);
+        }
+        for (String id : removed) {
+            CalendarSync.remove(id);
+        }
+    }
+
+    /** Gan id su kien tren lich may cho su kien vua duoc ghi xuong may. */
+    void linkDevice(@NonNull String id, @NonNull String deviceEventId) {
+        synchronized (LOCK) {
+            List<CalendarEvent> events = readAll();
+            int index = indexOf(events, id);
+            if (index < 0) {
+                // Da bi xoa trong luc dang ghi xuong may: go ban vua tao tren may.
+                DeviceCalendarSync.mirrorDelete(appContext, deviceEventId);
+                return;
+            }
+            events.get(index).setDeviceEventId(deviceEventId);
+            writeAll(events);
+        }
+    }
+
+    private static boolean differs(@NonNull CalendarEvent a, @NonNull CalendarEvent b) {
+        return !a.getTitle().equals(b.getTitle())
+                || !java.util.Objects.equals(a.getNote(), b.getNote())
+                || a.getStartMillis() != b.getStartMillis()
+                || a.getEndMillis() != b.getEndMillis()
+                || a.getRecurrence() != b.getRecurrence()
+                || !a.getWeekdays().equals(b.getWeekdays());
     }
 
     /** Xoa theo id; khong lam gi neu id khong ton tai. */
@@ -194,17 +299,19 @@ public final class CalendarRepository {
             return;
         }
 
+        String deviceEventId;
         synchronized (LOCK) {
             List<CalendarEvent> events = readAll();
             int existing = indexOf(events, id);
             if (existing < 0) {
                 return;
             }
-            events.remove(existing);
+            deviceEventId = events.remove(existing).getDeviceEventId();
             writeAll(events);
         }
 
         CalendarSync.remove(id);
+        DeviceCalendarSync.mirrorDelete(appContext, deviceEventId);
     }
 
     /** Su kien goc theo id, null neu khong con. */

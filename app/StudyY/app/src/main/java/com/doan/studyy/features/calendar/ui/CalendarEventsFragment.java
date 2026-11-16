@@ -1,9 +1,12 @@
 package com.doan.studyy.features.calendar.ui;
 
+import android.Manifest;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.SavedStateHandle;
@@ -17,6 +20,8 @@ import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S06CalendarEventsFragmentBinding;
 import com.doan.studyy.features.calendar.data.CalendarEvent;
+import com.doan.studyy.features.calendar.data.DeviceCalendar;
+import com.doan.studyy.features.calendar.data.DeviceCalendarSync;
 import com.doan.studyy.features.calendar.viewmodel.CalendarViewModel;
 
 import java.time.LocalDate;
@@ -41,6 +46,14 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
 
     private final CalendarDayAdapter dayAdapter = new CalendarDayAdapter();
     private final CalendarEventAdapter eventAdapter = new CalendarEventAdapter();
+
+    /** Chi hoi quyen mot lan moi lan chay app, de khong lam phien khi quay lai man hinh. */
+    private static boolean permissionAsked;
+
+    private final ActivityResultLauncher<String[]> permissionLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.RequestMultiplePermissions(),
+                    result -> syncDeviceCalendar());
 
     public CalendarEventsFragment() {
     }
@@ -71,6 +84,28 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             viewModel.refresh();
         }
         consumeReloadFlag();
+
+        if (DeviceCalendar.canRead(requireContext())) {
+            syncDeviceCalendar();
+        } else if (!permissionAsked) {
+            permissionAsked = true;
+            permissionLauncher.launch(new String[]{
+                    Manifest.permission.READ_CALENDAR,
+                    Manifest.permission.WRITE_CALENDAR
+            });
+        }
+    }
+
+    /** Doc lich thiet bi, gop vao kho cuc bo roi ve lai man hinh. */
+    private void syncDeviceCalendar() {
+        if (!isAdded()) {
+            return;
+        }
+        DeviceCalendarSync.refresh(requireContext(), () -> {
+            if (viewModel != null && isAdded()) {
+                viewModel.refresh();
+            }
+        });
     }
 
     @Override

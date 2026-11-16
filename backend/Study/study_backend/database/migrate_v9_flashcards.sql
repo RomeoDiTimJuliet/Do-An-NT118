@@ -102,6 +102,10 @@ CREATE TABLE IF NOT EXISTS study.flashcard_progress (
     CHECK ( status IN ('MASTERED', 'REVIEW') )
 );
 
+-- Xoa the/bo the loc theo card_id (cascade) nen can index bat dau bang card_id
+CREATE INDEX IF NOT EXISTS idx_flashcard_progress_card
+    ON study.flashcard_progress(card_id);
+
 -- Ket qua tung luot hoc
 CREATE TABLE IF NOT EXISTS study.flashcard_study_results (
 
@@ -130,6 +134,9 @@ CREATE TABLE IF NOT EXISTS study.flashcard_study_results (
 
 CREATE INDEX IF NOT EXISTS idx_flashcard_results_user_set
     ON study.flashcard_study_results(user_id, set_id, created_at DESC);
+
+CREATE INDEX IF NOT EXISTS idx_flashcard_results_set
+    ON study.flashcard_study_results(set_id);
 
 DO $$
 BEGIN

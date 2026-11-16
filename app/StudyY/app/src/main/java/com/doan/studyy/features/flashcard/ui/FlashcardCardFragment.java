@@ -87,6 +87,10 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
         });
 
         showSide(false);
+        if (!deck.isEmpty() && index < deck.size()) {
+            // View duoc tao lai giua luot hoc (xoay man hinh...): ve lai the dang hoc.
+            showCard();
+        }
         viewModel.load(setId);
     }
 
@@ -197,6 +201,12 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
         args.putLongArray(FlashcardResultsFragment.ARG_MASTERED, toArray(mastered));
         args.putLongArray(FlashcardResultsFragment.ARG_REVIEW, toArray(review));
         args.putLong(FlashcardResultsFragment.ARG_SECONDS, seconds);
+
+        // Quay lai tu man ket qua thi bat dau luot moi, khong gui ket qua lan hai.
+        deck.clear();
+        mastered.clear();
+        review.clear();
+        index = 0;
 
         NavController controller = NavHostFragment.findNavController(this);
         NavRoutes.navigate(controller, R.id.cl_flashcard_results_root, null, args);

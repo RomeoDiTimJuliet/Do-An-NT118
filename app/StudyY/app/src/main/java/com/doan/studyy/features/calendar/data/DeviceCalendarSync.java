@@ -65,6 +65,11 @@ public final class DeviceCalendarSync {
         });
     }
 
+    /** True khi su kien tren may dang cho xoa; {@code mergeDeviceEvents} khong duoc nhap lai. */
+    static boolean isPendingDelete(@Nullable String deviceEventId) {
+        return deviceEventId != null && PENDING_DELETES.contains(deviceEventId);
+    }
+
     /** Ghi su kien vua luu trong app xuong lich may (them moi hoac sua). */
     static void mirrorSave(@NonNull Context context, @NonNull CalendarEvent snapshot) {
         final Context app = context.getApplicationContext();
@@ -74,7 +79,14 @@ public final class DeviceCalendarSync {
 
         IO.execute(() -> {
             try {
-                if (snapshot.getDeviceEventId() != null) {
+                // Doc lai id moi nhat: lan luu truoc co the da gan deviceEventId
+                // trong luc tac vu nay cho trong hang doi (tranh insert hai lan).
+                CalendarEvent latest = CalendarRepository.get(app).findById(snapshot.getId());
+                if (latest == null) {
+                    return;
+                }
+                if (latest.getDeviceEventId() != null) {
+                    snapshot.setDeviceEventId(latest.getDeviceEventId());
                     DeviceCalendar.update(app, snapshot);
                     return;
                 }

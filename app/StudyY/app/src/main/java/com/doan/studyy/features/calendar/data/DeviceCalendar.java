@@ -83,7 +83,11 @@ public final class DeviceCalendar {
                 CalendarContract.Events.RRULE,
         };
 
-        String selection = CalendarContract.Events.DELETED + " = 0 AND ("
+        // Bo su kien da huy (STATUS 2) va ban ngoai le cua chuoi lap (ORIGINAL_ID khac null).
+        String selection = CalendarContract.Events.DELETED + " = 0 AND "
+                + CalendarContract.Events.STATUS + " != "
+                + CalendarContract.Events.STATUS_CANCELED + " AND "
+                + CalendarContract.Events.ORIGINAL_ID + " IS NULL AND ("
                 + CalendarContract.Events.RRULE + " IS NOT NULL OR "
                 + CalendarContract.Events.DTSTART + " >= ?)";
         String[] args = {String.valueOf(System.currentTimeMillis() - LOOKBACK_MILLIS)};
@@ -129,9 +133,10 @@ public final class DeviceCalendar {
         if (allDay) {
             // Su kien ca ngay luu theo UTC; doi ve 0h theo gio may de khong lech ngay.
             ZoneId zone = ZoneId.systemDefault();
-            start = LocalDate.ofInstant(Instant.ofEpochMilli(start), ZoneOffset.UTC)
+            // Khong dung LocalDate.ofInstant (API 34): minSdk la 24.
+            start = Instant.ofEpochMilli(start).atZone(ZoneOffset.UTC).toLocalDate()
                     .atStartOfDay(zone).toInstant().toEpochMilli();
-            end = LocalDate.ofInstant(Instant.ofEpochMilli(end), ZoneOffset.UTC)
+            end = Instant.ofEpochMilli(end).atZone(ZoneOffset.UTC).toLocalDate()
                     .atStartOfDay(zone).toInstant().toEpochMilli();
             if (end <= start) {
                 end = start + 24L * 3600 * 1000;

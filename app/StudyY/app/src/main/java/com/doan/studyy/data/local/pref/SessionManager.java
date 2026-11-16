@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import com.doan.studyy.core.network.TokenStore;
 import com.doan.studyy.core.utils.Constants;
 import com.doan.studyy.data.model.AuthSession;
+import com.doan.studyy.features.calendar.data.CalendarRepository;
 
 /**
  * Luu JWT access token, refresh token va user id vao {@code SharedPreferences}
@@ -24,11 +25,12 @@ public final class SessionManager implements TokenStore {
 
     private static volatile SessionManager instance;
 
+    private final Context appContext;
     private final SharedPreferences prefs;
 
     public SessionManager(@NonNull Context context) {
-        this.prefs = context.getApplicationContext()
-                .getSharedPreferences(Constants.PREF_NAME, Context.MODE_PRIVATE);
+        this.appContext = context.getApplicationContext();
+        this.prefs = appContext.getSharedPreferences(Constants.PREF_NAME, Context.MODE_PRIVATE);
     }
 
     /**
@@ -167,6 +169,9 @@ public final class SessionManager implements TokenStore {
                 .remove(Constants.KEY_USER_NAME)
                 .remove(Constants.KEY_USER_INITIALS)
                 .apply();
+
+        // Lich luu cuc bo la cua tai khoan vua thoat: khong de nguoi dang nhap sau thay hoac day len.
+        CalendarRepository.get(appContext).clear();
     }
 
     @Nullable

@@ -94,7 +94,17 @@ public final class FlashcardImportFragment extends BaseScreenFragment {
                     post(() -> toast("Không đọc được tệp"));
                     return;
                 }
-                data = in.readNBytes(MAX_BYTES + 1);
+                // Khong dung InputStream.readNBytes (API 33): minSdk la 24.
+                java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                byte[] buffer = new byte[8192];
+                int read;
+                while ((read = in.read(buffer)) != -1) {
+                    out.write(buffer, 0, read);
+                    if (out.size() > MAX_BYTES) {
+                        break;
+                    }
+                }
+                data = out.toByteArray();
             } catch (IOException | SecurityException e) {
                 post(() -> toast("Không đọc được tệp"));
                 return;

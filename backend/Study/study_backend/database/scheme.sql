@@ -431,6 +431,12 @@ CREATE TABLE IF NOT EXISTS study.flashcard_study_results (
 CREATE INDEX IF NOT EXISTS idx_flashcard_results_user_set
     ON study.flashcard_study_results(user_id, set_id, created_at DESC);
 
+CREATE INDEX IF NOT EXISTS idx_flashcard_results_set
+    ON study.flashcard_study_results(set_id);
+
+CREATE INDEX IF NOT EXISTS idx_flashcard_progress_card
+    ON study.flashcard_progress(card_id);
+
 -- --------------------------------------------------------------
 -- Quyen cho role ung dung
 -- --------------------------------------------------------------

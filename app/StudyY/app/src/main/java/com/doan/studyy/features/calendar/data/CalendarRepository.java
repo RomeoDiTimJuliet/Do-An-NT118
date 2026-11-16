@@ -216,6 +216,11 @@ public final class CalendarRepository {
                 }
                 seen.add(deviceId);
 
+                // Kiem tra trong khoa: nguoi dung co the vua xoa su kien nay.
+                if (DeviceCalendarSync.isPendingDelete(deviceId)) {
+                    continue;
+                }
+
                 CalendarEvent local = null;
                 for (CalendarEvent candidate : events) {
                     if (deviceId.equals(candidate.getDeviceEventId())) {

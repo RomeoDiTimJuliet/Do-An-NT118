@@ -1,0 +1,38 @@
+package com.studyy.study.dto;
+
+import com.studyy.study.enums.ScheduleRecurrence;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+
+import java.time.Instant;
+import java.util.List;
+
+public record ScheduleEventRequest(
+
+        @NotBlank(message = "Tiêu đề sự kiện không được để trống")
+        @Size(max = 200, message = "Tiêu đề tối đa 200 ký tự")
+        String title,
+
+        @Size(max = 2000, message = "Ghi chú tối đa 2000 ký tự")
+        String note,
+
+        @NotNull(message = "Thời gian bắt đầu không được để trống")
+        Instant startAt,
+
+        @NotNull(message = "Thời gian kết thúc không được để trống")
+        Instant endAt,
+
+        Integer colorKey,
+
+        /** Null được hiểu là {@code NONE}. */
+        ScheduleRecurrence recurrence,
+
+        /** 1 = thứ 2 ... 7 = chủ nhật; chỉ dùng khi {@code CUSTOM}. */
+        List<Integer> weekdays,
+
+        @PositiveOrZero(message = "Số phút nhắc trước không được âm")
+        Integer reminderMinutes
+) {
+}

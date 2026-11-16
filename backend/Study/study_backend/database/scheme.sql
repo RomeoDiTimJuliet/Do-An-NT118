@@ -257,6 +257,63 @@ CREATE INDEX IF NOT EXISTS idx_study_goals_user_date
     ON study.study_goals(user_id, goal_date);
 
 -- --------------------------------------------------------------
+-- Su kien lich (migration v8)
+-- --------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS study.schedule_events (
+
+    id UUID PRIMARY KEY,
+
+    version BIGINT NOT NULL DEFAULT 0,
+
+    user_id BIGINT NOT NULL,
+
+    title VARCHAR(200) NOT NULL,
+
+    note VARCHAR(2000),
+
+    start_at TIMESTAMPTZ NOT NULL,
+
+    end_at TIMESTAMPTZ NOT NULL,
+
+    color_key INTEGER NOT NULL DEFAULT 0,
+
+    recurrence VARCHAR(10) NOT NULL DEFAULT 'NONE',
+
+    -- "1,3,5" (1 = thu 2 ... 7 = chu nhat); rong khi khong CUSTOM
+    weekdays VARCHAR(20) NOT NULL DEFAULT '',
+
+    reminder_minutes INTEGER,
+
+    -- APP: tao trong app. DEVICE: doc tu lich may. GOOGLE: de danh cho sau.
+    source VARCHAR(10) NOT NULL DEFAULT 'APP',
+
+    external_id VARCHAR(128),
+
+    deleted_at TIMESTAMPTZ,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_schedule_events_recurrence
+    CHECK ( recurrence IN ('NONE', 'DAILY', 'WEEKLY', 'CUSTOM') ),
+
+    CONSTRAINT chk_schedule_events_source
+    CHECK ( source IN ('APP', 'DEVICE', 'GOOGLE') ),
+
+    CONSTRAINT chk_schedule_events_range
+    CHECK ( end_at > start_at )
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_schedule_events_external
+    ON study.schedule_events(user_id, source, external_id)
+    WHERE external_id IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_schedule_events_user_start
+    ON study.schedule_events(user_id, start_at)
+    WHERE deleted_at IS NULL;
+
+-- --------------------------------------------------------------
 -- Quyen cho role ung dung
 -- --------------------------------------------------------------
 DO $$

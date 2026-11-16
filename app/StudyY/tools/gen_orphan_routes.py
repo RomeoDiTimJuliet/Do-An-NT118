@@ -149,7 +149,7 @@ NEW_ROUTES = {
         ("item_notification_1", "cl_notifications_settings_root"),
     ],
     "cl_notifications_settings_root": [
-        ("iv_notifications_back", "cl_notifications_center_root"),
+        ("btn_back", "cl_notifications_center_root"),
     ],
 }
 

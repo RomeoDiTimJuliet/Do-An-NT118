@@ -25,11 +25,11 @@
         android:name="com.doan.studyy.features.flashcard.ui.FlashcardImportFragment" />
 
     <fragment
-        android:id="@+id/cl_flashcard_front_root"
-        android:name="com.doan.studyy.features.flashcard.ui.FlashcardFrontFragment" />
+        android:id="@+id/cl_flashcard_card_base_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardCardFragment" />
 
     <fragment
-        android:id="@+id/cl_flashcard_back_root"
-        android:name="com.doan.studyy.features.flashcard.ui.FlashcardBackFragment" />
+        android:id="@+id/cl_flashcard_results_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardResultsFragment" />
 
 </navigation>

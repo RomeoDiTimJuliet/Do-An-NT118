@@ -10,62 +10,53 @@
     android:clipChildren="true"
     android:clipToPadding="true">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_auth_header"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_10sdp"
         android:layout_marginTop="@dimen/_24sdp"
+        android:padding="@dimen/_9sdp"
+        android:src="@drawable/ic_chevron_left"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_auth_back"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_verify_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_6sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:text="@string/tv_auth_verify_phone_title"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="@color/study_navy"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        app:layout_constraintVertical_chainStyle="packed"
+        app:layout_constraintTop_toTopOf="@+id/btn_back"
+        app:layout_constraintBottom_toTopOf="@+id/tv_verify_subtitle"
+        app:layout_constraintStart_toEndOf="@+id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-        <ImageView
-            android:id="@+id/btn_back"
-            android:layout_width="@dimen/_36sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:padding="@dimen/_9sdp"
-            android:src="@drawable/ic_chevron_left"
-            android:scaleType="fitCenter"
-            android:clickable="true"
-            android:focusable="true"
-            android:contentDescription="@string/desc_auth_back"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <TextView
-            android:id="@+id/tv_verify_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_6sdp"
-            android:text="@string/tv_auth_verify_phone_title"
-            android:textSize="@dimen/_18ssp"
-            android:textColor="@color/study_navy"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            app:layout_constraintVertical_chainStyle="packed"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/tv_verify_subtitle"
-            app:layout_constraintStart_toEndOf="@+id/btn_back"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <TextView
-            android:id="@+id/tv_verify_subtitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_6sdp"
-            android:layout_marginTop="@dimen/_3sdp"
-            android:text="@string/tv_auth_verify_phone_subtitle"
-            android:textSize="@dimen/_10ssp"
-            android:textColor="@color/study_muted"
-            android:fontFamily="@font/roboto"
-            app:layout_constraintTop_toBottomOf="@+id/tv_verify_title"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/btn_back"
-            app:layout_constraintEnd_toEndOf="parent" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView
+        android:id="@+id/tv_verify_subtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_6sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:text="@string/tv_auth_verify_phone_subtitle"
+        android:textSize="@dimen/_10ssp"
+        android:textColor="@color/study_muted"
+        android:fontFamily="@font/roboto"
+        app:layout_constraintTop_toBottomOf="@+id/tv_verify_title"
+        app:layout_constraintBottom_toBottomOf="@+id/btn_back"
+        app:layout_constraintStart_toEndOf="@+id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <ScrollView
         android:id="@+id/nsv_s01_auth_verify_phone_content"
@@ -79,7 +70,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_auth_header">
+        app:layout_constraintTop_toBottomOf="@+id/btn_back">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"

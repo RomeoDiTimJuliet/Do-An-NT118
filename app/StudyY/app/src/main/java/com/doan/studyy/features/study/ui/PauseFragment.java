@@ -56,7 +56,7 @@ public final class PauseFragment extends StudyFragment {
             // ({@link #destinationForStatus}).
         });
 
-        onClick(binding.btnStudyoutBack, this::exitToHome);
+        onClick(binding.btnBack, this::exitToHome);
 
         requireActivity().getOnBackPressedDispatcher().addCallback(
                 getViewLifecycleOwner(),

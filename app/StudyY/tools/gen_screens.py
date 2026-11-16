@@ -53,6 +53,7 @@ SCREENS = [
     ("cl_flashcard_import_root", "s03_flashcard_import_fragment", 3, "Nhập thẻ"),
     ("cl_flashcard_front_root", "s03_flashcard_front_fragment", 3, "Mặt trước thẻ"),
     ("cl_flashcard_back_root", "s03_flashcard_back_fragment", 3, "Mặt sau thẻ"),
+    ("cl_flashcard_results_root", "s03_flashcard_results_fragment", 3, "Kết quả flashcard"),
 
     # ---- 4. Luyện đề ------------------------------------------------------
     ("cl_test_explore_root", "s04_test_explore_fragment", 4, "Khám phá đề"),
@@ -226,7 +227,7 @@ EXTRA_ROUTES_ON_EXISTING = {
         ("btn_home_today_study", "cl_studyout_timing_root"),
     ],
     "cl_home_view_all_root": [
-        ("btn_home_back", "cl_home_root"),
+        ("btn_back", "cl_home_root"),
         ("btn_home_study_outside", "cl_studyout_timing_root"),
         ("btn_home_schedule", "cl_calendar_events_root"),
         ("btn_home_goals", "cl_mission_goals_root"),
@@ -235,22 +236,22 @@ EXTRA_ROUTES_ON_EXISTING = {
         ("btn_home_group_activity", "cl_group_rooms_root"),
     ],
     "cl_statistics_total_time_root": [
-        ("btn_statistics_back", "cl_home_root"),
+        ("btn_back", "cl_home_root"),
     ],
     "cl_statistics_distribution_root": [
-        ("btn_statistics_back", "cl_home_root"),
+        ("btn_back", "cl_home_root"),
     ],
     "cl_statistics_average_root": [
-        ("btn_statistics_back", "cl_home_root"),
+        ("btn_back", "cl_home_root"),
     ],
     "cl_statistics_flashcard_root": [
-        ("btn_statistics_back", "cl_statistics_total_time_root"),
+        ("btn_back", "cl_statistics_total_time_root"),
     ],
     "cl_statistics_test_root": [
-        ("btn_statistics_back", "cl_statistics_total_time_root"),
+        ("btn_back", "cl_statistics_total_time_root"),
     ],
     "cl_statistics_ranking_root": [
-        ("btn_statistics_back", "cl_statistics_total_time_root"),
+        ("btn_back", "cl_statistics_total_time_root"),
     ],
 }
 

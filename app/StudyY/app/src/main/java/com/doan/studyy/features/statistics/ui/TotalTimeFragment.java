@@ -30,7 +30,7 @@ public final class TotalTimeFragment extends StatisticsFragment {
         totalTimeViewModel = new ViewModelProvider(this).get(TotalTimeViewModel.class);
 
         // Handle back navigation to Home screen
-        binding.btnStatisticsBack.setOnClickListener(v -> {
+        binding.btnBack.setOnClickListener(v -> {
             boolean popped = NavHostFragment.findNavController(this).popBackStack(R.id.cl_home_root, false);
             if (!popped) {
                 NavOptions options = new NavOptions.Builder()

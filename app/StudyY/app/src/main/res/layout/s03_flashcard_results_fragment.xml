@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cl_flashcard_results_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_rectangle_28radius_app_bg"
+    android:clipChildren="true"
+    android:clipToPadding="true"
+    android:focusableInTouchMode="true">
+
+    <!-- Header: Back Button -->
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_36sdp"
+        android:layout_height="@dimen/_36sdp"
+        android:padding="@dimen/_9sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_24sdp"
+        android:src="@drawable/ic_chevron_left"
+        android:scaleType="fitCenter"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/desc_flashcard_icon_chevron_left"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Header: Title -->
+    <TextView
+        android:id="@+id/tv_flashcard_results_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/tv_flashcard_ket_qua"
+        android:textColor="#ff19243e"
+        android:textSize="@dimen/_18ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Scrollable Results Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_flashcard_results_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/_16sdp"
+        app:layout_constraintTop_toBottomOf="@id/btn_back"
+        app:layout_constraintBottom_toTopOf="@id/ll_flashcard_bottom_actions"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/_16sdp"
+            android:paddingEnd="@dimen/_16sdp">
+
+            <!-- Score Circle Graphic & Percentage -->
+            <FrameLayout
+                android:layout_width="@dimen/_96sdp"
+                android:layout_height="@dimen/_96sdp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/_12sdp">
+
+                <ImageView
+                    android:id="@+id/iv_flashcard_score_ring"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/ic_test_result_circle"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/desc_flashcard_score_ring" />
+
+                <!-- Score Percentage (Zero-Data Base Case, color #15b597 matching preview) -->
+                <TextView
+                    android:id="@+id/tv_flashcard_score_percentage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    tools:text="84%"
+                    android:textColor="#ff15b597"
+                    android:textSize="@dimen/_22ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+            </FrameLayout>
+
+            <!-- Headline: Hoàn thành bộ thẻ! -->
+            <TextView
+                android:id="@+id/tv_flashcard_completion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:fontFamily="@font/roboto"
+                android:gravity="center"
+                android:letterSpacing="0"
+                android:text="@string/tv_flashcard_hoan_thanh_bo_the"
+                android:textColor="#ff19243e"
+                android:textSize="@dimen/_15ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false" />
+
+            <!-- Card 1: Số thẻ đã thuộc -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_flashcard_mastered_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:background="@drawable/bg_rectangle_16radius_mint"
+                android:padding="@dimen/_12sdp">
+
+                <View
+                    android:id="@+id/v_flashcard_mastered_indicator"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/bg_rectangle_2radius_teal"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_flashcard_mastered_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_flashcard_so_the_da_thuoc"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_flashcard_mastered_indicator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Value (Zero-Data Base Case) -->
+                <TextView
+                    android:id="@+id/tv_flashcard_mastered_count_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    tools:text="42 / 50 thẻ  ·  84%"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_flashcard_mastered_count"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_mastered_count"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card 2: Số thẻ cần ôn lại -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_flashcard_review_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_rectangle_16radius_pink_light"
+                android:padding="@dimen/_12sdp">
+
+                <View
+                    android:id="@+id/v_flashcard_review_indicator"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/bg_rectangle_2radius_pink_red"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_flashcard_review_count"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_flashcard_so_the_can_on_lai"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_flashcard_review_indicator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Value (Zero-Data Base Case) -->
+                <TextView
+                    android:id="@+id/tv_flashcard_review_count_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    tools:text="8 / 50 thẻ  ·  16%"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_flashcard_review_count"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_review_count"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Card 3: Thời gian -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_flashcard_duration_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
+                android:padding="@dimen/_12sdp">
+
+                <View
+                    android:id="@+id/v_flashcard_duration_indicator"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_32sdp"
+                    android:background="@drawable/bg_rectangle_2radius_blue"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_flashcard_duration"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    android:text="@string/tv_flashcard_thoi_gian"
+                    android:textColor="#ff19243e"
+                    android:textSize="@dimen/_12ssp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_flashcard_duration_indicator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Value (Zero-Data Base Case) -->
+                <TextView
+                    android:id="@+id/tv_flashcard_duration_value"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="0dp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:fontFamily="@font/roboto"
+                    android:letterSpacing="0"
+                    tools:text="31 phút 26 giây"
+                    android:textColor="#ff5f6b84"
+                    android:textSize="@dimen/_10ssp"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_flashcard_duration"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_flashcard_duration"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Fixed Bottom Action Buttons Container -->
+    <LinearLayout
+        android:id="@+id/ll_flashcard_bottom_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        android:paddingTop="@dimen/_8sdp"
+        android:paddingBottom="@dimen/_24sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Button 1: Làm lại các thẻ cần ôn lại -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_flashcard_review_wrong"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:background="@drawable/bg_rectangle_8radius_blue"
+            android:text="@string/btn_flashcard_lam_lai_the_can_on_lai"
+            android:textColor="#ffffffff"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:stateListAnimator="@null"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Button 2: Làm lại -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btn_flashcard_retake"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginTop="@dimen/_8sdp"
+            android:background="@drawable/bg_rectangle_8radius_blue_light"
+            android:text="@string/btn_flashcard_lam_lai"
+            android:textColor="@color/study_blue"
+            android:textSize="@dimen/_12ssp"
+            android:textStyle="bold"
+            android:textAllCaps="false"
+            android:stateListAnimator="@null"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false"
+            android:clickable="true"
+            android:focusable="true" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

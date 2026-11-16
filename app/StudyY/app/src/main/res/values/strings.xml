@@ -58,7 +58,7 @@
             <string name="tv_auth_enter_email_phone_desc">Nhập email hoặc số điện thoại để nhận mã xác thực</string>
             <string name="tv_auth_email_phone_label">Email / Số điện thoại</string>
             <string name="et_auth_email_phone">nguyen.dd@example.com</string>
-            <string name="hint_auth_email_phone">nguyen.dd@example.com</string>
+            <string name="hint_auth_email_phone">Nhập email hoặc số điện thoại...</string>
             <string name="btn_auth_send_code">Gửi mã xác thực</string>
             <string name="btn_auth_resend_code">Gửi lại mã</string>
             <string name="tv_auth_resend_timer">(60s)</string>
@@ -567,6 +567,16 @@
             <string name="btn_flashcard_create_set">Tạo bộ flashcard</string>
         <!--s03_flashcard_set_fragment.xml-->
             <string name="iv_flashcard_set_chevron">Icon / chevron-right</string>
+        <!--s03_flashcard_results_fragment.xml-->
+            <string name="desc_flashcard_icon_chevron_left">Icon / chevron-left</string>
+            <string name="tv_flashcard_ket_qua">Kết quả</string>
+            <string name="desc_flashcard_score_ring">Score Ring</string>
+            <string name="tv_flashcard_hoan_thanh_bo_the">Hoàn thành bộ thẻ!</string>
+            <string name="tv_flashcard_so_the_da_thuoc">Số thẻ đã thuộc</string>
+            <string name="tv_flashcard_so_the_can_on_lai">Số thẻ cần ôn lại</string>
+            <string name="tv_flashcard_thoi_gian">Thời gian</string>
+            <string name="btn_flashcard_lam_lai_the_can_on_lai">Làm lại các thẻ cần ôn lại</string>
+            <string name="btn_flashcard_lam_lai">Làm lại</string>
         <!--s04_test_bookmarked_fragment.xml-->
             <string name="desc_test_icon_chevron_left">Icon / chevron-left</string>
             <string name="tv_test_cau_danh_dau">Câu đánh dấu</string>

@@ -59,93 +59,17 @@
         app:layout_constraintEnd_toEndOf="@id/tv_group_header_title"
         app:layout_constraintTop_toBottomOf="@id/tv_group_header_title" />
 
-    <!-- Room Overview Card -->
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_group_overview_card"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:minHeight="@dimen/_68sdp"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:background="@drawable/bg_rectangle_16radius_blue_light"
-        android:padding="@dimen/_12sdp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_group_header_subtitle">
-
-        <View
-            android:id="@+id/v_group_overview_indicator"
-            android:layout_width="@dimen/_3sdp"
-            android:layout_height="@dimen/_44sdp"
-            android:background="@drawable/bg_rectangle_2radius_blue"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
-
-        <TextView
-            android:id="@+id/tv_group_name"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_10sdp"
-            tools:text="NT118 · Đồ án nhóm 15"
-            android:textSize="@dimen/_13ssp"
-            android:textColor="@color/study_navy"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            app:layout_constraintStart_toEndOf="@id/v_group_overview_indicator"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/v_group_overview_indicator"
-            app:layout_constraintBottom_toTopOf="@id/tv_group_description"
-            app:layout_constraintVertical_chainStyle="packed" />
-
-        <TextView
-            android:id="@+id/tv_group_description"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_4sdp"
-            tools:text="Bạn bè và thực hiện đồ án NT118."
-            android:textSize="@dimen/_10ssp"
-            android:textColor="@color/study_muted"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            app:layout_constraintStart_toStartOf="@id/tv_group_name"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_group_name"
-            app:layout_constraintBottom_toBottomOf="@id/v_group_overview_indicator" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <!-- Section Title -->
-    <TextView
-        android:id="@+id/tv_group_info_section_title"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:text="@string/tv_group_info_section_title"
-        android:textSize="@dimen/_13ssp"
-        android:textColor="@color/study_navy"
-        android:textStyle="bold"
-        android:fontFamily="@font/roboto"
-        android:includeFontPadding="false"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_group_overview_card" />
-
-    <!-- Scrollable 4 Menu Cards -->
+    <!-- Scrollable Content -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/sv_group_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_4sdp"
-        android:layout_marginBottom="@dimen/_8sdp"
         android:fillViewport="true"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        app:layout_constraintTop_toBottomOf="@id/tv_group_info_section_title"
-        app:layout_constraintBottom_toTopOf="@id/ll_group_bottom_actions"
+        app:layout_constraintTop_toBottomOf="@id/tv_group_header_subtitle"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -156,7 +80,72 @@
             android:paddingStart="@dimen/_16sdp"
             android:paddingEnd="@dimen/_16sdp"
             android:paddingTop="@dimen/_4sdp"
-            android:paddingBottom="@dimen/_8sdp">
+            android:paddingBottom="@dimen/_130sdp">
+
+            <!-- Room Overview Card -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/cl_group_overview_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/_68sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:background="@drawable/bg_rectangle_16radius_blue_light"
+                android:padding="@dimen/_12sdp">
+
+                <View
+                    android:id="@+id/v_group_overview_indicator"
+                    android:layout_width="@dimen/_3sdp"
+                    android:layout_height="@dimen/_44sdp"
+                    android:background="@drawable/bg_rectangle_2radius_blue"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+                <TextView
+                    android:id="@+id/tv_group_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    tools:text="NT118 · Đồ án nhóm 15"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="@color/study_navy"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toEndOf="@id/v_group_overview_indicator"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/v_group_overview_indicator"
+                    app:layout_constraintBottom_toTopOf="@id/tv_group_description"
+                    app:layout_constraintVertical_chainStyle="packed" />
+
+                <TextView
+                    android:id="@+id/tv_group_description"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    tools:text="Bạn bè và thực hiện đồ án NT118."
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="@color/study_muted"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="@id/tv_group_name"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tv_group_name"
+                    app:layout_constraintBottom_toBottomOf="@id/v_group_overview_indicator" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- Section Title -->
+            <TextView
+                android:id="@+id/tv_group_info_section_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:text="@string/tv_group_info_section_title"
+                android:textSize="@dimen/_13ssp"
+                android:textColor="@color/study_navy"
+                android:textStyle="bold"
+                android:fontFamily="@font/roboto"
+                android:includeFontPadding="false" />
 
             <!-- Menu Card 1: Kênh chat -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -164,6 +153,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="@dimen/_54sdp"
+                android:layout_marginTop="@dimen/_10sdp"
                 android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
                 android:padding="@dimen/_12sdp"
                 android:clickable="true"
@@ -433,6 +423,7 @@
         android:layout_marginEnd="@dimen/_16sdp"
         android:layout_marginBottom="@dimen/_24sdp"
         android:orientation="vertical"
+        android:elevation="10dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">

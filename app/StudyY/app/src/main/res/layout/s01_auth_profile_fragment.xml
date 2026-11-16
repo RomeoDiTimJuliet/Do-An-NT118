@@ -70,38 +70,7 @@
             app:layout_constraintEnd_toEndOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <FrameLayout
-        android:id="@+id/fl_avatar"
-        android:layout_width="@dimen/_76sdp"
-        android:layout_height="@dimen/_76sdp"
-        android:layout_marginTop="@dimen/_20sdp"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/ll_header">
-
-        <!-- Avatar content -->
-        <include layout="@layout/avatar_item" />
-
-        <!-- Edit Pen Icon on top-right corner of avatar -->
-        <ImageView
-            android:id="@+id/btn_auth_edit_avatar"
-            android:layout_width="@dimen/_24sdp"
-            android:layout_height="@dimen/_24sdp"
-            android:layout_gravity="top|end"
-            android:padding="@dimen/_5sdp"
-            android:layout_marginTop="-4dp"
-            android:layout_marginEnd="-4dp"
-            android:src="@drawable/ic_pencil_avatar"
-            android:scaleType="fitCenter"
-            android:clickable="true"
-            android:focusable="true"
-            android:visibility="invisible"
-            android:contentDescription="@string/desc_auth_edit_avatar" />
-    </FrameLayout>
-
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/nsv_s01_auth_profile_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -113,16 +82,44 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/fl_avatar">
+        app:layout_constraintTop_toBottomOf="@+id/ll_header">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/_24sdp">
 
-            <!-- Header: Back button + Title & Subtitle optimized with ConstraintLayout -->
-
             <!-- Avatar Container with Edit Pen Icon -->
+            <FrameLayout
+                android:id="@+id/fl_avatar"
+                android:layout_width="@dimen/_76sdp"
+                android:layout_height="@dimen/_76sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <!-- Avatar content -->
+                <include layout="@layout/avatar_item" />
+
+                <!-- Edit Pen Icon on top-right corner of avatar -->
+                <ImageView
+                    android:id="@+id/btn_auth_edit_avatar"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:layout_gravity="top|end"
+                    android:padding="@dimen/_5sdp"
+                    android:layout_marginTop="-4dp"
+                    android:layout_marginEnd="-4dp"
+                    android:src="@drawable/ic_pencil_avatar"
+                    android:scaleType="fitCenter"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="invisible"
+                    android:contentDescription="@string/desc_auth_edit_avatar" />
+            </FrameLayout>
 
             <!-- Editable Name Input Container (Hidden in Profile View) -->
             <LinearLayout
@@ -138,7 +135,7 @@
                 android:visibility="gone"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toBottomOf="@+id/fl_avatar">
 
                 <EditText
                     android:id="@+id/et_auth_username"
@@ -506,5 +503,5 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

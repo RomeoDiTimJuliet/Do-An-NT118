@@ -11,7 +11,7 @@
     android:focusableInTouchMode="true">
 
     <ImageView
-        android:id="@+id/btn_studyout_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:padding="@dimen/_9sdp"
@@ -38,8 +38,8 @@
         android:textSize="@dimen/_18ssp"
         android:textStyle="bold"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/btn_studyout_back"
-        app:layout_constraintTop_toTopOf="@id/btn_studyout_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
@@ -65,7 +65,7 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:paddingBottom="@dimen/_24sdp"
+        android:paddingBottom="@dimen/_80sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -295,32 +295,31 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-
-            <!-- CTA Button: Bắt đầu học ngoài app -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btn_studyout_start"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:layout_marginBottom="@dimen/_24sdp"
-                android:background="@drawable/bg_rectangle_14radius_teal"
-                android:stateListAnimator="@null"
-                android:fontFamily="@font/roboto"
-                android:letterSpacing="0"
-                android:text="@string/btn_studyout_start_study_outside"
-                android:textAllCaps="false"
-                android:textColor="#ffffffff"
-                android:textSize="@dimen/_13ssp"
-                android:textStyle="bold"
-                android:includeFontPadding="false"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintTop_toBottomOf="@id/cl_studyout_finish_card"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+
+    <!-- CTA Button: Bắt đầu học ngoài app (Cố định ở đáy) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_studyout_start"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_24sdp"
+        android:background="@drawable/bg_rectangle_14radius_teal"
+        android:stateListAnimator="@null"
+        android:fontFamily="@font/roboto"
+        android:letterSpacing="0"
+        android:text="@string/btn_studyout_start_study_outside"
+        android:textAllCaps="false"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_13ssp"
+        android:textStyle="bold"
+        android:includeFontPadding="false"
+        android:elevation="10dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

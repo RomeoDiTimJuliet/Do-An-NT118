@@ -13,7 +13,7 @@
 
     <!-- Header App Bar: Back Button -->
     <ImageView
-        android:id="@+id/btn_statistics_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -40,9 +40,9 @@
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/btn_statistics_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_statistics_back" />
+        app:layout_constraintTop_toTopOf="@id/btn_back" />
 
     <!-- Subtitle (Start-aligned with Title per Rule B2) -->
     <TextView
@@ -136,6 +136,19 @@
                     android:focusable="true" />
             </LinearLayout>
 
+            <include
+                android:id="@+id/rv_calendar_days"
+                layout="@layout/calendar_days_item"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ll_statistics_week_nav" />
+
             <!-- Group Tabs Horizontal Row -->
             <HorizontalScrollView
                 android:id="@+id/hsv_statistics_group_tabs"
@@ -148,7 +161,7 @@
                 android:paddingEnd="@dimen/_16sdp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ll_statistics_week_nav">
+                app:layout_constraintTop_toBottomOf="@id/rv_calendar_days">
 
                 <LinearLayout
                     android:layout_width="wrap_content"

@@ -278,7 +278,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_home_back",
+        "view": "btn_back",
         "target": "cl_home_root",
         "action": "navigate",
         "label": ""
@@ -442,7 +442,7 @@
         "label": "Học nhóm"
       },
       {
-        "view": "btn_statistics_back",
+        "view": "btn_back",
         "target": "cl_home_root",
         "action": "navigate",
         "label": ""
@@ -492,7 +492,7 @@
         "label": "Học nhóm"
       },
       {
-        "view": "btn_statistics_back",
+        "view": "btn_back",
         "target": "cl_home_root",
         "action": "navigate",
         "label": ""
@@ -524,7 +524,7 @@
         "label": "Phân bổ"
       },
       {
-        "view": "btn_statistics_back",
+        "view": "btn_back",
         "target": "cl_home_root",
         "action": "navigate",
         "label": ""
@@ -544,7 +544,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_statistics_back",
+        "view": "btn_back",
         "target": "cl_statistics_total_time_root",
         "action": "navigate",
         "label": ""
@@ -564,7 +564,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_statistics_back",
+        "view": "btn_back",
         "target": "cl_statistics_total_time_root",
         "action": "navigate",
         "label": ""
@@ -584,7 +584,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "btn_statistics_back",
+        "view": "btn_back",
         "target": "cl_statistics_total_time_root",
         "action": "navigate",
         "label": ""
@@ -731,32 +731,13 @@
     "parent": ""
   },
   {
-    "id": "cl_flashcard_back_root",
-    "name": "SCREEN cl_flashcard_back_root | Mặt sau thẻ",
+    "id": "cl_flashcard_card_base_root",
+    "name": "SCREEN cl_flashcard_card_base_root | Thẻ Flashcard",
     "module": 3,
-    "layout": "s03_flashcard_back_fragment",
+    "layout": "s03_flashcard_card_base_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
-    "routes": [
-      {
-        "view": "btn_flashcard_rate_good",
-        "target": "cl_flashcard_front_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
-        "view": "btn_flashcard_rate_again",
-        "target": "cl_flashcard_front_root",
-        "action": "navigate",
-        "label": ""
-      },
-      {
-        "view": "btn_flashcard_previous_card",
-        "target": "cl_flashcard_front_root",
-        "action": "navigate",
-        "label": ""
-      }
-    ],
+    "routes": [],
     "primary": false,
     "designWidth": 393,
     "designHeight": 852,
@@ -789,26 +770,6 @@
     "parent": ""
   },
   {
-    "id": "cl_flashcard_front_root",
-    "name": "SCREEN cl_flashcard_front_root | Mặt trước thẻ",
-    "module": 3,
-    "layout": "s03_flashcard_front_fragment",
-    "background": "#fff6f8fd",
-    "kind": "page",
-    "routes": [
-      {
-        "view": "btn_flashcard_flip",
-        "target": "cl_flashcard_back_root",
-        "action": "navigate",
-        "label": "Lật thẻ"
-      }
-    ],
-    "primary": false,
-    "designWidth": 393,
-    "designHeight": 852,
-    "parent": ""
-  },
-  {
     "id": "cl_flashcard_import_root",
     "name": "SCREEN cl_flashcard_import_root | Nhập thẻ",
     "module": 3,
@@ -816,6 +777,32 @@
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [],
+    "primary": false,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
+    "id": "cl_flashcard_results_root",
+    "name": "SCREEN cl_flashcard_results_root | Kết quả flashcard",
+    "module": 3,
+    "layout": "s03_flashcard_results_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [
+      {
+        "view": "btn_flashcard_review_wrong",
+        "target": "cl_flashcard_card_base_root",
+        "action": "navigate",
+        "label": ""
+      },
+      {
+        "view": "btn_flashcard_retake",
+        "target": "cl_flashcard_card_base_root",
+        "action": "navigate",
+        "label": ""
+      }
+    ],
     "primary": false,
     "designWidth": 393,
     "designHeight": 852,
@@ -843,19 +830,19 @@
       },
       {
         "view": "v_flashcard_set_item_all",
-        "target": "cl_flashcard_front_root",
+        "target": "cl_flashcard_card_base_root",
         "action": "navigate",
         "label": ""
       },
       {
         "view": "v_flashcard_set_item_mine",
-        "target": "cl_flashcard_front_root",
+        "target": "cl_flashcard_card_base_root",
         "action": "navigate",
         "label": ""
       },
       {
         "view": "btn_flashcard_set_root",
-        "target": "cl_flashcard_front_root",
+        "target": "cl_flashcard_card_base_root",
         "action": "navigate",
         "label": ""
       }
@@ -1205,7 +1192,7 @@
     "kind": "page",
     "routes": [
       {
-        "view": "iv_notifications_back",
+        "view": "btn_back",
         "target": "cl_home_root",
         "action": "navigate",
         "label": ""
@@ -1231,13 +1218,13 @@
     "kind": "page",
     "routes": [
       {
-        "view": "iv_notifications_back",
+        "view": "btn_back",
         "target": "cl_notifications_center_root",
         "action": "navigate",
         "label": ""
       },
       {
-        "view": "btn_notifications_group_messages_action",
+        "view": "btn_notifications_group_messages",
         "target": "cl_notifications_center_root",
         "action": "navigate",
         "label": ""

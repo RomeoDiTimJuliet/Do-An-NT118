@@ -10,8 +10,8 @@ import com.doan.studyy.core.base.BaseScreenFragment;
  * mẫu tĩnh. Khi module được làm thật, thay phần thân bằng ViewModel và gọi
  * repository tương ứng.
  */
-public final class FlashcardBackFragment extends BaseScreenFragment {
+public final class FlashcardCardFragment extends BaseScreenFragment {
 
-    public FlashcardBackFragment() {
+    public FlashcardCardFragment() {
     }
 }

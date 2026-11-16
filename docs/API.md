@@ -890,7 +890,8 @@ Response thêm `id`, `source` (`APP`, `DEVICE`, `GOOGLE`), `externalId`, `update
 Response: `{ "mappings": [{ "externalId": "device-123", "id": "<uuid>" }], "deleted": 1 }`.
 `externalId` tối đa 128 ký tự; cùng `externalId` thì cập nhật chứ không tạo trùng.
 
-Chưa có: xuất/nhập `.ics`, đồng bộ Google Calendar, thông báo nhắc lịch.
+Xuất/nhập `.ics` làm hoàn toàn trên máy trong app, server không có endpoint cho việc này.
+Chưa có: đồng bộ Google Calendar, thông báo nhắc lịch.
 
 #### 3.2.3. Flashcard — `/flashcards`
 
@@ -942,7 +943,7 @@ về trạng thái không thuộc thư mục nào.
 
 Bộ trả về gồm `id`, `name`, `description`, `visibility`, `owner` (người gọi có sửa
 được không), `folderId`, `cardCount`, `cards`, `createdAt`, `updatedAt`. Mỗi thẻ có
-`id`, `term`, `definition`, `position`.
+`id`, `term`, `definition`, `position`, `hasFrontImage`, `hasBackImage`.
 
 **Nhập tệp** (`POST /sets/import`): gửi nội dung tệp thô trong body (không dùng
 multipart), `filename` quyết định cách đọc, `name` là tên bộ (mặc định lấy tên tệp
@@ -975,7 +976,24 @@ Tiến trình là của riêng từng người dùng, kể cả khi học bộ `
 `masteredCards` và `reviewCards` (trạng thái hiện tại của từng thẻ), `lastMastered`,
 `lastReview` (lượt gần nhất), `lastStudiedAt`.
 
-Chưa có: ảnh minh họa cho thẻ.
+**Ảnh minh họa** (mỗi thẻ có tối đa hai ảnh, `side` là `front` hoặc `back`)
+
+| Method | Đường dẫn | Mục đích |
+|---|---|---|
+| PUT | `/flashcards/cards/{id}/images/{side}` | Đặt hoặc thay ảnh (`204`) |
+| GET | `/flashcards/cards/{id}/images/{side}` | Tải ảnh (byte thô, không bọc `ApiResponse`) |
+| DELETE | `/flashcards/cards/{id}/images/{side}` | Xóa ảnh (`204`) |
+
+`PUT` gửi byte ảnh thô trong body (không dùng multipart). Chấp nhận JPEG, PNG, WebP,
+tối đa 1 MB; server kiểm tra magic byte và bỏ qua `Content-Type` của client, ảnh sai
+định dạng hoặc quá lớn trả `400`. Chỉ chủ bộ được `PUT` và `DELETE` (người khác nhận
+`404`). Chủ bộ và người xem bộ `PUBLIC` được `GET`; thẻ chưa có ảnh trả `404`. `GET` trả
+`Content-Type` đúng định dạng ảnh, `X-Content-Type-Options: nosniff` và
+`Cache-Control: private, no-cache`. Mỗi thẻ trong response có thêm `hasFrontImage` và
+`hasBackImage`. Xóa thẻ hoặc bộ cũng xóa ảnh. Proxy auth cho phép body tới 1 MB + 1 KB
+ở đúng các đường dẫn này, các route khác vẫn giới hạn 256 KB.
+
+Migration liên quan: `v10` tạo bảng `study.flashcard_images`.
 
 ---
 

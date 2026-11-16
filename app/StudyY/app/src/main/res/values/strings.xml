@@ -1052,6 +1052,11 @@
         <string name="dlg_mission_repeat_help_title">Lặp lại trong ngày</string>
         <string name="dlg_mission_repeat_help_message">Bật để đánh dấu mục tiêu này có thể hoàn thành nhiều lần trong cùng một ngày. Hiện tại tuỳ chọn chỉ được lưu cùng mục tiêu, chưa thay đổi cách tính tiến độ.</string>
         <string name="toast_calendar_reminder_soon">Tính năng nhắc trước sẽ sớm có</string>
+        <string name="toast_calendar_export_empty">Chưa có sự kiện nào để xuất</string>
+        <string name="toast_calendar_export_done">Đã xuất lịch ra file .ics</string>
+        <string name="toast_calendar_export_failed">Không ghi được file, thử chọn nơi lưu khác</string>
+        <string name="toast_calendar_import_failed">Không đọc được file (quá lớn hoặc không mở được)</string>
+        <string name="toast_calendar_import_done">Đã nhập %1$d sự kiện, bỏ qua %2$d</string>
         <string name="tv_mission_goal_list_title">Danh sách mục tiêu</string>
         <string name="tv_mission_empty_text">Hiện tại chưa có mục tiêu trong ngày</string>
         <string name="btn_mission_save">Lưu</string>

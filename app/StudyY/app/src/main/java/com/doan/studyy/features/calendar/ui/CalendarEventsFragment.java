@@ -28,6 +28,13 @@ import com.doan.studyy.features.calendar.data.DeviceCalendar;
 import com.doan.studyy.features.calendar.data.DeviceCalendarSync;
 import com.doan.studyy.features.calendar.viewmodel.CalendarViewModel;
 
+import com.doan.studyy.features.calendar.data.IcsCodec;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.util.List;
@@ -59,7 +66,130 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
                     new ActivityResultContracts.RequestMultiplePermissions(),
                     result -> syncDeviceCalendar());
 
+    /** Gioi han file .ics doc vao; lich ca nhan khong can lon hon. */
+    private static final int MAX_ICS_BYTES = 2 * 1024 * 1024;
+
+    private final ActivityResultLauncher<String> exportLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.CreateDocument("text/calendar"),
+                    this::onExportTarget);
+
+    private final ActivityResultLauncher<String[]> importLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.OpenDocument(),
+                    this::onImportSource);
+
     public CalendarEventsFragment() {
+    }
+
+    /** Xuat toan bo lich trong app ra file .ics do nguoi dung chon noi luu. */
+    private void setupExportImport() {
+        binding.btnCalendarExport.setOnClickListener(v -> {
+            if (CalendarRepository.get(requireContext()).getAll().isEmpty()) {
+                toast(R.string.toast_calendar_export_empty);
+                return;
+            }
+            exportLauncher.launch("studyy-calendar.ics");
+        });
+        binding.btnCalendarImport.setOnClickListener(v ->
+                importLauncher.launch(new String[]{"text/calendar", "text/plain", "*/*"}));
+    }
+
+    private void onExportTarget(@Nullable android.net.Uri uri) {
+        if (uri == null || !isAdded()) {
+            return;
+        }
+        final android.content.Context app = requireContext().getApplicationContext();
+        final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        final String text = IcsCodec.export(CalendarRepository.get(app).getAll());
+
+        new Thread(() -> {
+            boolean ok;
+            try (OutputStream out = app.getContentResolver().openOutputStream(uri)) {
+                if (out == null) {
+                    throw new IOException("Khong mo duoc noi luu");
+                }
+                out.write(text.getBytes(StandardCharsets.UTF_8));
+                ok = true;
+            } catch (IOException | RuntimeException e) {
+                ok = false;
+            }
+            final int message = ok
+                    ? R.string.toast_calendar_export_done
+                    : R.string.toast_calendar_export_failed;
+            main.post(() -> Toast.makeText(app, message, Toast.LENGTH_LONG).show());
+        }, "ics-export").start();
+    }
+
+    private void onImportSource(@Nullable android.net.Uri uri) {
+        if (uri == null || !isAdded()) {
+            return;
+        }
+        final android.content.Context app = requireContext().getApplicationContext();
+        final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+
+        new Thread(() -> {
+            String text = readText(app, uri);
+            if (text == null) {
+                main.post(() -> Toast.makeText(
+                        app, R.string.toast_calendar_import_failed, Toast.LENGTH_LONG).show());
+                return;
+            }
+
+            IcsCodec.Result result = IcsCodec.parse(text);
+            CalendarRepository repository = CalendarRepository.get(app);
+
+            java.util.Set<String> known = new java.util.HashSet<>();
+            for (CalendarEvent existing : repository.getAll()) {
+                known.add(existing.getTitle() + "|" + existing.getStartMillis());
+            }
+
+            int added = 0;
+            for (CalendarEvent event : result.events) {
+                if (known.add(event.getTitle() + "|" + event.getStartMillis())) {
+                    repository.save(event);
+                    added++;
+                }
+            }
+
+            final int addedCount = added;
+            final int skipped = result.skipped + (result.events.size() - added);
+            main.post(() -> {
+                Toast.makeText(app,
+                        app.getString(R.string.toast_calendar_import_done, addedCount, skipped),
+                        Toast.LENGTH_LONG).show();
+                if (isAdded() && viewModel != null) {
+                    viewModel.refresh();
+                }
+            });
+        }, "ics-import").start();
+    }
+
+    /** Doc file thanh chuoi UTF-8; null khi loi hoac file qua lon. */
+    @Nullable
+    private static String readText(
+            @NonNull android.content.Context context, @NonNull android.net.Uri uri) {
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                return null;
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+                if (out.size() > MAX_ICS_BYTES) {
+                    return null;
+                }
+            }
+            return new String(out.toByteArray(), StandardCharsets.UTF_8);
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    private void toast(int message) {
+        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
     }
 
     @Override
@@ -75,6 +205,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
         setupMonthNavigation();
         setupBackAndCreate(navController);
         setupSyncSwitch();
+        setupExportImport();
 
         observeViewModel();
     }

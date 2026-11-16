@@ -256,6 +256,60 @@
 
             </LinearLayout>
 
+            <!-- Công tắc đồng bộ lịch thiết bị lên server (mặc định tắt) -->
+            <LinearLayout
+                android:id="@+id/ll_calendar_sync_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:background="@drawable/bg_rectangle_15radius_white_stroke_gray_e4"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="@dimen/_12sdp"
+                android:paddingEnd="@dimen/_12sdp"
+                android:paddingTop="@dimen/_8sdp"
+                android:paddingBottom="@dimen/_8sdp"
+                app:layout_constraintTop_toBottomOf="@id/ll_calendar_card"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tv_calendar_sync_title"
+                        android:textColor="@color/study_navy"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/roboto" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_2sdp"
+                        android:text="@string/tv_calendar_sync_hint"
+                        android:textColor="@color/study_muted"
+                        android:textSize="@dimen/_10ssp"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/sw_calendar_sync_device"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:checked="false"
+                    android:contentDescription="@string/tv_calendar_sync_title"
+                    app:thumbTint="@color/white"
+                    app:trackTint="#9E9E9E"
+                    android:showText="false" />
+            </LinearLayout>
+
             <!-- Upcoming Events Section -->
             <TextView
                 android:id="@+id/tv_calendar_upcoming_title"
@@ -267,7 +321,7 @@
                 android:textColor="@color/study_navy"
                 android:textStyle="bold"
                 android:fontFamily="@font/roboto"
-                app:layout_constraintTop_toBottomOf="@id/ll_calendar_card"
+                app:layout_constraintTop_toBottomOf="@id/ll_calendar_sync_row"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 

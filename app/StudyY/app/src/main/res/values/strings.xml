@@ -942,6 +942,16 @@
         <string name="tv_calendar_events_empty">Hiện chưa có sự kiện nào</string>
         <string name="tv_calendar_events_empty_day">Ngày này chưa có sự kiện</string>
         <string name="tv_calendar_upcoming_title">Sự kiện trong ngày</string>
+        <string name="tv_calendar_sync_title">Lưu lịch máy lên tài khoản</string>
+        <string name="tv_calendar_sync_hint">Tắt: lịch trên máy chỉ hiển thị trong app</string>
+        <string name="dlg_calendar_permission_title">Cho phép truy cập lịch trên máy?</string>
+        <string name="dlg_calendar_permission_message">StudyY cần đọc và ghi lịch trên máy để hiển thị, thêm, sửa, xoá sự kiện như lịch thường. Lịch trên máy chỉ được lưu một bản sao lên tài khoản khi bạn bật \"Lưu lịch máy lên tài khoản\". Mô tả sự kiện và sự kiện đặt riêng tư không bao giờ được gửi lên.</string>
+        <string name="dlg_calendar_permission_allow">Tiếp tục</string>
+        <string name="dlg_calendar_permission_later">Để sau</string>
+        <string name="dlg_calendar_sync_on_title">Bật lưu lịch lên tài khoản?</string>
+        <string name="dlg_calendar_sync_on_message">Tiêu đề, thời gian và kiểu lặp của sự kiện trên máy sẽ được lưu lên tài khoản StudyY. Mô tả và sự kiện riêng tư không được gửi. Bạn có thể tắt bất cứ lúc nào, khi đó các sự kiện đã gửi sẽ bị xoá khỏi tài khoản.</string>
+        <string name="dlg_calendar_sync_on_confirm">Bật</string>
+        <string name="dlg_calendar_cancel">Huỷ</string>
         <string name="tv_calendar_month_title_format">Tháng %1$d, %2$d</string>
         <string name="tv_calendar_event_count_format">%1$d sự kiện</string>
         <string name="tv_calendar_event_time_format">%1$s - %2$s</string>

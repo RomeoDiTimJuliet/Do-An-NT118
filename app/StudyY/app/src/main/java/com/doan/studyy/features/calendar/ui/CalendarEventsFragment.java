@@ -3,9 +3,12 @@ package com.doan.studyy.features.calendar.ui;
 import android.Manifest;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.CompoundButton;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,6 +23,7 @@ import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S06CalendarEventsFragmentBinding;
 import com.doan.studyy.features.calendar.data.CalendarEvent;
+import com.doan.studyy.features.calendar.data.CalendarRepository;
 import com.doan.studyy.features.calendar.data.DeviceCalendar;
 import com.doan.studyy.features.calendar.data.DeviceCalendarSync;
 import com.doan.studyy.features.calendar.viewmodel.CalendarViewModel;
@@ -70,6 +74,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
         setupEventList(navController);
         setupMonthNavigation();
         setupBackAndCreate(navController);
+        setupSyncSwitch();
 
         observeViewModel();
     }
@@ -89,12 +94,62 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             syncDeviceCalendar();
         } else if (!permissionAsked) {
             permissionAsked = true;
-            permissionLauncher.launch(new String[]{
-                    Manifest.permission.READ_CALENDAR,
-                    Manifest.permission.WRITE_CALENDAR
-            });
+            explainThenRequestPermission();
         }
     }
+
+    /** Giai thich vi sao can quyen lich truoc khi hien hop thoai he thong. */
+    private void explainThenRequestPermission() {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.dlg_calendar_permission_title)
+                .setMessage(R.string.dlg_calendar_permission_message)
+                .setPositiveButton(R.string.dlg_calendar_permission_allow, (d, w) ->
+                        permissionLauncher.launch(new String[]{
+                                Manifest.permission.READ_CALENDAR,
+                                Manifest.permission.WRITE_CALENDAR
+                        }))
+                .setNegativeButton(R.string.dlg_calendar_permission_later, null)
+                .show();
+    }
+
+    /** Cong tat gui lich may len tai khoan: mac dinh tat, bat can xac nhan. */
+    private void setupSyncSwitch() {
+        setSyncSwitch(CalendarRepository.get(requireContext()).isDeviceSyncEnabled());
+        binding.swCalendarSyncDevice.setOnCheckedChangeListener(syncListener);
+    }
+
+    /** Dat trang thai cong tat ma khong kich hoat {@link #syncListener}. */
+    private void setSyncSwitch(boolean checked) {
+        if (binding == null) {
+            return;
+        }
+        SwitchCompat toggle = binding.swCalendarSyncDevice;
+        toggle.setOnCheckedChangeListener(null);
+        toggle.setChecked(checked);
+        toggle.setOnCheckedChangeListener(syncListener);
+    }
+
+    private final CompoundButton.OnCheckedChangeListener syncListener = (button, checked) -> {
+        CalendarRepository repository = CalendarRepository.get(button.getContext());
+
+        if (!checked) {
+            repository.setDeviceSyncEnabled(false);
+            return;
+        }
+
+        // Chua dong y thi tra cong tat ve vi tri cu, khong gui gi len server.
+        setSyncSwitch(false);
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.dlg_calendar_sync_on_title)
+                .setMessage(R.string.dlg_calendar_sync_on_message)
+                .setPositiveButton(R.string.dlg_calendar_sync_on_confirm, (d, w) -> {
+                    repository.setDeviceSyncEnabled(true);
+                    setSyncSwitch(true);
+                })
+                .setNegativeButton(R.string.dlg_calendar_cancel, null)
+                .show();
+    };
 
     /** Doc lich thiet bi, gop vao kho cuc bo roi ve lai man hinh. */
     private void syncDeviceCalendar() {

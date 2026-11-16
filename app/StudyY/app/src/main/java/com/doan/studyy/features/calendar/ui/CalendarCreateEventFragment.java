@@ -110,6 +110,8 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             saveTextFields();
             openRecurrence(navController);
         });
+        binding.flCalendarReminderCard.setOnClickListener(v ->
+                Toast.makeText(requireContext(), R.string.toast_calendar_reminder_soon, Toast.LENGTH_SHORT).show());
         binding.btnBack.setOnClickListener(v -> navController.popBackStack());
         binding.btnCalendarSave.setOnClickListener(v -> saveEvent(navController));
     }

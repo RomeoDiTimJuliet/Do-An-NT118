@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.core.utils.DurationFormat;
@@ -65,6 +66,13 @@ public final class MissionGoalsFragment extends BaseScreenFragment {
         // Hai nut cung luu; "+" se mo man tao nhanh khi giao dien hoan thien.
         binding.btnMissionSave.setOnClickListener(v -> save());
         binding.btnMissionAddGoal.setOnClickListener(v -> save());
+
+        binding.btnMissionRepeatHelp.setOnClickListener(v ->
+                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                        .setTitle(R.string.dlg_mission_repeat_help_title)
+                        .setMessage(R.string.dlg_mission_repeat_help_message)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show());
 
         viewModel.getSelectedDate().observe(getViewLifecycleOwner(), this::showDate);
         viewModel.getGoals().observe(getViewLifecycleOwner(), this::showGoals);

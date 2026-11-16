@@ -25,8 +25,7 @@
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_4sdp"
             android:background="@drawable/bg_rectangle_2_5radius_slate_300"
-            android:clickable="true"
-            android:focusable="true"
+            android:importantForAccessibility="no"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />

@@ -14,6 +14,10 @@ import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
+import com.doan.studyy.core.network.body.StudyGoalBody;
+import com.doan.studyy.core.network.body.UpdateStudyGoalBody;
+import com.doan.studyy.data.model.StudyGoal;
+import com.doan.studyy.data.model.StudyGoalWeekDay;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
 import com.doan.studyy.core.network.body.UpdateProfileBody;
@@ -29,6 +33,7 @@ import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
 
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -353,6 +358,53 @@ public final class ApiService {
     @NonNull
     public ApiCall<StudyStatistics> studyStatistics() {
         return call("GET study-sessions/statistics", true, true, api::studyStatistics);
+    }
+
+    // ============================================================== muc tieu
+
+    /** {@code GET /study-goals} - muc tieu hieu luc cua {@code date} (yyyy-MM-dd). */
+    @NonNull
+    public ApiCall<List<StudyGoal>> studyGoals(@NonNull String date, @NonNull String timeZone) {
+        return call("GET study-goals", true, true, () -> api.studyGoals(date, timeZone));
+    }
+
+    /** {@code GET /study-goals/week} - 7 ngay bat dau tu {@code start}. */
+    @NonNull
+    public ApiCall<List<StudyGoalWeekDay>> studyGoalWeek(
+            @NonNull String start,
+            @NonNull String timeZone
+    ) {
+        return call("GET study-goals/week", true, true, () -> api.studyGoalWeek(start, timeZone));
+    }
+
+    /** {@code POST /study-goals} - tao muc tieu. */
+    @NonNull
+    public ApiCall<StudyGoal> createStudyGoal(
+            @NonNull StudyGoalBody body,
+            @NonNull String timeZone
+    ) {
+        return call("POST study-goals", true, true, () -> api.createStudyGoal(timeZone, body));
+    }
+
+    /** {@code PUT /study-goals/{id}} - sua chi so. */
+    @NonNull
+    public ApiCall<StudyGoal> updateStudyGoal(
+            long id,
+            @NonNull UpdateStudyGoalBody body,
+            @NonNull String timeZone
+    ) {
+        return call(
+                "PUT study-goals/" + id,
+                true,
+                true,
+                () -> api.updateStudyGoal(id, timeZone, body)
+        );
+    }
+
+    /** {@code DELETE /study-goals/{id}} - xoa; server tra 204 khong body. */
+    @NonNull
+    public ApiCall<Void> deleteStudyGoal(long id) {
+        return call("DELETE study-goals/" + id, true, false, () -> api.deleteStudyGoal(id));
     }
 
     // ================================================================= helper

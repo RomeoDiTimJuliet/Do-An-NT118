@@ -14,6 +14,8 @@ import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
+import com.doan.studyy.core.network.body.StudyGoalBody;
+import com.doan.studyy.core.network.body.UpdateStudyGoalBody;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
 import com.doan.studyy.core.network.body.UpdateProfileBody;
@@ -23,12 +25,15 @@ import com.doan.studyy.data.model.GooglePhoneLinkResult;
 import com.doan.studyy.data.model.GoogleRegisterResult;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.StudyActivityType;
+import com.doan.studyy.data.model.StudyGoal;
+import com.doan.studyy.data.model.StudyGoalWeekDay;
 import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.data.model.StudyStatistics;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
 
+import java.util.List;
 import java.util.Map;
 
 import retrofit2.Call;
@@ -39,6 +44,7 @@ import retrofit2.http.HTTP;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 /**
  * Hop dong HTTP cua backend StudyY, viet duoi dang Retrofit interface.
@@ -263,4 +269,44 @@ public interface StudyYApi {
     @NonNull
     @GET("study-sessions/statistics")
     Call<ApiResponse<StudyStatistics>> studyStatistics();
+
+    // ============================================================== muc tieu
+
+    /** {@code GET /study-goals?date=&tz=} - muc tieu hieu luc cua mot ngay kem tien do. */
+    @NonNull
+    @GET("study-goals")
+    Call<ApiResponse<List<StudyGoal>>> studyGoals(
+            @NonNull @Query("date") String date,
+            @NonNull @Query("tz") String timeZone
+    );
+
+    /** {@code GET /study-goals/week?start=&tz=} - tom tat 7 ngay de to mau o thu. */
+    @NonNull
+    @GET("study-goals/week")
+    Call<ApiResponse<List<StudyGoalWeekDay>>> studyGoalWeek(
+            @NonNull @Query("start") String start,
+            @NonNull @Query("tz") String timeZone
+    );
+
+    /** {@code POST /study-goals} - tao muc tieu (201). */
+    @NonNull
+    @POST("study-goals")
+    Call<ApiResponse<StudyGoal>> createStudyGoal(
+            @NonNull @Query("tz") String timeZone,
+            @NonNull @Body StudyGoalBody body
+    );
+
+    /** {@code PUT /study-goals/{id}} - sua chi so cua muc tieu. */
+    @NonNull
+    @PUT("study-goals/{id}")
+    Call<ApiResponse<StudyGoal>> updateStudyGoal(
+            @Path("id") long id,
+            @NonNull @Query("tz") String timeZone,
+            @NonNull @Body UpdateStudyGoalBody body
+    );
+
+    /** {@code DELETE /study-goals/{id}} - xoa muc tieu; server tra 204 khong body. */
+    @NonNull
+    @DELETE("study-goals/{id}")
+    Call<ApiResponse<Void>> deleteStudyGoal(@Path("id") long id);
 }

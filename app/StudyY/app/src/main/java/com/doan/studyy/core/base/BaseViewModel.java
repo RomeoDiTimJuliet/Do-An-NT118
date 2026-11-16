@@ -63,6 +63,10 @@ public abstract class BaseViewModel extends ViewModel {
     /** Cac request dang bay, de huy trong {@link #onCleared()}. */
     private final List<ApiCall<?>> inFlight = new ArrayList<>();
 
+    /** Request moi nhat cua tung target; chi truy cap tren main thread. */
+    private final java.util.IdentityHashMap<MutableLiveData<?>, ApiCall<?>> latest =
+            new java.util.IdentityHashMap<>();
+
     protected BaseViewModel() {
     }
 
@@ -92,6 +96,9 @@ public abstract class BaseViewModel extends ViewModel {
         synchronized (inFlight) {
             inFlight.add(call);
         }
+        // Chi request goi sau cung cho moi target duoc ghi ket qua; phan hoi cu toi
+        // muon (bam nhanh doi ngay, go tim kiem) khong duoc de len phan hoi moi.
+        latest.put(target, call);
         target.setValue(Resource.loading());
         loading.setValue(true);
 
@@ -119,9 +126,12 @@ public abstract class BaseViewModel extends ViewModel {
 
             final Resource<T> delivered = result;
             MAIN_HANDLER.post(() -> {
-                target.setValue(delivered);
-                if (delivered.isError() && delivered.getError() != null) {
-                    error.setValue(delivered.getError());
+                if (latest.get(target) == call) {
+                    latest.remove(target);
+                    target.setValue(delivered);
+                    if (delivered.isError() && delivered.getError() != null) {
+                        error.setValue(delivered.getError());
+                    }
                 }
                 synchronized (inFlight) {
                     loading.setValue(!inFlight.isEmpty());

@@ -10,13 +10,16 @@ import com.studyy.study.dto.FlashcardSetResponse;
 import com.studyy.study.dto.FlashcardSetUpdateRequest;
 import com.studyy.study.dto.FlashcardStatsResponse;
 import com.studyy.study.entity.Flashcard;
+import com.studyy.study.entity.FlashcardImage;
 import com.studyy.study.entity.FlashcardProgress;
 import com.studyy.study.entity.FlashcardSet;
 import com.studyy.study.entity.FlashcardStudyResult;
+import com.studyy.study.enums.FlashcardImageSide;
 import com.studyy.study.enums.FlashcardProgressStatus;
 import com.studyy.study.enums.FlashcardVisibility;
 import com.studyy.study.exception.FlashcardNotFoundException;
 import com.studyy.study.repository.FlashcardFolderRepository;
+import com.studyy.study.repository.FlashcardImageRepository;
 import com.studyy.study.repository.FlashcardProgressRepository;
 import com.studyy.study.repository.FlashcardRepository;
 import com.studyy.study.repository.FlashcardSetRepository;
@@ -63,6 +66,7 @@ public class FlashcardService {
     private final FlashcardProgressRepository progress;
     private final FlashcardStudyResultRepository results;
     private final StudySessionRepository sessions;
+    private final FlashcardImageRepository images;
 
     public FlashcardService(
             FlashcardSetRepository sets,
@@ -70,7 +74,8 @@ public class FlashcardService {
             FlashcardFolderRepository folders,
             FlashcardProgressRepository progress,
             FlashcardStudyResultRepository results,
-            StudySessionRepository sessions
+            StudySessionRepository sessions,
+            FlashcardImageRepository images
     ) {
         this.sets = sets;
         this.cards = cards;
@@ -78,6 +83,7 @@ public class FlashcardService {
         this.progress = progress;
         this.results = results;
         this.sessions = sessions;
+        this.images = images;
     }
 
     // ------------------------------------------------------------------ bộ
@@ -177,6 +183,7 @@ public class FlashcardService {
 
         progress.removeForSet(id);
         results.removeForSet(id);
+        images.removeForSet(id);
         cards.removeAllInSet(id);
         sets.delete(set);
         sets.flush();
@@ -215,8 +222,89 @@ public class FlashcardService {
         Flashcard card = ownedCard(userId, cardId);
 
         progress.removeForCard(cardId);
+        images.removeForCard(cardId);
         cards.delete(card);
         cards.flush();
+    }
+
+    // ------------------------------------------------------------------ ảnh
+
+    /** Ảnh tối đa 1 MB; kiểm tra bằng magic byte, không tin Content-Type của client. */
+    public static final int MAX_IMAGE_BYTES = 1024 * 1024;
+
+    /** Nội dung ảnh trả về cho client. */
+    public record ImageContent(String contentType, byte[] data) {
+    }
+
+    /** Đặt hoặc thay ảnh của một mặt thẻ. Chỉ chủ bộ được sửa. */
+    public void putImage(Long userId, Long cardId, FlashcardImageSide side, byte[] data) {
+
+        ownedCard(userId, cardId);
+
+        if (data == null || data.length == 0) {
+            throw new IllegalArgumentException("Ảnh trống");
+        }
+        if (data.length > MAX_IMAGE_BYTES) {
+            throw new IllegalArgumentException("Ảnh tối đa 1 MB");
+        }
+
+        String type = detectImageType(data);
+        if (type == null) {
+            throw new IllegalArgumentException("Chỉ hỗ trợ ảnh JPEG, PNG hoặc WebP");
+        }
+
+        FlashcardImage image = images.findByCardIdAndSide(cardId, side).orElseGet(() -> {
+            FlashcardImage created = new FlashcardImage();
+            created.setCardId(cardId);
+            created.setSide(side);
+            return created;
+        });
+        image.setContentType(type);
+        image.setData(data);
+        images.saveAndFlush(image);
+    }
+
+    /** Chủ bộ và người xem bộ PUBLIC đều đọc được. */
+    @Transactional(readOnly = true)
+    public ImageContent getImage(Long userId, Long cardId, FlashcardImageSide side) {
+
+        Flashcard card = cards.findById(cardId)
+                .orElseThrow(() -> new FlashcardNotFoundException("Không tìm thấy thẻ"));
+        visible(userId, card.getSetId());
+
+        FlashcardImage image = images.findByCardIdAndSide(cardId, side)
+                .orElseThrow(() -> new FlashcardNotFoundException("Thẻ chưa có ảnh"));
+
+        return new ImageContent(image.getContentType(), image.getData());
+    }
+
+    public void deleteImage(Long userId, Long cardId, FlashcardImageSide side) {
+
+        ownedCard(userId, cardId);
+
+        images.findByCardIdAndSide(cardId, side).ifPresent(image -> {
+            images.delete(image);
+            images.flush();
+        });
+    }
+
+    /** Trả null khi không phải JPEG, PNG hoặc WebP. */
+    static String detectImageType(byte[] d) {
+        if (d.length >= 3
+                && (d[0] & 0xFF) == 0xFF && (d[1] & 0xFF) == 0xD8 && (d[2] & 0xFF) == 0xFF) {
+            return "image/jpeg";
+        }
+        if (d.length >= 8
+                && (d[0] & 0xFF) == 0x89 && d[1] == 'P' && d[2] == 'N' && d[3] == 'G'
+                && d[4] == 0x0D && d[5] == 0x0A && d[6] == 0x1A && d[7] == 0x0A) {
+            return "image/png";
+        }
+        if (d.length >= 12
+                && d[0] == 'R' && d[1] == 'I' && d[2] == 'F' && d[3] == 'F'
+                && d[8] == 'W' && d[9] == 'E' && d[10] == 'B' && d[11] == 'P') {
+            return "image/webp";
+        }
+        return null;
     }
 
     // ------------------------------------------------------------- thư viện
@@ -552,16 +640,42 @@ public class FlashcardService {
         return "%" + escaped + "%";
     }
 
-    private static FlashcardResponse toResponse(Flashcard card) {
+    private static FlashcardResponse toResponse(Flashcard card, Set<FlashcardImageSide> sides) {
         return new FlashcardResponse(
-                card.getId(), card.getTerm(), card.getDefinition(), card.getPosition());
+                card.getId(),
+                card.getTerm(),
+                card.getDefinition(),
+                card.getPosition(),
+                sides.contains(FlashcardImageSide.FRONT),
+                sides.contains(FlashcardImageSide.BACK));
     }
 
-    private static FlashcardSetResponse toResponse(
+    private FlashcardResponse toResponse(Flashcard card) {
+        return toResponse(card, imageSides(List.of(card)).getOrDefault(card.getId(), Set.of()));
+    }
+
+    /** Mặt nào của từng thẻ đã có ảnh, một truy vấn cho cả danh sách (không đọc nội dung ảnh). */
+    private Map<Long, Set<FlashcardImageSide>> imageSides(List<Flashcard> list) {
+
+        Map<Long, Set<FlashcardImageSide>> result = new HashMap<>();
+        if (list.isEmpty()) {
+            return result;
+        }
+
+        List<Long> ids = list.stream().map(Flashcard::getId).toList();
+        for (Object[] row : images.findSidesByCardIds(ids)) {
+            result.computeIfAbsent((Long) row[0], k -> new HashSet<>())
+                    .add((FlashcardImageSide) row[1]);
+        }
+        return result;
+    }
+
+    private FlashcardSetResponse toResponse(
             FlashcardSet set, Long userId, List<Flashcard> list) {
 
+        Map<Long, Set<FlashcardImageSide>> sides = imageSides(list);
         List<FlashcardResponse> items = list.stream()
-                .map(FlashcardService::toResponse)
+                .map(card -> toResponse(card, sides.getOrDefault(card.getId(), Set.of())))
                 .toList();
 
         return build(set, userId, list.size(), items);

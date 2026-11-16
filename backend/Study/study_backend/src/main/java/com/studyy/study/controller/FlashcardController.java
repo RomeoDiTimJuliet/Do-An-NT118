@@ -12,6 +12,7 @@ import com.studyy.study.dto.FlashcardSetRequest;
 import com.studyy.study.dto.FlashcardSetResponse;
 import com.studyy.study.dto.FlashcardSetUpdateRequest;
 import com.studyy.study.dto.FlashcardStatsResponse;
+import com.studyy.study.enums.FlashcardImageSide;
 import com.studyy.study.service.FlashcardFolderService;
 import com.studyy.study.service.FlashcardImportParser;
 import com.studyy.study.service.FlashcardService;
@@ -20,6 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -173,6 +175,72 @@ public class FlashcardController {
         service.deleteCard(userId(authentication), id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    // ------------------------------------------------------------------ ảnh
+
+    /**
+     * Đặt ảnh cho một mặt của thẻ ({@code front} hoặc {@code back}). Nội dung
+     * ảnh gửi thẳng trong body, tối đa 1 MB, định dạng JPEG, PNG hoặc WebP.
+     */
+    @PutMapping("/cards/{id}/images/{side}")
+    public ResponseEntity<Void> putImage(
+            Authentication authentication,
+            HttpServletRequest request,
+            @PathVariable Long id,
+            @PathVariable String side
+    ) throws IOException {
+
+        FlashcardImageSide target = parseSide(side);
+
+        if (request.getContentLengthLong() > FlashcardService.MAX_IMAGE_BYTES) {
+            throw new IllegalArgumentException("Ảnh tối đa 1 MB");
+        }
+
+        byte[] body = request.getInputStream().readNBytes(FlashcardService.MAX_IMAGE_BYTES + 1);
+
+        service.putImage(userId(authentication), id, target, body);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/cards/{id}/images/{side}")
+    public ResponseEntity<byte[]> getImage(
+            Authentication authentication,
+            @PathVariable Long id,
+            @PathVariable String side
+    ) {
+
+        FlashcardService.ImageContent image =
+                service.getImage(userId(authentication), id, parseSide(side));
+
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(image.contentType()))
+                .header("X-Content-Type-Options", "nosniff")
+                .header("Cache-Control", "private, no-cache")
+                .body(image.data());
+    }
+
+    @DeleteMapping("/cards/{id}/images/{side}")
+    public ResponseEntity<Void> deleteImage(
+            Authentication authentication,
+            @PathVariable Long id,
+            @PathVariable String side
+    ) {
+
+        service.deleteImage(userId(authentication), id, parseSide(side));
+
+        return ResponseEntity.noContent().build();
+    }
+
+    private static FlashcardImageSide parseSide(String side) {
+        if ("front".equalsIgnoreCase(side)) {
+            return FlashcardImageSide.FRONT;
+        }
+        if ("back".equalsIgnoreCase(side)) {
+            return FlashcardImageSide.BACK;
+        }
+        throw new IllegalArgumentException("Mặt thẻ phải là front hoặc back");
     }
 
     // ------------------------------------------------------- kết quả, thống kê

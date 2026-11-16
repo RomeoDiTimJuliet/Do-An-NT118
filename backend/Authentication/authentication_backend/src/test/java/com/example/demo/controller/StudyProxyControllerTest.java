@@ -184,6 +184,29 @@ class StudyProxyControllerTest {
     }
 
     @Test
+    void imageRouteAllowsOneMegabyteButNoMore() throws Exception {
+
+        MockHttpServletRequest ok = request("PUT", "/api/v1/flashcards/cards/7/images/front");
+        ok.setContent(new byte[StudyProxyController.DEFAULT_BODY_LIMIT + 1]);
+
+        assertEquals(HttpStatus.OK, controller.forward(ok).getStatusCode());
+
+        MockHttpServletRequest tooBig = request("PUT", "/api/v1/flashcards/cards/7/images/back");
+        tooBig.setContent(new byte[StudyProxyController.IMAGE_BODY_LIMIT + 1]);
+
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, controller.forward(tooBig).getStatusCode());
+    }
+
+    @Test
+    void largeBodyIsRejectedOnNonImageCardRoutes() throws Exception {
+
+        MockHttpServletRequest request = request("PUT", "/api/v1/flashcards/cards/7");
+        request.setContent(new byte[StudyProxyController.DEFAULT_BODY_LIMIT + 1]);
+
+        assertEquals(HttpStatus.PAYLOAD_TOO_LARGE, controller.forward(request).getStatusCode());
+    }
+
+    @Test
     void responseIsPassedThroughByteForByte() throws Exception {
 
         next.put("body", """

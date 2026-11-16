@@ -199,4 +199,55 @@ class FlashcardControllerTest {
         mockMvc.perform(delete(BASE + "/folders/" + id).principal(USER))
                 .andExpect(status().isNoContent());
     }
+
+    private long firstCardId(long setId, Principal who) throws Exception {
+        MvcResult result = mockMvc.perform(get(BASE + "/sets/" + setId).principal(who))
+                .andExpect(status().isOk())
+                .andReturn();
+        return ((Number) JsonPath.read(result.getResponse().getContentAsString(),
+                "$.data.cards[0].id")).longValue();
+    }
+
+    @Test
+    void imageEndpointsRoundTrip() throws Exception {
+
+        long cardId = firstCardId(createSet(USER), USER);
+        byte[] png = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3};
+        String url = BASE + "/cards/" + cardId + "/images/front";
+
+        mockMvc.perform(put(url).principal(USER)
+                        .contentType(MediaType.IMAGE_PNG).content(png))
+                .andExpect(status().isNoContent());
+
+        MvcResult fetched = mockMvc.perform(get(url).principal(USER))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                        .header().string("X-Content-Type-Options", "nosniff"))
+                .andReturn();
+        org.junit.jupiter.api.Assertions.assertEquals(
+                "image/png", fetched.getResponse().getContentType());
+        org.junit.jupiter.api.Assertions.assertArrayEquals(
+                png, fetched.getResponse().getContentAsByteArray());
+
+        mockMvc.perform(delete(url).principal(OTHER))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(delete(url).principal(USER))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get(url).principal(USER))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void imageRejectsBadSideAndNonImage() throws Exception {
+
+        long cardId = firstCardId(createSet(USER), USER);
+
+        mockMvc.perform(put(BASE + "/cards/" + cardId + "/images/middle").principal(USER)
+                        .content(new byte[]{1, 2, 3}))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(put(BASE + "/cards/" + cardId + "/images/back").principal(USER)
+                        .content("<svg/>".getBytes(StandardCharsets.UTF_8)))
+                .andExpect(status().isBadRequest());
+    }
 }

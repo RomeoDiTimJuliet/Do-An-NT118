@@ -9,8 +9,10 @@ import com.studyy.study.dto.FlashcardSetRequest;
 import com.studyy.study.dto.FlashcardSetResponse;
 import com.studyy.study.dto.FlashcardSetUpdateRequest;
 import com.studyy.study.dto.FlashcardStatsResponse;
+import com.studyy.study.enums.FlashcardImageSide;
 import com.studyy.study.enums.FlashcardVisibility;
 import com.studyy.study.exception.FlashcardNotFoundException;
+import com.studyy.study.repository.FlashcardImageRepository;
 import com.studyy.study.repository.FlashcardRepository;
 import com.studyy.study.repository.FlashcardSetRepository;
 
@@ -47,6 +49,9 @@ class FlashcardServiceTest {
 
     @Autowired
     private FlashcardRepository cards;
+
+    @Autowired
+    private FlashcardImageRepository imageRepository;
 
     @BeforeEach
     void cleanUp() {
@@ -360,5 +365,96 @@ class FlashcardServiceTest {
         assertThrows(FlashcardNotFoundException.class, () -> folders.rename(USER, folder.id(), "x"));
         assertThrows(FlashcardNotFoundException.class, () -> folders.delete(USER, folder.id()));
         assertTrue(folders.list(USER).isEmpty());
+    }
+
+    // ------------------------------------------------------------- anh
+
+    private static byte[] png() {
+        return new byte[]{(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3};
+    }
+
+    private Long firstCardId(FlashcardSetResponse set) {
+        return set.cards().get(0).id();
+    }
+
+    @Test
+    void imageRoundTripAndFlagsInResponse() {
+
+        FlashcardSetResponse set = create(USER, "anh", FlashcardVisibility.PRIVATE, 1);
+        Long cardId = firstCardId(set);
+
+        assertFalse(set.cards().get(0).hasFrontImage());
+
+        service.putImage(USER, cardId, FlashcardImageSide.FRONT, png());
+
+        FlashcardService.ImageContent image = service.getImage(USER, cardId, FlashcardImageSide.FRONT);
+        assertEquals("image/png", image.contentType());
+        assertArrayEquals(png(), image.data());
+
+        FlashcardResponse card = service.getSet(USER, set.id()).cards().get(0);
+        assertTrue(card.hasFrontImage());
+        assertFalse(card.hasBackImage());
+
+        // Ghi de thay vi tao dong thu hai
+        byte[] jpeg = {(byte) 0xFF, (byte) 0xD8, (byte) 0xFF, (byte) 0xE0, 9};
+        service.putImage(USER, cardId, FlashcardImageSide.FRONT, jpeg);
+        assertEquals("image/jpeg", service.getImage(USER, cardId, FlashcardImageSide.FRONT).contentType());
+
+        service.deleteImage(USER, cardId, FlashcardImageSide.FRONT);
+        assertThrows(FlashcardNotFoundException.class,
+                () -> service.getImage(USER, cardId, FlashcardImageSide.FRONT));
+        assertFalse(service.getSet(USER, set.id()).cards().get(0).hasFrontImage());
+    }
+
+    @Test
+    void imageRejectsInvalidContent() {
+
+        Long cardId = firstCardId(create(USER, "anh", FlashcardVisibility.PRIVATE, 1));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> service.putImage(USER, cardId, FlashcardImageSide.BACK, new byte[0]));
+        assertThrows(IllegalArgumentException.class, () -> service.putImage(
+                USER, cardId, FlashcardImageSide.BACK, "<svg/>".getBytes(StandardCharsets.UTF_8)));
+
+        byte[] tooBig = new byte[FlashcardService.MAX_IMAGE_BYTES + 1];
+        System.arraycopy(png(), 0, tooBig, 0, png().length);
+        assertThrows(IllegalArgumentException.class,
+                () -> service.putImage(USER, cardId, FlashcardImageSide.BACK, tooBig));
+    }
+
+    @Test
+    void imageAccessFollowsSetVisibility() {
+
+        Long publicCard = firstCardId(create(USER, "chung", FlashcardVisibility.PUBLIC, 1));
+        Long privateCard = firstCardId(create(USER, "rieng", FlashcardVisibility.PRIVATE, 1));
+        service.putImage(USER, publicCard, FlashcardImageSide.FRONT, png());
+        service.putImage(USER, privateCard, FlashcardImageSide.FRONT, png());
+
+        assertEquals("image/png",
+                service.getImage(OTHER, publicCard, FlashcardImageSide.FRONT).contentType());
+        assertThrows(FlashcardNotFoundException.class,
+                () -> service.getImage(OTHER, privateCard, FlashcardImageSide.FRONT));
+
+        assertThrows(FlashcardNotFoundException.class,
+                () -> service.putImage(OTHER, publicCard, FlashcardImageSide.BACK, png()));
+        assertThrows(FlashcardNotFoundException.class,
+                () -> service.deleteImage(OTHER, publicCard, FlashcardImageSide.FRONT));
+    }
+
+    @Test
+    void deletingCardOrSetRemovesImages() {
+
+        FlashcardSetResponse set = create(USER, "anh", FlashcardVisibility.PRIVATE, 2);
+        Long first = set.cards().get(0).id();
+        Long second = set.cards().get(1).id();
+        service.putImage(USER, first, FlashcardImageSide.FRONT, png());
+        service.putImage(USER, second, FlashcardImageSide.BACK, png());
+        assertEquals(2, imageRepository.count());
+
+        service.deleteCard(USER, first);
+        assertEquals(1, imageRepository.count());
+
+        service.deleteSet(USER, set.id());
+        assertEquals(0, imageRepository.count());
     }
 }

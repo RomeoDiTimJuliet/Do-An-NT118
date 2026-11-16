@@ -203,13 +203,25 @@ public class StudyProxyController {
 
     /** Nhap tep flashcard toi da 5 MB (cong du phong); moi route con lai chi nhan JSON nho. */
     static final int IMPORT_BODY_LIMIT = 5 * 1024 * 1024 + 1024;
+    /** Anh mat the toi da 1 MB (study service kiem tra lai); chi route anh duoc nhan body lon. */
+    static final int IMAGE_BODY_LIMIT = 1024 * 1024 + 1024;
     static final int DEFAULT_BODY_LIMIT = 256 * 1024;
+
+    private static final java.util.regex.Pattern IMAGE_PATH =
+            java.util.regex.Pattern.compile(".*/flashcards/cards/\\d+/images/(front|back)$");
 
     private static int bodyLimit(HttpServletRequest request) {
         String path = request.getRequestURI();
-        return path != null && path.endsWith("/flashcards/sets/import")
-                ? IMPORT_BODY_LIMIT
-                : DEFAULT_BODY_LIMIT;
+        if (path == null) {
+            return DEFAULT_BODY_LIMIT;
+        }
+        if (path.endsWith("/flashcards/sets/import")) {
+            return IMPORT_BODY_LIMIT;
+        }
+        if (IMAGE_PATH.matcher(path).matches()) {
+            return IMAGE_BODY_LIMIT;
+        }
+        return DEFAULT_BODY_LIMIT;
     }
 
     private static ResponseEntity<byte[]> payloadTooLarge() {

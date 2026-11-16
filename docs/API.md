@@ -771,6 +771,214 @@ Tài khoản Google **chưa đặt mật khẩu** thì bỏ trống `password` (
 
 ---
 
+### 3.2. Nhóm học tập — study service
+
+Ba nhóm dưới đây chạy ở study service (cổng 8082). App vẫn gọi qua cùng Base URL
+production: auth backend chuyển tiếp `/study-goals`, `/schedule-events` và
+`/flashcards/**` sang study service và giữ nguyên header `Authorization`. Mọi
+endpoint đều cần token. Response dùng envelope ở mục 1.1. Request `DELETE` thành
+công trả `204`, không có body.
+
+Lỗi chung: `400` khi dữ liệu không hợp lệ, `401` khi thiếu hoặc hết hạn token.
+Tài nguyên của người khác trả `404` (không tiết lộ là có tồn tại).
+
+#### 3.2.1. Mục tiêu học tập — `/study-goals`
+
+| Method | Đường dẫn | Mục đích |
+|---|---|---|
+| GET | `/study-goals?date=yyyy-MM-dd&tz=` | Mục tiêu có hiệu lực của một ngày, kèm tiến độ |
+| GET | `/study-goals/week?start=yyyy-MM-dd&tz=` | Tóm tắt 7 ngày từ `start` (để tô màu ô thứ) |
+| POST | `/study-goals?tz=` | Tạo mục tiêu (`201`) |
+| PUT | `/study-goals/{id}?tz=` | Sửa chỉ số của mục tiêu |
+| DELETE | `/study-goals/{id}` | Xóa mục tiêu (`204`) |
+
+`tz` là tên múi giờ IANA, mặc định `Asia/Ho_Chi_Minh`.
+
+**Tạo mục tiêu** (`POST`)
+
+```json
+{
+  "scope": "DAILY",
+  "goalDate": "2026-11-20",
+  "goalType": "FLASHCARD",
+  "targetSeconds": 3600,
+  "targetCount": 0,
+  "repeatInDay": false
+}
+```
+
+| Trường | Ý nghĩa |
+|---|---|
+| `scope` | `DAILY` (gắn một ngày, dùng `goalDate`) hoặc `WEEKLY` (lặp theo thứ, dùng `weekday`) |
+| `weekday` | Chỉ với `WEEKLY`: 1 = thứ hai … 7 = chủ nhật |
+| `goalType` | `OUTSIDE_STUDY`, `FLASHCARD`, `TEST`. `GROUP_STUDY` không đặt được mục tiêu |
+| `targetSeconds` | 0–86 400 (tối đa 24 giờ) |
+| `targetCount` | 0–10 000 |
+| `repeatInDay` | Cờ lặp trong ngày |
+
+Mỗi người dùng chỉ có một mục tiêu cho mỗi (ngày hoặc thứ, loại). Mục tiêu `DAILY`
+ghi đè mục tiêu `WEEKLY` cùng loại trong ngày đó.
+
+**Sửa** (`PUT`): gửi `targetSeconds`, `targetCount`, `repeatInDay`. Trường `null` giữ
+nguyên giá trị cũ.
+
+**Mục tiêu trả về** (`data` của `GET`/`POST`/`PUT`):
+
+```json
+{
+  "id": 5,
+  "scope": "DAILY",
+  "goalDate": "2026-11-20",
+  "weekday": null,
+  "goalType": "FLASHCARD",
+  "targetSeconds": 3600,
+  "targetCount": 0,
+  "repeatInDay": false,
+  "progressSeconds": 1250
+}
+```
+
+`progressSeconds` là tổng `total_active_seconds` của các phiên học `COMPLETED` cùng
+loại trong ngày (tính theo `tz`).
+
+**Tóm tắt tuần** (`GET /week`): mảng 7 phần tử `{ "date", "hasGoal", "targetSeconds" }`.
+
+#### 3.2.2. Lịch và sự kiện — `/schedule-events`
+
+Id sự kiện là UUID do client sinh. Server lưu bản sao của lịch trong app, xóa mềm.
+
+| Method | Đường dẫn | Mục đích |
+|---|---|---|
+| GET | `/schedule-events?from=&to=` | Sự kiện gốc có thể rơi vào khoảng `[from, to]` |
+| PUT | `/schedule-events/{id}` | Tạo hoặc sửa (upsert) theo id |
+| DELETE | `/schedule-events/{id}` | Xóa mềm (`204`) |
+| POST | `/schedule-events/sync` | Đẩy hàng loạt sự kiện từ lịch thiết bị |
+
+`from` và `to` là thời điểm ISO-8601 UTC, khoảng tối đa 92 ngày. Sự kiện lặp được trả
+về một lần dưới dạng sự kiện gốc; app tự bung theo `recurrence`.
+
+**Sự kiện** (body của `PUT`, và `data` của `GET`/`PUT`):
+
+```json
+{
+  "title": "Ôn Giải tích",
+  "note": "Chương 3",
+  "startAt": "2026-11-20T01:00:00Z",
+  "endAt": "2026-11-20T02:30:00Z",
+  "colorKey": 2,
+  "recurrence": "CUSTOM",
+  "weekdays": [1, 3, 5],
+  "reminderMinutes": 15
+}
+```
+
+Response thêm `id`, `source` (`APP`, `DEVICE`, `GOOGLE`), `externalId`, `updatedAt`.
+`title` tối đa 200 ký tự, `note` tối đa 2000. `recurrence` là `NONE`, `DAILY`,
+`WEEKLY` hoặc `CUSTOM`; `weekdays` (1–7) dùng cho `CUSTOM`.
+
+**Đồng bộ lịch thiết bị** (`POST /sync`, tối đa 500 sự kiện mỗi lần):
+
+```json
+{
+  "events": [
+    { "externalId": "device-123", "event": { "title": "...", "startAt": "...", "endAt": "..." } }
+  ],
+  "deletedExternalIds": ["device-77"]
+}
+```
+
+Response: `{ "mappings": [{ "externalId": "device-123", "id": "<uuid>" }], "deleted": 1 }`.
+`externalId` tối đa 128 ký tự; cùng `externalId` thì cập nhật chứ không tạo trùng.
+
+Chưa có: xuất/nhập `.ics`, đồng bộ Google Calendar, thông báo nhắc lịch.
+
+#### 3.2.3. Flashcard — `/flashcards`
+
+| Method | Đường dẫn | Mục đích |
+|---|---|---|
+| GET | `/flashcards/sets?q=&scope=&sort=&page=&size=` | Thư viện bộ thẻ |
+| POST | `/flashcards/sets` | Tạo bộ kèm danh sách thẻ (`201`) |
+| POST | `/flashcards/sets/import?filename=&name=` | Tạo bộ từ nội dung tệp (`201`) |
+| GET | `/flashcards/sets/{id}` | Xem bộ kèm thẻ |
+| PUT | `/flashcards/sets/{id}` | Sửa thông tin bộ |
+| DELETE | `/flashcards/sets/{id}` | Xóa bộ (`204`) |
+| POST | `/flashcards/sets/{id}/cards` | Thêm thẻ (`201`) |
+| PUT | `/flashcards/cards/{id}` | Sửa thẻ |
+| DELETE | `/flashcards/cards/{id}` | Xóa thẻ (`204`) |
+| POST | `/flashcards/sets/{id}/results` | Ghi kết quả một lượt học (`201`) |
+| GET | `/flashcards/sets/{id}/stats` | Thống kê của người gọi với bộ này |
+| GET, POST | `/flashcards/folders` | Danh sách, tạo thư mục (`201`) |
+| PUT, DELETE | `/flashcards/folders/{id}` | Đổi tên, xóa thư mục |
+
+**Thư viện** (`GET /sets`)
+
+| Tham số | Giá trị |
+|---|---|
+| `q` | Tìm theo tên hoặc mô tả, không phân biệt hoa thường, tối đa 100 ký tự |
+| `scope` | `all` (bộ của mình và bộ `PUBLIC`, mặc định) hoặc `mine` |
+| `sort` | `name_asc`, `name_desc`, `newest` (mặc định), `oldest` |
+| `page`, `size` | `page` từ 0; `size` từ 1 đến 50 (mặc định 20) |
+
+`data` có dạng `{ "items": [...], "total": 42, "page": 0, "size": 20 }`. Mỗi bộ trong
+`items` có `cards` rỗng; xem `GET /sets/{id}` để lấy đủ thẻ.
+
+**Tạo bộ** (`POST /sets`)
+
+```json
+{
+  "name": "Từ vựng Unit 1",
+  "description": "Tiếng Anh",
+  "visibility": "PRIVATE",
+  "folderId": null,
+  "cards": [{ "term": "apple", "definition": "quả táo" }]
+}
+```
+
+`visibility` là `PRIVATE` (mặc định, chỉ chủ sở hữu thấy) hoặc `PUBLIC` (mọi người
+xem và học được). Tên tối đa 200 ký tự, mỗi bộ tối đa 500 thẻ, `term` tối đa 500
+ký tự, `definition` tối đa 2000. Bộ `PUBLIC` của người khác chỉ xem và ghi kết quả
+học; sửa hoặc xóa bộ, thẻ đó trả `404`. Xóa thư mục không xóa bộ, các bộ bên trong
+về trạng thái không thuộc thư mục nào.
+
+Bộ trả về gồm `id`, `name`, `description`, `visibility`, `owner` (người gọi có sửa
+được không), `folderId`, `cardCount`, `cards`, `createdAt`, `updatedAt`. Mỗi thẻ có
+`id`, `term`, `definition`, `position`.
+
+**Nhập tệp** (`POST /sets/import`): gửi nội dung tệp thô trong body (không dùng
+multipart), `filename` quyết định cách đọc, `name` là tên bộ (mặc định lấy tên tệp
+bỏ đuôi). Tối đa 5 MB, 500 thẻ.
+
+| Đuôi | Định dạng |
+|---|---|
+| `.txt`, `.md` | Mỗi dòng một thẻ `thuật ngữ - định nghĩa`. Bỏ dòng trống, dòng tiêu đề `#`, tiền tố gạch đầu dòng hoặc số thứ tự |
+| `.csv` | Cột 1 là thuật ngữ, cột 2 là định nghĩa. Hỗ trợ dấu nháy kép, dòng tiêu đề, BOM; phân cách `,`, `;` hoặc tab |
+
+`.xlsx` chưa được hỗ trợ (trả `400`). Lỗi định dạng nêu số dòng sai.
+
+**Ghi kết quả** (`POST /sets/{id}/results`)
+
+```json
+{
+  "masteredCardIds": [11, 12],
+  "reviewCardIds": [13],
+  "durationSeconds": 180,
+  "studySessionId": null
+}
+```
+
+Các thẻ phải thuộc bộ, một thẻ không được nằm ở cả hai danh sách, `durationSeconds`
+từ 0 đến 7 ngày. `studySessionId` (nếu có) phải là phiên học của chính người gọi.
+Tiến trình là của riêng từng người dùng, kể cả khi học bộ `PUBLIC`. Response:
+`{ "id", "mastered", "review", "durationSeconds", "createdAt" }`.
+
+**Thống kê** (`GET /sets/{id}/stats`): `cardCount`, `attempts`, `totalDurationSeconds`,
+`masteredCards` và `reviewCards` (trạng thái hiện tại của từng thẻ), `lastMastered`,
+`lastReview` (lượt gần nhất), `lastStudiedAt`.
+
+Chưa có: ảnh minh họa cho thẻ.
+
+---
+
 ## 4. Nhóm API quản trị — `/admin`
 
 Trang quản trị dùng **token riêng** (8 giờ), tách hoàn toàn khỏi token người dùng.

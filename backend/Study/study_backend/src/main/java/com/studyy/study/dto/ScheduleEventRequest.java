@@ -1,6 +1,8 @@
 package com.studyy.study.dto;
 
 import com.studyy.study.enums.ScheduleRecurrence;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -24,6 +26,8 @@ public record ScheduleEventRequest(
         @NotNull(message = "Thời gian kết thúc không được để trống")
         Instant endAt,
 
+        @Min(value = 0, message = "Màu không hợp lệ")
+        @Max(value = 100, message = "Màu không hợp lệ")
         Integer colorKey,
 
         /** Null được hiểu là {@code NONE}. */
@@ -33,6 +37,7 @@ public record ScheduleEventRequest(
         List<Integer> weekdays,
 
         @PositiveOrZero(message = "Số phút nhắc trước không được âm")
+        @Max(value = 40320, message = "Nhắc trước tối đa 4 tuần")
         Integer reminderMinutes
 ) {
 }

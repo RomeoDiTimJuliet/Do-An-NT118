@@ -14,6 +14,8 @@ import java.util.UUID;
 
 public interface ScheduleEventRepository extends JpaRepository<ScheduleEvent, UUID> {
 
+    long countByUserIdAndDeletedAtIsNull(Long userId);
+
     /** Tìm cả bản ghi đã xoá mềm để đồng bộ có thể hồi sinh. */
     Optional<ScheduleEvent> findByUserIdAndSourceAndExternalId(
             Long userId, ScheduleSource source, String externalId);

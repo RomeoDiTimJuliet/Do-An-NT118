@@ -6,10 +6,13 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -98,7 +101,7 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ApiResponse<>(
                         false,
-                        "Phiên học vừa được cập nhật bởi thao tác khác, vui lòng thử lại",
+                        "Dữ liệu vừa được cập nhật bởi thao tác khác, vui lòng thử lại",
                         null
                 ));
     }
@@ -115,7 +118,46 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.CONFLICT)
                 .body(new ApiResponse<>(
                         false,
-                        "Dữ liệu phiên học xung đột, vui lòng thử lại",
+                        "Dữ liệu xung đột với bản ghi hiện có, vui lòng thử lại",
+                        null
+                ));
+    }
+
+    /** Body khong phai JSON hop le hoac sai kieu truong -> 400 theo envelope chung. */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUnreadable(
+            HttpMessageNotReadableException ex
+    ) {
+
+        return ResponseEntity
+                .badRequest()
+                .body(new ApiResponse<>(false, "Nội dung gửi lên không hợp lệ", null));
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ApiResponse<Void>> handleMissingParam(
+            MissingServletRequestParameterException ex
+    ) {
+
+        return ResponseEntity
+                .badRequest()
+                .body(new ApiResponse<>(
+                        false,
+                        "Thiếu tham số bắt buộc: " + ex.getParameterName(),
+                        null
+                ));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiResponse<Void>> handleTypeMismatch(
+            MethodArgumentTypeMismatchException ex
+    ) {
+
+        return ResponseEntity
+                .badRequest()
+                .body(new ApiResponse<>(
+                        false,
+                        "Tham số không hợp lệ: " + ex.getName(),
                         null
                 ));
     }

@@ -29,6 +29,10 @@ public class ScheduleEventService {
 
     static final long MAX_RANGE_DAYS = 92;
     static final int MAX_SYNC_EVENTS = 500;
+    static final int MAX_EVENTS_PER_USER = 5000;
+
+    private static final Instant MIN_TIME = Instant.parse("1970-01-01T00:00:00Z");
+    private static final Instant MAX_TIME = Instant.parse("2100-01-01T00:00:00Z");
 
     private final ScheduleEventRepository repository;
 
@@ -45,6 +49,10 @@ public class ScheduleEventService {
 
         if (event != null && !event.getUserId().equals(userId)) {
             throw new ScheduleEventNotFoundException("Không tìm thấy sự kiện");
+        }
+
+        if (event == null || event.getDeletedAt() != null) {
+            checkQuota(userId, 1);
         }
 
         if (event == null) {
@@ -114,6 +122,7 @@ public class ScheduleEventService {
         }
 
         List<DeviceSyncMapping> mappings = new ArrayList<>();
+        long alive = repository.countByUserIdAndDeletedAtIsNull(userId);
 
         for (DeviceEventRequest item : events) {
 
@@ -128,6 +137,14 @@ public class ScheduleEventService {
                     .findByUserIdAndSourceAndExternalId(
                             userId, ScheduleSource.DEVICE, item.externalId())
                     .orElse(null);
+
+            if (event == null || event.getDeletedAt() != null) {
+                if (alive >= MAX_EVENTS_PER_USER) {
+                    throw new IllegalArgumentException(
+                            "Mỗi người dùng tối đa " + MAX_EVENTS_PER_USER + " sự kiện");
+                }
+                alive++;
+            }
 
             if (event == null) {
                 event = new ScheduleEvent();
@@ -163,6 +180,13 @@ public class ScheduleEventService {
 
     // ---------------------------------------------------------------- nội bộ
 
+    private void checkQuota(Long userId, int adding) {
+        if (repository.countByUserIdAndDeletedAtIsNull(userId) + adding > MAX_EVENTS_PER_USER) {
+            throw new IllegalArgumentException(
+                    "Mỗi người dùng tối đa " + MAX_EVENTS_PER_USER + " sự kiện");
+        }
+    }
+
     private static void validate(ScheduleEventRequest request) {
 
         if (request.title() == null || request.title().isBlank()) {
@@ -172,6 +196,15 @@ public class ScheduleEventService {
         if (request.startAt() == null || request.endAt() == null
                 || !request.endAt().isAfter(request.startAt())) {
             throw new IllegalArgumentException("Thời gian kết thúc phải sau thời gian bắt đầu");
+        }
+
+        if (request.startAt().isBefore(MIN_TIME) || request.endAt().isAfter(MAX_TIME)) {
+            throw new IllegalArgumentException("Thời gian sự kiện phải trong khoảng năm 1970 đến 2100");
+        }
+
+        if (request.recurrence() == ScheduleRecurrence.CUSTOM
+                && (request.weekdays() == null || request.weekdays().isEmpty())) {
+            throw new IllegalArgumentException("Lặp tuỳ chỉnh cần ít nhất một thứ");
         }
 
         if (request.weekdays() != null) {

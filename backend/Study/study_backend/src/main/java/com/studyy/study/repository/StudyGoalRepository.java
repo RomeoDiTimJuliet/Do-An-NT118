@@ -12,6 +12,8 @@ import java.util.Optional;
 
 public interface StudyGoalRepository extends JpaRepository<StudyGoal, Long> {
 
+    long countByUserId(Long userId);
+
     Optional<StudyGoal> findByIdAndUserId(Long id, Long userId);
 
     List<StudyGoal> findByUserIdAndScopeAndGoalDate(

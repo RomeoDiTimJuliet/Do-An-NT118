@@ -171,6 +171,33 @@ class FlashcardServiceTest {
                 () -> service.addCard(USER, set.id(), card("a", "b")));
     }
 
+    @Test
+    void perUserLimitsOnSetsAndFolders() {
+
+        for (int i = 0; i < FlashcardService.MAX_SETS_PER_USER; i++) {
+            create(USER, "b" + i, FlashcardVisibility.PRIVATE, 0);
+        }
+        assertThrows(IllegalArgumentException.class,
+                () -> create(USER, "thua", FlashcardVisibility.PRIVATE, 0));
+        create(OTHER, "van tao duoc", FlashcardVisibility.PRIVATE, 0);
+
+        for (int i = 0; i < FlashcardFolderService.MAX_FOLDERS_PER_USER; i++) {
+            folders.create(USER, "f" + i);
+        }
+        assertThrows(IllegalArgumentException.class, () -> folders.create(USER, "thua"));
+    }
+
+    @Test
+    void folderIdIsHiddenFromOtherUsersOnPublicSets() {
+
+        FlashcardFolderResponse folder = folders.create(USER, "rieng tu");
+        FlashcardSetResponse set = service.createSet(USER, new FlashcardSetRequest(
+                "chung", null, FlashcardVisibility.PUBLIC, folder.id(), List.of(card("a", "b"))));
+
+        assertEquals(folder.id(), service.getSet(USER, set.id()).folderId());
+        assertNull(service.getSet(OTHER, set.id()).folderId());
+    }
+
     // ------------------------------------------------------------- list
 
     @Test

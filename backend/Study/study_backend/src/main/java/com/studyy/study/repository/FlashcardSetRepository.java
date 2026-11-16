@@ -5,15 +5,25 @@ import com.studyy.study.entity.FlashcardSet;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import jakarta.persistence.LockModeType;
 
 import java.util.Optional;
 
 public interface FlashcardSetRepository extends JpaRepository<FlashcardSet, Long> {
 
     Optional<FlashcardSet> findByIdAndUserId(Long id, Long userId);
+
+    long countByUserId(Long userId);
+
+    /** Khoá dòng bộ để hai lần thêm thẻ song song không cùng vượt giới hạn. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select s from FlashcardSet s where s.id = :id and s.userId = :userId")
+    Optional<FlashcardSet> lockByIdAndUserId(@Param("id") Long id, @Param("userId") Long userId);
 
     /**
      * Tìm trong bộ của chính user. {@code pattern} đã ở dạng chữ thường và đã

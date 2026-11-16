@@ -244,7 +244,7 @@ public class StudyProxyController {
     private static ResponseEntity<byte[]> serviceUnavailable() {
 
         byte[] body = ("{\"success\":false,"
-                + "\"message\":\"Dịch vụ ghi nhận thời gian học tạm thời không "
+                + "\"message\":\"Dịch vụ học tập tạm thời không "
                 + "phản hồi. Vui lòng thử lại sau.\","
                 + "\"data\":null}")
                 .getBytes(java.nio.charset.StandardCharsets.UTF_8);

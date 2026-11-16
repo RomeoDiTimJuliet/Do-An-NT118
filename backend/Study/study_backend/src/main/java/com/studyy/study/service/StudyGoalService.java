@@ -28,6 +28,8 @@ import java.util.Set;
 public class StudyGoalService {
 
     private static final int DAYS_IN_WEEK = 7;
+    private static final long MAX_DAYS_AHEAD = 366;
+    static final int MAX_GOALS_PER_USER = 500;
 
     private final StudyGoalRepository goalRepository;
     private final StudySessionRepository sessionRepository;
@@ -49,6 +51,11 @@ public class StudyGoalService {
 
         if (targetSeconds < 0 || targetCount < 0) {
             throw new IllegalArgumentException("Mục tiêu không được âm");
+        }
+
+        if (goalRepository.countByUserId(userId) >= MAX_GOALS_PER_USER) {
+            throw new IllegalArgumentException(
+                    "Mỗi người dùng tối đa " + MAX_GOALS_PER_USER + " mục tiêu");
         }
 
         boolean duplicated = request.scope() == GoalScope.DAILY
@@ -195,6 +202,10 @@ public class StudyGoalService {
 
             if (request.goalDate().isBefore(LocalDate.now(zone))) {
                 throw new IllegalArgumentException("Không đặt mục tiêu cho ngày đã qua");
+            }
+
+            if (request.goalDate().isAfter(LocalDate.now(zone).plusDays(MAX_DAYS_AHEAD))) {
+                throw new IllegalArgumentException("Chỉ đặt mục tiêu trong vòng 1 năm tới");
             }
 
             return;

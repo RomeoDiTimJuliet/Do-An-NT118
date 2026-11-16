@@ -11,5 +11,7 @@ public interface FlashcardFolderRepository extends JpaRepository<FlashcardFolder
 
     Optional<FlashcardFolder> findByIdAndUserId(Long id, Long userId);
 
+    long countByUserId(Long userId);
+
     List<FlashcardFolder> findByUserIdOrderByCreatedAtAscIdAsc(Long userId);
 }

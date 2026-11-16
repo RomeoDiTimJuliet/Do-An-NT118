@@ -48,6 +48,7 @@ public class FlashcardService {
 
     static final int MAX_CARDS = FlashcardImportParser.MAX_CARDS;
     static final int MAX_PAGE_SIZE = 50;
+    static final int MAX_SETS_PER_USER = 200;
 
     private static final int MAX_NAME = 200;
     private static final int MAX_DESCRIPTION = 2000;
@@ -97,6 +98,10 @@ public class FlashcardService {
         }
 
         checkFolder(userId, request.folderId());
+
+        if (sets.countByUserId(userId) >= MAX_SETS_PER_USER) {
+            throw new IllegalArgumentException("Mỗi người dùng tối đa " + MAX_SETS_PER_USER + " bộ thẻ");
+        }
 
         FlashcardSet set = new FlashcardSet();
         set.setUserId(userId);
@@ -181,7 +186,8 @@ public class FlashcardService {
 
     public FlashcardResponse addCard(Long userId, Long setId, FlashcardInput input) {
 
-        owned(userId, setId);
+        sets.lockByIdAndUserId(setId, userId)
+                .orElseThrow(() -> new FlashcardNotFoundException("Không tìm thấy bộ flashcard"));
 
         if (cards.countBySetId(setId) >= MAX_CARDS) {
             throw new IllegalArgumentException("Mỗi bộ tối đa " + MAX_CARDS + " thẻ");
@@ -570,14 +576,15 @@ public class FlashcardService {
 
         Instant created = set.getCreatedAt();
         Instant updated = set.getUpdatedAt();
+        boolean owner = set.getUserId().equals(userId);
 
         return new FlashcardSetResponse(
                 set.getId(),
                 set.getName(),
                 set.getDescription(),
                 set.getVisibility(),
-                set.getUserId().equals(userId),
-                set.getFolderId(),
+                owner,
+                owner ? set.getFolderId() : null,
                 cardCount,
                 items,
                 created,

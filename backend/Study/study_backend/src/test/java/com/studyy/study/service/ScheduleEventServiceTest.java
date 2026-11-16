@@ -76,6 +76,22 @@ class ScheduleEventServiceTest {
     }
 
     @Test
+    @DisplayName("thoi gian ngoai 1970-2100 va vuot han muc su kien -> IllegalArgumentException")
+    void rejectsExtremeTimesAndPerUserLimit() {
+
+        Instant farFuture = Instant.parse("2200-01-01T00:00:00Z");
+        assertThrows(IllegalArgumentException.class, () -> service.upsert(
+                USER, UUID.randomUUID(), request("x", farFuture, farFuture.plusSeconds(60))));
+
+        for (int i = 0; i < ScheduleEventService.MAX_EVENTS_PER_USER; i++) {
+            service.upsert(USER, UUID.randomUUID(), request("e" + i, T0, T0.plusSeconds(60)));
+        }
+        assertThrows(IllegalArgumentException.class, () -> service.upsert(
+                USER, UUID.randomUUID(), request("thua", T0, T0.plusSeconds(60))));
+        service.upsert(OTHER, UUID.randomUUID(), request("van tao duoc", T0, T0.plusSeconds(60)));
+    }
+
+    @Test
     @DisplayName("ket thuc khong sau bat dau -> IllegalArgumentException")
     void endMustBeAfterStart() {
 

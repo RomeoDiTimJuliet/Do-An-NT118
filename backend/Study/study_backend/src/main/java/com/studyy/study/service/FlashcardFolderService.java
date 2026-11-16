@@ -16,6 +16,7 @@ import java.util.List;
 public class FlashcardFolderService {
 
     private static final int MAX_NAME = 100;
+    static final int MAX_FOLDERS_PER_USER = 50;
 
     private final FlashcardFolderRepository folders;
     private final FlashcardSetRepository sets;
@@ -33,6 +34,11 @@ public class FlashcardFolderService {
     }
 
     public FlashcardFolderResponse create(Long userId, String name) {
+
+        if (folders.countByUserId(userId) >= MAX_FOLDERS_PER_USER) {
+            throw new IllegalArgumentException(
+                    "Mỗi người dùng tối đa " + MAX_FOLDERS_PER_USER + " thư mục");
+        }
 
         FlashcardFolder folder = new FlashcardFolder();
         folder.setUserId(userId);

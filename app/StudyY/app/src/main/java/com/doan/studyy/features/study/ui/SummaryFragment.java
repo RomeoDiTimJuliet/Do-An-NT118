@@ -59,7 +59,7 @@ public final class SummaryFragment extends StudyFragment {
 
         View.OnClickListener finishToHome = v -> exitToHome();
         binding.btnStudyoutComplete.setOnClickListener(finishToHome);
-        onClick(binding.btnStudyoutBack, this::exitToHome);
+        onClick(binding.btnBack, this::exitToHome);
 
         viewModel.getError().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {

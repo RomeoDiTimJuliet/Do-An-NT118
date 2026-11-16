@@ -130,16 +130,18 @@
             android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_border"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingStart="@dimen/_10sdp"
-            android:paddingEnd="@dimen/_10sdp">
+            android:paddingStart="@dimen/_4sdp"
+            android:paddingEnd="@dimen/_4sdp">
 
             <!-- Attachment icon "+" -->
             <ImageView
                 android:id="@+id/iv_message_attach"
-                android:layout_width="@dimen/_18sdp"
-                android:layout_height="@dimen/_18sdp"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:padding="@dimen/_9sdp"
                 android:src="@drawable/ic_add_attachment"
-                android:scaleType="fitXY"
+                android:scaleType="fitCenter"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Attach"
                 android:clickable="true"
                 android:focusable="true" />
@@ -150,8 +152,8 @@
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:layout_marginEnd="@dimen/_8sdp"
+                android:layout_marginStart="@dimen/_4sdp"
+                android:layout_marginEnd="@dimen/_4sdp"
                 android:background="@null"
                 android:hint="@string/hint_message_input"
                 android:textColor="@color/study_navy"
@@ -166,10 +168,12 @@
             <!-- Send button -->
             <ImageView
                 android:id="@+id/iv_message_send"
-                android:layout_width="@dimen/_22sdp"
-                android:layout_height="@dimen/_22sdp"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:padding="@dimen/_7sdp"
                 android:src="@drawable/ic_send_message"
-                android:scaleType="fitXY"
+                android:scaleType="fitCenter"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Send"
                 android:clickable="true"
                 android:focusable="true" />

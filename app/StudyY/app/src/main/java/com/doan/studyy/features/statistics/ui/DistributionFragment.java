@@ -29,7 +29,7 @@ public final class DistributionFragment extends StatisticsFragment {
         distributionViewModel = new ViewModelProvider(this).get(DistributionViewModel.class);
 
         // Handle back navigation to Home screen
-        binding.btnStatisticsBack.setOnClickListener(v -> {
+        binding.btnBack.setOnClickListener(v -> {
             boolean popped = NavHostFragment.findNavController(this).popBackStack(R.id.cl_home_root, false);
             if (!popped) {
                 NavOptions options = new NavOptions.Builder()

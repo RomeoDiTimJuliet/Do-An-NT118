@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nsv_flashcard_back_content"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:overScrollMode="never">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
+        android:paddingTop="@dimen/_16sdp"
+        android:paddingBottom="@dimen/_20sdp">
+
+        <!-- Card khung hiển thị thẻ flashcard (Mặt sau, mở rộng kích thước chuẩn) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cl_flashcard_card_container"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:minHeight="@dimen/_280sdp"
+            android:layout_marginBottom="@dimen/_16sdp"
+            android:background="@drawable/bg_rectangle_23radius_white_stroke_gray_border_light"
+            android:padding="@dimen/_16sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/ll_flashcard_bottom_actions"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <ImageView
+                    android:id="@+id/iv_flashcard_image"
+                    android:layout_width="@dimen/_150sdp"
+                    android:layout_height="@dimen/_150sdp"
+                    android:scaleType="centerCrop"
+                    tools:srcCompat="@tools:sample/backgrounds/scenic"
+                    android:contentDescription="@string/app_name" />
+
+                <TextView
+                    android:id="@+id/tv_flashcard_term_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:gravity="center"
+                    tools:text="Photosynthesis"
+                    android:textSize="@dimen/_22ssp"
+                    android:textColor="#ff19243e"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+                <TextView
+                    android:id="@+id/tv_flashcard_definition_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_12sdp"
+                    android:gravity="center"
+                    tools:text="Quá trình thực vật chuyển đổi năng lượng ánh sáng thành năng lượng hóa học."
+                    android:textSize="@dimen/_18ssp"
+                    android:textColor="@color/study_blue"
+                    android:fontFamily="@font/roboto"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false" />
+
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Bottom Actions: Cần ôn lại & Đã thuộc -->
+        <LinearLayout
+            android:id="@+id/ll_flashcard_bottom_actions"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/_40sdp"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Button 1: Cần ôn lại -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_flashcard_rate_again"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/_6sdp"
+                android:background="@drawable/bg_rectangle_14radius_pink_light"
+                android:stateListAnimator="@null"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:text="@string/btn_flashcard_rate_again"
+                android:textAllCaps="false"
+                android:textColor="#ffe45468"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Button 2: Đã thuộc -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_flashcard_rate_good"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_6sdp"
+                android:background="@drawable/bg_rectangle_14radius_teal"
+                android:stateListAnimator="@null"
+                android:fontFamily="@font/roboto"
+                android:letterSpacing="0"
+                android:text="@string/btn_flashcard_rate_good"
+                android:textAllCaps="false"
+                android:textColor="#ffffffff"
+                android:textSize="@dimen/_13ssp"
+                android:textStyle="bold"
+                android:includeFontPadding="false"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>

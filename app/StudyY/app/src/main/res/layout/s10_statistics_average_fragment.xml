@@ -14,7 +14,7 @@
 
     <!-- Top App Bar: Back Button -->
     <ImageView
-        android:id="@+id/btn_statistics_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_36sdp"
         android:layout_height="@dimen/_36sdp"
         android:padding="@dimen/_8sdp"
@@ -38,10 +38,10 @@
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/btn_statistics_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btn_statistics_back"
-        app:layout_constraintBottom_toBottomOf="@id/btn_statistics_back" />
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
 
     <!-- 3 Segment Tabs -->
     <LinearLayout
@@ -52,7 +52,7 @@
         android:orientation="horizontal"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btn_statistics_back">
+        app:layout_constraintTop_toBottomOf="@id/btn_back">
 
         <!-- Tab 1: Tổng thời gian -->
         <TextView
@@ -165,6 +165,19 @@
             android:focusable="true" />
     </LinearLayout>
 
+    <include
+        android:id="@+id/rv_calendar_days"
+        layout="@layout/calendar_days_item"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_8sdp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ll_statistics_date_nav" />
+
     <!-- Scrollable Content below Date Navigation Row -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nsv_statistics_average"
@@ -175,7 +188,7 @@
         android:clipToPadding="false"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ll_statistics_date_nav"
+        app:layout_constraintTop_toBottomOf="@id/rv_calendar_days"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout

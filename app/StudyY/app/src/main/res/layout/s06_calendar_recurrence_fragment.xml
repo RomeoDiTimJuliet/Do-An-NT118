@@ -8,43 +8,39 @@
     android:background="@drawable/bg_rectangle_27radius_app_bg_light"
     android:focusableInTouchMode="true">
 
-    <LinearLayout
-        android:id="@+id/cl_calendar_recurrence_header"
+    <!-- Back Button -->
+    <ImageView
+        android:id="@+id/btn_back"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginTop="@dimen/_22sdp"
+        android:padding="@dimen/_8sdp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_chevron_left_dark"
+        android:scaleType="fitCenter"
+        android:contentDescription="@string/btn_back"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tv_calendar_recurrence_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_18sdp"
-        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_4sdp"
         android:layout_marginEnd="@dimen/_18sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <ImageView
-            android:id="@+id/btn_back"
-            android:layout_width="@dimen/_36sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:padding="@dimen/_6sdp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_chevron_left_dark"
-            android:scaleType="fitCenter"
-            android:contentDescription="@string/btn_back"
-            android:clickable="true"
-            android:focusable="true" />
-
-        <TextView
-            android:id="@+id/tv_calendar_recurrence_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="@dimen/_10sdp"
-            android:text="@string/tv_calendar_recurrence_screen_title"
-            android:textSize="@dimen/_18ssp"
-            android:textColor="@color/study_navy"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto" />
-    </LinearLayout>
+        android:text="@string/tv_calendar_recurrence_screen_title"
+        android:textSize="@dimen/_18ssp"
+        android:textColor="@color/study_navy"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nsv_calendar_recurrence_content"
@@ -52,7 +48,7 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:overScrollMode="never"
-        app:layout_constraintTop_toBottomOf="@id/cl_calendar_recurrence_header"
+        app:layout_constraintTop_toBottomOf="@id/btn_back"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -79,19 +75,51 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
+                <ImageView
+                    android:id="@+id/btn_calendar_prev_month"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:padding="@dimen/_4sdp"
+                    android:background="@drawable/bg_rectangle_6radius_white_stroke_gray_border"
+                    android:src="@drawable/ic_chevron_left_dark"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/cd_calendar_month_prev"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tv_calendar_month_title"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_calendar_month_title" />
+
                 <TextView
                     android:id="@+id/tv_calendar_month_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
                     android:gravity="center"
-                    tools:text="Tháng 10, 2026"
+                    tools:text="TUẦN 2|THÁNG 10/2026"
                     android:textSize="@dimen/_14ssp"
                     android:textColor="@color/study_navy"
                     android:textStyle="bold"
-                    android:fontFamily="@font/roboto" />
+                    android:fontFamily="@font/roboto"
+                    app:layout_constraintStart_toEndOf="@id/btn_calendar_prev_month"
+                    app:layout_constraintEnd_toStartOf="@id/btn_calendar_next_month"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@+id/btn_calendar_next_month"
+                    android:layout_width="@dimen/_24sdp"
+                    android:layout_height="@dimen/_24sdp"
+                    android:padding="@dimen/_4sdp"
+                    android:background="@drawable/bg_rectangle_6radius_white_stroke_gray_border"
+                    android:src="@drawable/ic_chevron_right"
+                    android:scaleType="fitCenter"
+                    android:contentDescription="@string/cd_calendar_month_next"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/tv_calendar_month_title"
+                    app:layout_constraintBottom_toBottomOf="@id/tv_calendar_month_title" />
 
                 <View
                     android:id="@+id/v_calendar_month_divider"
@@ -196,7 +224,7 @@
                 <!-- Include Day Numbers Grid (s06_calendar_days_item) -->
                 <include
                     android:id="@+id/rv_calendar_recurrence_days"
-                    layout="@layout/s06_calendar_days_item"
+                    layout="@layout/calendar_days_item"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/_6sdp"

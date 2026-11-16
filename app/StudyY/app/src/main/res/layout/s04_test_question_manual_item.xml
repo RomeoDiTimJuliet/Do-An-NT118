@@ -321,11 +321,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
-        android:text="@string/tv_correct_answer_note"
-        tools:text="Đáp án đúng: B · Chỉ chọn một đáp án"
+        tools:text="Đáp án đúng: B"
         android:textSize="@dimen/_10ssp"
         android:textColor="@color/study_blue"
         android:fontFamily="@font/roboto"
-        android:includeFontPadding="false" />
+        android:includeFontPadding="false"
+        android:visibility="invisible"/>
 
 </LinearLayout>

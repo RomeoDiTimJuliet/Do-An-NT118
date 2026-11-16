@@ -13,7 +13,7 @@
 
     <!-- Header: Back Button -->
     <ImageView
-        android:id="@+id/iv_notifications_back"
+        android:id="@+id/btn_back"
         android:layout_width="@dimen/_48sdp"
         android:layout_height="@dimen/_48sdp"
         android:layout_marginStart="@dimen/_12sdp"
@@ -41,10 +41,10 @@
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/iv_notifications_back"
+        app:layout_constraintStart_toEndOf="@id/btn_back"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/iv_notifications_back"
-        app:layout_constraintBottom_toBottomOf="@id/iv_notifications_back" />
+        app:layout_constraintTop_toTopOf="@id/btn_back"
+        app:layout_constraintBottom_toBottomOf="@id/btn_back" />
 
     <!-- Scrollable notification settings below the fixed header -->
     <androidx.core.widget.NestedScrollView
@@ -84,7 +84,7 @@
 
     <!-- Card 1: Tin nhắn nhóm -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_notifications_group_messages_card"
+        android:id="@+id/btn_notifications_group_messages"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -96,29 +96,24 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_notifications_custom_title">
 
-        <!-- Icon Container -->
-        <FrameLayout
-            android:id="@+id/fl_notifications_group_messages_icon_bg"
+        <ImageView
+            android:id="@+id/iv_notifications_group_messages_icon"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_chat_bubble_notification"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_notifications_icon"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-
-            <ImageView
-                android:id="@+id/iv_notifications_group_messages_icon"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_chat_bubble_notification"
-                android:scaleType="fitCenter"
-                android:contentDescription="@string/desc_notifications_icon" />
-        </FrameLayout>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <!-- Title -->
         <TextView
@@ -133,9 +128,9 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            app:layout_constraintStart_toEndOf="@id/fl_notifications_group_messages_icon_bg"
+            app:layout_constraintStart_toEndOf="@id/iv_notifications_group_messages_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_notifications_group_messages_arrow"
-            app:layout_constraintTop_toTopOf="@id/fl_notifications_group_messages_icon_bg"
+            app:layout_constraintTop_toTopOf="@id/iv_notifications_group_messages_icon"
             app:layout_constraintBottom_toTopOf="@id/tv_notifications_group_messages_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
@@ -154,7 +149,7 @@
             app:layout_constraintStart_toStartOf="@id/tv_notifications_group_messages_title"
             app:layout_constraintEnd_toEndOf="@id/tv_notifications_group_messages_title"
             app:layout_constraintTop_toBottomOf="@id/tv_notifications_group_messages_title"
-            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_group_messages_icon_bg" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_notifications_group_messages_icon" />
 
         <!-- Chevron Right -->
         <ImageView
@@ -167,23 +162,11 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent" />
-
-        <!-- Clickable route overlay for btn_notifications_action_2458 -->
-        <View
-            android:id="@+id/btn_notifications_group_messages_action"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:clickable="true"
-            android:focusable="true"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Card 2: Cuộc gọi & mời họp -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_notifications_calls_card"
+        android:id="@+id/btn_notifications_calls"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -195,28 +178,24 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_notifications_group_messages_card">
+        app:layout_constraintTop_toBottomOf="@id/btn_notifications_group_messages">
 
-        <FrameLayout
-            android:id="@+id/fl_notifications_calls_icon_bg"
+        <ImageView
+            android:id="@+id/iv_notifications_calls_icon"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_users_notification"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_notifications_icon"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-
-            <ImageView
-                android:id="@+id/iv_notifications_calls_icon"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_users_notification"
-                android:scaleType="fitCenter"
-                android:contentDescription="@string/desc_notifications_icon" />
-        </FrameLayout>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <TextView
             android:id="@+id/tv_notifications_calls_title"
@@ -230,9 +209,9 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            app:layout_constraintStart_toEndOf="@id/fl_notifications_calls_icon_bg"
+            app:layout_constraintStart_toEndOf="@id/iv_notifications_calls_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_notifications_calls_arrow"
-            app:layout_constraintTop_toTopOf="@id/fl_notifications_calls_icon_bg"
+            app:layout_constraintTop_toTopOf="@id/iv_notifications_calls_icon"
             app:layout_constraintBottom_toTopOf="@id/tv_notifications_calls_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
@@ -250,7 +229,7 @@
             app:layout_constraintStart_toStartOf="@id/tv_notifications_calls_title"
             app:layout_constraintEnd_toEndOf="@id/tv_notifications_calls_title"
             app:layout_constraintTop_toBottomOf="@id/tv_notifications_calls_title"
-            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_calls_icon_bg" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_notifications_calls_icon" />
 
         <ImageView
             android:id="@+id/iv_notifications_calls_arrow"
@@ -266,7 +245,7 @@
 
     <!-- Card 3: Nhắc lịch học -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_notifications_schedule_card"
+        android:id="@+id/btn_notifications_schedule"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -278,28 +257,24 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_notifications_calls_card">
+        app:layout_constraintTop_toBottomOf="@id/btn_notifications_calls">
 
-        <FrameLayout
-            android:id="@+id/fl_notifications_schedule_icon_bg"
+        <ImageView
+            android:id="@+id/iv_notifications_schedule_icon"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/ic_bell_settings"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_notifications_icon"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-
-            <ImageView
-                android:id="@+id/iv_notifications_schedule_icon"
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_20sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_bell_settings"
-                android:scaleType="fitCenter"
-                android:contentDescription="@string/desc_notifications_icon" />
-        </FrameLayout>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <TextView
             android:id="@+id/tv_notifications_schedule_title"
@@ -313,9 +288,9 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            app:layout_constraintStart_toEndOf="@id/fl_notifications_schedule_icon_bg"
+            app:layout_constraintStart_toEndOf="@id/iv_notifications_schedule_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_notifications_schedule_arrow"
-            app:layout_constraintTop_toTopOf="@id/fl_notifications_schedule_icon_bg"
+            app:layout_constraintTop_toTopOf="@id/iv_notifications_schedule_icon"
             app:layout_constraintBottom_toTopOf="@id/tv_notifications_schedule_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
@@ -333,7 +308,7 @@
             app:layout_constraintStart_toStartOf="@id/tv_notifications_schedule_title"
             app:layout_constraintEnd_toEndOf="@id/tv_notifications_schedule_title"
             app:layout_constraintTop_toBottomOf="@id/tv_notifications_schedule_title"
-            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_schedule_icon_bg" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_notifications_schedule_icon" />
 
         <ImageView
             android:id="@+id/iv_notifications_schedule_arrow"
@@ -349,7 +324,7 @@
 
     <!-- Card 4: Nhắc flashcard học dở -->
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/cl_notifications_flashcard_card"
+        android:id="@+id/btn_notifications_flashcard"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_58sdp"
@@ -361,99 +336,24 @@
         android:paddingEnd="@dimen/_14sdp"
         android:paddingTop="@dimen/_10sdp"
         android:paddingBottom="@dimen/_10sdp"
+        android:clickable="true"
+        android:focusable="true"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_notifications_schedule_card">
+        app:layout_constraintTop_toBottomOf="@id/btn_notifications_schedule">
 
-        <!-- Flashcard Composite Icon Container -->
-        <FrameLayout
-            android:id="@+id/fl_notifications_flashcard_icon_bg"
+        <ImageView
+            android:id="@+id/iv_notifications_flashcard_icon"
             android:layout_width="@dimen/_38sdp"
             android:layout_height="@dimen/_38sdp"
             android:background="@drawable/bg_rectangle_12radius_blue_light"
+            android:padding="@dimen/_9sdp"
+            android:src="@drawable/tab_flashcard"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/desc_notifications_icon"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="@dimen/_20sdp"
-                android:layout_height="@dimen/_24sdp"
-                android:layout_gravity="center">
-
-                <View
-                    android:id="@+id/v_notifications_flashcard_bg_1"
-                    android:layout_width="@dimen/_12sdp"
-                    android:layout_height="@dimen/_18sdp"
-                    android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <View
-                    android:id="@+id/v_notifications_flashcard_bg_2"
-                    android:layout_width="@dimen/_12sdp"
-                    android:layout_height="@dimen/_18sdp"
-                    android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <View
-                    android:id="@+id/v_notifications_flashcard_bg_3"
-                    android:layout_width="@dimen/_15sdp"
-                    android:layout_height="@dimen/_20sdp"
-                    android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <View
-                    android:id="@+id/v_notifications_flashcard_bg_4"
-                    android:layout_width="@dimen/_17sdp"
-                    android:layout_height="@dimen/_22sdp"
-                    android:background="@drawable/bg_rectangle_1_85radius_gray_light_stroke_black"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
-
-                <ImageView
-                    android:id="@+id/iv_notifications_flashcard_star"
-                    android:layout_width="@dimen/_9sdp"
-                    android:layout_height="@dimen/_9sdp"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:src="@drawable/ic_star_bookmark"
-                    android:scaleType="fitCenter"
-                    android:contentDescription="@string/desc_notifications_icon"
-                    app:layout_constraintStart_toStartOf="@id/v_notifications_flashcard_bg_4"
-                    app:layout_constraintEnd_toEndOf="@id/v_notifications_flashcard_bg_4"
-                    app:layout_constraintTop_toTopOf="@id/v_notifications_flashcard_bg_4" />
-
-                <ImageView
-                    android:id="@+id/iv_notifications_flashcard_divider"
-                    android:layout_width="@dimen/_10sdp"
-                    android:layout_height="@dimen/_2sdp"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:src="@drawable/ic_settings_divider_line"
-                    android:scaleType="fitXY"
-                    android:contentDescription="@string/desc_notifications_icon"
-                    app:layout_constraintStart_toStartOf="@id/v_notifications_flashcard_bg_4"
-                    app:layout_constraintEnd_toEndOf="@id/v_notifications_flashcard_bg_4"
-                    app:layout_constraintTop_toBottomOf="@id/iv_notifications_flashcard_star" />
-
-                <TextView
-                    android:id="@+id/tv_notifications_flashcard_text"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    tools:text="Abc..."
-                    android:textSize="3.23sp"
-                    android:textColor="#ff141414"
-                    android:fontFamily="@font/inter"
-                    android:includeFontPadding="false"
-                    app:layout_constraintStart_toStartOf="@id/v_notifications_flashcard_bg_4"
-                    app:layout_constraintEnd_toEndOf="@id/v_notifications_flashcard_bg_4"
-                    app:layout_constraintTop_toBottomOf="@id/iv_notifications_flashcard_divider" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-        </FrameLayout>
+            app:layout_constraintBottom_toBottomOf="parent" />
 
         <!-- Title -->
         <TextView
@@ -468,9 +368,9 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
-            app:layout_constraintStart_toEndOf="@id/fl_notifications_flashcard_icon_bg"
+            app:layout_constraintStart_toEndOf="@id/iv_notifications_flashcard_icon"
             app:layout_constraintEnd_toStartOf="@id/iv_notifications_flashcard_arrow"
-            app:layout_constraintTop_toTopOf="@id/fl_notifications_flashcard_icon_bg"
+            app:layout_constraintTop_toTopOf="@id/iv_notifications_flashcard_icon"
             app:layout_constraintBottom_toTopOf="@id/tv_notifications_flashcard_status"
             app:layout_constraintVertical_chainStyle="packed" />
 
@@ -489,7 +389,7 @@
             app:layout_constraintStart_toStartOf="@id/tv_notifications_flashcard_title"
             app:layout_constraintEnd_toEndOf="@id/tv_notifications_flashcard_title"
             app:layout_constraintTop_toBottomOf="@id/tv_notifications_flashcard_title"
-            app:layout_constraintBottom_toBottomOf="@id/fl_notifications_flashcard_icon_bg" />
+            app:layout_constraintBottom_toBottomOf="@id/iv_notifications_flashcard_icon" />
 
         <!-- Chevron Right -->
         <ImageView
@@ -519,9 +419,10 @@
         android:paddingEnd="@dimen/_16sdp"
         android:paddingTop="@dimen/_14sdp"
         android:paddingBottom="@dimen/_14sdp"
+        android:visibility="visible"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cl_notifications_flashcard_card">
+        app:layout_constraintTop_toBottomOf="@id/btn_notifications_flashcard">
 
         <TextView
             android:id="@+id/tv_notifications_dnd_title"

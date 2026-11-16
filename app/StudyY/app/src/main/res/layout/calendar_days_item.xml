@@ -11,4 +11,4 @@
     app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
     app:spanCount="7"
     tools:listitem="@layout/s06_calendar_day_number_item"
-    tools:itemCount="31" />
+    tools:itemCount="0" />

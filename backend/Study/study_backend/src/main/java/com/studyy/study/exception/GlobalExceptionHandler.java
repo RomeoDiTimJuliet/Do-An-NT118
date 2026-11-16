@@ -14,6 +14,17 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /** Bo the, the hoac thu muc khong ton tai hoac khong thuoc user -> 404. */
+    @ExceptionHandler(FlashcardNotFoundException.class)
+    public ResponseEntity<ApiResponse<Void>> handleFlashcardNotFound(
+            FlashcardNotFoundException ex
+    ) {
+
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(new ApiResponse<>(false, ex.getMessage(), null));
+    }
+
     /** Su kien lich thuoc user khac -> 404. */
     @ExceptionHandler(ScheduleEventNotFoundException.class)
     public ResponseEntity<ApiResponse<Void>> handleScheduleNotFound(

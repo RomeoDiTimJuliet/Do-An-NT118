@@ -1,0 +1,15 @@
+package com.studyy.study.repository;
+
+import com.studyy.study.entity.FlashcardFolder;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface FlashcardFolderRepository extends JpaRepository<FlashcardFolder, Long> {
+
+    Optional<FlashcardFolder> findByIdAndUserId(Long id, Long userId);
+
+    List<FlashcardFolder> findByUserIdOrderByCreatedAtAscIdAsc(Long userId);
+}

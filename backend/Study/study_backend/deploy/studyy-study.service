@@ -1,0 +1,51 @@
+[Unit]
+Description=StudyY Study API (Spring Boot)
+Documentation=https://github.com/bluek7041-code/Do-An-NT118
+After=network.target postgresql.service studyy-auth.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=studyy
+Group=studyy
+WorkingDirectory=/opt/studyy-study/app
+
+EnvironmentFile=/opt/studyy-study/.env
+
+ExecStart=/usr/bin/java \
+    -Xms64m \
+    -Xmx256m \
+    -XX:MaxMetaspaceSize=160m \
+    -XX:+UseSerialGC \
+    -XX:+ExitOnOutOfMemoryError \
+    -Dfile.encoding=UTF-8 \
+    -Duser.timezone=UTC \
+    -jar /opt/studyy-study/app/current.jar \
+    --spring.config.additional-location=file:/opt/studyy-study/config/
+
+Restart=always
+RestartSec=5
+StartLimitBurst=10
+StartLimitIntervalSec=300
+
+# Gioi han tai nguyen: VPS dung chung voi auth + tunnel + cac service khac
+MemoryMax=560M
+CPUQuota=80%
+
+# Bao mat
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/studyy-study/logs
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=studyy-study
+
+[Install]
+WantedBy=multi-user.target

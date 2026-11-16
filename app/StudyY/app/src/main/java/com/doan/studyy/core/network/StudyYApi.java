@@ -15,6 +15,18 @@ import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
 import com.doan.studyy.core.network.body.DeviceSyncBody;
+import com.doan.studyy.core.network.body.FlashcardFolderBody;
+import com.doan.studyy.core.network.body.FlashcardInputBody;
+import com.doan.studyy.core.network.body.FlashcardResultBody;
+import com.doan.studyy.core.network.body.FlashcardSetBody;
+import com.doan.studyy.core.network.body.FlashcardSetUpdateBody;
+import com.doan.studyy.data.model.FlashcardFolderRemote;
+import com.doan.studyy.data.model.FlashcardPage;
+import com.doan.studyy.data.model.FlashcardRemote;
+import com.doan.studyy.data.model.FlashcardResultRemote;
+import com.doan.studyy.data.model.FlashcardSetRemote;
+import com.doan.studyy.data.model.FlashcardStats;
+import okhttp3.RequestBody;
 import com.doan.studyy.core.network.body.ScheduleEventBody;
 import com.doan.studyy.core.network.body.StudyGoalBody;
 import com.doan.studyy.data.model.DeviceSyncResult;
@@ -341,4 +353,108 @@ public interface StudyYApi {
     @NonNull
     @POST("schedule-events/sync")
     Call<ApiResponse<DeviceSyncResult>> syncScheduleEvents(@NonNull @Body DeviceSyncBody body);
+
+    // =============================================================== flashcard
+
+    /** {@code GET /flashcards/sets} - thu vien co tim kiem, loc, sap xep, phan trang. */
+    @NonNull
+    @GET("flashcards/sets")
+    Call<ApiResponse<FlashcardPage>> flashcardSets(
+            @Nullable @Query("q") String query,
+            @Nullable @Query("scope") String scope,
+            @Nullable @Query("sort") String sort,
+            @Query("page") int page,
+            @Query("size") int size
+    );
+
+    /** {@code POST /flashcards/sets} - tao bo kem danh sach the (201). */
+    @NonNull
+    @POST("flashcards/sets")
+    Call<ApiResponse<FlashcardSetRemote>> createFlashcardSet(@NonNull @Body FlashcardSetBody body);
+
+    /** {@code POST /flashcards/sets/import} - noi dung tep gui tho trong body (khong multipart). */
+    @NonNull
+    @POST("flashcards/sets/import")
+    Call<ApiResponse<FlashcardSetRemote>> importFlashcardSet(
+            @NonNull @Query("filename") String filename,
+            @Nullable @Query("name") String name,
+            @NonNull @Body RequestBody content
+    );
+
+    /** {@code GET /flashcards/sets/{id}} - bo kem day du the. */
+    @NonNull
+    @GET("flashcards/sets/{id}")
+    Call<ApiResponse<FlashcardSetRemote>> flashcardSet(@Path("id") long id);
+
+    /** {@code PUT /flashcards/sets/{id}} - sua thong tin bo (chi chu so huu). */
+    @NonNull
+    @PUT("flashcards/sets/{id}")
+    Call<ApiResponse<FlashcardSetRemote>> updateFlashcardSet(
+            @Path("id") long id,
+            @NonNull @Body FlashcardSetUpdateBody body
+    );
+
+    /** {@code DELETE /flashcards/sets/{id}} - server tra 204 khong body. */
+    @NonNull
+    @DELETE("flashcards/sets/{id}")
+    Call<ApiResponse<Void>> deleteFlashcardSet(@Path("id") long id);
+
+    /** {@code POST /flashcards/sets/{id}/cards} - them mot the (201). */
+    @NonNull
+    @POST("flashcards/sets/{id}/cards")
+    Call<ApiResponse<FlashcardRemote>> addFlashcard(
+            @Path("id") long setId,
+            @NonNull @Body FlashcardInputBody body
+    );
+
+    /** {@code PUT /flashcards/cards/{id}} - sua noi dung the. */
+    @NonNull
+    @PUT("flashcards/cards/{id}")
+    Call<ApiResponse<FlashcardRemote>> updateFlashcard(
+            @Path("id") long id,
+            @NonNull @Body FlashcardInputBody body
+    );
+
+    /** {@code DELETE /flashcards/cards/{id}} - server tra 204 khong body. */
+    @NonNull
+    @DELETE("flashcards/cards/{id}")
+    Call<ApiResponse<Void>> deleteFlashcard(@Path("id") long id);
+
+    /** {@code POST /flashcards/sets/{id}/results} - ghi ket qua mot luot hoc (201). */
+    @NonNull
+    @POST("flashcards/sets/{id}/results")
+    Call<ApiResponse<FlashcardResultRemote>> recordFlashcardResult(
+            @Path("id") long setId,
+            @NonNull @Body FlashcardResultBody body
+    );
+
+    /** {@code GET /flashcards/sets/{id}/stats} - thong ke cua nguoi goi tren bo. */
+    @NonNull
+    @GET("flashcards/sets/{id}/stats")
+    Call<ApiResponse<FlashcardStats>> flashcardStats(@Path("id") long setId);
+
+    /** {@code GET /flashcards/folders}. */
+    @NonNull
+    @GET("flashcards/folders")
+    Call<ApiResponse<List<FlashcardFolderRemote>>> flashcardFolders();
+
+    /** {@code POST /flashcards/folders} (201). */
+    @NonNull
+    @POST("flashcards/folders")
+    Call<ApiResponse<FlashcardFolderRemote>> createFlashcardFolder(
+            @NonNull @Body FlashcardFolderBody body
+    );
+
+    /** {@code PUT /flashcards/folders/{id}} - doi ten. */
+    @NonNull
+    @PUT("flashcards/folders/{id}")
+    Call<ApiResponse<FlashcardFolderRemote>> renameFlashcardFolder(
+            @Path("id") long id,
+            @NonNull @Body FlashcardFolderBody body
+    );
+
+    /** {@code DELETE /flashcards/folders/{id}} - cac bo ben trong duoc giu lai. */
+    @NonNull
+    @DELETE("flashcards/folders/{id}")
+    Call<ApiResponse<Void>> deleteFlashcardFolder(@Path("id") long id);
 }

@@ -15,6 +15,19 @@ import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
 import com.doan.studyy.core.network.body.DeviceSyncBody;
+import com.doan.studyy.core.network.body.FlashcardFolderBody;
+import com.doan.studyy.core.network.body.FlashcardInputBody;
+import com.doan.studyy.core.network.body.FlashcardResultBody;
+import com.doan.studyy.core.network.body.FlashcardSetBody;
+import com.doan.studyy.core.network.body.FlashcardSetUpdateBody;
+import com.doan.studyy.data.model.FlashcardFolderRemote;
+import com.doan.studyy.data.model.FlashcardPage;
+import com.doan.studyy.data.model.FlashcardRemote;
+import com.doan.studyy.data.model.FlashcardResultRemote;
+import com.doan.studyy.data.model.FlashcardSetRemote;
+import com.doan.studyy.data.model.FlashcardStats;
+import okhttp3.MediaType;
+import okhttp3.RequestBody;
 import com.doan.studyy.core.network.body.ScheduleEventBody;
 import com.doan.studyy.core.network.body.StudyGoalBody;
 import com.doan.studyy.data.model.DeviceSyncResult;
@@ -455,6 +468,162 @@ public final class ApiService {
                 true,
                 true,
                 () -> api.syncScheduleEvents(body)
+        );
+    }
+
+    // ============================================================== flashcard
+
+    /** {@code GET /flashcards/sets} - {@code scope}: all|mine; {@code sort}: name_asc|name_desc|newest|oldest. */
+    @NonNull
+    public ApiCall<FlashcardPage> flashcardSets(
+            @Nullable String query,
+            @Nullable String scope,
+            @Nullable String sort,
+            int page,
+            int size
+    ) {
+        return call(
+                "GET flashcards/sets",
+                true,
+                true,
+                () -> api.flashcardSets(query, scope, sort, page, size)
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardSetRemote> createFlashcardSet(@NonNull FlashcardSetBody body) {
+        return call("POST flashcards/sets", true, true, () -> api.createFlashcardSet(body));
+    }
+
+    /** {@code POST /flashcards/sets/import} - {@code content} la byte tho cua tep (toi da 5 MB). */
+    @NonNull
+    public ApiCall<FlashcardSetRemote> importFlashcardSet(
+            @NonNull String filename,
+            @Nullable String name,
+            @NonNull byte[] content
+    ) {
+        return call(
+                "POST flashcards/sets/import",
+                true,
+                true,
+                () -> api.importFlashcardSet(
+                        filename,
+                        name,
+                        RequestBody.create(content, MediaType.parse("application/octet-stream")))
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardSetRemote> flashcardSet(long id) {
+        return call("GET flashcards/sets/" + id, true, true, () -> api.flashcardSet(id));
+    }
+
+    @NonNull
+    public ApiCall<FlashcardSetRemote> updateFlashcardSet(
+            long id,
+            @NonNull FlashcardSetUpdateBody body
+    ) {
+        return call(
+                "PUT flashcards/sets/" + id,
+                true,
+                true,
+                () -> api.updateFlashcardSet(id, body)
+        );
+    }
+
+    @NonNull
+    public ApiCall<Void> deleteFlashcardSet(long id) {
+        return call(
+                "DELETE flashcards/sets/" + id,
+                true,
+                false,
+                () -> api.deleteFlashcardSet(id)
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardRemote> addFlashcard(long setId, @NonNull FlashcardInputBody body) {
+        return call(
+                "POST flashcards/sets/" + setId + "/cards",
+                true,
+                true,
+                () -> api.addFlashcard(setId, body)
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardRemote> updateFlashcard(long id, @NonNull FlashcardInputBody body) {
+        return call("PUT flashcards/cards/" + id, true, true, () -> api.updateFlashcard(id, body));
+    }
+
+    @NonNull
+    public ApiCall<Void> deleteFlashcard(long id) {
+        return call(
+                "DELETE flashcards/cards/" + id,
+                true,
+                false,
+                () -> api.deleteFlashcard(id)
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardResultRemote> recordFlashcardResult(
+            long setId,
+            @NonNull FlashcardResultBody body
+    ) {
+        return call(
+                "POST flashcards/sets/" + setId + "/results",
+                true,
+                true,
+                () -> api.recordFlashcardResult(setId, body)
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardStats> flashcardStats(long setId) {
+        return call(
+                "GET flashcards/sets/" + setId + "/stats",
+                true,
+                true,
+                () -> api.flashcardStats(setId)
+        );
+    }
+
+    @NonNull
+    public ApiCall<List<FlashcardFolderRemote>> flashcardFolders() {
+        return call("GET flashcards/folders", true, true, api::flashcardFolders);
+    }
+
+    @NonNull
+    public ApiCall<FlashcardFolderRemote> createFlashcardFolder(@NonNull FlashcardFolderBody body) {
+        return call(
+                "POST flashcards/folders",
+                true,
+                true,
+                () -> api.createFlashcardFolder(body)
+        );
+    }
+
+    @NonNull
+    public ApiCall<FlashcardFolderRemote> renameFlashcardFolder(
+            long id,
+            @NonNull FlashcardFolderBody body
+    ) {
+        return call(
+                "PUT flashcards/folders/" + id,
+                true,
+                true,
+                () -> api.renameFlashcardFolder(id, body)
+        );
+    }
+
+    @NonNull
+    public ApiCall<Void> deleteFlashcardFolder(long id) {
+        return call(
+                "DELETE flashcards/folders/" + id,
+                true,
+                false,
+                () -> api.deleteFlashcardFolder(id)
         );
     }
 

@@ -17,6 +17,15 @@ import java.util.List;
  */
 public final class ScheduleEventBody {
 
+    /** Khop gioi han cua {@code ScheduleEventRequest}; dai hon thi server tra 400. */
+    private static final int MAX_TITLE = 200;
+    private static final int MAX_NOTE = 2000;
+
+    @NonNull
+    private static String cut(@NonNull String value, int max) {
+        return value.length() <= max ? value : value.substring(0, max);
+    }
+
     @SerializedName("title")
     @NonNull
     private final String title;
@@ -53,8 +62,8 @@ public final class ScheduleEventBody {
             @NonNull String recurrence,
             @Nullable List<Integer> weekdays
     ) {
-        this.title = title;
-        this.note = note;
+        this.title = cut(title, MAX_TITLE);
+        this.note = note == null ? null : cut(note, MAX_NOTE);
         this.startAt = Instant.ofEpochMilli(startMillis).toString();
         this.endAt = Instant.ofEpochMilli(endMillis).toString();
         this.colorKey = colorKey;

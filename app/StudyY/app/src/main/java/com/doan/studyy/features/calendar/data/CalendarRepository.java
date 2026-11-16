@@ -182,6 +182,9 @@ public final class CalendarRepository {
                 if (event.getDeviceEventId() == null) {
                     event.setDeviceEventId(events.get(existing).getDeviceEventId());
                 }
+                if (events.get(existing).isFromDevice()) {
+                    event.setFromDevice(true);
+                }
                 events.set(existing, event);
             } else {
                 events.add(event);
@@ -189,7 +192,12 @@ public final class CalendarRepository {
             writeAll(events);
         }
 
-        CalendarSync.push(event);
+        if (event.isFromDevice()) {
+            CalendarSync.syncDevice(
+                    java.util.Collections.singletonList(event), new ArrayList<>(), null);
+        } else {
+            CalendarSync.push(event);
+        }
         DeviceCalendarSync.mirrorSave(appContext, event.duplicate());
 
         return event;
@@ -202,7 +210,7 @@ public final class CalendarRepository {
      */
     void mergeDeviceEvents(@NonNull List<CalendarEvent> device) {
         List<CalendarEvent> changed = new ArrayList<>();
-        List<String> removed = new ArrayList<>();
+        List<CalendarEvent> removedEvents = new ArrayList<>();
 
         synchronized (LOCK) {
             List<CalendarEvent> events = readAll();
@@ -255,7 +263,7 @@ public final class CalendarRepository {
                             && !seen.contains(deviceId)
                             && (local.isRecurring() || local.getStartMillis() >= cutoff)) {
                         events.remove(i);
-                        removed.add(local.getId());
+                        removedEvents.add(local);
                         dirty = true;
                     }
                 }
@@ -266,12 +274,23 @@ public final class CalendarRepository {
             }
         }
 
+        List<CalendarEvent> deviceBatch = new ArrayList<>();
         for (CalendarEvent event : changed) {
-            CalendarSync.push(event);
+            if (event.isFromDevice()) {
+                deviceBatch.add(event);
+            } else {
+                CalendarSync.push(event);
+            }
         }
-        for (String id : removed) {
-            CalendarSync.remove(id);
+        List<String> deletedExternalIds = new ArrayList<>();
+        for (CalendarEvent event : removedEvents) {
+            if (event.isFromDevice()) {
+                deletedExternalIds.add(event.getDeviceEventId());
+            } else {
+                CalendarSync.remove(event.getId());
+            }
         }
+        CalendarSync.syncDevice(deviceBatch, deletedExternalIds, null);
     }
 
     /** Gan id su kien tren lich may cho su kien vua duoc ghi xuong may. */
@@ -305,17 +324,27 @@ public final class CalendarRepository {
         }
 
         String deviceEventId;
+        boolean fromDevice;
         synchronized (LOCK) {
             List<CalendarEvent> events = readAll();
             int existing = indexOf(events, id);
             if (existing < 0) {
                 return;
             }
-            deviceEventId = events.remove(existing).getDeviceEventId();
+            CalendarEvent gone = events.remove(existing);
+            deviceEventId = gone.getDeviceEventId();
+            fromDevice = gone.isFromDevice();
             writeAll(events);
         }
 
-        CalendarSync.remove(id);
+        if (fromDevice && deviceEventId != null) {
+            CalendarSync.syncDevice(
+                    new ArrayList<>(),
+                    java.util.Collections.singletonList(deviceEventId),
+                    null);
+        } else {
+            CalendarSync.remove(id);
+        }
         DeviceCalendarSync.mirrorDelete(appContext, deviceEventId);
     }
 

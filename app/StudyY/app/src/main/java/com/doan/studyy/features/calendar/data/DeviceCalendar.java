@@ -151,6 +151,7 @@ public final class DeviceCalendar {
                 end
         );
         event.setDeviceEventId(String.valueOf(c.getLong(0)));
+        event.setFromDevice(true);
         applyRule(event, c.getString(7), start);
         return event;
     }

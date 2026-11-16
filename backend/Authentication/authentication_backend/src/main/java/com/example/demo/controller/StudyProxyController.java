@@ -43,8 +43,13 @@ import java.net.URI;
 @RestController
 public class StudyProxyController {
 
-    /** Prefix ma proxy nhan. Moi thu khac de controller khac xu ly. */
-    private static final String PREFIX = "/api/v1/study-sessions";
+    /** Cac prefix ma proxy nhan. Moi thu khac de controller khac xu ly. */
+    private static final String[] PREFIXES = {
+            "/api/v1/study-sessions",
+            "/api/v1/study-goals",
+            "/api/v1/schedule-events",
+            "/api/v1/flashcards"
+    };
 
     private final RestClient restClient;
 
@@ -76,7 +81,12 @@ public class StudyProxyController {
      * ({@code docs/API-STUDY.md}) va them endpoint moi o do khong nen doi hoi
      * sua ca auth service.
      */
-    @RequestMapping(PREFIX + "/**")
+    @RequestMapping({
+            "/api/v1/study-sessions/**",
+            "/api/v1/study-goals/**",
+            "/api/v1/schedule-events/**",
+            "/api/v1/flashcards/**"
+    })
     public ResponseEntity<byte[]> forward(
             HttpServletRequest request,
             @RequestBody(required = false) byte[] body
@@ -106,7 +116,16 @@ public class StudyProxyController {
                             headers.set(HttpHeaders.CONTENT_TYPE, contentType);
                         }
 
-                        headers.set(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE);
+                        // Giu Accept cua client (vd. text/calendar khi xuat .ics);
+                        // khong co thi mac dinh JSON nhu truoc.
+                        String accept = request.getHeader(HttpHeaders.ACCEPT);
+
+                        headers.set(
+                                HttpHeaders.ACCEPT,
+                                accept == null || accept.isBlank()
+                                        ? MediaType.APPLICATION_JSON_VALUE
+                                        : accept
+                        );
                     });
 
             // RestClient nem NullPointerException neu goi body(null), nen GET
@@ -152,7 +171,14 @@ public class StudyProxyController {
         // Binh thuong path da bat dau bang PREFIX, nhung khi ung dung duoc
         // trien khai duoi context-path thi requestURI da bao gom no. Cat ve
         // dung duong dan ma Study Service biet.
-        int index = path.indexOf(PREFIX);
+        int index = -1;
+
+        for (String prefix : PREFIXES) {
+            int found = path.indexOf(prefix);
+            if (found >= 0 && (index < 0 || found < index)) {
+                index = found;
+            }
+        }
 
         if (index > 0) {
             path = path.substring(index);

@@ -205,7 +205,10 @@ public class SecurityConfig {
                         // JwtAuthenticationFilter.shouldNotFilter vi day la
                         // endpoint CAN token.
                         .requestMatchers(
-                                "/api/v1/study-sessions/**"
+                                "/api/v1/study-sessions/**",
+                                "/api/v1/study-goals/**",
+                                "/api/v1/schedule-events/**",
+                                "/api/v1/flashcards/**"
                         ).authenticated()
 
                         // Cac endpoint khac phai duoc xac thuc

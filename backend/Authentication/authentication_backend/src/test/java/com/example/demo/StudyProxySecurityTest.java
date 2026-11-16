@@ -63,6 +63,23 @@ class StudyProxySecurityTest {
                 .andExpect(status().isUnauthorized());
     }
 
+    @Test
+    void goalsScheduleAndFlashcardProxiesRequireToken() throws Exception {
+
+        mockMvc.perform(get("/api/v1/study-goals").param("date", "2026-11-17"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.success").value(false));
+
+        mockMvc.perform(post("/api/v1/schedule-events"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(get("/api/v1/schedule-events/export.ics"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(get("/api/v1/flashcards/sets"))
+                .andExpect(status().isUnauthorized());
+    }
+
     /** Token rac khong duoc di qua: filter kiem tra chu ky va session DB. */
     @Test
     void garbageTokenIsRejected() throws Exception {

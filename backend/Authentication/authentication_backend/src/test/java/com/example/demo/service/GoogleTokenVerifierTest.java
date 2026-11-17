@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class GoogleTokenVerifierTest {
 
     private static final String CLIENT_ID =
-            "130966022738-9jdcrkre04uq067qgpb2bsd1cpkets12.apps.googleusercontent.com";
+            "130966022738-n4g0crjj8fpv6q45ul6fflk97up9po5o.apps.googleusercontent.com";
 
     private static final String KEY_ID = "test-key-1";
 

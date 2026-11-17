@@ -52,6 +52,9 @@ public final class ScreenReachabilityTest {
             "sv_auth_login_root"
     ));
 
+    /** Màn hình cố ý chưa có đường vào. Hiện không có. */
+    private static final Set<String> LEGACY_UNLINKED = new HashSet<>();
+
     /** Bốn tab trên thanh điều hướng dưới. */
     private static final Set<String> TAB_ROOTS = new HashSet<>(java.util.Arrays.asList(
             "cl_home_root",
@@ -116,7 +119,7 @@ public final class ScreenReachabilityTest {
         List<String> orphans = new ArrayList<>();
 
         for (String id : allIds) {
-            if (ROOTS.contains(id) || TAB_ROOTS.contains(id)) {
+            if (ROOTS.contains(id) || TAB_ROOTS.contains(id) || LEGACY_UNLINKED.contains(id)) {
                 continue;
             }
             if (!incoming.get(id).isEmpty()) {

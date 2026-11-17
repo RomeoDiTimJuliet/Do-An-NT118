@@ -238,10 +238,22 @@ public class AuthRepositoryTest {
         tokenStore.refreshToken = "refresh-1";
         server.enqueue(okNullData());
 
-        repository.changePassword("Moi45678", "Moi45678", "Cu123456").execute();
+        repository.changePassword("Moi45678", "Moi45678", "Cu123456", null).execute();
 
         assertTrue("Backend thu hồi mọi phiên nên phải xoá token cục bộ",
                 tokenStore.cleared);
+        assertNull(tokenStore.accessToken);
+    }
+
+    @Test
+    public void changePhoneClearsSessionBecauseServerRevokesAllTokens() throws Exception {
+        tokenStore.accessToken = "access-1";
+        tokenStore.refreshToken = "refresh-1";
+        server.enqueue(ok("\"id\":21,\"phoneNumber\":\"0912345678\",\"hasPassword\":true"));
+
+        repository.changePhone("0912345678", "123456").execute();
+
+        assertTrue(tokenStore.cleared);
         assertNull(tokenStore.accessToken);
     }
 

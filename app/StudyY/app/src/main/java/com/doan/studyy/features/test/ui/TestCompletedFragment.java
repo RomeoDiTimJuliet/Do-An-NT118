@@ -1,17 +1,23 @@
 package com.doan.studyy.features.test.ui;
 
-import com.doan.studyy.core.base.BaseScreenFragment;
+import android.os.Bundle;
+import android.view.View;
 
-/**
- * Màn hình "Đã hoàn thành" (module 4).
- *
- * <p>Chỉ hiển thị layout và nối route khai báo trong
- * {@code assets/screen_registry.json} — chưa có API backend nên dữ liệu là
- * mẫu tĩnh. Khi module được làm thật, thay phần thân bằng ViewModel và gọi
- * repository tương ứng.
- */
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.features.test.data.TestSampleData;
+
+/** Màn "Đã làm": đề đã có điểm, kể cả đề vừa làm xong trong phiên này. */
 public final class TestCompletedFragment extends BaseScreenFragment {
 
     public TestCompletedFragment() {
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        TestListBinder.bind(this, view, TestListBinder.COMPLETED, TestSampleData.completed());
     }
 }

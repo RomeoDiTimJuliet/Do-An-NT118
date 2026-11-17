@@ -10,61 +10,24 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.doan.studyy.R;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import com.doan.studyy.features.test.data.TestSession;
 
 /**
- * Lưới số thứ tự câu hỏi ở màn "Sơ đồ câu hỏi".
- *
- * <p>Vì sao cần lớp này: layout có {@code RecyclerView} với
- * {@code tools:listitem} — đó chỉ là gợi ý cho trình dựng giao diện, lúc chạy
- * RecyclerView không có adapter thì hiển thị **trống trơn**. Màn hình trông như
- * bị lỗi tải dữ liệu.
- *
- * <p>Dữ liệu là mẫu tĩnh: module luyện đề chưa có API, nên trạng thái từng câu
- * được sinh giả lập nhưng **ổn định theo số câu** để bấm qua lại không thấy
- * màu nhảy loạn.
+ * Lưới số thứ tự câu hỏi ở màn "Sơ đồ câu hỏi", đọc trạng thái thật từ
+ * {@link TestSession}. Bấm một ô thì báo vị trí câu qua {@link OnPick}.
  */
 final class QuestionGridAdapter extends RecyclerView.Adapter<QuestionGridAdapter.Holder> {
 
-    /** Trạng thái của một ô số câu. */
-    enum State {
-        /** Chưa làm. */
-        UNANSWERED,
-        /** Đã chọn đáp án. */
-        ANSWERED,
-        /** Đã đánh dấu để xem lại. */
-        FLAGGED
+    interface OnPick {
+        void onPick(int index);
     }
 
-    private final List<Integer> numbers = new ArrayList<>();
-    private final List<State> states = new ArrayList<>();
+    private final TestSession session;
+    private final OnPick onPick;
 
-    QuestionGridAdapter(int count) {
-        for (int i = 1; i <= count; i++) {
-            numbers.add(i);
-            states.add(fakeStateFor(i));
-        }
-    }
-
-    /**
-     * Trạng thái giả lập nhưng tất định.
-     *
-     * <p>Cứ 5 câu đánh dấu 1 câu, cứ 3 câu (trừ câu đã đánh dấu) coi như đã làm.
-     * Dùng công thức thay vì {@code Random} để mở lại màn hình vẫn thấy đúng như
-     * cũ — nhảy màu ngẫu nhiên mỗi lần mở trông như app lỗi.
-     */
-    @NonNull
-    private static State fakeStateFor(int number) {
-        if (number % 5 == 0) {
-            return State.FLAGGED;
-        }
-        if (number % 3 == 0) {
-            return State.ANSWERED;
-        }
-        return State.UNANSWERED;
+    QuestionGridAdapter(@NonNull TestSession session, @NonNull OnPick onPick) {
+        this.session = session;
+        this.onPick = onPick;
     }
 
     @NonNull
@@ -77,24 +40,12 @@ final class QuestionGridAdapter extends RecyclerView.Adapter<QuestionGridAdapter
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
-        holder.bind(numbers.get(position), states.get(position));
+        holder.bind(position, session, onPick);
     }
 
     @Override
     public int getItemCount() {
-        return numbers.size();
-    }
-
-    /** Danh sách số câu đã đánh dấu, để màn hình hiện phần chú thích. */
-    @NonNull
-    List<Integer> flaggedNumbers() {
-        List<Integer> flagged = new ArrayList<>();
-        for (int i = 0; i < states.size(); i++) {
-            if (states.get(i) == State.FLAGGED) {
-                flagged.add(numbers.get(i));
-            }
-        }
-        return Collections.unmodifiableList(flagged);
+        return session.size();
     }
 
     static final class Holder extends RecyclerView.ViewHolder {
@@ -106,30 +57,24 @@ final class QuestionGridAdapter extends RecyclerView.Adapter<QuestionGridAdapter
             number = itemView.findViewById(R.id.tv_test_small_box_root);
         }
 
-        void bind(int value, @NonNull State state) {
-            number.setText(String.valueOf(value));
+        void bind(int index, @NonNull TestSession session, @NonNull OnPick onPick) {
+            number.setText(String.valueOf(index + 1));
 
             int background;
             int textColor;
-
-            switch (state) {
-                case ANSWERED:
-                    background = R.drawable.bg_rectangle_10radius_blue;
-                    textColor = R.color.white;
-                    break;
-                case FLAGGED:
-                    background = R.drawable.bg_rectangle_10radius_white_stroke_orange;
-                    textColor = R.color.study_navy;
-                    break;
-                case UNANSWERED:
-                default:
-                    background = R.drawable.bg_rectangle_10radius_white_stroke_gray_border_light;
-                    textColor = R.color.study_navy;
-                    break;
+            if (session.isFlagged(index)) {
+                background = R.drawable.bg_rectangle_10radius_white_stroke_orange;
+                textColor = R.color.study_navy;
+            } else if (session.answer(index) >= 0) {
+                background = R.drawable.bg_rectangle_10radius_blue;
+                textColor = R.color.white;
+            } else {
+                background = R.drawable.bg_rectangle_10radius_white_stroke_gray_border_light;
+                textColor = R.color.study_navy;
             }
-
             number.setBackgroundResource(background);
             number.setTextColor(ContextCompat.getColor(itemView.getContext(), textColor));
+            number.setOnClickListener(v -> onPick.onPick(index));
         }
     }
 }

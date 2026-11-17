@@ -215,3 +215,49 @@ CREATE INDEX IF NOT EXISTS idx_admin_audit_created
 
 CREATE INDEX IF NOT EXISTS idx_admin_audit_target
     ON admin_audit_log (target_user_id);
+
+
+-- ==============================================================
+-- Ma khoa (passkey / WebAuthn credential), v7.
+--
+-- Server chi giu khoa cong khai (COSE). Khoa rieng nam tren thiet
+-- bi cua nguoi dung. Moi nguoi dung co the co nhieu ma khoa.
+-- ==============================================================
+CREATE TABLE IF NOT EXISTS passkey_credentials (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    -- Credential ID, base64url, duy nhat tren toan he thong
+    credential_id VARCHAR(1400) NOT NULL,
+
+    -- User handle (base64url) gui cho authenticator luc dang ky
+    user_handle VARCHAR(128) NOT NULL,
+
+    -- COSE_Key (CBOR)
+    public_key_cose BYTEA NOT NULL,
+
+    sign_count BIGINT NOT NULL DEFAULT 0,
+
+    -- internal,hybrid,usb,... cach nhau bang dau phay
+    transports VARCHAR(100),
+
+    name VARCHAR(100) NOT NULL,
+
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    last_used_at TIMESTAMPTZ,
+
+    CONSTRAINT uq_passkey_credential_id UNIQUE (credential_id),
+
+    CONSTRAINT fk_passkey_credentials_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_passkey_credentials_user
+    ON passkey_credentials (user_id);
+
+CREATE INDEX IF NOT EXISTS idx_passkey_credentials_handle
+    ON passkey_credentials (user_handle);

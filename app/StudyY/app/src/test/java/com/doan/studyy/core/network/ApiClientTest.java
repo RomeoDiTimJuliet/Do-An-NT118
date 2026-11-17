@@ -52,6 +52,7 @@ public class ApiClientTest {
 
     @After
     public void tearDown() {
+        ApiClient.setSessionExpiredListener(null);
         ApiClient.setInstanceForTest(null);
         try {
             server.shutdown();
@@ -419,6 +420,47 @@ public class ApiClientTest {
 
         assertTrue("Phiên phải bị xoá khi server từ chối refresh token", tokenStore.cleared);
         assertNull(tokenStore.accessToken);
+    }
+
+    @Test
+    public void deadSessionNotifiesListenerOnce() {
+        tokenStore.accessToken = "old";
+        tokenStore.refreshToken = "refresh-1";
+        int[] calls = {0};
+        ApiClient.setSessionExpiredListener(() -> calls[0]++);
+
+        server.enqueue(unauthorized("access hết hạn"));
+        server.enqueue(unauthorized("Refresh Token không hợp lệ"));
+
+        try {
+            client.execute(callMe());
+            fail();
+        } catch (ApiException ignored) {
+            // mong doi
+        }
+
+        assertEquals("Phiên chết phải báo UI để về màn đăng nhập", 1, calls[0]);
+    }
+
+    @Test
+    public void transientFailureDoesNotNotifyListener() {
+        tokenStore.accessToken = "old";
+        tokenStore.refreshToken = "refresh-1";
+        int[] calls = {0};
+        ApiClient.setSessionExpiredListener(() -> calls[0]++);
+
+        server.enqueue(unauthorized("access hết hạn"));
+        server.enqueue(new MockResponse().setResponseCode(503)
+                .setBody("{\"success\":false,\"message\":\"Service Unavailable\"}"));
+
+        try {
+            client.execute(callMe());
+            fail();
+        } catch (ApiException ignored) {
+            // mong doi
+        }
+
+        assertEquals("Mất mạng không được đăng xuất người dùng", 0, calls[0]);
     }
 
     /**

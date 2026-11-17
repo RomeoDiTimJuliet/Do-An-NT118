@@ -29,6 +29,18 @@ public class ProfileRepository extends BaseRepository {
         return com.doan.studyy.data.repository.AuthRepository.get().logout();
     }
 
+    /** Đổi số điện thoại, cần mã TOTP (PUT /users/me/phone) */
+    @NonNull
+    public ApiCall<User> changePhone(@NonNull String newPhone, @NonNull String code) {
+        return com.doan.studyy.data.repository.AuthRepository.get().changePhone(newPhone, code);
+    }
+
+    /** Liên kết Google, chỉ làm được một lần (POST /users/me/google) */
+    @NonNull
+    public ApiCall<User> linkGoogle(@NonNull String idToken) {
+        return com.doan.studyy.data.repository.AuthRepository.get().linkGoogle(idToken);
+    }
+
     /**
      * Đổi mật khẩu khi đang đăng nhập (POST /auth/password/change)
      */
@@ -36,10 +48,11 @@ public class ProfileRepository extends BaseRepository {
     public ApiCall<Void> changePassword(
             @NonNull String newPassword,
             @NonNull String confirmPassword,
-            @Nullable String currentPassword
+            @Nullable String currentPassword,
+            @Nullable String totpCode
     ) {
         return com.doan.studyy.data.repository.AuthRepository.get()
-                .changePassword(newPassword, confirmPassword, currentPassword);
+                .changePassword(newPassword, confirmPassword, currentPassword, totpCode);
     }
 
     /**

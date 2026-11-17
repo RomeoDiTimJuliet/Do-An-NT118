@@ -15,6 +15,7 @@ import com.example.demo.exception.NotFoundException;
 
 import com.example.demo.repository.AdminAuditLogRepository;
 import com.example.demo.repository.AuthSessionRepository;
+import com.example.demo.repository.PasskeyCredentialRepository;
 import com.example.demo.repository.RecoveryCodeRepository;
 import com.example.demo.repository.RefreshTokenRepository;
 import com.example.demo.repository.UserRepository;
@@ -56,6 +57,7 @@ public class AdminUserService {
     private final AuthSessionRepository authSessionRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final RecoveryCodeRepository recoveryCodeRepository;
+    private final PasskeyCredentialRepository passkeyCredentialRepository;
     private final AdminAuditLogRepository auditLogRepository;
 
     public AdminUserService(
@@ -63,12 +65,14 @@ public class AdminUserService {
             AuthSessionRepository authSessionRepository,
             RefreshTokenRepository refreshTokenRepository,
             RecoveryCodeRepository recoveryCodeRepository,
+            PasskeyCredentialRepository passkeyCredentialRepository,
             AdminAuditLogRepository auditLogRepository
     ) {
         this.userRepository = userRepository;
         this.authSessionRepository = authSessionRepository;
         this.refreshTokenRepository = refreshTokenRepository;
         this.recoveryCodeRepository = recoveryCodeRepository;
+        this.passkeyCredentialRepository = passkeyCredentialRepository;
         this.auditLogRepository = auditLogRepository;
     }
 
@@ -452,6 +456,7 @@ public class AdminUserService {
         refreshTokenRepository.deleteAllByUserId(userId);
         authSessionRepository.deleteAllByUserId(userId);
         recoveryCodeRepository.deleteAllByUser_Id(userId);
+        passkeyCredentialRepository.deleteAllByUser_Id(userId);
 
         String phone = displayName(user);
 

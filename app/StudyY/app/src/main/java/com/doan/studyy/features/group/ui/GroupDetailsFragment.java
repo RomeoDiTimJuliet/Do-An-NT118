@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.features.group.data.GroupSampleData;
 
 /**
  * Màn hình "Chi tiết nhóm" (module 5).
@@ -45,8 +46,42 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        GroupSampleData.Group group = GroupSampleData.current();
+        ((TextView) view.findViewById(R.id.tv_group_name)).setText(group.name);
+        ((TextView) view.findViewById(R.id.tv_group_description)).setText(
+                group.description + " (" + group.members() + "/" + group.max + " thành viên)");
+
         bindShare(view);
         bindLeave(view);
+        bindJoin(view, group);
+    }
+
+    /** Nhóm chưa tham gia thì hiện "Tham gia", đã tham gia thì hiện "Rời nhóm". */
+    private void bindJoin(@NonNull View view, @NonNull GroupSampleData.Group group) {
+
+        View join = view.findViewById(R.id.btn_group_join);
+        View leave = view.findViewById(R.id.btn_group_leave);
+
+        if (join == null || leave == null) {
+            return;
+        }
+
+        join.setVisibility(group.isJoined() ? View.GONE : View.VISIBLE);
+        leave.setVisibility(group.isJoined() ? View.VISIBLE : View.GONE);
+
+        join.setOnClickListener(v -> {
+            androidx.navigation.NavController controller =
+                    androidx.navigation.fragment.NavHostFragment.findNavController(this);
+            if (group.hasPassword) {
+                com.doan.studyy.core.navigation.NavRoutes.navigate(
+                        controller, R.id.cl_group_join_pass_root);
+            } else if (group.join()) {
+                Toast.makeText(requireContext(), "Đã tham gia nhóm", Toast.LENGTH_SHORT).show();
+                bindJoin(view, group);
+            } else {
+                Toast.makeText(requireContext(), "Nhóm đã đầy", Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     /**
@@ -112,6 +147,7 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
                 .setNegativeButton("Ở lại", (dialog, which) -> dialog.dismiss())
                 .setPositiveButton("Rời nhóm", (dialog, which) -> {
                     dialog.dismiss();
+                    GroupSampleData.current().leave();
                     androidx.navigation.NavController controller =
                             androidx.navigation.fragment.NavHostFragment.findNavController(this);
                     com.doan.studyy.core.navigation.NavRoutes.navigate(

@@ -8,6 +8,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
+import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.data.repository.AuthRepository;
 import com.doan.studyy.features.auth.data.LoginRepository;
 
@@ -89,5 +90,54 @@ public class LoginViewModel extends AuthViewModel {
      */
     public void loginWithGoogle(@NonNull String idToken) {
         execute(AuthRepository.get().loginWithGoogle(idToken), googleState);
+    }
+
+    // ----------------------------------------------------------------- passkey
+
+    /** Buoc 1: xin challenge tu server. */
+    private final MutableLiveData<Resource<PasskeyOptions>> passkeyOptionsState =
+            new MutableLiveData<>();
+
+    /** Buoc 3: gui chu ky len server, nhan phien. */
+    private final MutableLiveData<Resource<AuthSession>> passkeyLoginState =
+            new MutableLiveData<>();
+
+    /**
+     * Options chua duoc UI dung. Chi giao mot lan: xoay man hinh se observe lai
+     * trang thai SUCCESS cu, nhung khong duoc mo bang chon ma khoa lan nua.
+     */
+    @Nullable
+    private volatile PasskeyOptions pendingPasskeyOptions;
+
+    @NonNull
+    public LiveData<Resource<PasskeyOptions>> getPasskeyOptionsState() {
+        return passkeyOptionsState;
+    }
+
+    @NonNull
+    public LiveData<Resource<AuthSession>> getPasskeyLoginState() {
+        return passkeyLoginState;
+    }
+
+    /** {@code POST /auth/passkeys/login/options}. */
+    public void startPasskeyLogin() {
+        pendingPasskeyOptions = null;
+        execute(AuthRepository.get().passkeyLoginOptions()
+                        .andThen(options -> pendingPasskeyOptions = options),
+                passkeyOptionsState);
+    }
+
+    /** Lay options mot lan duy nhat; lan sau tra null. */
+    @Nullable
+    public PasskeyOptions takePasskeyOptions() {
+        PasskeyOptions options = pendingPasskeyOptions;
+        pendingPasskeyOptions = null;
+        return options;
+    }
+
+    /** {@code POST /auth/passkeys/login/finish}; tu luu token khi thanh cong. */
+    public void finishPasskeyLogin(@NonNull String requestId, @NonNull String credentialJson) {
+        execute(AuthRepository.get().passkeyLoginFinish(requestId, credentialJson),
+                passkeyLoginState);
     }
 }

@@ -5,13 +5,16 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S03FlashcardResultsFragmentBinding;
+import com.doan.studyy.features.flashcard.viewmodel.FlashcardSetViewModel;
 
 import java.util.Locale;
 
@@ -51,8 +54,22 @@ public final class FlashcardResultsFragment extends BaseScreenFragment {
 
         binding.tvFlashcardMasteredCountValue.setText(String.valueOf(known));
         binding.tvFlashcardReviewCountValue.setText(String.valueOf(again));
-        binding.tvFlashcardDurationValue.setText(String.format(
-                Locale.getDefault(), "%02d:%02d", seconds / 60, seconds % 60));
+        binding.tvFlashcardDurationValue.setText(formatDuration(seconds));
+
+        // Tong thoi gian hoc bo nay lay tu server (da gom luot vua ghi).
+        if (setId != 0L) {
+            FlashcardSetViewModel stats = new ViewModelProvider(this).get(FlashcardSetViewModel.class);
+            stats.getStats().observe(getViewLifecycleOwner(), resource -> {
+                if (binding == null || resource == null || !resource.isSuccess()
+                        || resource.getData() == null) {
+                    return;
+                }
+                binding.tvFlashcardDuration.setText(getString(
+                        R.string.tv_flashcard_duration_with_total,
+                        formatDuration(resource.getData().getTotalDurationSeconds())));
+            });
+            stats.loadStats(setId);
+        }
         binding.tvFlashcardScorePercentage.setText(String.format(
                 Locale.getDefault(), "%d%%", rated == 0 ? 0 : Math.round(100f * known / rated)));
 
@@ -73,13 +90,28 @@ public final class FlashcardResultsFragment extends BaseScreenFragment {
         super.onDestroyView();
     }
 
+    /** {@code mm:ss}, hoac {@code h:mm:ss} khi tu mot gio tro len. */
+    @NonNull
+    static String formatDuration(long seconds) {
+        long total = Math.max(0L, seconds);
+        if (total >= 3600L) {
+            return String.format(Locale.getDefault(), "%d:%02d:%02d",
+                    total / 3600, (total % 3600) / 60, total % 60);
+        }
+        return String.format(Locale.getDefault(), "%02d:%02d", total / 60, total % 60);
+    }
+
     private void study(long setId, @Nullable long[] onlyIds) {
         Bundle args = new Bundle();
         args.putLong(FlashcardLibFragment.ARG_SET_ID, setId);
         if (onlyIds != null) {
             args.putLongArray(FlashcardCardFragment.ARG_ONLY_CARD_IDS, onlyIds);
         }
+        // Thay man ket qua bang luot hoc moi: Back khong chong len nhieu man ket qua.
+        NavOptions options = new NavOptions.Builder()
+                .setPopUpTo(R.id.cl_flashcard_results_root, true)
+                .build();
         NavController controller = NavHostFragment.findNavController(this);
-        NavRoutes.navigate(controller, R.id.cl_flashcard_card_base_root, null, args);
+        NavRoutes.navigate(controller, R.id.cl_flashcard_card_base_root, options, args);
     }
 }

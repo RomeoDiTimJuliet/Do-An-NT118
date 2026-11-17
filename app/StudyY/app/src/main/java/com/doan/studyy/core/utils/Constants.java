@@ -67,6 +67,10 @@ public final class Constants {
     public static final String PATH_GOOGLE_PHONE = "auth/oauth/google/phone";
     public static final String PATH_GOOGLE_PHONE_RESUME = "auth/oauth/google/phone/resume";
     public static final String PATH_GOOGLE_PHONE_CONFIRM = "auth/oauth/google/phone/confirm";
+    public static final String PATH_PASSKEY_LOGIN_OPTIONS = "auth/passkeys/login/options";
+    public static final String PATH_PASSKEY_LOGIN_FINISH = "auth/passkeys/login/finish";
+    public static final String PATH_PASSKEY_REGISTER_OPTIONS = "auth/passkeys/register/options";
+    public static final String PATH_PASSKEY_REGISTER_FINISH = "auth/passkeys/register/finish";
     public static final String PATH_USERS_ME = "users/me";
     public static final String PATH_HEALTH = "health";
 

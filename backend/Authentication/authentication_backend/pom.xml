@@ -35,6 +35,8 @@
 	<properties>
 		<java.version>21</java.version>
 		<jjwt.version>0.12.6</jjwt.version>
+		<yubico-webauthn.version>2.10.1</yubico-webauthn.version>
+		<upokecenter-cbor.version>4.5.6</upokecenter-cbor.version>
 	</properties>
 
 	<dependencies>
@@ -110,6 +112,27 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+
+		<!-- Passkey (WebAuthn): thu vien Yubico dung Jackson 2 nen khong dung
+		     do voi Jackson 3 cua Spring Boot 4 (webauthn4j can Jackson 3.2.x
+		     trong khi Boot ghim 3.1.x). Jackson 2 duoc Boot quan ly version
+		     qua jackson-2-bom. -->
+		<dependency>
+			<groupId>com.yubico</groupId>
+			<artifactId>webauthn-server-core</artifactId>
+			<version>${yubico-webauthn.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+		</dependency>
+		<!-- Yubico khai bao khoang [4.5.1,5) nen Maven keo ban 5.0.0-alpha2
+		     (pre-release). Ghim ban on dinh. -->
+		<dependency>
+			<groupId>com.upokecenter</groupId>
+			<artifactId>cbor</artifactId>
+			<version>${upokecenter-cbor.version}</version>
 		</dependency>
 
 	</dependencies>

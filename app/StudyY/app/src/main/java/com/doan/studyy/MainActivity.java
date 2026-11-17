@@ -9,12 +9,16 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.navigation.NavController;
+import androidx.navigation.NavDestination;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.NavGraph;
 import androidx.navigation.NavInflater;
 
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.core.navigation.ScreenNavigator;
 import com.doan.studyy.core.navigation.ScreenRegistry;
+import com.doan.studyy.core.network.ApiClient;
+import com.doan.studyy.features.auth.ui.LoginFragment;
 import com.doan.studyy.features.splash.SplashScreenController;
 
 public class MainActivity extends AppCompatActivity {
@@ -95,6 +99,19 @@ public class MainActivity extends AppCompatActivity {
 
             graph.setStartDestination(loggedIn ? R.id.home_nav : R.id.auth_nav);
             mainNav.setGraph(graph);
+
+            // Phien het han o bat ky man nao: ve man dang nhap va bo sach back
+            // stack, de Back khong quay lai giao dien da dang nhap.
+            ApiClient.setSessionExpiredListener(() -> runOnUiThread(() -> {
+                NavDestination current = mainNav.getCurrentDestination();
+                if (isDestroyed() || current == null
+                        || current.getId() == R.id.sv_auth_login_root) {
+                    return;
+                }
+                Bundle args = new Bundle();
+                args.putInt(LoginFragment.ARG_MESSAGE_RES, R.string.msg_auth_session_expired);
+                NavRoutes.navigate(mainNav, R.id.sv_auth_login_root, NavRoutes.clearAll(), args);
+            }));
         }
         else {
             android.util.Log.d("NAV_TEST", "NavHostFragment not found");
@@ -106,6 +123,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
+        ApiClient.setSessionExpiredListener(null);
         if (splashScreenController != null) {
             splashScreenController.destroy();
         }

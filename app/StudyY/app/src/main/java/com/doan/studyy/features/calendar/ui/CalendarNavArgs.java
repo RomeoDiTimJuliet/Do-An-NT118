@@ -32,6 +32,18 @@ final class CalendarNavArgs {
     /** Cac thu dang chon cho kieu tuy chon (int[], 1..7). */
     static final String ARG_WEEKDAYS = "weekdays";
 
+    /** Cac ngay cu the da chon cho kieu tuy chon (long[], epoch day). */
+    static final String ARG_CUSTOM_DATES = "customDates";
+
+    /** Ngay bat dau cua chuoi lap (hang ngay / hang tuan), epoch day (long). */
+    static final String ARG_START_EPOCH = "startEpochDay";
+
+    /** Ngay ket thuc cua chuoi lap, epoch day (long); {@link #NO_DATE} = khong ket thuc. */
+    static final String ARG_END_EPOCH = "endEpochDay";
+
+    /** Gia tri "chua co ngay" cho cac key epoch day. */
+    static final long NO_DATE = Long.MIN_VALUE;
+
     static final String TIME_TARGET_START = "start";
     static final String TIME_TARGET_END = "end";
 
@@ -50,6 +62,13 @@ final class CalendarNavArgs {
 
     /** Cac thu nguoi dung vua chon (int[]). */
     static final String RESULT_WEEKDAYS = "pickedWeekdays";
+
+    /** Cac ngay cu the nguoi dung vua chon (long[], epoch day). */
+    static final String RESULT_CUSTOM_DATES = "pickedCustomDates";
+
+    /** Ngay bat dau / ket thuc chuoi lap nguoi dung vua chon (long, {@link #NO_DATE} = khong co). */
+    static final String RESULT_REPEAT_START = "pickedRepeatStart";
+    static final String RESULT_REPEAT_END = "pickedRepeatEnd";
 
     /** Dat true o man tao/sua de man lich biet can doc lai du lieu (Boolean). */
     static final String RESULT_RELOAD = "calendarReload";

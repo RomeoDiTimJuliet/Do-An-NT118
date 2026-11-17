@@ -10,6 +10,8 @@ import androidx.navigation.NavDestination;
 import androidx.navigation.NavGraph;
 import androidx.navigation.NavOptions;
 
+import com.doan.studyy.R;
+
 /**
  * Dieu huong toi man hinh nam o **nested graph khac**.
  *
@@ -40,6 +42,18 @@ import androidx.navigation.NavOptions;
 public final class NavRoutes {
 
     private NavRoutes() {
+    }
+
+    /**
+     * Bo **toan bo** back stack (ke ca trang chu). Dung khi dang xuat hoac het
+     * phien: popUpTo {@code auth_nav} chi bo nhanh auth, trang chu o duoi van
+     * con nen Back se quay lai giao dien da dang nhap.
+     */
+    @NonNull
+    public static NavOptions clearAll() {
+        return new NavOptions.Builder()
+                .setPopUpTo(R.id.main_nav, true)
+                .build();
     }
 
     /** Nhu {@link #navigate(NavController, int, NavOptions)} khong kem options. */

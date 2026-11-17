@@ -50,6 +50,8 @@ public final class ApiClient {
 
     private static volatile ApiClient instance;
 
+    private static volatile Runnable sessionExpiredListener;
+
     /**
      * Endpoint khong can token. Danh sach nay phai khop voi {@code permitAll}
      * cua {@code SecurityConfig} ben backend.
@@ -67,6 +69,8 @@ public final class ApiClient {
             "auth/oauth/google/phone",
             "auth/oauth/google/phone/resume",
             "auth/oauth/google/phone/confirm",
+            "auth/passkeys/login/options",
+            "auth/passkeys/login/finish",
             "health"
     ));
 
@@ -330,7 +334,7 @@ public final class ApiClient {
             // dang xuat oan chi vi wifi chap chon.
             String refreshed = refreshAccessToken(tokenUsed);
             if (refreshed == null) {
-                tokenStore.clear();
+                expireSession();
                 throw new ApiException(
                         ApiException.Kind.UNAUTHORIZED,
                         status,
@@ -345,7 +349,7 @@ public final class ApiClient {
             if (response.code() == 401) {
                 String retryMessage = messageOf(response);
                 closeQuietly(response);
-                tokenStore.clear();
+                expireSession();
                 throw new ApiException(
                         ApiException.Kind.UNAUTHORIZED,
                         401,
@@ -357,6 +361,23 @@ public final class ApiClient {
         }
 
         return unwrap(apiCall, response);
+    }
+
+    /**
+     * Phien da chet o server: xoa token roi bao UI de dua nguoi dung ve man
+     * dang nhap. Chay tren luong nen; listener tu chuyen ve main thread.
+     */
+    private void expireSession() {
+        tokenStore.clear();
+        Runnable listener = sessionExpiredListener;
+        if (listener != null) {
+            listener.run();
+        }
+    }
+
+    /** Dat boi MainActivity; null khi Activity bi huy de khong giu tham chieu. */
+    public static void setSessionExpiredListener(@Nullable Runnable listener) {
+        sessionExpiredListener = listener;
     }
 
     /** Gui mot lan, gan call vao ApiCall de {@link ApiCall#cancel()} huy duoc. */

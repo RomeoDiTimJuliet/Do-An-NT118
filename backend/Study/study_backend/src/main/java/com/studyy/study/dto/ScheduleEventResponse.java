@@ -4,6 +4,7 @@ import com.studyy.study.enums.ScheduleRecurrence;
 import com.studyy.study.enums.ScheduleSource;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -16,6 +17,7 @@ public record ScheduleEventResponse(
         int colorKey,
         ScheduleRecurrence recurrence,
         List<Integer> weekdays,
+        List<LocalDate> customDates,
         Integer reminderMinutes,
         ScheduleSource source,
         String externalId,

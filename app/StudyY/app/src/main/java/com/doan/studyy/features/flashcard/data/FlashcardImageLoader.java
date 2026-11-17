@@ -71,6 +71,11 @@ public final class FlashcardImageLoader {
         });
     }
 
+    /** Bo anh da luu dem cua mot mat the, goi sau khi anh tren server doi hoac bi xoa. */
+    public static void evict(long cardId, @NonNull String side) {
+        CACHE.remove(cardId + "/" + side);
+    }
+
     public static void clear() {
         CACHE.evictAll();
     }

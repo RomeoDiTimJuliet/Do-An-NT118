@@ -254,6 +254,8 @@ public final class CalendarRepository {
                     local.setEndMillis(incoming.getEndMillis());
                     local.setRecurrence(incoming.getRecurrence());
                     local.setWeekdays(incoming.getWeekdays());
+                    local.setCustomDates(incoming.getCustomDates());
+                    local.setRepeatUntil(incoming.getRepeatUntil());
                     changed.add(local);
                     dirty = true;
                 }
@@ -371,7 +373,9 @@ public final class CalendarRepository {
                 || a.getEndMillis() != b.getEndMillis()
                 || a.isLocalOnly() != b.isLocalOnly()
                 || a.getRecurrence() != b.getRecurrence()
-                || !a.getWeekdays().equals(b.getWeekdays());
+                || !a.getWeekdays().equals(b.getWeekdays())
+                || !a.getCustomDates().equals(b.getCustomDates())
+                || !java.util.Objects.equals(a.getRepeatUntil(), b.getRepeatUntil());
     }
 
     /** Xoa theo id; khong lam gi neu id khong ton tai. */

@@ -17,6 +17,7 @@ import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S06CalendarCreateEventFragmentBinding;
 import com.doan.studyy.features.calendar.data.CalendarEvent;
+import com.doan.studyy.features.calendar.data.CalendarRecurrence;
 import com.doan.studyy.features.calendar.data.CalendarRepository;
 
 import java.time.LocalDate;
@@ -88,23 +89,15 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             }
         });
 
-        binding.tvCalendarStartTime.setOnClickListener(v -> {
-            saveTextFields();
-            openTimePicker(navController, CalendarNavArgs.TIME_TARGET_START);
-        });
-        binding.btnCalendarStartTime.setOnClickListener(v -> {
-            saveTextFields();
-            openTimePicker(navController, CalendarNavArgs.TIME_TARGET_START);
-        });
+        binding.tvCalendarStartTime.setOnClickListener(v ->
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_START));
+        binding.btnCalendarStartTime.setOnClickListener(v ->
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_START));
 
-        binding.tvCalendarEndTime.setOnClickListener(v -> {
-            saveTextFields();
-            openTimePicker(navController, CalendarNavArgs.TIME_TARGET_END);
-        });
-        binding.btnCalendarEndTime.setOnClickListener(v -> {
-            saveTextFields();
-            openTimePicker(navController, CalendarNavArgs.TIME_TARGET_END);
-        });
+        binding.tvCalendarEndTime.setOnClickListener(v ->
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_END));
+        binding.btnCalendarEndTime.setOnClickListener(v ->
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_END));
 
         binding.btnCalendarRecurrence.setOnClickListener(v -> {
             saveTextFields();
@@ -147,35 +140,18 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         if (handle.get(DRAFT_WEEKDAYS) == null) {
             handle.set(DRAFT_WEEKDAYS, new int[0]);
         }
+        if (handle.get(DRAFT_CUSTOM_DATES) == null) {
+            handle.set(DRAFT_CUSTOM_DATES, new long[0]);
+        }
     }
 
     /**
-     * Doc ket qua tu man chon gio / lap lai.
+     * Doc ket qua tu man lap lai.
      *
      * <p>Man hinh nay bi tao lai khi quay ve nen chi can doc mot lan trong
      * {@code onViewCreated}, roi xoa key de lan sau khong ap dung lai gia tri cu.
      */
     private void applyPickerResults() {
-        Integer hour = handle.get(CalendarNavArgs.RESULT_HOUR);
-        Integer minute = handle.get(CalendarNavArgs.RESULT_MINUTE);
-
-        // Man chon gio gui kem truong thoi gian cua no; neu vi ly do nao do
-        // khong co, dung lua chon da luu luc mo man hinh.
-        String target = handle.get(CalendarNavArgs.RESULT_TIME_TARGET);
-        if (target == null) {
-            target = handle.get(CalendarNavArgs.ARG_TIME_TARGET);
-        }
-
-        if (hour != null && minute != null) {
-            int minutesOfDay = hour * 60 + minute;
-
-            if (CalendarNavArgs.TIME_TARGET_END.equals(target)) {
-                handle.set(DRAFT_END, minutesOfDay);
-            } else {
-                handle.set(DRAFT_START, minutesOfDay);
-            }
-        }
-
         String recurrence = handle.get(CalendarNavArgs.RESULT_RECURRENCE);
         if (recurrence != null) {
             handle.set(DRAFT_RECURRENCE, recurrence);
@@ -186,14 +162,28 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             handle.set(DRAFT_WEEKDAYS, weekdays);
         }
 
+        long[] customDates = handle.get(CalendarNavArgs.RESULT_CUSTOM_DATES);
+        if (customDates != null) {
+            handle.set(DRAFT_CUSTOM_DATES, customDates);
+        }
+
+        Long repeatStart = handle.get(CalendarNavArgs.RESULT_REPEAT_START);
+        if (repeatStart != null) {
+            handle.set(DRAFT_REPEAT_START, repeatStart);
+        }
+
+        Long repeatEnd = handle.get(CalendarNavArgs.RESULT_REPEAT_END);
+        if (repeatEnd != null) {
+            handle.set(DRAFT_REPEAT_END, repeatEnd);
+        }
+
         // Da ap dung xong: xoa de khong ap dung lai khi man hinh duoc tao lai vi
         // ly do khac (xoay man hinh, doi theme...).
-        handle.remove(CalendarNavArgs.RESULT_HOUR);
-        handle.remove(CalendarNavArgs.RESULT_MINUTE);
-        handle.remove(CalendarNavArgs.RESULT_TIME_TARGET);
-        handle.remove(CalendarNavArgs.ARG_TIME_TARGET);
         handle.remove(CalendarNavArgs.RESULT_RECURRENCE);
         handle.remove(CalendarNavArgs.RESULT_WEEKDAYS);
+        handle.remove(CalendarNavArgs.RESULT_CUSTOM_DATES);
+        handle.remove(CalendarNavArgs.RESULT_REPEAT_START);
+        handle.remove(CalendarNavArgs.RESULT_REPEAT_END);
     }
 
     // ----------------------------------------------------------------- render
@@ -243,58 +233,78 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             return;
         }
 
-        CalendarEvent.Recurrence recurrence = currentRecurrence();
-        int label;
-
-        switch (recurrence) {
-            case DAILY:
-                label = R.string.hint_calendar_recurrence_daily;
-                break;
-            case WEEKLY:
-                label = R.string.hint_calendar_recurrence_weekly;
-                break;
-            case CUSTOM:
-                label = R.string.hint_calendar_recurrence_custom;
-                break;
-            case NONE:
-            default:
-                label = R.string.hint_calendar_recurrence_none;
-                break;
-        }
-
-        binding.tvCalendarRecurrenceValue.setText(label);
+        binding.tvCalendarRecurrenceValue.setText(CalendarRecurrenceText.describe(
+                requireContext(),
+                currentRecurrence(),
+                currentWeekdays(),
+                currentCustomDates().length,
+                repeatEnd()));
     }
 
     // ---------------------------------------------------------------- actions
 
-    private void openTimePicker(
-            @NonNull NavController navController,
-            @NonNull String target
-    ) {
-        int minutes = CalendarNavArgs.TIME_TARGET_END.equals(target)
-                ? endMinutes()
-                : startMinutes();
+    /** Popup chon gio ngay tren man hinh nay; khong mo man hinh khac. */
+    private void showTimeDialog(@NonNull String target) {
+        boolean end = CalendarNavArgs.TIME_TARGET_END.equals(target);
 
-        handle.set(CalendarNavArgs.ARG_TIME_TARGET, target);
-
-        Bundle args = new Bundle();
-        args.putInt(CalendarNavArgs.ARG_HOUR, minutes / 60);
-        args.putInt(CalendarNavArgs.ARG_MINUTE, minutes % 60);
-        args.putInt(CalendarNavArgs.ARG_SECOND, 0);
-        args.putString(CalendarNavArgs.ARG_TIME_TARGET, target);
-
-        NavRoutes.navigate(
-                navController,
-                R.id.cl_calendar_adjust_time_root,
-                null,
-                args
+        CalendarTimeDialog.show(
+                requireContext(),
+                end ? R.string.tv_calendar_pick_end_time_title
+                        : R.string.tv_calendar_pick_start_time_title,
+                end ? endMinutes() : startMinutes(),
+                minutes -> {
+                    if (binding == null) {
+                        return;
+                    }
+                    if (end) {
+                        handle.set(DRAFT_END, minutes);
+                    } else {
+                        handle.set(DRAFT_START, minutes);
+                        // Gio bat dau doi sang sau gio ket thuc: keo gio ket thuc
+                        // theo de khong phai sua hai lan.
+                        if (endMinutes() <= minutes) {
+                            handle.set(DRAFT_END, Math.min(minutes + 60, 24 * 60 - 1));
+                        }
+                    }
+                    renderTimes();
+                }
         );
     }
 
+    /**
+     * Ngay bat dau chuoi lap hang ngay / hang tuan: ngay nguoi dung da chon o
+     * man lap lai, mac dinh la ngay dang xem. Khong bi day sang hom nay / ngay
+     * mai, nen co the dat lich cho ngay trong qua khu.
+     */
+    @NonNull
+    private LocalDate repeatStart() {
+        Long value = handle.get(DRAFT_REPEAT_START);
+        return value == null || value == CalendarNavArgs.NO_DATE
+                ? day
+                : LocalDate.ofEpochDay(value);
+    }
+
+    /** Ngay ket thuc chuoi lap; null = khong ket thuc. */
+    @Nullable
+    private LocalDate repeatEnd() {
+        Long value = handle.get(DRAFT_REPEAT_END);
+        return value == null || value == CalendarNavArgs.NO_DATE
+                ? null
+                : LocalDate.ofEpochDay(value);
+    }
+
     private void openRecurrence(@NonNull NavController navController) {
+        saveTextFields();
+
+        LocalDate end = repeatEnd();
+
         Bundle args = new Bundle();
         args.putString(CalendarNavArgs.ARG_RECURRENCE, currentRecurrence().name());
         args.putIntArray(CalendarNavArgs.ARG_WEEKDAYS, currentWeekdays());
+        args.putLongArray(CalendarNavArgs.ARG_CUSTOM_DATES, currentCustomDates());
+        args.putLong(CalendarNavArgs.ARG_START_EPOCH, repeatStart().toEpochDay());
+        args.putLong(CalendarNavArgs.ARG_END_EPOCH,
+                end == null ? CalendarNavArgs.NO_DATE : end.toEpochDay());
 
         NavRoutes.navigate(
                 navController,
@@ -329,14 +339,55 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
                 ? null
                 : binding.etCalendarEventNote.getText().toString().trim();
 
+        CalendarEvent.Recurrence recurrence = currentRecurrence();
+        List<LocalDate> customDates = new ArrayList<>();
+        if (recurrence == CalendarEvent.Recurrence.CUSTOM) {
+            for (long epochDay : currentCustomDates()) {
+                customDates.add(LocalDate.ofEpochDay(epochDay));
+            }
+        }
+
+        List<Integer> weekdays = toIntegerList(currentWeekdays());
+        LocalDate repeatEnd = null;
+
+        // Su kien lap: ngay bat dau la ngay dau tien trong danh sach (tuy chon)
+        // hoac ngay do nguoi dung chon (hang ngay / hang tuan). Hang tuan phai
+        // bat dau o mot ngay dung thu da chon.
+        LocalDate startDay;
+        if (!customDates.isEmpty()) {
+            startDay = java.util.Collections.min(customDates);
+        } else if (recurrence == CalendarEvent.Recurrence.DAILY) {
+            startDay = repeatStart();
+            repeatEnd = repeatEnd();
+        } else if (recurrence == CalendarEvent.Recurrence.WEEKLY) {
+            startDay = CalendarRecurrence.firstWeeklyDay(repeatStart(), weekdays);
+            repeatEnd = repeatEnd();
+        } else {
+            startDay = day;
+        }
+
+        if (recurrence != CalendarEvent.Recurrence.WEEKLY) {
+            weekdays = recurrence == CalendarEvent.Recurrence.CUSTOM
+                    ? weekdays
+                    : new ArrayList<>();
+        }
+
+        if (repeatEnd != null && repeatEnd.isBefore(startDay)) {
+            Toast.makeText(requireContext(),
+                    R.string.msg_calendar_recurrence_no_occurrence, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         CalendarEvent event = CalendarEvent.create(
                 title,
                 note == null || note.isEmpty() ? null : note,
-                millisAt(startMinutes),
-                millisAt(endMinutes)
+                millisAt(startDay, startMinutes),
+                millisAt(startDay, endMinutes)
         );
-        event.setRecurrence(currentRecurrence());
-        event.setWeekdays(toIntegerList(currentWeekdays()));
+        event.setRecurrence(recurrence);
+        event.setWeekdays(weekdays);
+        event.setCustomDates(customDates);
+        event.setRepeatUntil(repeatEnd);
         event.setColorKey(0);
 
         repository.save(event);
@@ -408,8 +459,14 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         return weekdays == null ? new int[0] : weekdays;
     }
 
-    private long millisAt(int minutesOfDay) {
-        return day.atTime(LocalTime.of(minutesOfDay / 60, minutesOfDay % 60))
+    @NonNull
+    private long[] currentCustomDates() {
+        long[] dates = handle.get(DRAFT_CUSTOM_DATES);
+        return dates == null ? new long[0] : dates;
+    }
+
+    private static long millisAt(@NonNull LocalDate date, int minutesOfDay) {
+        return date.atTime(LocalTime.of(minutesOfDay / 60, minutesOfDay % 60))
                 .atZone(java.time.ZoneId.systemDefault())
                 .toInstant()
                 .toEpochMilli();
@@ -440,6 +497,9 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     private static final String DRAFT_END = "draftEndMinutes";
     private static final String DRAFT_RECURRENCE = "draftRecurrence";
     private static final String DRAFT_WEEKDAYS = "draftWeekdays";
+    private static final String DRAFT_CUSTOM_DATES = "draftCustomDates";
+    private static final String DRAFT_REPEAT_START = "draftRepeatStart";
+    private static final String DRAFT_REPEAT_END = "draftRepeatEnd";
     private static final String DRAFT_TITLE = "draftTitle";
     private static final String DRAFT_NOTE = "draftNote";
 }

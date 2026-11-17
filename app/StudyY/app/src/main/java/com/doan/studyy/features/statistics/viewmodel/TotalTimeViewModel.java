@@ -108,7 +108,7 @@ public class TotalTimeViewModel extends StatisticsViewModel {
     }
 
     @NonNull
-    static String format(long seconds) {
+    public static String format(long seconds) {
         if (seconds <= 0L) {
             return PLACEHOLDER;
         }

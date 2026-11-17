@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.doan.studyy",
+      "sha256_cert_fingerprints": [
+        "20:3C:A8:1B:C0:82:21:80:EF:6B:66:82:A4:72:B4:BD:AB:60:7E:61:2C:C4:4A:CF:C5:33:21:03:F0:21:15:17"
+      ]
+    }
+  }
+]

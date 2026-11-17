@@ -59,6 +59,20 @@ public final class CalendarRecurrence {
             @NonNull LocalDate startDate
     ) {
 
+        // Chuoi lap da ket thuc: tu ngay sau ngay cuoi tro di khong con xuat hien.
+        LocalDate until = event.getRepeatUntil();
+        if (until != null && event.isRecurring() && day.isAfter(until)) {
+            return false;
+        }
+
+        if (event.getRecurrence() == CalendarEvent.Recurrence.CUSTOM) {
+            java.util.List<LocalDate> dates = event.getCustomDates();
+            if (!dates.isEmpty()) {
+                // Ngay cu the do nguoi dung chon: chi dung cac ngay do.
+                return dates.contains(day);
+            }
+        }
+
         if (day.isBefore(startDate)) {
             return false;
         }
@@ -67,9 +81,15 @@ public final class CalendarRecurrence {
             case DAILY:
                 return true;
 
-            case WEEKLY:
-                // Cung thu trong tuan voi ngay bat dau.
-                return day.getDayOfWeek() == startDate.getDayOfWeek();
+            case WEEKLY: {
+                java.util.List<Integer> weekdays = event.getWeekdays();
+                if (weekdays.isEmpty()) {
+                    // Su kien cu / lich may khong co danh sach thu: cung thu
+                    // trong tuan voi ngay bat dau.
+                    return day.getDayOfWeek() == startDate.getDayOfWeek();
+                }
+                return weekdays.contains(day.getDayOfWeek().getValue());
+            }
 
             case CUSTOM: {
                 java.util.List<Integer> weekdays = event.getWeekdays();
@@ -127,6 +147,30 @@ public final class CalendarRecurrence {
         copy.setStartMillis(start);
         copy.setEndMillis(end);
         return copy;
+    }
+
+    /**
+     * Ngay dau tien tu {@code from} (tinh ca {@code from}) roi vao mot trong cac
+     * thu da chon; {@code from} neu danh sach thu rong.
+     *
+     * <p>Ngay bat dau luu cua su kien lap theo tuan phai la mot lan dien ra that
+     * (lich may coi DTSTART la lan dau), nen man hinh luu dung ham nay.
+     */
+    @NonNull
+    public static LocalDate firstWeeklyDay(
+            @NonNull LocalDate from,
+            @NonNull java.util.Collection<Integer> weekdays
+    ) {
+        if (weekdays.isEmpty()) {
+            return from;
+        }
+        for (int i = 0; i < 7; i++) {
+            LocalDate candidate = from.plusDays(i);
+            if (weekdays.contains(weekdayValue(candidate))) {
+                return candidate;
+            }
+        }
+        return from;
     }
 
     /**

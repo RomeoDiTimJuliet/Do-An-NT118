@@ -46,7 +46,6 @@
                     android:id="@+id/iv_flashcard_illustration"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/_160sdp"
-                    android:background="@drawable/bg_rectangle_18radius_green_pale"
                     android:scaleType="centerInside"
                     tools:ignore="ContentDescription" />
 
@@ -72,7 +71,7 @@
             android:id="@+id/ll_flashcard_bottom_actions"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
@@ -80,9 +79,10 @@
             <!-- Button 1: ↻ Lật thẻ -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_flashcard_flip"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
-                android:layout_marginBottom="@dimen/_10sdp"
+                android:layout_weight="1"
+                android:layout_marginEnd="@dimen/_6sdp"
                 android:background="@drawable/bg_rectangle_14radius_blue"
                 android:stateListAnimator="@null"
                 android:fontFamily="@font/roboto"
@@ -99,8 +99,10 @@
             <!-- Button 2: Thẻ tiếp theo → -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btn_flashcard_next"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="@dimen/_40sdp"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/_6sdp"
                 android:background="@drawable/bg_rectangle_14radius_blue_light"
                 android:stateListAnimator="@null"
                 android:fontFamily="@font/roboto"

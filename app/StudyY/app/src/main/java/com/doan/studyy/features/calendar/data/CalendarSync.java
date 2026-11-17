@@ -91,8 +91,18 @@ final class CalendarSync {
                 event.getEndMillis(),
                 event.getColorKey(),
                 event.getRecurrence().name(),
-                event.getWeekdays()
+                event.getWeekdays(),
+                customDateTexts(event)
         );
+    }
+
+    @NonNull
+    private static List<String> customDateTexts(@NonNull CalendarEvent event) {
+        List<String> texts = new ArrayList<>();
+        for (java.time.LocalDate date : event.getCustomDates()) {
+            texts.add(date.toString());
+        }
+        return texts;
     }
 
     @NonNull

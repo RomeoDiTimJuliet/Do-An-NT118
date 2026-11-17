@@ -1,21 +1,44 @@
 package com.doan.studyy.features.statistics.ui;
 
-import com.doan.studyy.R;
-import com.doan.studyy.core.base.BaseScreenFragment;
-import com.doan.studyy.databinding.S10StatisticsFlashcardFragmentBinding;
-
+import android.graphics.Color;
 import android.os.Bundle;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
-import android.content.Intent;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.navigation.NavOptions;
-import androidx.navigation.fragment.NavHostFragment;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.fragment.NavHostFragment;
 
+import com.doan.studyy.databinding.S10StatisticsFlashcardFragmentBinding;
+import com.doan.studyy.core.network.Resource;
+import com.doan.studyy.data.model.StudyStatistics;
+import com.doan.studyy.features.statistics.viewmodel.DistributionViewModel;
+import com.doan.studyy.features.statistics.viewmodel.TotalTimeViewModel;
+import com.github.mikephil.charting.charts.PieChart;
+import com.github.mikephil.charting.data.PieData;
+import com.github.mikephil.charting.data.PieDataSet;
+import com.github.mikephil.charting.data.PieEntry;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Thống kê thời gian theo tính năng trong tháng, flashcard đứng đầu. */
 public final class FlashcardFragment extends StatisticsFragment {
 
+    private static final int[] COLORS = {
+            Color.parseColor("#0E5EB7"),
+            Color.parseColor("#5BA9F0"),
+            Color.parseColor("#3DCB5B"),
+            Color.parseColor("#F5A524")
+    };
+
     private S10StatisticsFlashcardFragmentBinding binding;
+    private DistributionViewModel viewModel;
 
     public FlashcardFragment() {
     }
@@ -25,27 +48,102 @@ public final class FlashcardFragment extends StatisticsFragment {
         super.onViewCreated(view, savedInstanceState);
 
         binding = S10StatisticsFlashcardFragmentBinding.bind(view);
+        viewModel = new ViewModelProvider(this).get(DistributionViewModel.class);
 
-        //handle back button to return to the previous statistics screen
-        binding.btnBack.setOnClickListener(v -> {
-            NavHostFragment.findNavController(this).popBackStack();
+        binding.btnBack.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).popBackStack());
+        binding.btnStatisticsPrevMonth.setOnClickListener(v -> viewModel.previousMonth());
+        binding.btnStatisticsNextMonth.setOnClickListener(v -> viewModel.nextMonth());
+        binding.btnStatisticsDatePicker.setOnClickListener(v -> viewModel.resetToCurrentMonth());
+
+        PieChart chart = binding.pcStatisticsFlashcard;
+        chart.getDescription().setEnabled(false);
+        chart.getLegend().setEnabled(false);
+        chart.setTouchEnabled(false);
+        chart.setHoleRadius(62f);
+        chart.setDrawEntryLabels(false);
+        chart.setNoDataText("");
+
+        viewModel.getSelectedDate().observe(getViewLifecycleOwner(), date ->
+                binding.btnStatisticsDatePicker.setText(date));
+        viewModel.getState().observe(getViewLifecycleOwner(), this::show);
+        viewModel.getError().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
+                viewModel.clearError();
+            }
         });
 
-        //load dynamic flashcard statistics data into views
-        getData();
+        viewModel.load();
     }
 
-    //template method to bind dynamic flashcard statistics data to UI views
-    //the actual data from ViewModel, chart processing (pc_statistics_flashcard), and list rendering (ll_statistics_flashcard_list) will be handled later
-    private void getData() {
-        binding.btnStatisticsDatePicker.setText(getSelectedMonthYear());
+    private void show(@Nullable Resource<StudyStatistics> resource) {
+        if (binding == null || resource == null || !resource.isSuccess()
+                || resource.getData() == null) {
+            return;
+        }
+        StudyStatistics s = resource.getData();
+        String[] names = {"Flashcard", "Luyện đề", "Học nhóm", "Tự học ngoài app"};
+        long[] seconds = {
+                s.getMonthFlashcardSeconds(), s.getMonthTestSeconds(),
+                s.getMonthGroupStudySeconds(), s.getMonthOutsideStudySeconds()
+        };
 
-        //TODO: chart rendering for binding.pcStatisticsFlashcard, dynamic list for binding.llStatisticsFlashcardList, and ViewModel data binding will be implemented later
+        List<PieEntry> entries = new ArrayList<>();
+        List<Integer> colors = new ArrayList<>();
+        binding.llStatisticsFlashcardList.removeAllViews();
+        for (int i = 0; i < names.length; i++) {
+            if (seconds[i] > 0L) {
+                entries.add(new PieEntry(seconds[i], names[i]));
+                colors.add(COLORS[i]);
+            }
+            addRow(names[i], TotalTimeViewModel.format(seconds[i]), COLORS[i]);
+        }
+
+        PieChart chart = binding.pcStatisticsFlashcard;
+        if (entries.isEmpty()) {
+            chart.clear();
+        } else {
+            PieDataSet set = new PieDataSet(entries, "");
+            set.setColors(colors);
+            set.setDrawValues(false);
+            chart.setData(new PieData(set));
+        }
+        chart.invalidate();
     }
 
-    //helper method to get selected month/year label from ViewModel (demo template)
-    private String getSelectedMonthYear() {
-        return "THÁNG 10 / 2026";
+    private void addRow(@NonNull String name, @NonNull String duration, int color) {
+        LinearLayout row = new LinearLayout(requireContext());
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int pad = dp(8);
+        row.setPadding(0, pad, 0, pad);
+
+        View dot = new View(requireContext());
+        dot.setBackgroundColor(color);
+        LinearLayout.LayoutParams dotParams = new LinearLayout.LayoutParams(dp(10), dp(10));
+        dotParams.setMarginEnd(dp(10));
+        row.addView(dot, dotParams);
+
+        TextView label = new TextView(requireContext());
+        label.setText(name);
+        label.setTextColor(Color.parseColor("#17213B"));
+        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        row.addView(label, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView value = new TextView(requireContext());
+        value.setText(duration);
+        value.setTextColor(Color.parseColor("#17213B"));
+        value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
+        value.setTypeface(value.getTypeface(), android.graphics.Typeface.BOLD);
+        row.addView(value);
+
+        binding.llStatisticsFlashcardList.addView(row);
+    }
+
+    private int dp(int value) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics()));
     }
 
     @Override

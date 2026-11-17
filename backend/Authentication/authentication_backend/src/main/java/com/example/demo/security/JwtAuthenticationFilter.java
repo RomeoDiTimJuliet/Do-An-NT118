@@ -52,7 +52,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 "/api/v1/auth/oauth/google",
                 "/api/v1/auth/oauth/google/phone",
                 "/api/v1/auth/oauth/google/phone/resume",
-                "/api/v1/auth/oauth/google/phone/confirm"
+                "/api/v1/auth/oauth/google/phone/confirm",
+                "/api/v1/auth/passkeys/login/options",
+                "/api/v1/auth/passkeys/login/finish"
         ).contains(request.getServletPath());
     }
 

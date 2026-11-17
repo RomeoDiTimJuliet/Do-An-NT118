@@ -5,6 +5,8 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 /**
  * Thong ke thoi gian hoc, khop voi {@code StudyStatisticsResponse} cua backend.
  *
@@ -56,6 +58,18 @@ public final class StudyStatistics {
 
     @SerializedName("monthOutsideStudySeconds")
     private long monthOutsideStudySeconds;
+
+    @SerializedName("month")
+    @Nullable
+    private String month;
+
+    @SerializedName("monthHourSeconds")
+    @Nullable
+    private List<Long> monthHourSeconds;
+
+    @SerializedName("last7DaysSeconds")
+    @Nullable
+    private List<Long> last7DaysSeconds;
 
     @SerializedName("zone")
     @Nullable
@@ -118,6 +132,45 @@ public final class StudyStatistics {
         return zone;
     }
 
+    /** Thang duoc thong ke, dang {@code yyyy-MM}. */
+    @Nullable
+    public String getMonth() {
+        return month;
+    }
+
+    /** 24 phan tu: giay hoc trong thang rơi vao tung gio 0..23. Khong bao gio null. */
+    @NonNull
+    public long[] getMonthHourSeconds() {
+        return toArray(monthHourSeconds, 24);
+    }
+
+    /** 7 phan tu: giay hoc moi ngay, tu 6 ngay truoc den hom nay. Khong bao gio null. */
+    @NonNull
+    public long[] getLast7DaysSeconds() {
+        return toArray(last7DaysSeconds, 7);
+    }
+
+    /** Trung binh giay hoc moi ngay trong 7 ngay gan nhat. */
+    public long getLast7DaysAverageSeconds() {
+        long total = 0L;
+        for (long value : getLast7DaysSeconds()) {
+            total += value;
+        }
+        return Math.round(total / 7.0);
+    }
+
+    @NonNull
+    private static long[] toArray(@Nullable List<Long> source, int size) {
+        long[] out = new long[size];
+        if (source != null) {
+            for (int i = 0; i < size && i < source.size(); i++) {
+                Long value = source.get(i);
+                out[i] = value == null ? 0L : value;
+            }
+        }
+        return out;
+    }
+
     /**
      * Trung binh giay hoc moi ngay trong thang.
      *
@@ -126,6 +179,13 @@ public final class StudyStatistics {
      * mot phep chia khong the lech. Khi chua troi qua ngay nao thi tra 0 de
      * tranh chia cho 0.
      */
+    public long getWeeklyAverageSeconds() {
+        if (monthElapsedDays <= 0) {
+            return 0L;
+        }
+        return Math.round(monthTotalSeconds * 7.0 / monthElapsedDays);
+    }
+
     public long getDailyAverageSeconds() {
         if (monthElapsedDays <= 0) {
             return 0L;

@@ -23,7 +23,7 @@ val studyyApiBaseUrl: String = (providers.gradleProperty("studyyApiBaseUrl").orN
 // duoc. Truyen -PstudyyGoogleClientId=... de doi khi can.
 val studyyGoogleClientId: String =
     providers.gradleProperty("studyyGoogleClientId").orNull
-        ?: "130966022738-9jdcrkre04uq067qgpb2bsd1cpkets12.apps.googleusercontent.com"
+        ?: "130966022738-n4g0crjj8fpv6q45ul6fflk97up9po5o.apps.googleusercontent.com"
 
 android {
     namespace = "com.doan.studyy"

@@ -76,6 +76,12 @@ public final class IcsCodec {
             if (rule != null) {
                 line(out, "RRULE:" + rule);
             }
+            String rdate = DeviceCalendar.rdateOf(event);
+            if (rdate != null) {
+                // rdateOf tra "TZID;gia_tri": doi sang cu phap RDATE;TZID=...:gia_tri.
+                int semi = rdate.indexOf(';');
+                line(out, "RDATE;TZID=" + rdate.substring(0, semi) + ":" + rdate.substring(semi + 1));
+            }
             line(out, "END:VEVENT");
         }
 
@@ -87,10 +93,13 @@ public final class IcsCodec {
     private static String ruleOf(@NonNull CalendarEvent event) {
         switch (event.getRecurrence()) {
             case DAILY:
-                return "FREQ=DAILY";
+                return "FREQ=DAILY" + DeviceCalendar.untilPart(event);
             case WEEKLY:
-                return "FREQ=WEEKLY";
+                return DeviceCalendar.weeklyRule(event);
             case CUSTOM:
+                if (!event.getCustomDates().isEmpty()) {
+                    return null;
+                }
                 StringBuilder days = new StringBuilder();
                 for (int day : event.getWeekdays()) {
                     if (days.length() > 0) {
@@ -98,7 +107,8 @@ public final class IcsCodec {
                     }
                     days.append(DAY_CODES[day - 1]);
                 }
-                return days.length() == 0 ? "FREQ=WEEKLY" : "FREQ=WEEKLY;BYDAY=" + days;
+                return (days.length() == 0 ? "FREQ=WEEKLY" : "FREQ=WEEKLY;BYDAY=" + days)
+                        + DeviceCalendar.untilPart(event);
             default:
                 return null;
         }
@@ -169,6 +179,7 @@ public final class IcsCodec {
         String dtEndParams = null;
         String duration = null;
         String rrule = null;
+        StringBuilder rdates = new StringBuilder();
         boolean cancelled = false;
         boolean exception = false;
         boolean inEvent = false;
@@ -180,6 +191,7 @@ public final class IcsCodec {
                 inEvent = true;
                 summary = description = dtStart = dtStartParams = dtEnd = dtEndParams = null;
                 duration = rrule = null;
+                rdates.setLength(0);
                 cancelled = false;
                 exception = false;
                 continue;
@@ -189,7 +201,7 @@ public final class IcsCodec {
                 if (inEvent) {
                     CalendarEvent event = cancelled || exception ? null : build(
                             summary, description, dtStart, dtStartParams,
-                            dtEnd, dtEndParams, duration, rrule);
+                            dtEnd, dtEndParams, duration, rrule, rdates.toString());
                     if (event == null) {
                         skipped++;
                     } else if (events.size() < MAX_EVENTS) {
@@ -238,6 +250,12 @@ public final class IcsCodec {
                 case "RRULE":
                     rrule = value.trim();
                     break;
+                case "RDATE":
+                    if (rdates.length() > 0) {
+                        rdates.append(',');
+                    }
+                    rdates.append(value.trim());
+                    break;
                 case "STATUS":
                     cancelled = "CANCELLED".equalsIgnoreCase(value.trim());
                     break;
@@ -261,7 +279,8 @@ public final class IcsCodec {
             @Nullable String dtEnd,
             @Nullable String dtEndParams,
             @Nullable String duration,
-            @Nullable String rrule
+            @Nullable String rrule,
+            @Nullable String rdates
     ) {
         if (dtStart == null) {
             return null;
@@ -288,6 +307,7 @@ public final class IcsCodec {
 
         CalendarEvent event = CalendarEvent.create(title, note, start, end);
         DeviceCalendar.applyRule(event, rrule, start);
+        DeviceCalendar.applyRdate(event, rdates, start);
         return event;
     }
 

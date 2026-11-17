@@ -19,40 +19,40 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Luoi thang o man "Lap lai": bam vao mot ngay de bat/tat thu cua ngay do.
+ * Luoi thang o man "Lap lai": bam vao mot ngay de chon / bo chon ngay cu the.
  *
- * <p>Du lieu chi luu thu (1..7) chu khong luu ngay cu the, nen ca thang chi can
- * biet tuan tu nao dang duoc chon. Nho vay 4 thu 2 trong thang cung sang len
- * khi nguoi dung chon "thu 2".
+ * <p>Du lieu la tap cac {@link LocalDate} (ngay/thang/nam), nen chon 20/11 khong
+ * keo theo cac thu hai khac. Ngay da qua bi lam mo va khong bam duoc.
  */
 public final class CalendarWeekdayMonthAdapter
         extends RecyclerView.Adapter<CalendarWeekdayMonthAdapter.DayHolder> {
 
-    /** Callback khi nguoi dung bam mot ngay; tham so la thu 1..7. */
-    public interface OnWeekdayClickListener {
-        void onWeekdayClick(int weekdayValue);
+    /** Callback khi nguoi dung bam mot ngay. */
+    public interface OnDateClickListener {
+        void onDateClick(@NonNull LocalDate date);
     }
 
     private static final int COLOR_TEXT = 0xff19243e;
     private static final int COLOR_MUTED = 0xff5f6b84;
+    private static final int COLOR_DISABLED = 0xffb8c0d0;
     private static final int COLOR_BLUE = 0xff0e5eb7;
     private static final int COLOR_BLUE_LIGHT = 0xffe9f4ff;
     private static final int COLOR_WHITE = 0xffffffff;
 
     private final List<LocalDate> cells = new ArrayList<>();
-    private final Set<Integer> selectedWeekdays;
+    private final Set<LocalDate> selectedDates;
 
     @Nullable
-    private OnWeekdayClickListener listener;
+    private OnDateClickListener listener;
 
-    /** Coi lua chon thu co hieu luc hay khong (chi khi kieu lap la "tuy chon"). */
+    /** Coi lua chon co hieu luc hay khong (chi khi kieu lap la "tuy chon"). */
     private boolean highlightEnabled;
 
     public CalendarWeekdayMonthAdapter(
             @NonNull YearMonth month,
-            @NonNull Set<Integer> selectedWeekdays
+            @NonNull Set<LocalDate> selectedDates
     ) {
-        this.selectedWeekdays = selectedWeekdays;
+        this.selectedDates = selectedDates;
         rebuild(month);
     }
 
@@ -70,7 +70,7 @@ public final class CalendarWeekdayMonthAdapter
         notifyDataSetChanged();
     }
 
-    public void setListener(@Nullable OnWeekdayClickListener listener) {
+    public void setListener(@Nullable OnDateClickListener listener) {
         this.listener = listener;
     }
 
@@ -81,7 +81,7 @@ public final class CalendarWeekdayMonthAdapter
         }
     }
 
-    /** Ve lai khi tap thu da chon thay doi. */
+    /** Ve lai khi tap ngay da chon thay doi. */
     public void refreshSelection() {
         notifyDataSetChanged();
     }
@@ -122,12 +122,13 @@ public final class CalendarWeekdayMonthAdapter
                 return;
             }
 
-            int weekday = day.getDayOfWeek().getValue();
-            boolean isToday = day.equals(LocalDate.now());
-            boolean selected = highlightEnabled && selectedWeekdays.contains(weekday);
+            LocalDate today = LocalDate.now();
+            boolean past = day.isBefore(today);
+            boolean isToday = day.equals(today);
+            boolean selected = highlightEnabled && selectedDates.contains(day);
 
             binding.tvCalendarDayNumberRoot.setText(String.valueOf(day.getDayOfMonth()));
-            binding.tvCalendarDayNumberRoot.setClickable(true);
+            binding.tvCalendarDayNumberRoot.setClickable(!past);
 
             if (selected) {
                 binding.tvCalendarDayNumberRoot.setBackground(pill(COLOR_BLUE));
@@ -139,14 +140,20 @@ public final class CalendarWeekdayMonthAdapter
                 binding.tvCalendarDayNumberRoot.setTypeface(null, Typeface.BOLD);
             } else {
                 binding.tvCalendarDayNumberRoot.setBackground(null);
-                binding.tvCalendarDayNumberRoot.setTextColor(
-                        highlightEnabled ? COLOR_TEXT : COLOR_MUTED);
+                binding.tvCalendarDayNumberRoot.setTextColor(past
+                        ? COLOR_DISABLED
+                        : (highlightEnabled ? COLOR_TEXT : COLOR_MUTED));
                 binding.tvCalendarDayNumberRoot.setTypeface(null, Typeface.NORMAL);
+            }
+
+            if (past) {
+                binding.tvCalendarDayNumberRoot.setOnClickListener(null);
+                return;
             }
 
             binding.tvCalendarDayNumberRoot.setOnClickListener(v -> {
                 if (listener != null) {
-                    listener.onWeekdayClick(weekday);
+                    listener.onDateClick(day);
                 }
             });
         }

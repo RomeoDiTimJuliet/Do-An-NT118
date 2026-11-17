@@ -26,6 +26,8 @@ public class FlashcardLibViewModel extends FlashcardViewModel {
 
     private final MutableLiveData<Resource<FlashcardPage>> sets = new MutableLiveData<>();
 
+    private final MutableLiveData<Resource<Void>> deleteState = new MutableLiveData<>();
+
     private String query;
     private String scope = SCOPE_ALL;
     private String sort = SORT_NEWEST;
@@ -49,6 +51,25 @@ public class FlashcardLibViewModel extends FlashcardViewModel {
 
     public void setSort(@NonNull String value) {
         sort = value;
+    }
+
+    @NonNull
+    public String getSort() {
+        return sort;
+    }
+
+    @NonNull
+    public LiveData<Resource<Void>> getDeleteState() {
+        return deleteState;
+    }
+
+    public void delete(long id) {
+        execute(repository.delete(id), deleteState);
+    }
+
+    /** Bo ket qua xoa da xu ly de khong chay lai khi Fragment tao lai view. */
+    public void clearDeleteState() {
+        deleteState.setValue(null);
     }
 
     /** Tai lai trang dau theo bo loc hien tai. */

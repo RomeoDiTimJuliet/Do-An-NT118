@@ -1,6 +1,5 @@
 package com.doan.studyy.features.auth.ui;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -10,7 +9,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.NavOptions;
@@ -21,12 +19,12 @@ import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.core.network.ApiException;
 import com.doan.studyy.core.utils.ValidationUtils;
 import com.doan.studyy.databinding.S01AuthLoginFragmentBinding;
-import com.doan.studyy.data.model.GoogleLoginResult;
+import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.features.auth.data.GoogleSignInClient;
 import com.doan.studyy.features.auth.data.LegacyGoogleSignIn;
+import com.doan.studyy.features.auth.data.PasskeyClient;
 import com.doan.studyy.features.auth.data.PendingVerification;
 import com.doan.studyy.features.auth.viewmodel.LoginViewModel;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
 public final class LoginFragment extends AuthFragment {
 
@@ -43,36 +41,18 @@ public final class LoginFragment extends AuthFragment {
     private boolean isPasswordVisible = false;
 
     /**
-     * Duong du phong khi Credential Manager khong tra ket qua.
-     *
-     * <p>Tren may vivo, dich vu chon tai khoan cua he dieu hanh bi kill ngay
-     * khi khoi dong nen `getCredentialAsync` khong bao gio goi callback (xem
-     * {@link GoogleSignInClient}). Khi do mo thang Google Sign-In cu — no noi
-     * truc tiep voi Google Play Services, khong di qua provider cua OEM.
-     *
-     * <p>Phai dang ky trong `onCreate` (truoc `STARTED`), neu khong
-     * `registerForActivityResult` nem IllegalStateException.
-     */
-    @Nullable
-    private ActivityResultLauncher<Intent> legacyGoogleLauncher;
-
-    /**
-     * Dang cho ket qua Google hay khong — de khong mo hai bang chon tai khoan
+     * Dang cho ket qua ma khoa hay khong — de khong mo hai bang chon ma khoa
      * cung luc khi nguoi dung bam lien tiep.
      */
-    private boolean googleSignInInFlight;
+    private boolean passkeyInFlight;
 
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    /** Dang cho bang chon tai khoan Google; chan bam lien tiep. */
+    private boolean googleInFlight;
 
-        // Phai dang ky truoc khi Fragment o trang thai STARTED. Ket qua tra ve
-        // tu Google Sign-In cu (activity cua GMS), khong phai tu app.
-        legacyGoogleLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> handleLegacyResult(result.getResultCode(), result.getData())
-        );
-    }
+    /** Duong du phong khi Credential Manager cua may khong tra ket qua. */
+    private final ActivityResultLauncher<Intent> legacyGoogleLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
+                    result -> handleLegacyGoogleResult(result.getData()));
 
     // Khởi tạo giao diện, lắng nghe LiveData và thiết lập các sự kiện click
     @Override
@@ -130,7 +110,7 @@ public final class LoginFragment extends AuthFragment {
             }
         });
 
-        observeGoogle(navController);
+        observePasskey(navController);
 
         // Thông báo một lần từ màn trước (ví dụ "Đã đổi mật khẩu, vui lòng đăng
         // nhập lại"). Dùng Toast thay vì Snackbar vì màn đăng nhập là toàn màn
@@ -153,132 +133,245 @@ public final class LoginFragment extends AuthFragment {
             loginViewModel.login(username, password);
         });
 
-        // Dang nhap Google: Credential Manager lay ID token, gui len backend.
-        // Tai khoan Google moi -> backend tra linkToken, phai qua man hinh
-        // hoan tat (gan so + TOTP) truoc khi co phien.
-        GoogleSignInClient googleSignIn = new GoogleSignInClient(requireContext());
-
-        binding.btnAuthLoginGoogle.setOnClickListener(v -> {
-
-            if (googleSignInInFlight) {
-                return;
-            }
-            googleSignInInFlight = true;
-            setLoginLoading(true);
-
-            googleSignIn.requestIdToken(new GoogleSignInClient.Callback() {
-
-                @Override
-                public void onToken(@NonNull String idToken) {
-                    googleSignInInFlight = false;
-                    loginViewModel.rememberGoogleIdToken(idToken);
-                    loginViewModel.loginWithGoogle(idToken);
-                }
-
-                @Override
-                public void onCancelled() {
-                    googleSignInInFlight = false;
-                    setLoginLoading(false);
-                    // Nguoi dung dong bang chon tai khoan — khong phai loi.
-                }
-
-                @Override
-                public void onError(@NonNull String message) {
-                    googleSignInInFlight = false;
-                    setLoginLoading(false);
-                    if (binding != null && isAdded()) {
-                        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
-                    }
-                }
-
-                @Override
-                public void onProviderUnavailable() {
-                    // Provider cua he dieu hanh khong tra ket qua (vivo kill
-                    // com.vivo.credentialmanager ngay khi khoi dong). Khong
-                    // bao loi — mo duong Google Sign-In cu di thang qua GMS.
-                    startLegacyGoogleSignIn();
-                }
-            }, () -> isAdded()
-                    && getLifecycle().getCurrentState()
-                            .isAtLeast(Lifecycle.State.RESUMED));
-        });
+        binding.btnAuthLoginGoogle.setOnClickListener(v -> startGoogleLogin(navController));
     }
 
     /**
-     * Mo bang chon tai khoan cua Google Play Services (Google Sign-In cu).
+     * Theo doi hai buoc goi server cua dang nhap bang ma khoa.
      *
-     * <p>Duong du phong cho may co provider Credential Manager bi hong — xem
-     * {@link GoogleSignInClient}. Khong dung Credential Manager nen khong phu
-     * thuoc dich vu cua OEM.
+     * <p>Buoc giua (bang chon ma khoa) khong qua ViewModel: {@link PasskeyClient}
+     * can Activity va tra ket qua bang callback tren main thread.
      */
-    private void startLegacyGoogleSignIn() {
+    private void observePasskey(@NonNull NavController navController) {
 
-        if (legacyGoogleLauncher == null || !isAdded()) {
-            googleSignInInFlight = false;
-            setLoginLoading(false);
+        loginViewModel.getPasskeyOptionsState().observe(getViewLifecycleOwner(), resource -> {
+
+            if (resource == null || binding == null) {
+                return;
+            }
+
+            if (resource.isError()) {
+                endPasskeyAttempt();
+                showToast(resource.getErrorMessage());
+                return;
+            }
+
+            if (!resource.isSuccess()) {
+                return;
+            }
+
+            // Chi giao mot lan: observe lai sau khi xoay man hinh se nhan null.
+            PasskeyOptions options = loginViewModel.takePasskeyOptions();
+
+            if (options == null) {
+                return;
+            }
+
+            if (!options.isUsable()) {
+                endPasskeyAttempt();
+                showToast("Máy chủ không trả về yêu cầu đăng nhập hợp lệ.");
+                return;
+            }
+
+            openPasskeyPicker(options);
+        });
+
+        loginViewModel.getPasskeyLoginState().observe(getViewLifecycleOwner(), resource -> {
+
+            if (resource == null || binding == null) {
+                return;
+            }
+
+            if (resource.isLoading()) {
+                setLoginLoading(true);
+                return;
+            }
+
+            endPasskeyAttempt();
+
+            if (resource.isError()) {
+                showToast(resource.getErrorMessage());
+                return;
+            }
+
+            if (resource.isSuccess()) {
+                goHome(navController);
+            }
+        });
+    }
+
+    private void openPasskeyPicker(@NonNull PasskeyOptions options) {
+
+        if (!isAdded()) {
+            endPasskeyAttempt();
+            return;
+        }
+
+        String requestId = options.getRequestId();
+
+        new PasskeyClient(requireActivity()).get(options.getOptions(), new PasskeyClient.Callback() {
+
+            @Override
+            public void onSuccess(@NonNull String responseJson) {
+                if (!isAdded() || loginViewModel == null) {
+                    passkeyInFlight = false;
+                    return;
+                }
+                loginViewModel.finishPasskeyLogin(requestId, responseJson);
+            }
+
+            @Override
+            public void onCancelled() {
+                // Nguoi dung dong bang chon ma khoa — khong phai loi.
+                endPasskeyAttempt();
+            }
+
+            @Override
+            public void onNoCredential() {
+                endPasskeyAttempt();
+                showToast(getString(R.string.msg_auth_passkey_none));
+            }
+
+            @Override
+            public void onError(@NonNull String message) {
+                endPasskeyAttempt();
+                showToast(message);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------ google
+
+    private void startGoogleLogin(@NonNull NavController navController) {
+
+        if (googleInFlight || passkeyInFlight) {
+            return;
+        }
+
+        if (!GoogleSignInClient.isConfigured()) {
+            showToast("Đăng nhập Google chưa được cấu hình trong bản build này.");
+            return;
+        }
+
+        googleInFlight = true;
+        showFormError(null);
+        setLoginLoading(true);
+
+        new GoogleSignInClient(requireContext()).requestIdToken(
+                new GoogleSignInClient.Callback() {
+
+                    @Override
+                    public void onToken(@NonNull String idToken) {
+                        openGoogleOnboarding(navController, idToken);
+                    }
+
+                    @Override
+                    public void onCancelled() {
+                        endGoogleAttempt();
+                    }
+
+                    @Override
+                    public void onError(@NonNull String message) {
+                        endGoogleAttempt();
+                        showToast(message);
+                    }
+
+                    @Override
+                    public void onProviderUnavailable() {
+                        launchLegacyGoogle();
+                    }
+                },
+                this::isResumed);
+    }
+
+    /** Credential Manager khong dung duoc: mo bang chon cua Google Play Services. */
+    private void launchLegacyGoogle() {
+
+        if (!isAdded()) {
+            googleInFlight = false;
             return;
         }
 
         try {
-            legacyGoogleLauncher.launch(
-                    LegacyGoogleSignIn.signInIntent(requireContext()));
+            legacyGoogleLauncher.launch(LegacyGoogleSignIn.signInIntent(requireContext()));
         } catch (RuntimeException e) {
-            googleSignInInFlight = false;
-            setLoginLoading(false);
-            Toast.makeText(requireContext(),
-                    "Không mở được Google Play Services để đăng nhập.",
-                    Toast.LENGTH_LONG).show();
+            endGoogleAttempt();
+            showToast(getString(R.string.msg_auth_google_failed));
         }
     }
 
-    /** Ket qua tra ve tu activity cua Google Play Services. */
-    private void handleLegacyResult(int resultCode, @Nullable Intent data) {
+    private void handleLegacyGoogleResult(@Nullable Intent data) {
 
-        googleSignInInFlight = false;
+        if (binding == null || !googleInFlight) {
+            return;
+        }
 
-        // Google may return RESULT_CANCELED with an error status in the intent.
-        // Read that status instead of silently treating every failure as a cancel.
         if (data == null) {
-            setLoginLoading(false);
+            endGoogleAttempt();
             return;
         }
 
         LegacyGoogleSignIn.accountFrom(data)
                 .addOnSuccessListener(account -> {
-                    // Task cua GMS co the hoan tat sau khi Fragment da bi huy
-                    // (nguoi dung bam Back hoac xoay may): requireContext() luc
-                    // do nem IllegalStateException va lam app chet.
-                    if (!isAdded() || loginViewModel == null) {
-                        setLoginLoading(false);
+                    String idToken = account.getIdToken();
+                    if (binding == null) {
+                        googleInFlight = false;
                         return;
                     }
-                    String idToken = idTokenOf(account);
                     if (idToken == null || idToken.isEmpty()) {
-                        setLoginLoading(false);
-                        Toast.makeText(requireContext(),
-                                "Google không trả về mã đăng nhập. Vui lòng thử lại.",
-                                Toast.LENGTH_LONG).show();
+                        endGoogleAttempt();
+                        showToast(getString(R.string.msg_auth_google_failed));
                         return;
                     }
-                    loginViewModel.rememberGoogleIdToken(idToken);
-                    loginViewModel.loginWithGoogle(idToken);
+                    openGoogleOnboarding(NavHostFragment.findNavController(this), idToken);
                 })
-                .addOnFailureListener(error -> {
-                    if (!isAdded()) {
-                        return;
+                .addOnFailureListener(e -> {
+                    endGoogleAttempt();
+                    int status = LegacyGoogleSignIn.statusOf(e);
+                    if (status != LegacyGoogleSignIn.STATUS_CANCELLED) {
+                        showToast(LegacyGoogleSignIn.describeStatus(status));
                     }
-                    int status = LegacyGoogleSignIn.statusOf(error);
-                    setLoginLoading(false);
-                    if (status == LegacyGoogleSignIn.STATUS_CANCELLED) {
-                        return;
-                    }
-                    Toast.makeText(requireContext(),
-                            LegacyGoogleSignIn.describeStatus(status),
-                            Toast.LENGTH_LONG).show();
                 });
     }
 
-    /** Hiện loading phủ toàn màn hình cho cả provider Google và request API. */
+    /**
+     * Chuyen sang man hoan tat: man do doi ID token lay phien, va chi hien form
+     * so dien thoai / TOTP khi tai khoan Google la tai khoan moi.
+     */
+    private void openGoogleOnboarding(@NonNull NavController navController,
+                                      @NonNull String idToken) {
+
+        if (!isAdded() || binding == null) {
+            googleInFlight = false;
+            return;
+        }
+
+        endGoogleAttempt();
+
+        Bundle args = new Bundle();
+        args.putString(GoogleOnboardingFragment.ARG_ID_TOKEN, idToken);
+        NavRoutes.navigate(navController, R.id.cl_auth_google_onboarding_root, null, args);
+    }
+
+    private void endGoogleAttempt() {
+        googleInFlight = false;
+        setLoginLoading(false);
+    }
+
+    /** Ket thuc mot lan dang nhap ma khoa (thanh cong, loi hoac huy). */
+    private void endPasskeyAttempt() {
+        passkeyInFlight = false;
+        setLoginLoading(false);
+    }
+
+    private void showToast(@Nullable String message) {
+        if (binding == null || !isAdded() || message == null || message.isEmpty()) {
+            return;
+        }
+        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+    }
+
+    /** Hiện loading phủ toàn màn hình cho cả bảng chọn mã khóa và request API. */
     private void setLoginLoading(boolean loading) {
         if (binding == null) {
             return;
@@ -292,73 +385,6 @@ public final class LoginFragment extends AuthFragment {
         binding.btnAuthTogglePassword.setEnabled(!loading);
         binding.layoutAuthLoginLoading.setContentDescription(
                 loading ? getString(R.string.progress_auth_login) : null);
-    }
-
-    @Nullable
-    private static String idTokenOf(@Nullable GoogleSignInAccount account) {
-        return account == null ? null : account.getIdToken();
-    }
-
-    /**
-     * Xu ly ket qua {@code POST /auth/oauth/google}.
-     *
-     * <p>Ba kha nang:
-     * <ul>
-     *   <li>Co phien: tai khoan Google da hoan tat -> vao thang trang chu.</li>
-     *   <li>{@code nextStep = PHONE/TOTP}: chuyen sang man hinh hoan tat, mang
-     *       theo ID token de khong phai chon tai khoan lai.</li>
-     *   <li>Loi: hien ngay tai cho.</li>
-     * </ul>
-     */
-    private void observeGoogle(@NonNull NavController navController) {
-
-        loginViewModel.getGoogleState().observe(getViewLifecycleOwner(), resource -> {
-
-            if (resource == null || binding == null) {
-                return;
-            }
-
-            setLoginLoading(resource.isLoading());
-
-            if (resource.isError()) {
-                Toast.makeText(requireContext(),
-                        resource.getErrorMessage(), Toast.LENGTH_LONG).show();
-                return;
-            }
-
-            if (!resource.isSuccess() || resource.getData() == null) {
-                return;
-            }
-
-            GoogleLoginResult result = resource.getData();
-
-            if (result.hasSession()) {
-                // Tai khoan Google da hoan tat onboarding.
-                goHome(navController);
-                return;
-            }
-
-            if (loginViewModel.rememberedGoogleIdToken() == null || loginViewModel.rememberedGoogleIdToken().isEmpty()) {
-                Toast.makeText(requireContext(),
-                        "Phiên đăng nhập Google đã hết. Vui lòng thử lại.",
-                        Toast.LENGTH_LONG).show();
-                return;
-            }
-
-            Bundle args = new Bundle();
-            args.putString(GoogleOnboardingFragment.ARG_ID_TOKEN, loginViewModel.rememberedGoogleIdToken());
-
-            NavOptions options = new NavOptions.Builder()
-                    .setPopUpTo(R.id.sv_auth_login_root, true)
-                    .build();
-
-            NavRoutes.navigate(
-                    navController,
-                    R.id.cl_auth_google_onboarding_root,
-                    options,
-                    args
-            );
-        });
     }
 
     /** Thông báo một lần từ màn trước, không lặp lại khi xoay màn hình. */

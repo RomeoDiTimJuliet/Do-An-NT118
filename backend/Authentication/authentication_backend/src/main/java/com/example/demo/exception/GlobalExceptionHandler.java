@@ -190,6 +190,20 @@ public class GlobalExceptionHandler {
                 ));
     }
 
+    // 503 - May chu chua dat app.passkey.rp-id
+    @ExceptionHandler(PasskeyNotConfiguredException.class)
+    public ResponseEntity<ApiResponse<Void>> handlePasskeyNotConfigured(
+            PasskeyNotConfiguredException ex
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.SERVICE_UNAVAILABLE)
+                .body(new ApiResponse<>(
+                        false,
+                        ex.getMessage(),
+                        null
+                ));
+    }
+
     // 409 - Email đã thuộc một tài khoản khác (không tự động gộp)
     @ExceptionHandler(EmailAlreadyUsedException.class)
     public ResponseEntity<ApiResponse<Void>> handleEmailAlreadyUsed(

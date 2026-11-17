@@ -17,6 +17,7 @@ import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S06CalendarAdjustFragmentBinding;
 import com.doan.studyy.features.calendar.data.CalendarEvent;
+import com.doan.studyy.features.calendar.data.CalendarRecurrence;
 import com.doan.studyy.features.calendar.data.CalendarRepository;
 
 import java.time.Instant;
@@ -45,6 +46,9 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
     private static final String DRAFT_END = "draftEndMinutes";
     private static final String DRAFT_RECURRENCE = "draftRecurrence";
     private static final String DRAFT_WEEKDAYS = "draftWeekdays";
+    private static final String DRAFT_CUSTOM_DATES = "draftCustomDates";
+    private static final String DRAFT_REPEAT_START = "draftRepeatStart";
+    private static final String DRAFT_REPEAT_END = "draftRepeatEnd";
     private static final String DRAFT_TITLE = "draftTitle";
     private static final String DRAFT_NOTE = "draftNote";
 
@@ -148,31 +152,22 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         handle.set(DRAFT_END, endMinutes);
         handle.set(DRAFT_RECURRENCE, event.getRecurrence().name());
         handle.set(DRAFT_WEEKDAYS, toIntArray(event.getWeekdays()));
+        List<LocalDate> dates = event.getCustomDates();
+        long[] epochs = new long[dates.size()];
+        for (int i = 0; i < epochs.length; i++) {
+            epochs[i] = dates.get(i).toEpochDay();
+        }
+        handle.set(DRAFT_CUSTOM_DATES, epochs);
+        handle.set(DRAFT_REPEAT_START, day.toEpochDay());
+        LocalDate until = event.getRepeatUntil();
+        handle.set(DRAFT_REPEAT_END,
+                until == null ? CalendarNavArgs.NO_DATE : until.toEpochDay());
         handle.set(DRAFT_TITLE, event.getTitle());
         handle.set(DRAFT_NOTE, event.getNote() == null ? "" : event.getNote());
     }
 
-    /** Doc ket qua tu man chon gio / lap lai, roi xoa key. */
+    /** Doc ket qua tu man lap lai, roi xoa key. */
     private void applyPickerResults() {
-        Integer hour = handle.get(CalendarNavArgs.RESULT_HOUR);
-        Integer minute = handle.get(CalendarNavArgs.RESULT_MINUTE);
-
-        // Man chon gio gui kem truong thoi gian cua no; neu vi ly do nao do
-        // khong co, dung lua chon da luu luc mo man hinh.
-        String target = handle.get(CalendarNavArgs.RESULT_TIME_TARGET);
-        if (target == null) {
-            target = handle.get(CalendarNavArgs.ARG_TIME_TARGET);
-        }
-
-        if (hour != null && minute != null) {
-            int minutesOfDay = hour * 60 + minute;
-            if (CalendarNavArgs.TIME_TARGET_END.equals(target)) {
-                handle.set(DRAFT_END, minutesOfDay);
-            } else {
-                handle.set(DRAFT_START, minutesOfDay);
-            }
-        }
-
         String recurrence = handle.get(CalendarNavArgs.RESULT_RECURRENCE);
         if (recurrence != null) {
             handle.set(DRAFT_RECURRENCE, recurrence);
@@ -183,12 +178,26 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
             handle.set(DRAFT_WEEKDAYS, weekdays);
         }
 
-        handle.remove(CalendarNavArgs.RESULT_HOUR);
-        handle.remove(CalendarNavArgs.RESULT_MINUTE);
-        handle.remove(CalendarNavArgs.RESULT_TIME_TARGET);
-        handle.remove(CalendarNavArgs.ARG_TIME_TARGET);
+        long[] customDates = handle.get(CalendarNavArgs.RESULT_CUSTOM_DATES);
+        if (customDates != null) {
+            handle.set(DRAFT_CUSTOM_DATES, customDates);
+        }
+
+        Long repeatStart = handle.get(CalendarNavArgs.RESULT_REPEAT_START);
+        if (repeatStart != null) {
+            handle.set(DRAFT_REPEAT_START, repeatStart);
+        }
+
+        Long repeatEnd = handle.get(CalendarNavArgs.RESULT_REPEAT_END);
+        if (repeatEnd != null) {
+            handle.set(DRAFT_REPEAT_END, repeatEnd);
+        }
+
         handle.remove(CalendarNavArgs.RESULT_RECURRENCE);
         handle.remove(CalendarNavArgs.RESULT_WEEKDAYS);
+        handle.remove(CalendarNavArgs.RESULT_CUSTOM_DATES);
+        handle.remove(CalendarNavArgs.RESULT_REPEAT_START);
+        handle.remove(CalendarNavArgs.RESULT_REPEAT_END);
     }
 
     // ----------------------------------------------------------------- render
@@ -233,38 +242,26 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
             return;
         }
 
-        int label;
-        switch (currentRecurrence()) {
-            case DAILY:
-                label = R.string.hint_calendar_recurrence_daily;
-                break;
-            case WEEKLY:
-                label = R.string.hint_calendar_recurrence_weekly;
-                break;
-            case CUSTOM:
-                label = R.string.hint_calendar_recurrence_custom;
-                break;
-            case NONE:
-            default:
-                label = R.string.hint_calendar_recurrence_none;
-                break;
-        }
-
-        binding.tvCalendarRecurrenceValue.setText(label);
+        binding.tvCalendarRecurrenceValue.setText(CalendarRecurrenceText.describe(
+                requireContext(),
+                currentRecurrence(),
+                currentWeekdays(),
+                currentCustomDates().length,
+                repeatEnd()));
     }
 
     // ---------------------------------------------------------------- actions
 
     private void setupTimePickers(@NonNull NavController navController) {
         binding.btnCalendarStartTime.setOnClickListener(v ->
-                openTimePicker(navController, CalendarNavArgs.TIME_TARGET_START));
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_START));
         binding.tvCalendarStartTimeValue.setOnClickListener(v ->
-                openTimePicker(navController, CalendarNavArgs.TIME_TARGET_START));
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_START));
 
         binding.btnCalendarEndTime.setOnClickListener(v ->
-                openTimePicker(navController, CalendarNavArgs.TIME_TARGET_END));
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_END));
         binding.tvCalendarEndTimeValue.setOnClickListener(v ->
-                openTimePicker(navController, CalendarNavArgs.TIME_TARGET_END));
+                showTimeDialog(CalendarNavArgs.TIME_TARGET_END));
     }
 
     private void setupActions(@NonNull NavController navController) {
@@ -276,34 +273,63 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         binding.btnCalendarDelete.setOnClickListener(v -> confirmDelete(navController));
     }
 
-    private void openTimePicker(
-            @NonNull NavController navController,
-            @NonNull String target
-    ) {
-        int minutes = CalendarNavArgs.TIME_TARGET_END.equals(target)
-                ? endMinutes()
-                : startMinutes();
+    /** Popup chon gio ngay tren man hinh nay; khong mo man hinh khac. */
+    private void showTimeDialog(@NonNull String target) {
+        boolean end = CalendarNavArgs.TIME_TARGET_END.equals(target);
 
-        handle.set(CalendarNavArgs.ARG_TIME_TARGET, target);
-
-        Bundle args = new Bundle();
-        args.putInt(CalendarNavArgs.ARG_HOUR, minutes / 60);
-        args.putInt(CalendarNavArgs.ARG_MINUTE, minutes % 60);
-        args.putInt(CalendarNavArgs.ARG_SECOND, 0);
-        args.putString(CalendarNavArgs.ARG_TIME_TARGET, target);
-
-        NavRoutes.navigate(
-                navController,
-                R.id.cl_calendar_adjust_time_root,
-                null,
-                args
+        CalendarTimeDialog.show(
+                requireContext(),
+                end ? R.string.tv_calendar_pick_end_time_title
+                        : R.string.tv_calendar_pick_start_time_title,
+                end ? endMinutes() : startMinutes(),
+                minutes -> {
+                    if (binding == null) {
+                        return;
+                    }
+                    if (end) {
+                        handle.set(DRAFT_END, minutes);
+                    } else {
+                        handle.set(DRAFT_START, minutes);
+                        if (endMinutes() <= minutes) {
+                            handle.set(DRAFT_END, Math.min(minutes + 60, 24 * 60 - 1));
+                        }
+                    }
+                    binding.tvCalendarStartTimeValue.setText(formatMinutes(startMinutes()));
+                    binding.tvCalendarEndTimeValue.setText(formatMinutes(endMinutes()));
+                }
         );
     }
 
+    /** Ngay bat dau chuoi lap do nguoi dung chon; khong bi day ra khoi qua khu. */
+    @NonNull
+    private LocalDate repeatStart() {
+        Long value = handle.get(DRAFT_REPEAT_START);
+        return value == null || value == CalendarNavArgs.NO_DATE
+                ? day
+                : LocalDate.ofEpochDay(value);
+    }
+
+    /** Ngay ket thuc chuoi lap; null = khong ket thuc. */
+    @Nullable
+    private LocalDate repeatEnd() {
+        Long value = handle.get(DRAFT_REPEAT_END);
+        return value == null || value == CalendarNavArgs.NO_DATE
+                ? null
+                : LocalDate.ofEpochDay(value);
+    }
+
     private void openRecurrence(@NonNull NavController navController) {
+        saveTextFields();
+
+        LocalDate end = repeatEnd();
+
         Bundle args = new Bundle();
         args.putString(CalendarNavArgs.ARG_RECURRENCE, currentRecurrence().name());
         args.putIntArray(CalendarNavArgs.ARG_WEEKDAYS, currentWeekdays());
+        args.putLongArray(CalendarNavArgs.ARG_CUSTOM_DATES, currentCustomDates());
+        args.putLong(CalendarNavArgs.ARG_START_EPOCH, repeatStart().toEpochDay());
+        args.putLong(CalendarNavArgs.ARG_END_EPOCH,
+                end == null ? CalendarNavArgs.NO_DATE : end.toEpochDay());
 
         NavRoutes.navigate(
                 navController,
@@ -342,12 +368,49 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
                 ? null
                 : binding.etCalendarEventNote.getText().toString().trim();
 
+        CalendarEvent.Recurrence recurrence = currentRecurrence();
+        List<LocalDate> customDates = new ArrayList<>();
+        if (recurrence == CalendarEvent.Recurrence.CUSTOM) {
+            for (long epochDay : currentCustomDates()) {
+                customDates.add(LocalDate.ofEpochDay(epochDay));
+            }
+        }
+
+        List<Integer> weekdays = toIntegerList(currentWeekdays());
+        LocalDate repeatEnd = null;
+
+        LocalDate startDay;
+        if (!customDates.isEmpty()) {
+            startDay = java.util.Collections.min(customDates);
+        } else if (recurrence == CalendarEvent.Recurrence.DAILY) {
+            startDay = repeatStart();
+            repeatEnd = repeatEnd();
+        } else if (recurrence == CalendarEvent.Recurrence.WEEKLY) {
+            startDay = CalendarRecurrence.firstWeeklyDay(repeatStart(), weekdays);
+            repeatEnd = repeatEnd();
+        } else {
+            startDay = day;
+        }
+
+        if (recurrence != CalendarEvent.Recurrence.WEEKLY
+                && recurrence != CalendarEvent.Recurrence.CUSTOM) {
+            weekdays = new ArrayList<>();
+        }
+
+        if (repeatEnd != null && repeatEnd.isBefore(startDay)) {
+            Toast.makeText(requireContext(),
+                    R.string.msg_calendar_recurrence_no_occurrence, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         event.setTitle(title);
         event.setNote(note == null || note.isEmpty() ? null : note);
-        event.setStartMillis(millisAt(startMinutes));
-        event.setEndMillis(millisAt(endMinutes));
-        event.setRecurrence(currentRecurrence());
-        event.setWeekdays(toIntegerList(currentWeekdays()));
+        event.setStartMillis(millisAt(startDay, startMinutes));
+        event.setEndMillis(millisAt(startDay, endMinutes));
+        event.setRecurrence(recurrence);
+        event.setWeekdays(weekdays);
+        event.setCustomDates(customDates);
+        event.setRepeatUntil(repeatEnd);
 
         repository.save(event);
 
@@ -421,8 +484,14 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         return weekdays == null ? new int[0] : weekdays;
     }
 
-    private long millisAt(int minutesOfDay) {
-        return day.atTime(LocalTime.of(minutesOfDay / 60, minutesOfDay % 60))
+    @NonNull
+    private long[] currentCustomDates() {
+        long[] dates = handle.get(DRAFT_CUSTOM_DATES);
+        return dates == null ? new long[0] : dates;
+    }
+
+    private static long millisAt(@NonNull LocalDate date, int minutesOfDay) {
+        return date.atTime(LocalTime.of(minutesOfDay / 60, minutesOfDay % 60))
                 .atZone(ZoneId.systemDefault())
                 .toInstant()
                 .toEpochMilli();

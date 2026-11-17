@@ -263,10 +263,10 @@
         </LinearLayout>
 
         <!-- 24h Bar Chart Area -->
-        <com.github.mikephil.charting.charts.HorizontalBarChart
+        <com.github.mikephil.charting.charts.BarChart
             android:id="@+id/hbc_statistics_distribution_24h"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/_56sdp"
+            android:layout_height="@dimen/_80sdp"
             android:layout_marginTop="@dimen/_12sdp" />
 
         <!-- Hour Scale Labels -->

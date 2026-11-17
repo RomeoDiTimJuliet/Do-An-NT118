@@ -180,6 +180,15 @@ public class PasswordService {
             }
         }
 
+        // Tai khoan Google chua co mat khau: khong co mat khau hien tai de
+        // doi chieu, nen bat buoc ma TOTP de chung minh dung chu tai khoan.
+        if (user.getPasswordHash() == null) {
+            ChangeResult totpResult = verifyTotp(user, request.totpCode());
+            if (totpResult != null) {
+                return totpResult;
+            }
+        }
+
         // Mat khau moi khong duoc trung mat khau cu
         if (user.getPasswordHash() != null
                 && passwordEncoder.matches(
@@ -202,6 +211,35 @@ public class PasswordService {
         );
 
         return ChangeResult.SUCCESS;
+    }
+
+    /**
+     * Kiem tra ma TOTP cho viec dat mat khau lan dau.
+     * Tra ve null neu ma dung; nguoc lai tra ve ket qua loi. Ma sai van duoc
+     * ghi vao bo dem that bai (giao dich khong rollback vi khong nem ngoai le).
+     */
+    private ChangeResult verifyTotp(User user, String code) {
+
+        if (!user.isTotpEnabled() || user.getTotpSecret() == null) {
+            return ChangeResult.INVALID_CODE;
+        }
+
+        if (totpService.isLocked(user)) {
+            return ChangeResult.TOO_MANY_ATTEMPTS;
+        }
+
+        Long step = totpService.verifyCode(user.getTotpSecret(), code);
+
+        if (step == null || totpService.isReplay(user, step)) {
+            return totpService.recordFailure(user)
+                    ? ChangeResult.TOO_MANY_ATTEMPTS
+                    : ChangeResult.INVALID_CODE;
+        }
+
+        totpService.markUsed(user, step);
+        totpService.clearFailures(user);
+
+        return null;
     }
 
     // 4. KIEM TRA MAT KHAU MOI
@@ -243,6 +281,8 @@ public class PasswordService {
     public enum ChangeResult {
         SUCCESS,
         WRONG_CURRENT_PASSWORD,
+        INVALID_CODE,
+        TOO_MANY_ATTEMPTS,
         SAME_PASSWORD
     }
 }

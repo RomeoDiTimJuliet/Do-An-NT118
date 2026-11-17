@@ -203,7 +203,7 @@ public class ApiServiceTest {
     public void changePasswordWithoutCurrentPasswordOmitsTheField() throws Exception {
         enqueueOkNullData();
 
-        api.changePassword("Moi123", "Moi123", null).execute();
+        api.changePassword("Moi123", "Moi123", null, null).execute();
 
         RecordedRequest request = server.takeRequest();
         assertEquals("/api/v1/auth/password/change", request.getPath());
@@ -220,7 +220,7 @@ public class ApiServiceTest {
     public void changePasswordWithCurrentPasswordSendsIt() throws Exception {
         enqueueOkNullData();
 
-        api.changePassword("Moi123", "Moi123", "Cu123").execute();
+        api.changePassword("Moi123", "Moi123", "Cu123", null).execute();
 
         JSONObject body = new JSONObject(server.takeRequest().getBody().readUtf8());
         assertEquals("Cu123", body.getString("currentPassword"));

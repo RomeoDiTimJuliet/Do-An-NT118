@@ -3,8 +3,10 @@ package com.studyy.study.controller;
 import com.studyy.study.dto.ApiResponse;
 import com.studyy.study.dto.StartStudySessionRequest;
 import com.studyy.study.dto.StudySessionResponse;
+import com.studyy.study.dto.StudyStatisticsResponse;
 import com.studyy.study.service.OutsideStudyService;
 import com.studyy.study.service.StudySessionService;
+import com.studyy.study.service.StudyStatisticsService;
 
 import jakarta.validation.Valid;
 
@@ -12,21 +14,30 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.DateTimeException;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.time.format.DateTimeParseException;
 import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/v1/study-sessions")
 public class StudySessionController {
 
+    private static final ZoneId DEFAULT_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+
     private final StudySessionService studySessionService;
     private final OutsideStudyService outsideStudyService;
+    private final StudyStatisticsService statisticsService;
 
     public StudySessionController(
             StudySessionService studySessionService,
-            OutsideStudyService outsideStudyService
+            OutsideStudyService outsideStudyService,
+            StudyStatisticsService statisticsService
     ) {
         this.studySessionService = studySessionService;
         this.outsideStudyService = outsideStudyService;
+        this.statisticsService = statisticsService;
     }
 
     @PostMapping("/start")
@@ -154,6 +165,59 @@ public class StudySessionController {
                         )
                 ))
                 .orElseGet(() -> ResponseEntity.noContent().build());
+    }
+
+    /**
+     * Thong ke thoi gian hoc that cua nguoi dung.
+     *
+     * @param month thang can xem, dang {@code yyyy-MM}; bo trong = thang hien tai
+     * @param tz    mui gio de cat moc ngay / gio; bo trong = Asia/Ho_Chi_Minh
+     */
+    @GetMapping("/statistics")
+    public ResponseEntity<ApiResponse<StudyStatisticsResponse>> statistics(
+            Authentication authentication,
+            @RequestParam(required = false) String month,
+            @RequestParam(required = false) String tz
+    ) {
+
+        ZoneId zone = parseZone(tz);
+
+        YearMonth target;
+
+        try {
+            target = month == null || month.isBlank()
+                    ? YearMonth.now(zone)
+                    : YearMonth.parse(month);
+        } catch (DateTimeParseException ex) {
+            throw new IllegalArgumentException(
+                    "Tháng không hợp lệ, dùng dạng yyyy-MM: " + month
+            );
+        }
+
+        return ResponseEntity.ok(
+                new ApiResponse<>(
+                        true,
+                        "Lấy thống kê thời gian học thành công",
+                        statisticsService.statistics(
+                                getCurrentUserId(authentication),
+                                target,
+                                zone
+                        )
+                )
+        );
+    }
+
+    private static ZoneId parseZone(String tz) {
+
+        if (tz == null || tz.isBlank()) {
+            return DEFAULT_ZONE;
+        }
+
+        try {
+            return ZoneId.of(tz);
+        } catch (DateTimeException ex) {
+            throw new IllegalArgumentException("Múi giờ không hợp lệ: " + tz);
+        }
     }
 
     private Long getCurrentUserId(Authentication authentication) {

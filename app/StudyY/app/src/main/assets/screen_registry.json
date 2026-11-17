@@ -154,6 +154,12 @@
         "target": "sv_auth_change_password_root",
         "action": "navigate",
         "label": "Card / Đổi mật khẩu"
+      },
+      {
+        "view": "btn_auth_account",
+        "target": "sv_auth_linked_accounts_root",
+        "action": "navigate",
+        "label": "Card / Tài khoản liên kết"
       }
     ],
     "primary": true,
@@ -1629,6 +1635,19 @@
     "name": "SCREEN 1 | 06 • Đổi mật khẩu",
     "module": 1,
     "layout": "s01_auth_change_password_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [],
+    "primary": false,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": "sv_auth_profile_root"
+  },
+  {
+    "id": "sv_auth_linked_accounts_root",
+    "name": "SCREEN 1 | 07 • Tài khoản liên kết",
+    "module": 1,
+    "layout": "s01_auth_linked_accounts_fragment",
     "background": "#fff6f8fd",
     "kind": "page",
     "routes": [],

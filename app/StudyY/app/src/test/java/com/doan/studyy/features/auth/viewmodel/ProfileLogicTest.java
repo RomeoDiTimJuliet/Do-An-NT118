@@ -77,26 +77,26 @@ public final class ProfileLogicTest {
     @Test
     public void validChangePasses() {
         assertNull(ChangePasswordViewModel.validationError(
-                true, "Matkhau123", "Matkhaumoi456", "Matkhaumoi456"));
+                true, "Matkhau123", "Matkhaumoi456", "Matkhaumoi456", null));
     }
 
     @Test
     public void currentPasswordRequiredOnlyWhenAccountHasPassword() {
         assertEquals(Integer.valueOf(R.string.msg_auth_current_password_required),
                 ChangePasswordViewModel.validationError(
-                        true, "", "Matkhaumoi456", "Matkhaumoi456"));
+                        true, "", "Matkhaumoi456", "Matkhaumoi456", null));
 
         // Tài khoản Google chưa có mật khẩu: bỏ trống mật khẩu hiện tại là đúng,
         // đây là lần đặt mật khẩu đầu tiên.
         assertNull(ChangePasswordViewModel.validationError(
-                false, "", "Matkhaumoi456", "Matkhaumoi456"));
+                false, "", "Matkhaumoi456", "Matkhaumoi456", "123456"));
     }
 
     @Test
     public void rejectsWrongConfirmation() {
         assertEquals(Integer.valueOf(R.string.msg_auth_password_not_match),
                 ChangePasswordViewModel.validationError(
-                        true, "Matkhau123", "Matkhaumoi456", "Matkhaumoi457"));
+                        true, "Matkhau123", "Matkhaumoi456", "Matkhaumoi457", null));
     }
 
     @Test
@@ -104,13 +104,13 @@ public final class ProfileLogicTest {
         // 7 ký tự: dưới mức backend yêu cầu (min = 8)
         assertEquals(Integer.valueOf(R.string.msg_auth_password_too_short),
                 ChangePasswordViewModel.validationError(
-                        true, "Matkhau123", "1234567", "1234567"));
+                        true, "Matkhau123", "1234567", "1234567", null));
 
         // 73 ký tự: trên mức backend cho phép (max = 72)
         String tooLong = "a".repeat(73);
         assertEquals(Integer.valueOf(R.string.msg_auth_password_too_long),
                 ChangePasswordViewModel.validationError(
-                        true, "Matkhau123", tooLong, tooLong));
+                        true, "Matkhau123", tooLong, tooLong, null));
     }
 
     @Test
@@ -119,15 +119,29 @@ public final class ProfileLogicTest {
         String seventyTwo = "a".repeat(71) + "1";
 
         assertNull(ChangePasswordViewModel.validationError(
-                true, "Matkhau123", eight, eight));
+                true, "Matkhau123", eight, eight, null));
         assertNull(ChangePasswordViewModel.validationError(
-                true, "Matkhau123", seventyTwo, seventyTwo));
+                true, "Matkhau123", seventyTwo, seventyTwo, null));
     }
 
     @Test
     public void rejectsSameAsCurrent() {
         assertEquals(Integer.valueOf(R.string.msg_auth_password_same_as_old),
                 ChangePasswordViewModel.validationError(
-                        true, "Matkhau123", "Matkhau123", "Matkhau123"));
+                        true, "Matkhau123", "Matkhau123", "Matkhau123", null));
+    }
+
+    @Test
+    public void googleAccountWithoutPasswordNeedsSixDigitTotp() {
+        Integer invalid = Integer.valueOf(R.string.msg_auth_linked_code_invalid);
+
+        assertEquals(invalid, ChangePasswordViewModel.validationError(
+                false, "", "Matkhaumoi456", "Matkhaumoi456", null));
+        assertEquals(invalid, ChangePasswordViewModel.validationError(
+                false, "", "Matkhaumoi456", "Matkhaumoi456", "12345"));
+        assertEquals(invalid, ChangePasswordViewModel.validationError(
+                false, "", "Matkhaumoi456", "Matkhaumoi456", "12a456"));
+        assertNull(ChangePasswordViewModel.validationError(
+                false, "", "Matkhaumoi456", "Matkhaumoi456", " 123456 "));
     }
 }

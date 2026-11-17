@@ -15,6 +15,8 @@ import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
 import com.doan.studyy.data.model.GooglePhoneLinkResult;
 import com.doan.studyy.data.model.GoogleRegisterResult;
+import com.doan.studyy.data.model.PasskeyInfo;
+import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
@@ -196,9 +198,10 @@ public final class AuthRepository {
     public ApiCall<Void> changePassword(
             @NonNull String newPassword,
             @NonNull String confirmPassword,
-            @Nullable String currentPassword
+            @Nullable String currentPassword,
+            @Nullable String totpCode
     ) {
-        return api.changePassword(newPassword, confirmPassword, currentPassword)
+        return api.changePassword(newPassword, confirmPassword, currentPassword, totpCode)
                 .andThen(ignored -> tokenStore.clear());
     }
 
@@ -253,6 +256,39 @@ public final class AuthRepository {
                 });
     }
 
+    // ---------------------------------------------------------------- passkey
+
+    /** {@code POST /auth/passkeys/login/options} - xin challenge dang nhap. */
+    @NonNull
+    public ApiCall<PasskeyOptions> passkeyLoginOptions() {
+        return api.passkeyLoginOptions();
+    }
+
+    /** {@code POST /auth/passkeys/login/finish} - tu luu token khi thanh cong. */
+    @NonNull
+    public ApiCall<AuthSession> passkeyLoginFinish(
+            @NonNull String requestId,
+            @NonNull String credentialJson
+    ) {
+        return persist(api.passkeyLoginFinish(requestId, credentialJson));
+    }
+
+    /** {@code POST /auth/passkeys/register/options} - nguoi dung phai dang nhap. */
+    @NonNull
+    public ApiCall<PasskeyOptions> passkeyRegisterOptions() {
+        return api.passkeyRegisterOptions();
+    }
+
+    /** {@code POST /auth/passkeys/register/finish} - luu ma khoa vua tao. */
+    @NonNull
+    public ApiCall<PasskeyInfo> passkeyRegisterFinish(
+            @NonNull String requestId,
+            @NonNull String credentialJson,
+            @Nullable String name
+    ) {
+        return api.passkeyRegisterFinish(requestId, credentialJson, name);
+    }
+
     // ------------------------------------------------------------- tai khoan
 
     /**
@@ -265,6 +301,18 @@ public final class AuthRepository {
     @NonNull
     public ApiCall<User> updateProfile(@NonNull String lastName, @NonNull String firstName) {
         return api.updateProfile(lastName, firstName).andThen(this::remember);
+    }
+
+    /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP hien tai. */
+    @NonNull
+    public ApiCall<User> changePhone(@NonNull String newPhone, @NonNull String code) {
+        return api.changePhone(newPhone, code).andThen(ignored -> tokenStore.clear());
+    }
+
+    /** {@code POST /users/me/google} — lien ket Google, khong doi duoc sau do. */
+    @NonNull
+    public ApiCall<User> linkGoogle(@NonNull String idToken) {
+        return api.linkGoogle(idToken).andThen(this::remember);
     }
 
     /** {@code DELETE /users/me} — xoa tai khoan va xoa phien cuc bo. */

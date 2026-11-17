@@ -2,9 +2,11 @@ package com.doan.studyy.features.statistics.ui;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
@@ -12,6 +14,17 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.databinding.S10StatisticsAverageFragmentBinding;
 import com.doan.studyy.features.statistics.viewmodel.AverageViewModel;
+import com.doan.studyy.features.statistics.viewmodel.StatisticsFormat;
+import com.github.mikephil.charting.charts.BarChart;
+import com.github.mikephil.charting.components.XAxis;
+import com.github.mikephil.charting.data.BarData;
+import com.github.mikephil.charting.data.BarDataSet;
+import com.github.mikephil.charting.data.BarEntry;
+import com.github.mikephil.charting.formatter.ValueFormatter;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class AverageFragment extends StatisticsFragment {
 
@@ -40,20 +53,88 @@ public final class AverageFragment extends StatisticsFragment {
             }
         });
 
-        // Observe selected month and year date label
-        averageViewModel.getSelectedDate().observe(getViewLifecycleOwner(), date -> {
-            binding.btnStatisticsDatePicker.setText(date);
+        binding.btnStatisticsPrevMonth.setOnClickListener(v -> averageViewModel.previousMonth());
+        binding.btnStatisticsNextMonth.setOnClickListener(v -> averageViewModel.nextMonth());
+        binding.btnStatisticsDatePicker.setOnClickListener(v -> averageViewModel.resetToCurrentMonth());
+
+        setupChart(binding.bcStatisticsRecentDays);
+
+        averageViewModel.getSelectedDate().observe(getViewLifecycleOwner(), date ->
+                binding.btnStatisticsDatePicker.setText(date));
+
+        averageViewModel.getDailyAverage().observe(getViewLifecycleOwner(), avg ->
+                binding.tvStatisticsDailyAverage.setText(avg));
+
+        averageViewModel.getWeeklyAverage().observe(getViewLifecycleOwner(), avg ->
+                binding.tvStatisticsWeeklyAverage.setText(avg));
+
+        averageViewModel.getRecentDays().observe(getViewLifecycleOwner(), this::showDays);
+
+        averageViewModel.getError().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
+                averageViewModel.clearError();
+            }
         });
 
-        // Observe daily average study time
-        averageViewModel.getDailyAverage().observe(getViewLifecycleOwner(), avg -> {
-            binding.tvStatisticsDailyAverage.setText(avg);
+        averageViewModel.load();
+    }
+
+    private void setupChart(@NonNull BarChart chart) {
+        chart.getDescription().setEnabled(false);
+        chart.getLegend().setEnabled(false);
+        chart.setTouchEnabled(false);
+        chart.setDrawGridBackground(false);
+        chart.setNoDataText("");
+        chart.getAxisRight().setEnabled(false);
+        chart.getAxisLeft().setEnabled(false);
+
+        XAxis x = chart.getXAxis();
+        x.setPosition(XAxis.XAxisPosition.BOTTOM);
+        x.setDrawGridLines(false);
+        x.setGranularity(1f);
+        x.setLabelCount(7);
+        x.setTextColor(ContextCompat.getColor(requireContext(), R.color.study_muted));
+        x.setValueFormatter(new ValueFormatter() {
+            @Override
+            public String getFormattedValue(float value) {
+                int index = Math.round(value);
+                LocalDate day = LocalDate.now().minusDays(6L - index);
+                return StatisticsFormat.weekdayLabel(day.getDayOfWeek());
+            }
+        });
+    }
+
+    /** Vẽ 7 cột, mỗi cột là một ngày; nhãn trên cột là thời gian học của ngày đó. */
+    private void showDays(@Nullable long[] seconds) {
+        if (binding == null || seconds == null) {
+            return;
+        }
+
+        BarChart chart = binding.bcStatisticsRecentDays;
+
+        List<BarEntry> entries = new ArrayList<>(seconds.length);
+        for (int i = 0; i < seconds.length; i++) {
+            entries.add(new BarEntry(i, seconds[i]));
+        }
+
+        BarDataSet set = new BarDataSet(entries, "");
+        set.setColor(ContextCompat.getColor(requireContext(), R.color.study_blue));
+        set.setValueTextColor(ContextCompat.getColor(requireContext(), R.color.study_navy));
+        set.setValueTextSize(10f);
+        set.setValueFormatter(new ValueFormatter() {
+            @Override
+            public String getFormattedValue(float value) {
+                return StatisticsFormat.chartLabel(Math.round(value));
+            }
         });
 
-        // Observe weekly average study time
-        averageViewModel.getWeeklyAverage().observe(getViewLifecycleOwner(), avg -> {
-            binding.tvStatisticsWeeklyAverage.setText(avg);
-        });
+        BarData data = new BarData(set);
+        data.setBarWidth(0.6f);
+
+        chart.getAxisLeft().setAxisMinimum(0f);
+        chart.setData(data);
+        chart.invalidate();
     }
 
     // Clear view binding reference when view is destroyed

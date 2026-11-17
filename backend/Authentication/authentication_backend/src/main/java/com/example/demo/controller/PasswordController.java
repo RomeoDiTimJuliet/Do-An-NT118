@@ -115,6 +115,17 @@ public class PasswordController {
                     )
             );
 
+            case INVALID_CODE -> error(
+                    HttpStatus.BAD_REQUEST,
+                    "Mã xác thực không đúng hoặc đã hết hiệu lực"
+            );
+
+            case TOO_MANY_ATTEMPTS -> error(
+                    HttpStatus.TOO_MANY_REQUESTS,
+                    "Bạn đã nhập sai quá số lần cho phép. "
+                            + "Vui lòng thử lại sau 15 phút"
+            );
+
             case WRONG_CURRENT_PASSWORD -> error(
                     HttpStatus.BAD_REQUEST,
                     "Mật khẩu hiện tại không chính xác"

@@ -188,13 +188,22 @@ public class SecurityConfig {
                                 "/api/v1/auth/oauth/google",
                                 "/api/v1/auth/oauth/google/phone",
                                 "/api/v1/auth/oauth/google/phone/resume",
-                                "/api/v1/auth/oauth/google/phone/confirm"
+                                "/api/v1/auth/oauth/google/phone/confirm",
+                                "/api/v1/auth/passkeys/login/options",
+                                "/api/v1/auth/passkeys/login/finish"
                         ).permitAll()
 
                         // Thong tin suc khoe don gian (khong lo du lieu)
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/v1/health"
+                        ).permitAll()
+
+                        // Android doc file nay de xac nhan app duoc phep
+                        // dung ma khoa (passkey) cua domain.
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/.well-known/assetlinks.json"
                         ).permitAll()
 
                         // Proxy sang Study Service. Van phai xac thuc: Study

@@ -83,6 +83,16 @@ public final class ImageCompressor {
         }
     }
 
+    /** Nen mot bitmap da co san (vi du anh vua cat) thanh JPEG; null khi khong nen du nho. */
+    @Nullable
+    public static byte[] compress(@NonNull Bitmap bitmap) {
+        try {
+            return encode(prepare(bitmap, 0));
+        } catch (RuntimeException | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
     @NonNull
     private static Bitmap prepare(@NonNull Bitmap source, int degrees) {
         float scale = Math.min(1f, (float) MAX_SIDE / Math.max(source.getWidth(), source.getHeight()));

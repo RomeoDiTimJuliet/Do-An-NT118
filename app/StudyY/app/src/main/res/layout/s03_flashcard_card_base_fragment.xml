@@ -97,6 +97,31 @@
             android:id="@+id/layout_card_front"
             layout="@layout/s03_flashcard_card_front_item" />
 
+        <!-- Icon hien dan khi keo the: tich = da thuoc (phai), dau ? = chua thuoc (trai) -->
+        <ImageView
+            android:id="@+id/iv_flashcard_swipe_known"
+            android:layout_width="@dimen/_52sdp"
+            android:layout_height="@dimen/_52sdp"
+            android:layout_gravity="start|top"
+            android:layout_marginStart="@dimen/_6sdp"
+            android:layout_marginTop="@dimen/_40sdp"
+            android:alpha="0"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_swipe_known"
+            tools:ignore="ContentDescription" />
+
+        <ImageView
+            android:id="@+id/iv_flashcard_swipe_review"
+            android:layout_width="@dimen/_52sdp"
+            android:layout_height="@dimen/_52sdp"
+            android:layout_gravity="end|top"
+            android:layout_marginTop="@dimen/_40sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:alpha="0"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_swipe_review"
+            tools:ignore="ContentDescription" />
+
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

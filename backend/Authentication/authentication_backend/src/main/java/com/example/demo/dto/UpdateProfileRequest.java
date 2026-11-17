@@ -10,8 +10,7 @@ import jakarta.validation.constraints.Size;
  * <p>Chi cho sua ho va ten. So dien thoai, email va mat khau la dinh danh
  * dang nhap nen KHONG sua o day:
  * <ul>
- *   <li>So dien thoai doi duoc thi phai xac minh lai qua TOTP — chua co
- *       luong do.</li>
+ *   <li>So dien thoai doi qua {@code PUT /users/me/phone} (can ma TOTP).</li>
  *   <li>Email la dinh danh dang nhap thu hai, doi phai xac minh.</li>
  *   <li>Mat khau co endpoint rieng {@code /auth/password/change}.</li>
  * </ul>

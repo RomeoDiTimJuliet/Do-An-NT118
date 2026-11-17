@@ -4,12 +4,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.doan.studyy.core.network.body.ChangePasswordBody;
+import com.doan.studyy.core.network.body.ChangePhoneBody;
 import com.doan.studyy.core.network.body.DeleteAccountBody;
+import com.doan.studyy.core.network.body.LinkGoogleBody;
 import com.doan.studyy.core.network.body.ForgotPasswordBody;
 import com.doan.studyy.core.network.body.GoogleLoginBody;
 import com.doan.studyy.core.network.body.GooglePhoneConfirmBody;
 import com.doan.studyy.core.network.body.GooglePhoneLinkBody;
 import com.doan.studyy.core.network.body.LoginBody;
+import com.doan.studyy.core.network.body.PasskeyFinishBody;
+import com.doan.studyy.data.model.PasskeyInfo;
+import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
@@ -167,6 +172,28 @@ public interface StudyYApi {
     @POST("auth/oauth/google/phone/confirm")
     Call<ApiResponse<GoogleRegisterResult>> confirmGooglePhoneLink(@NonNull @Body GooglePhoneConfirmBody body);
 
+    // ================================================================== passkey
+
+    /** {@code POST /auth/passkeys/login/options} - xin challenge dang nhap (cong khai). */
+    @NonNull
+    @POST("auth/passkeys/login/options")
+    Call<ApiResponse<PasskeyOptions>> passkeyLoginOptions();
+
+    /** {@code POST /auth/passkeys/login/finish} - doi ket qua Credential Manager lay phien. */
+    @NonNull
+    @POST("auth/passkeys/login/finish")
+    Call<ApiResponse<AuthSession>> passkeyLoginFinish(@NonNull @Body PasskeyFinishBody body);
+
+    /** {@code POST /auth/passkeys/register/options} - xin challenge tao ma khoa (can token). */
+    @NonNull
+    @POST("auth/passkeys/register/options")
+    Call<ApiResponse<PasskeyOptions>> passkeyRegisterOptions();
+
+    /** {@code POST /auth/passkeys/register/finish} - luu ma khoa vua tao (can token). */
+    @NonNull
+    @POST("auth/passkeys/register/finish")
+    Call<ApiResponse<PasskeyInfo>> passkeyRegisterFinish(@NonNull @Body PasskeyFinishBody body);
+
     // =============================================================== tai khoan
 
     /**
@@ -178,6 +205,16 @@ public interface StudyYApi {
     @NonNull
     @PUT("users/me")
     Call<ApiResponse<User>> updateProfile(@NonNull @Body UpdateProfileBody body);
+
+    /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP. */
+    @NonNull
+    @PUT("users/me/phone")
+    Call<ApiResponse<User>> changePhone(@NonNull @Body ChangePhoneBody body);
+
+    /** {@code POST /users/me/google} — lien ket Google, chi lam duoc mot lan. */
+    @NonNull
+    @POST("users/me/google")
+    Call<ApiResponse<User>> linkGoogle(@NonNull @Body LinkGoogleBody body);
 
     /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
     @NonNull
@@ -284,7 +321,10 @@ public interface StudyYApi {
      */
     @NonNull
     @GET("study-sessions/statistics")
-    Call<ApiResponse<StudyStatistics>> studyStatistics();
+    Call<ApiResponse<StudyStatistics>> studyStatistics(
+            @NonNull @Query("month") String month,
+            @NonNull @Query("tz") String timeZone
+    );
 
     // ============================================================== muc tieu
 
@@ -427,6 +467,14 @@ public interface StudyYApi {
             @Path("id") long id,
             @NonNull @Path("side") String side,
             @NonNull @Body RequestBody content
+    );
+
+    /** {@code DELETE /flashcards/cards/{id}/images/{side}} - server tra 204. */
+    @NonNull
+    @DELETE("flashcards/cards/{id}/images/{side}")
+    Call<ApiResponse<Void>> deleteFlashcardImage(
+            @Path("id") long id,
+            @NonNull @Path("side") String side
     );
 
     /** {@code GET /flashcards/cards/{id}/images/{side}} - byte anh tho, khong boc envelope. */

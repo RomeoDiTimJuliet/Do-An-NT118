@@ -4,6 +4,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -11,10 +12,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
-import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S01AuthProfileFragmentBinding;
 import com.doan.studyy.features.auth.viewmodel.ProfileViewModel;
 
@@ -77,10 +78,7 @@ public final class ProfileFragment extends AuthFragment {
             binding.btnAuthLogout.setEnabled(!resource.isLoading());
 
             if (resource.isSuccess() || resource.isError()) {
-                NavOptions options = new NavOptions.Builder()
-                        .setPopUpTo(R.id.auth_nav, true)
-                        .build();
-                navController.navigate(R.id.sv_auth_login_root, null, options);
+                navController.navigate(R.id.sv_auth_login_root, null, NavRoutes.clearAll());
             }
         });
 
@@ -138,6 +136,13 @@ public final class ProfileFragment extends AuthFragment {
 
         // Tải thông tin người dùng từ server khi màn hình được tạo
         profileViewModel.loadProfile();
+    }
+
+    private void showToast(@Nullable String message) {
+        if (binding == null || !isAdded() || message == null || message.isEmpty()) {
+            return;
+        }
+        Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
     }
 
     // Switch profile UI into name and avatar editing mode

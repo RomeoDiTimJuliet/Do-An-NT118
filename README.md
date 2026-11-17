@@ -132,6 +132,12 @@ Cấu hình production nằm ở `src/main/resources/application-prod.properties
 | POST | `/api/v1/auth/oauth/google/phone` | Liên kết số điện thoại cho tài khoản Google mới |
 | POST | `/api/v1/auth/oauth/google/phone/resume` | Lấy lại mã QR TOTP khi thoát giữa lúc quét |
 | POST | `/api/v1/auth/oauth/google/phone/confirm` | Kích hoạt tài khoản Google, cấp session + mã khôi phục |
+| POST | `/api/v1/auth/passkeys/login/options` | Xin challenge đăng nhập bằng mã khóa (công khai) |
+| POST | `/api/v1/auth/passkeys/login/finish` | Gửi chữ ký mã khóa, nhận session (công khai) |
+| POST | `/api/v1/auth/passkeys/register/options` | Xin challenge tạo mã khóa (cần token) |
+| POST | `/api/v1/auth/passkeys/register/finish` | Lưu mã khóa vừa tạo (cần token) |
+| GET | `/api/v1/auth/passkeys` | Danh sách mã khóa của mình |
+| DELETE | `/api/v1/auth/passkeys/{id}` | Xóa một mã khóa của mình |
 | DELETE | `/api/v1/users/me` | Xóa vĩnh viễn tài khoản của chính mình |
 | GET | `/api/v1/health` | Kiểm tra API còn sống |
 
@@ -228,6 +234,25 @@ GOOGLE_WEB_CLIENT_ID=130966022738-....apps.googleusercontent.com
 
 Thiếu biến này, `/auth/oauth/google` trả `503 Máy chủ chưa cấu hình đăng nhập Google`
 trong khi các luồng đăng nhập khác vẫn hoạt động bình thường.
+
+### Cấu hình đăng nhập bằng mã khóa (passkey)
+
+Màn đăng nhập của app dùng nút "Đăng nhập bằng mã khóa" thay cho nút Google. Người dùng
+tạo mã khóa trong **Hồ sơ → Mã khóa** sau khi đăng nhập bằng mật khẩu. Tính năng **tắt
+(503)** cho đến khi cấu hình đủ:
+
+1. Chạy `database/migrate_v7_passkeys.sql` bằng role `studyy_app`.
+2. Đặt trong `.env` / `application.properties`: `PASSKEY_RP_ID` (domain bạn kiểm soát,
+   không dùng IP hay `10.0.2.2`) và `PASSKEY_ORIGINS`, ví dụ
+   `android:apk-key-hash:IDyoG8CCIYDva2aCpHK0vatgfmEsxErPxTMhA_AhFRc` (bản debug; bản release
+   thêm origin theo SHA-256 chứng chỉ ký release).
+3. Phục vụ `https://<PASSKEY_RP_ID>/.well-known/assetlinks.json` theo mẫu
+   [`docs/passkeys-assetlinks.json`](docs/passkeys-assetlinks.json) (thêm SHA-256 của keystore release).
+4. App không cần khai báo `rpId`: giá trị này nằm trong `options` do server trả về. Chỉ cần
+   app gọi đúng backend (`studyyApiBaseUrl`) và chữ ký của APK khớp với `assetlinks.json`.
+
+Kho challenge nằm trong bộ nhớ, chỉ đúng khi chạy một instance. Chi tiết ở
+[`docs/API.md`](docs/API.md) mục 3.1.1.
 
 ### Chạy migration
 

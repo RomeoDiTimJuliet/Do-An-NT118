@@ -64,8 +64,10 @@ public class ProfileViewModel extends AuthViewModel {
     }
 
     // Đổi mật khẩu khi đang đăng nhập
-    public void changePassword(String newPassword, String confirmPassword, @Nullable String currentPassword) {
-        execute(profileRepository.changePassword(newPassword, confirmPassword, currentPassword), changePasswordState);
+    public void changePassword(String newPassword, String confirmPassword,
+                               @Nullable String currentPassword, @Nullable String totpCode) {
+        execute(profileRepository.changePassword(newPassword, confirmPassword, currentPassword, totpCode),
+                changePasswordState);
     }
 
     // Update avatar URI state when user selects a new image

@@ -18,7 +18,7 @@ import androidx.credentials.exceptions.NoCredentialException;
 import androidx.core.content.ContextCompat;
 
 import com.doan.studyy.core.utils.Constants;
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption;
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 
 import java.util.concurrent.Executor;
@@ -198,16 +198,12 @@ public final class GoogleSignInClient {
 
             CredentialManager manager = CredentialManager.create(appContext);
 
-            GetGoogleIdOption option = new GetGoogleIdOption.Builder()
-                    // false = cho phep hien moi tai khoan tren may, khong chi tai
-                    // khoan da tung dung app nay. Bat true se an cac tai khoan
-                    // khac va nguoi dung tuong app bi loi.
-                    .setFilterByAuthorizedAccounts(false)
-                    .setServerClientId(Constants.GOOGLE_WEB_CLIENT_ID)
-                    // Nhan dien tai khoan da cap quyen truoc do de dang nhap lai
-                    // bang mot cham, khong hien bang chon lan nua.
-                    .setAutoSelectEnabled(false)
-                    .build();
+            // "Sign in with Google": bang chon tai khoan day du cua Google
+            // (moi tai khoan tren may + "Them tai khoan khac"), giong nut
+            // "Tiep tuc voi Google" cua cac app lon. Khac GetGoogleIdOption, no
+            // khong phu thuoc vao viec tai khoan da tung cap quyen cho app.
+            GetSignInWithGoogleOption option = new GetSignInWithGoogleOption.Builder(
+                    Constants.GOOGLE_WEB_CLIENT_ID).build();
 
             GetCredentialRequest request = new GetCredentialRequest.Builder()
                     .addCredentialOption(option)

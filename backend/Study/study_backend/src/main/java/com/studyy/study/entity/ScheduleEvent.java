@@ -53,6 +53,10 @@ public class ScheduleEvent {
     @Column(name = "weekdays", nullable = false, length = 20)
     private String weekdays = "";
 
+    /** Các ngày cụ thể dạng "2026-11-20,2026-11-22"; rỗng khi không dùng. */
+    @Column(name = "custom_dates", nullable = false, columnDefinition = "TEXT")
+    private String customDates = "";
+
     @Column(name = "reminder_minutes")
     private Integer reminderMinutes;
 
@@ -163,6 +167,14 @@ public class ScheduleEvent {
 
     public void setWeekdays(String weekdays) {
         this.weekdays = weekdays;
+    }
+
+    public String getCustomDates() {
+        return customDates == null ? "" : customDates;
+    }
+
+    public void setCustomDates(String customDates) {
+        this.customDates = customDates == null ? "" : customDates;
     }
 
     public Integer getReminderMinutes() {

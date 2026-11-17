@@ -7,10 +7,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
-import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
+import com.doan.studyy.core.navigation.NavRoutes;
 import com.doan.studyy.databinding.S01AuthChangePasswordFragmentBinding;
 import com.doan.studyy.features.auth.viewmodel.ChangePasswordViewModel;
 
@@ -88,6 +88,10 @@ public final class ChangePasswordFragment extends AuthFragment {
 
             // Ô mật khẩu hiện tại đã ẩn thì dồn ô mật khẩu mới lên sát phần mô tả.
             // Không làm bước này thì còn khoảng trống bằng đúng chiều cao ô vừa ẩn.
+            // Chưa có mật khẩu thì không có gì để đối chiếu: yêu cầu mã TOTP.
+            binding.tvAuthTotpLabel.setVisibility(needsCurrent ? View.GONE : View.VISIBLE);
+            binding.etAuthTotp.setVisibility(needsCurrent ? View.GONE : View.VISIBLE);
+
             if (!needsCurrent) {
                 moveNewPasswordLabelToSubtitle();
                 binding.tvAuthTitle.setText(R.string.title_auth_set_password);
@@ -175,11 +179,7 @@ public final class ChangePasswordFragment extends AuthFragment {
         // Khoa duoc khai bao trong LoginFragment de hai man khong lech nhau.
         args.putInt(LoginFragment.ARG_MESSAGE_RES, messageRes);
 
-        NavOptions options = new NavOptions.Builder()
-                .setPopUpTo(R.id.auth_nav, true)
-                .build();
-
-        navController.navigate(R.id.sv_auth_login_root, args, options);
+        navController.navigate(R.id.sv_auth_login_root, args, NavRoutes.clearAll());
     }
 
     /** True khi EditText đang hiện chữ thường (mật khẩu đang được mở). */
@@ -197,7 +197,8 @@ public final class ChangePasswordFragment extends AuthFragment {
         viewModel.submit(
                 getRawText(binding.etAuthCurrentPassword),
                 getRawText(binding.etAuthNewPassword),
-                getRawText(binding.etAuthConfirmPassword)
+                getRawText(binding.etAuthConfirmPassword),
+                getRawText(binding.etAuthTotp)
         );
     }
 

@@ -26,15 +26,24 @@ public final class ChangePasswordBody {
     @NonNull
     private final String confirmPassword;
 
+    /** Chi gui khi tai khoan Google dat mat khau lan dau; null thi Gson bo truong. */
+    @SerializedName("totpCode")
+    @Nullable
+    private final String totpCode;
+
     public ChangePasswordBody(
             @NonNull String newPassword,
             @NonNull String confirmPassword,
-            @Nullable String currentPassword
+            @Nullable String currentPassword,
+            @Nullable String totpCode
     ) {
         this.newPassword = newPassword;
         this.confirmPassword = confirmPassword;
         this.currentPassword = currentPassword == null || currentPassword.isEmpty()
                 ? null
                 : currentPassword;
+        this.totpCode = totpCode == null || totpCode.trim().isEmpty()
+                ? null
+                : totpCode.trim();
     }
 }

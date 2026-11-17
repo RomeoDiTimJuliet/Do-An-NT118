@@ -405,7 +405,8 @@ public class AuthService {
                 user.getLastName(),
                 user.isPhoneVerified(),
                 user.isTotpEnabled(),
-                user.getPasswordHash() != null
+                user.getPasswordHash() != null,
+                user.getGoogleSub() != null
         );
     }
 

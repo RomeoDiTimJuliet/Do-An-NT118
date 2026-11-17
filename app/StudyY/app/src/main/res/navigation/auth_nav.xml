@@ -35,6 +35,11 @@
         android:id="@+id/sv_auth_change_password_root"
         android:name="com.doan.studyy.features.auth.ui.ChangePasswordFragment" />
 
+    <!-- Tai khoan lien ket: doi so dien thoai (TOTP) va lien ket Google. -->
+    <fragment
+        android:id="@+id/sv_auth_linked_accounts_root"
+        android:name="com.doan.studyy.features.auth.ui.LinkedAccountsFragment" />
+
     <!-- Hoan tat tai khoan Google moi (gan so + kich hoat TOTP). -->
     <fragment
         android:id="@+id/cl_auth_google_onboarding_root"

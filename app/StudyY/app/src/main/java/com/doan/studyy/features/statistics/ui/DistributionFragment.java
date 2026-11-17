@@ -1,10 +1,13 @@
 package com.doan.studyy.features.statistics.ui;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
@@ -12,6 +15,13 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.databinding.S10StatisticsDistributionFragmentBinding;
 import com.doan.studyy.features.statistics.viewmodel.DistributionViewModel;
+import com.github.mikephil.charting.charts.BarChart;
+import com.github.mikephil.charting.data.BarData;
+import com.github.mikephil.charting.data.BarDataSet;
+import com.github.mikephil.charting.data.BarEntry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class DistributionFragment extends StatisticsFragment {
 
@@ -40,35 +50,80 @@ public final class DistributionFragment extends StatisticsFragment {
             }
         });
 
-        // Observe selected month and year date label
-        distributionViewModel.getSelectedDate().observe(getViewLifecycleOwner(), date -> {
-            binding.btnStatisticsDatePicker.setText(date);
+        binding.btnStatisticsPrevMonth.setOnClickListener(v -> distributionViewModel.previousMonth());
+        binding.btnStatisticsNextMonth.setOnClickListener(v -> distributionViewModel.nextMonth());
+        binding.btnStatisticsDatePicker.setOnClickListener(v -> distributionViewModel.resetToCurrentMonth());
+
+        setupChart(binding.hbcStatisticsDistribution24h);
+
+        distributionViewModel.getSelectedDate().observe(getViewLifecycleOwner(), date ->
+                binding.btnStatisticsDatePicker.setText(date));
+
+        distributionViewModel.getChartDuration().observe(getViewLifecycleOwner(), duration ->
+                binding.tvStatisticsChartDuration.setText(duration));
+
+        distributionViewModel.getFlashcardDuration().observe(getViewLifecycleOwner(), duration ->
+                binding.tvStatisticsFlashcardDuration.setText(duration));
+
+        distributionViewModel.getTestDuration().observe(getViewLifecycleOwner(), duration ->
+                binding.tvStatisticsTestDuration.setText(duration));
+
+        distributionViewModel.getGroupDuration().observe(getViewLifecycleOwner(), duration ->
+                binding.tvStatisticsGroupDuration.setText(duration));
+
+        distributionViewModel.getOutsideDuration().observe(getViewLifecycleOwner(), duration ->
+                binding.tvStatisticsOutsideDuration.setText(duration));
+
+        distributionViewModel.getHourSeconds().observe(getViewLifecycleOwner(), this::showHours);
+
+        distributionViewModel.getError().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
+                distributionViewModel.clearError();
+            }
         });
 
-        // Observe total chart duration
-        distributionViewModel.getChartDuration().observe(getViewLifecycleOwner(), duration -> {
-            binding.tvStatisticsChartDuration.setText(duration);
-        });
+        distributionViewModel.load();
+    }
 
-        // Observe flashcard study duration
-        distributionViewModel.getFlashcardDuration().observe(getViewLifecycleOwner(), duration -> {
-            binding.tvStatisticsFlashcardDuration.setText(duration);
-        });
+    private void setupChart(@NonNull BarChart chart) {
+        chart.getDescription().setEnabled(false);
+        chart.getLegend().setEnabled(false);
+        chart.setTouchEnabled(false);
+        chart.setDrawGridBackground(false);
+        chart.setNoDataText("");
+        chart.getAxisLeft().setEnabled(false);
+        chart.getAxisRight().setEnabled(false);
+        chart.getXAxis().setEnabled(false);
+        chart.setMinOffset(0f);
+    }
 
-        // Observe test practice duration
-        distributionViewModel.getTestDuration().observe(getViewLifecycleOwner(), duration -> {
-            binding.tvStatisticsTestDuration.setText(duration);
-        });
+    /** Vẽ 24 cột, mỗi cột là số phút học rơi vào giờ đó trong tháng. */
+    private void showHours(@Nullable long[] seconds) {
+        if (binding == null || seconds == null) {
+            return;
+        }
 
-        // Observe group study duration
-        distributionViewModel.getGroupDuration().observe(getViewLifecycleOwner(), duration -> {
-            binding.tvStatisticsGroupDuration.setText(duration);
-        });
+        BarChart chart = binding.hbcStatisticsDistribution24h;
 
-        // Observe outside self-study duration
-        distributionViewModel.getOutsideDuration().observe(getViewLifecycleOwner(), duration -> {
-            binding.tvStatisticsOutsideDuration.setText(duration);
-        });
+        List<BarEntry> entries = new ArrayList<>(seconds.length);
+        for (int hour = 0; hour < seconds.length; hour++) {
+            entries.add(new BarEntry(hour, seconds[hour] / 60f));
+        }
+
+        BarDataSet set = new BarDataSet(entries, "");
+        set.setColor(ContextCompat.getColor(requireContext(), R.color.study_blue));
+        set.setDrawValues(false);
+
+        BarData data = new BarData(set);
+        data.setBarWidth(0.8f);
+
+        chart.getAxisLeft().setAxisMinimum(0f);
+        chart.getXAxis().setAxisMinimum(-0.5f);
+        chart.getXAxis().setAxisMaximum(seconds.length - 0.5f);
+        chart.setData(data);
+        chart.setBackgroundColor(Color.TRANSPARENT);
+        chart.invalidate();
     }
 
     // Clear view binding reference when view is destroyed

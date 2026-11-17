@@ -53,6 +53,10 @@ public final class ScheduleEventBody {
     @NonNull
     private final List<Integer> weekdays;
 
+    @SerializedName("customDates")
+    @NonNull
+    private final List<String> customDates;
+
     public ScheduleEventBody(
             @NonNull String title,
             @Nullable String note,
@@ -60,7 +64,8 @@ public final class ScheduleEventBody {
             long endMillis,
             int colorKey,
             @NonNull String recurrence,
-            @Nullable List<Integer> weekdays
+            @Nullable List<Integer> weekdays,
+            @Nullable List<String> customDates
     ) {
         this.title = cut(title, MAX_TITLE);
         this.note = note == null ? null : cut(note, MAX_NOTE);
@@ -69,5 +74,6 @@ public final class ScheduleEventBody {
         this.colorKey = colorKey;
         this.recurrence = recurrence;
         this.weekdays = weekdays == null ? new ArrayList<>() : new ArrayList<>(weekdays);
+        this.customDates = customDates == null ? new ArrayList<>() : new ArrayList<>(customDates);
     }
 }

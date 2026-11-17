@@ -9,6 +9,7 @@ import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 public record ScheduleEventRequest(
@@ -35,6 +36,10 @@ public record ScheduleEventRequest(
 
         /** 1 = thứ 2 ... 7 = chủ nhật; chỉ dùng khi {@code CUSTOM}. */
         List<Integer> weekdays,
+
+        /** Ngày cụ thể (yyyy-MM-dd); chỉ dùng khi {@code CUSTOM}, ưu tiên hơn {@code weekdays}. */
+        @Size(max = 366, message = "Tối đa 366 ngày cụ thể")
+        List<LocalDate> customDates,
 
         @PositiveOrZero(message = "Số phút nhắc trước không được âm")
         @Max(value = 40320, message = "Nhắc trước tối đa 4 tuần")

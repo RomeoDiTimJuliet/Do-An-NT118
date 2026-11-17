@@ -75,6 +75,31 @@ public class CalendarRecurrenceTest {
         assertFalse(occursOn(event, WEDNESDAY.plusWeeks(1)));
     }
 
+    // ------------------------------------------------------- CUSTOM (ngay cu the)
+
+    @Test
+    public void customDatesOccurOnlyOnPickedDays() {
+        CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.CUSTOM);
+        LocalDate second = WEDNESDAY.plusDays(9);
+        event.setCustomDates(Arrays.asList(second, WEDNESDAY, second));
+
+        assertEquals(Arrays.asList(WEDNESDAY, second), event.getCustomDates());
+        assertTrue(occursOn(event, WEDNESDAY));
+        assertTrue(occursOn(event, second));
+        assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
+        // Cung thu voi ngay da chon nhung khong duoc chon: khong lap tuan.
+        assertFalse(occursOn(event, WEDNESDAY.plusWeeks(1)));
+        assertFalse(occursOn(event, second.plusWeeks(1)));
+    }
+
+    @Test
+    public void customDatesSurviveDuplicate() {
+        CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.CUSTOM);
+        event.setCustomDates(Arrays.asList(WEDNESDAY, WEDNESDAY.plusDays(3)));
+
+        assertEquals(event.getCustomDates(), event.duplicate().getCustomDates());
+    }
+
     // ------------------------------------------------------------------ DAILY
 
     @Test
@@ -113,6 +138,76 @@ public class CalendarRecurrenceTest {
         assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(3)));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(6)));
+    }
+
+    @Test
+    public void weeklyWithWeekdaysOccursOnEachPickedWeekday() {
+        // Thu 2 (1), thu 4 (3), thu 6 (5); bat dau tu thu 4 05/11/2025.
+        CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.WEEKLY, 1, 3, 5);
+
+        assertTrue(occursOn(event, WEDNESDAY));
+        assertTrue(occursOn(event, WEDNESDAY.plusDays(2)));
+        assertTrue(occursOn(event, WEDNESDAY.plusDays(5)));
+        assertTrue(occursOn(event, WEDNESDAY.plusWeeks(4)));
+
+        assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
+        assertFalse(occursOn(event, WEDNESDAY.plusDays(3)));
+        assertFalse(occursOn(event, WEDNESDAY.plusDays(4)));
+        assertFalse(occursOn(event, WEDNESDAY.minusDays(2)));
+    }
+
+    @Test
+    public void weeklyWithoutWeekdaysKeepsStartWeekday() {
+        CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.WEEKLY);
+
+        assertTrue(occursOn(event, WEDNESDAY.plusWeeks(2)));
+        assertFalse(occursOn(event, WEDNESDAY.plusWeeks(2).plusDays(1)));
+    }
+
+    @Test
+    public void repeatUntilIsInclusiveAndStopsLaterDays() {
+        LocalDate until = WEDNESDAY.plusDays(10);
+
+        CalendarEvent daily = event(WEDNESDAY, CalendarEvent.Recurrence.DAILY);
+        daily.setRepeatUntil(until);
+        assertTrue(occursOn(daily, until));
+        assertFalse(occursOn(daily, until.plusDays(1)));
+
+        CalendarEvent weekly = event(WEDNESDAY, CalendarEvent.Recurrence.WEEKLY, 3);
+        weekly.setRepeatUntil(until);
+        assertTrue(occursOn(weekly, WEDNESDAY.plusWeeks(1)));
+        assertFalse(occursOn(weekly, WEDNESDAY.plusWeeks(2)));
+    }
+
+    @Test
+    public void noRepeatUntilMeansForever() {
+        CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.DAILY);
+        event.setRepeatUntil(null);
+
+        assertTrue(occursOn(event, WEDNESDAY.plusYears(5)));
+    }
+
+    @Test
+    public void startDateInThePastStillExpandsFromThatDay() {
+        LocalDate past = LocalDate.now().minusMonths(2);
+        CalendarEvent event = event(past, CalendarEvent.Recurrence.DAILY);
+
+        assertTrue(occursOn(event, past));
+        assertTrue(occursOn(event, past.plusDays(20)));
+        assertFalse(occursOn(event, past.minusDays(1)));
+    }
+
+    @Test
+    public void firstWeeklyDaySkipsToFirstPickedWeekday() {
+        // 05/11/2025 la thu 4; chon thu 6 (5) va CN (7) -> thu 6 07/11.
+        assertEquals(WEDNESDAY.plusDays(2),
+                CalendarRecurrence.firstWeeklyDay(WEDNESDAY, Arrays.asList(5, 7)));
+        // Ngay bat dau da la mot thu duoc chon: giu nguyen.
+        assertEquals(WEDNESDAY,
+                CalendarRecurrence.firstWeeklyDay(WEDNESDAY, Arrays.asList(3, 5)));
+        // Chon thu 2 (1): sang tuan sau, 10/11.
+        assertEquals(WEDNESDAY.plusDays(5),
+                CalendarRecurrence.firstWeeklyDay(WEDNESDAY, Arrays.asList(1)));
     }
 
     // ----------------------------------------------------------------- CUSTOM

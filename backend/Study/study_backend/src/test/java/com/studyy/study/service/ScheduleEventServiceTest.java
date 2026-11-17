@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -47,13 +48,57 @@ class ScheduleEventServiceTest {
 
     private static ScheduleEventRequest request(String title, Instant start, Instant end) {
         return new ScheduleEventRequest(
-                title, null, start, end, 0, ScheduleRecurrence.NONE, List.of(), null);
+                title, null, start, end, 0, ScheduleRecurrence.NONE, List.of(), List.of(), null);
     }
 
     private static ScheduleEventRequest recurring(
             Instant start, ScheduleRecurrence recurrence, List<Integer> weekdays) {
         return new ScheduleEventRequest(
-                "lap", null, start, start.plusSeconds(3600), 0, recurrence, weekdays, null);
+                "lap", null, start, start.plusSeconds(3600), 0, recurrence, weekdays,
+                List.of(), null);
+    }
+
+    private static ScheduleEventRequest onDates(Instant start, List<LocalDate> dates) {
+        return new ScheduleEventRequest(
+                "ngay cu the", null, start, start.plusSeconds(3600), 0,
+                ScheduleRecurrence.CUSTOM, List.of(), dates, null);
+    }
+
+    @Test
+    @DisplayName("CUSTOM voi ngay cu the: luu, sap tang dan, bo trung va tra lai du")
+    void customDatesRoundTrip() {
+
+        UUID id = UUID.randomUUID();
+        LocalDate a = LocalDate.of(2026, 11, 20);
+        LocalDate b = LocalDate.of(2026, 12, 3);
+
+        ScheduleEventResponse saved =
+                service.upsert(USER, id, onDates(T0, List.of(b, a, b)));
+
+        assertEquals(List.of(a, b), saved.customDates());
+        assertEquals(List.of(), saved.weekdays());
+    }
+
+    @Test
+    @DisplayName("CUSTOM khong co thu lan ngay cu the bi tu choi")
+    void customWithoutAnythingRejected() {
+
+        assertThrows(IllegalArgumentException.class, () ->
+                service.upsert(USER, UUID.randomUUID(),
+                        recurring(T0, ScheduleRecurrence.CUSTOM, List.of())));
+    }
+
+    @Test
+    @DisplayName("Doi tu CUSTOM sang kieu khac thi xoa ngay cu the")
+    void customDatesClearedWhenNotCustom() {
+
+        UUID id = UUID.randomUUID();
+        service.upsert(USER, id, onDates(T0, List.of(LocalDate.of(2026, 11, 20))));
+
+        ScheduleEventResponse updated =
+                service.upsert(USER, id, recurring(T0, ScheduleRecurrence.DAILY, List.of()));
+
+        assertEquals(List.of(), updated.customDates());
     }
 
     // ----------------------------------------------------------- upsert

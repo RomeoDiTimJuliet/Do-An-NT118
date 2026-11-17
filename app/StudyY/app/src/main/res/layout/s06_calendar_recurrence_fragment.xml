@@ -424,6 +424,56 @@
                         android:textSize="@dimen/_10ssp"
                         android:fontFamily="@font/roboto" />
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ll_calendar_repeat_range"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_calendar_repeat_start"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_36sdp"
+                        android:background="@drawable/bg_rectangle_13radius_app_bg_light"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_12sdp"
+                        android:textColor="@color/study_navy"
+                        android:textSize="@dimen/_12ssp"
+                        android:fontFamily="@font/roboto"
+                        android:clickable="true"
+                        android:focusable="true"
+                        tools:text="Bắt đầu: 16/11/2026" />
+
+                    <TextView
+                        android:id="@+id/tv_calendar_repeat_end"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_36sdp"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:background="@drawable/bg_rectangle_13radius_app_bg_light"
+                        android:gravity="center_vertical"
+                        android:paddingStart="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_12sdp"
+                        android:textColor="@color/study_navy"
+                        android:textSize="@dimen/_12ssp"
+                        android:fontFamily="@font/roboto"
+                        android:clickable="true"
+                        android:focusable="true"
+                        tools:text="Kết thúc: 30/11/2026" />
+
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/sw_calendar_repeat_forever"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:text="@string/sw_calendar_repeat_forever"
+                        android:textColor="@color/study_navy"
+                        android:textSize="@dimen/_12ssp"
+                        android:fontFamily="@font/roboto" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- 4. Ô điều chỉnh thời gian cuối cùng -->

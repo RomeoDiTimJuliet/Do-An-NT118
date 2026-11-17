@@ -4,12 +4,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.doan.studyy.core.network.body.ChangePasswordBody;
+import com.doan.studyy.core.network.body.ChangePhoneBody;
 import com.doan.studyy.core.network.body.DeleteAccountBody;
+import com.doan.studyy.core.network.body.LinkGoogleBody;
 import com.doan.studyy.core.network.body.ForgotPasswordBody;
 import com.doan.studyy.core.network.body.GoogleLoginBody;
 import com.doan.studyy.core.network.body.GooglePhoneConfirmBody;
 import com.doan.studyy.core.network.body.GooglePhoneLinkBody;
 import com.doan.studyy.core.network.body.LoginBody;
+import com.doan.studyy.core.network.body.PasskeyFinishBody;
+import com.doan.studyy.data.model.PasskeyInfo;
+import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
@@ -165,10 +170,11 @@ public final class ApiService {
     public ApiCall<Void> changePassword(
             @NonNull String newPassword,
             @NonNull String confirmPassword,
-            @Nullable String currentPassword
+            @Nullable String currentPassword,
+            @Nullable String totpCode
     ) {
         ChangePasswordBody body = new ChangePasswordBody(
-                newPassword, confirmPassword, currentPassword);
+                newPassword, confirmPassword, currentPassword, totpCode);
         return call("POST auth/password/change", true, false, () -> api.changePassword(body));
     }
 
@@ -221,6 +227,41 @@ public final class ApiService {
         );
     }
 
+    // ================================================================== passkey
+
+    /** {@code POST /auth/passkeys/login/options} - xin challenge dang nhap. */
+    @NonNull
+    public ApiCall<PasskeyOptions> passkeyLoginOptions() {
+        return call("POST auth/passkeys/login/options", false, true, api::passkeyLoginOptions);
+    }
+
+    /** {@code POST /auth/passkeys/login/finish} - gui ket qua, nhan phien. */
+    @NonNull
+    public ApiCall<AuthSession> passkeyLoginFinish(
+            @NonNull String requestId,
+            @NonNull String credentialJson
+    ) {
+        PasskeyFinishBody body = new PasskeyFinishBody(requestId, credentialJson, null);
+        return call("POST auth/passkeys/login/finish", false, true, () -> api.passkeyLoginFinish(body));
+    }
+
+    /** {@code POST /auth/passkeys/register/options} - can dang nhap. */
+    @NonNull
+    public ApiCall<PasskeyOptions> passkeyRegisterOptions() {
+        return call("POST auth/passkeys/register/options", true, true, api::passkeyRegisterOptions);
+    }
+
+    /** {@code POST /auth/passkeys/register/finish} - can dang nhap. */
+    @NonNull
+    public ApiCall<PasskeyInfo> passkeyRegisterFinish(
+            @NonNull String requestId,
+            @NonNull String credentialJson,
+            @Nullable String name
+    ) {
+        PasskeyFinishBody body = new PasskeyFinishBody(requestId, credentialJson, name);
+        return call("POST auth/passkeys/register/finish", true, true, () -> api.passkeyRegisterFinish(body));
+    }
+
     // =============================================================== tai khoan
 
     /**
@@ -233,6 +274,20 @@ public final class ApiService {
     public ApiCall<User> updateProfile(@NonNull String lastName, @NonNull String firstName) {
         UpdateProfileBody body = new UpdateProfileBody(lastName, firstName);
         return call("PUT users/me", true, true, () -> api.updateProfile(body));
+    }
+
+    /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP hien tai. */
+    @NonNull
+    public ApiCall<User> changePhone(@NonNull String newPhone, @NonNull String code) {
+        ChangePhoneBody body = new ChangePhoneBody(newPhone, code);
+        return call("PUT users/me/phone", true, true, () -> api.changePhone(body));
+    }
+
+    /** {@code POST /users/me/google} — lien ket Google, chi lam duoc mot lan. */
+    @NonNull
+    public ApiCall<User> linkGoogle(@NonNull String idToken) {
+        LinkGoogleBody body = new LinkGoogleBody(idToken);
+        return call("POST users/me/google", true, true, () -> api.linkGoogle(body));
     }
 
     /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
@@ -374,7 +429,22 @@ public final class ApiService {
      */
     @NonNull
     public ApiCall<StudyStatistics> studyStatistics() {
-        return call("GET study-sessions/statistics", true, true, api::studyStatistics);
+        return studyStatistics(
+                java.time.YearMonth.now().toString(),
+                java.time.ZoneId.systemDefault().getId());
+    }
+
+    /**
+     * Nhu {@link #studyStatistics()} nhung cho thang {@code month}
+     * ({@code yyyy-MM}) va mui gio {@code timeZone} do nguoi dung chon.
+     */
+    @NonNull
+    public ApiCall<StudyStatistics> studyStatistics(
+            @NonNull String month,
+            @NonNull String timeZone
+    ) {
+        return call("GET study-sessions/statistics", true, true,
+                () -> api.studyStatistics(month, timeZone));
     }
 
     // ============================================================== muc tieu
@@ -638,6 +708,17 @@ public final class ApiService {
                 false,
                 () -> api.putFlashcardImage(
                         cardId, side, RequestBody.create(jpeg, MediaType.parse("image/jpeg")))
+        );
+    }
+
+    /** {@code DELETE /flashcards/cards/{id}/images/{side}} - server tra 204. */
+    @NonNull
+    public ApiCall<Void> deleteFlashcardImage(long cardId, @NonNull String side) {
+        return call(
+                "DELETE flashcards/cards/" + cardId + "/images/" + side,
+                true,
+                false,
+                () -> api.deleteFlashcardImage(cardId, side)
         );
     }
 

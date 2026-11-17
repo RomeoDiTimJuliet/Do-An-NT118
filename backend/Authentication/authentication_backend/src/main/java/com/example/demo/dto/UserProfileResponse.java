@@ -19,6 +19,7 @@ public record UserProfileResponse(
         String lastName,
         boolean phoneVerified,
         boolean totpEnabled,
-        boolean hasPassword
+        boolean hasPassword,
+        boolean googleLinked
 ) {
 }

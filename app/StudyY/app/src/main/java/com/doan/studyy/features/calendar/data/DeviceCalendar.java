@@ -82,14 +82,17 @@ public final class DeviceCalendar {
                 CalendarContract.Events.ALL_DAY,
                 CalendarContract.Events.RRULE,
                 CalendarContract.Events.ACCESS_LEVEL,
+                CalendarContract.Events.RDATE,
         };
 
         // Bo su kien da huy (STATUS 2) va ban ngoai le cua chuoi lap (ORIGINAL_ID khac null).
         String selection = CalendarContract.Events.DELETED + " = 0 AND "
+                + "(" + CalendarContract.Events.STATUS + " IS NULL OR "
                 + CalendarContract.Events.STATUS + " != "
-                + CalendarContract.Events.STATUS_CANCELED + " AND "
+                + CalendarContract.Events.STATUS_CANCELED + ") AND "
                 + CalendarContract.Events.ORIGINAL_ID + " IS NULL AND ("
                 + CalendarContract.Events.RRULE + " IS NOT NULL OR "
+                + CalendarContract.Events.RDATE + " IS NOT NULL OR "
                 + CalendarContract.Events.DTSTART + " >= ?)";
         String[] args = {String.valueOf(System.currentTimeMillis() - LOOKBACK_MILLIS)};
 
@@ -157,7 +160,40 @@ public final class DeviceCalendar {
                 || access == CalendarContract.Events.ACCESS_CONFIDENTIAL);
         event.setFromDevice(true);
         applyRule(event, c.getString(7), start);
+        applyRdate(event, c.getString(9), start);
         return event;
+    }
+
+    /**
+     * Doc RDATE ({@code "TZID;20261120T090000,20261122T090000"}) thanh danh sach
+     * ngay cu the. Chi lay phan ngay; ngay bat dau cung la mot ngay cua chuoi.
+     */
+    static void applyRdate(@NonNull CalendarEvent event, @Nullable String rdate, long startMillis) {
+        if (rdate == null || rdate.trim().isEmpty() || event.getRecurrence() != CalendarEvent.Recurrence.NONE) {
+            return;
+        }
+
+        String body = rdate.contains(";") ? rdate.substring(rdate.lastIndexOf(';') + 1) : rdate;
+        List<LocalDate> dates = new ArrayList<>();
+        dates.add(CalendarRecurrence.dateOf(startMillis));
+
+        for (String part : body.split(",")) {
+            String text = part.trim();
+            if (text.length() < 8) {
+                continue;
+            }
+            try {
+                dates.add(LocalDate.parse(text.substring(0, 8),
+                        java.time.format.DateTimeFormatter.BASIC_ISO_DATE));
+            } catch (RuntimeException ignored) {
+                // Gia tri khong doc duoc: bo qua.
+            }
+        }
+
+        if (dates.size() > 1) {
+            event.setRecurrence(CalendarEvent.Recurrence.CUSTOM);
+            event.setCustomDates(dates);
+        }
     }
 
     /** {@code P3600S} / {@code PT1H} / {@code P1D}; sai dinh dang thi dung 1 gio. */
@@ -217,6 +253,8 @@ public final class DeviceCalendar {
 
         String freq = null;
         String byDay = null;
+        String untilText = null;
+        int count = 0;
         boolean intervalOne = true;
 
         for (String part : rrule.split(";")) {
@@ -227,6 +265,16 @@ public final class DeviceCalendar {
             switch (kv[0]) {
                 case "FREQ":
                     freq = kv[1];
+                    break;
+                case "UNTIL":
+                    untilText = kv[1];
+                    break;
+                case "COUNT":
+                    try {
+                        count = Integer.parseInt(kv[1].trim());
+                    } catch (NumberFormatException ignored) {
+                        count = 0;
+                    }
                     break;
                 case "BYDAY":
                     byDay = kv[1];
@@ -245,6 +293,7 @@ public final class DeviceCalendar {
 
         if ("DAILY".equals(freq)) {
             event.setRecurrence(CalendarEvent.Recurrence.DAILY);
+            event.setRepeatUntil(lastDate(untilText, count, startMillis, null));
             return;
         }
 
@@ -272,6 +321,83 @@ public final class DeviceCalendar {
             event.setRecurrence(CalendarEvent.Recurrence.CUSTOM);
             event.setWeekdays(days);
         }
+        // WEEKLY cung thu: dem theo dung thu cua ngay bat dau (khong phai moi ngay).
+        List<Integer> countDays = event.getRecurrence() == CalendarEvent.Recurrence.CUSTOM
+                ? days
+                : java.util.Collections.singletonList(startWeekday);
+        event.setRepeatUntil(lastDate(untilText, count, startMillis, countDays));
+    }
+
+    /**
+     * Ngay cuoi cung cua chuoi lap tu UNTIL hoac COUNT; null neu khong gioi han.
+     *
+     * @param weekdays thu lap (1..7) cho kieu theo thu; null = DAILY / WEEKLY cung thu
+     */
+    @Nullable
+    static LocalDate lastDate(
+            @Nullable String until,
+            int count,
+            long startMillis,
+            @Nullable List<Integer> weekdays
+    ) {
+        LocalDate start = CalendarRecurrence.dateOf(startMillis);
+
+        if (until != null && until.length() >= 8) {
+            try {
+                String text = until.trim();
+                if (text.length() >= 15 && (text.endsWith("Z") || text.endsWith("z"))) {
+                    java.time.LocalDateTime utc = java.time.LocalDateTime.parse(
+                            text.substring(0, 15),
+                            java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss"));
+                    java.time.ZonedDateTime limit = utc.atZone(ZoneOffset.UTC)
+                            .withZoneSameInstant(ZoneId.systemDefault());
+                    java.time.LocalTime startTime = Instant.ofEpochMilli(startMillis)
+                            .atZone(ZoneId.systemDefault()).toLocalTime();
+                    // Lan dien ra cuoi la lan co gio bat dau khong vuot UNTIL.
+                    return limit.toLocalTime().isBefore(startTime)
+                            ? limit.toLocalDate().minusDays(1)
+                            : limit.toLocalDate();
+                }
+                return LocalDate.parse(text.substring(0, 8),
+                        java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
+            } catch (RuntimeException ignored) {
+                // UNTIL khong doc duoc: coi nhu khong gioi han.
+            }
+        }
+
+        if (count > 0) {
+            if (weekdays == null) {
+                // weekdays null = DAILY: moi ngay mot lan.
+                return start.plusDays(count - 1L);
+            }
+            int found = 0;
+            LocalDate day = start;
+            // Gioi han cung de khong lap vo han khi du lieu la.
+            for (int i = 0; i < 366 * 20; i++) {
+                if (weekdays.contains(day.getDayOfWeek().getValue())) {
+                    found++;
+                    if (found >= count) {
+                        return day;
+                    }
+                }
+                day = day.plusDays(1);
+            }
+        }
+        return null;
+    }
+
+    /** {@code ;UNTIL=...} (UTC, het ngay cuoi theo gio may) hoac chuoi rong. */
+    @NonNull
+    static String untilPart(@NonNull CalendarEvent event) {
+        LocalDate until = event.getRepeatUntil();
+        if (until == null) {
+            return "";
+        }
+        Instant end = until.plusDays(1).atStartOfDay(ZoneId.systemDefault())
+                .toInstant().minusSeconds(1);
+        return ";UNTIL=" + java.time.format.DateTimeFormatter
+                .ofPattern("yyyyMMdd'T'HHmmss'Z'", java.util.Locale.ROOT)
+                .withZone(ZoneOffset.UTC).format(end);
     }
 
     @Nullable
@@ -352,28 +478,89 @@ public final class DeviceCalendar {
         values.put(CalendarContract.Events.ALL_DAY, 0);
 
         String rule = ruleOf(event);
-        if (rule == null) {
+        String rdate = rdateOf(event);
+        if (rule == null && rdate == null) {
             values.put(CalendarContract.Events.DTEND, event.getEndMillis());
             values.putNull(CalendarContract.Events.RRULE);
+            values.putNull(CalendarContract.Events.RDATE);
             values.putNull(CalendarContract.Events.DURATION);
         } else {
             // Su kien lap phai dung DURATION va khong co DTEND.
             long seconds = Math.max(60L, (event.getEndMillis() - event.getStartMillis()) / 1000L);
-            values.put(CalendarContract.Events.RRULE, rule);
+            if (rule == null) {
+                values.putNull(CalendarContract.Events.RRULE);
+            } else {
+                values.put(CalendarContract.Events.RRULE, rule);
+            }
+            if (rdate == null) {
+                values.putNull(CalendarContract.Events.RDATE);
+            } else {
+                values.put(CalendarContract.Events.RDATE, rdate);
+            }
             values.put(CalendarContract.Events.DURATION, "P" + seconds + "S");
             values.putNull(CalendarContract.Events.DTEND);
         }
         return values;
     }
 
+    /**
+     * RDATE cho kieu {@code CUSTOM} co ngay cu the: cac ngay con lai ngoai ngay
+     * bat dau (chinh DTSTART da la mot lan dien ra). Null khi khong ap dung.
+     */
+    @Nullable
+    static String rdateOf(@NonNull CalendarEvent event) {
+        if (event.getRecurrence() != CalendarEvent.Recurrence.CUSTOM) {
+            return null;
+        }
+        List<LocalDate> dates = event.getCustomDates();
+        if (dates.isEmpty()) {
+            return null;
+        }
+
+        LocalDate startDate = CalendarRecurrence.dateOf(event.getStartMillis());
+        java.time.LocalTime time = Instant.ofEpochMilli(event.getStartMillis())
+                .atZone(ZoneId.systemDefault()).toLocalTime();
+        java.time.format.DateTimeFormatter stamp =
+                java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss", java.util.Locale.ROOT);
+
+        StringBuilder out = new StringBuilder();
+        for (LocalDate date : dates) {
+            if (date.equals(startDate)) {
+                continue;
+            }
+            if (out.length() > 0) {
+                out.append(',');
+            }
+            out.append(stamp.format(date.atTime(time)));
+        }
+        return out.length() == 0 ? null : TimeZone.getDefault().getID() + ";" + out;
+    }
+
+    /** {@code FREQ=WEEKLY} kem {@code BYDAY} khi su kien chon thu cu the. */
+    @NonNull
+    static String weeklyRule(@NonNull CalendarEvent event) {
+        StringBuilder byDay = new StringBuilder();
+        for (int day : event.getWeekdays()) {
+            if (byDay.length() > 0) {
+                byDay.append(',');
+            }
+            byDay.append(DAY_CODES[day - 1]);
+        }
+        return (byDay.length() == 0 ? "FREQ=WEEKLY" : "FREQ=WEEKLY;BYDAY=" + byDay)
+                + untilPart(event);
+    }
+
     @Nullable
     static String ruleOf(@NonNull CalendarEvent event) {
         switch (event.getRecurrence()) {
             case DAILY:
-                return "FREQ=DAILY";
+                return "FREQ=DAILY" + untilPart(event);
             case WEEKLY:
-                return "FREQ=WEEKLY";
+                return weeklyRule(event);
             case CUSTOM:
+                if (!event.getCustomDates().isEmpty()) {
+                    return null;
+                }
                 List<Integer> days = event.getWeekdays();
                 if (days.isEmpty()) {
                     return null;
@@ -385,7 +572,7 @@ public final class DeviceCalendar {
                     }
                     byDay.append(DAY_CODES[day - 1]);
                 }
-                return "FREQ=WEEKLY;BYDAY=" + byDay;
+                return "FREQ=WEEKLY;BYDAY=" + byDay + untilPart(event);
             default:
                 return null;
         }

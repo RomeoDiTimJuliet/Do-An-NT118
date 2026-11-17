@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +28,7 @@ import java.util.UUID;
 @Transactional
 public class ScheduleEventService {
 
+    static final int MAX_CUSTOM_DATES = 400;
     static final long MAX_RANGE_DAYS = 92;
     static final int MAX_SYNC_EVENTS = 500;
     static final int MAX_EVENTS_PER_USER = 5000;
@@ -202,9 +204,24 @@ public class ScheduleEventService {
             throw new IllegalArgumentException("Thời gian sự kiện phải trong khoảng năm 1970 đến 2100");
         }
 
+        boolean hasDates = request.customDates() != null && !request.customDates().isEmpty();
+
         if (request.recurrence() == ScheduleRecurrence.CUSTOM
+                && !hasDates
                 && (request.weekdays() == null || request.weekdays().isEmpty())) {
-            throw new IllegalArgumentException("Lặp tuỳ chỉnh cần ít nhất một thứ");
+            throw new IllegalArgumentException("Lặp tuỳ chỉnh cần ít nhất một thứ hoặc một ngày");
+        }
+
+        if (hasDates) {
+            if (request.customDates().size() > MAX_CUSTOM_DATES) {
+                throw new IllegalArgumentException(
+                        "Tối đa " + MAX_CUSTOM_DATES + " ngày cụ thể cho mỗi sự kiện");
+            }
+            for (LocalDate date : request.customDates()) {
+                if (date == null || date.getYear() < 1970 || date.getYear() > 2100) {
+                    throw new IllegalArgumentException("Ngày cụ thể phải trong khoảng năm 1970 đến 2100");
+                }
+            }
         }
 
         if (request.weekdays() != null) {
@@ -231,7 +248,40 @@ public class ScheduleEventService {
         event.setWeekdays(recurrence == ScheduleRecurrence.CUSTOM
                 ? joinWeekdays(request.weekdays())
                 : "");
+        event.setCustomDates(recurrence == ScheduleRecurrence.CUSTOM
+                ? joinDates(request.customDates())
+                : "");
         event.setReminderMinutes(request.reminderMinutes());
+    }
+
+    private static String joinDates(List<LocalDate> dates) {
+
+        if (dates == null || dates.isEmpty()) {
+            return "";
+        }
+
+        StringBuilder out = new StringBuilder();
+        for (LocalDate date : new TreeSet<>(dates)) {
+            if (out.length() > 0) {
+                out.append(',');
+            }
+            out.append(date);
+        }
+        return out.toString();
+    }
+
+    private static List<LocalDate> splitDates(String text) {
+
+        List<LocalDate> dates = new ArrayList<>();
+
+        if (text == null || text.isBlank()) {
+            return dates;
+        }
+
+        for (String part : text.split(",")) {
+            dates.add(LocalDate.parse(part.trim()));
+        }
+        return dates;
     }
 
     private static String joinWeekdays(List<Integer> weekdays) {
@@ -274,6 +324,7 @@ public class ScheduleEventService {
                 event.getColorKey(),
                 event.getRecurrence(),
                 splitWeekdays(event.getWeekdays()),
+                splitDates(event.getCustomDates()),
                 event.getReminderMinutes(),
                 event.getSource(),
                 event.getExternalId(),

@@ -24,6 +24,9 @@ public record ChangePasswordRequest(
         String newPassword,
 
         @NotBlank(message = "Xác nhận mật khẩu không được để trống")
-        String confirmPassword
+        String confirmPassword,
+
+        @Size(max = 10, message = "Mã xác thực không hợp lệ")
+        String totpCode
 
 ) {}

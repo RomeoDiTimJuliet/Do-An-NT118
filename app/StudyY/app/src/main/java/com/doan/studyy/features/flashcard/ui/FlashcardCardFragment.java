@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
@@ -50,8 +51,15 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
     private final List<Long> mastered = new ArrayList<>();
     private final List<Long> review = new ArrayList<>();
     private int index;
-    private long startedAt;
+    /** Thoi gian da hoc (ms), chi tinh luc man hinh dang mo; {@code resumedAt == 0} la dang tam dung. */
+    private long studiedMillis;
+    private long resumedAt;
+    private long finalSeconds;
     private boolean finishing;
+    private boolean flipping;
+    private final FlashcardSessionTracker sessionTracker = new FlashcardSessionTracker();
+
+    private static final long FLIP_HALF_MILLIS = 150L;
 
     public FlashcardCardFragment() {
     }
@@ -73,7 +81,14 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
             return;
         }
 
-        binding.layoutCardFront.btnFlashcardFlip.setOnClickListener(v -> showSide(true));
+        flipping = false;
+        float cameraDistance = 8000f * getResources().getDisplayMetrics().density;
+        binding.layoutCardFront.clFlashcardCardContainer.setCameraDistance(cameraDistance);
+        binding.layoutCardBack.clFlashcardCardContainer.setCameraDistance(cameraDistance);
+        bindCardGestures(binding.layoutCardFront.clFlashcardCardContainer, true);
+        bindCardGestures(binding.layoutCardBack.clFlashcardCardContainer, false);
+
+        binding.layoutCardFront.btnFlashcardFlip.setOnClickListener(v -> flipTo(true));
         binding.layoutCardFront.btnFlashcardNext.setOnClickListener(v -> advance());
         binding.layoutCardBack.btnFlashcardRateAgain.setOnClickListener(v -> rate(false));
         binding.layoutCardBack.btnFlashcardRateGood.setOnClickListener(v -> rate(true));
@@ -97,9 +112,40 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
     }
 
     @Override
+    public void onResume() {
+        super.onResume();
+        if (!deck.isEmpty() && !finishing && resumedAt == 0L) {
+            resumedAt = SystemClock.elapsedRealtime();
+            sessionTracker.start();
+        }
+    }
+
+    @Override
+    public void onPause() {
+        pauseTimer();
+        sessionTracker.stop();
+        super.onPause();
+    }
+
+    @Override
     public void onDestroyView() {
         binding = null;
         super.onDestroyView();
+    }
+
+    private void pauseTimer() {
+        if (resumedAt != 0L) {
+            studiedMillis += SystemClock.elapsedRealtime() - resumedAt;
+            resumedAt = 0L;
+        }
+    }
+
+    private long elapsedSeconds() {
+        long total = studiedMillis;
+        if (resumedAt != 0L) {
+            total += SystemClock.elapsedRealtime() - resumedAt;
+        }
+        return Math.max(0L, total / 1000L);
     }
 
     private void onSetLoaded(@Nullable Resource<FlashcardSetRemote> resource) {
@@ -120,7 +166,11 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
             return;
         }
 
-        startedAt = SystemClock.elapsedRealtime();
+        studiedMillis = 0L;
+        resumedAt = isResumed() ? SystemClock.elapsedRealtime() : 0L;
+        if (isResumed()) {
+            sessionTracker.start();
+        }
         showCard();
     }
 
@@ -180,6 +230,61 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
     private void showSide(boolean back) {
         binding.layoutCardFront.getRoot().setVisibility(back ? View.GONE : View.VISIBLE);
         binding.layoutCardBack.getRoot().setVisibility(back ? View.VISIBLE : View.GONE);
+        binding.layoutCardFront.clFlashcardCardContainer.setRotationY(0f);
+        binding.layoutCardBack.clFlashcardCardContainer.setRotationY(0f);
+    }
+
+    /** Cham the = lat; keo phai = da thuoc, keo trai = chua thuoc (ca hai mat). */
+    private void bindCardGestures(@NonNull View card, boolean frontSide) {
+        card.setOnClickListener(v -> flipTo(frontSide));
+        card.setOnTouchListener(new CardSwipeListener(
+                requireContext(), () -> flipping || finishing, this::rate, this::showSwipeHint));
+    }
+
+    /**
+     * Icon hien dan khi keo the: {@code progress} tu -1 (chua thuoc, ben phai man hinh)
+     * den 1 (da thuoc, ben trai); icon truot nhe tu duoi len khi dam dan.
+     */
+    private void showSwipeHint(float progress) {
+        if (binding == null) {
+            return;
+        }
+        float slide = 44f * getResources().getDisplayMetrics().density;
+        float known = Math.max(0f, progress);
+        float again = Math.max(0f, -progress);
+        // Icon truot ngang tu mep man hinh vao vi tri, tu mo sang dam va phong to dan.
+        binding.ivFlashcardSwipeKnown.setAlpha(known);
+        binding.ivFlashcardSwipeKnown.setTranslationX(-(1f - known) * slide);
+        binding.ivFlashcardSwipeKnown.setScaleX(0.7f + 0.3f * known);
+        binding.ivFlashcardSwipeKnown.setScaleY(0.7f + 0.3f * known);
+        binding.ivFlashcardSwipeReview.setAlpha(again);
+        binding.ivFlashcardSwipeReview.setTranslationX((1f - again) * slide);
+        binding.ivFlashcardSwipeReview.setScaleX(0.7f + 0.3f * again);
+        binding.ivFlashcardSwipeReview.setScaleY(0.7f + 0.3f * again);
+    }
+
+    /** Lat the quanh truc doc: mat dang hien xoay den 90 do, doi mat, mat moi xoay ve 0. */
+    private void flipTo(boolean back) {
+        if (binding == null || flipping || deck.isEmpty() || finishing) {
+            return;
+        }
+        flipping = true;
+
+        View out = back ? binding.layoutCardFront.clFlashcardCardContainer
+                : binding.layoutCardBack.clFlashcardCardContainer;
+        View in = back ? binding.layoutCardBack.clFlashcardCardContainer
+                : binding.layoutCardFront.clFlashcardCardContainer;
+
+        out.animate().rotationY(90f).setDuration(FLIP_HALF_MILLIS).withEndAction(() -> {
+            if (binding == null) {
+                flipping = false;
+                return;
+            }
+            showSide(back);
+            in.setRotationY(-90f);
+            in.animate().rotationY(0f).setDuration(FLIP_HALF_MILLIS)
+                    .withEndAction(() -> flipping = false).start();
+        }).start();
     }
 
     /** Bo qua the nay, khong ghi nhan thuoc hay chua. */
@@ -219,8 +324,10 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
 
     private void finish() {
         finishing = true;
-        long seconds = Math.max(0L, (SystemClock.elapsedRealtime() - startedAt) / 1000L);
-        viewModel.finishRun(setId, mastered, review, seconds, null);
+        pauseTimer();
+        finalSeconds = elapsedSeconds();
+        sessionTracker.stop();
+        viewModel.finishRun(setId, mastered, review, finalSeconds, sessionTracker.lastSessionId());
     }
 
     /** Server luu xong thi sang man ket qua; loi mang van cho xem ket qua cuc bo. */
@@ -230,21 +337,24 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
         }
         finishing = false;
 
-        long seconds = Math.max(0L, (SystemClock.elapsedRealtime() - startedAt) / 1000L);
+        long seconds = finalSeconds;
         Bundle args = new Bundle();
         args.putLong(FlashcardLibFragment.ARG_SET_ID, setId);
         args.putLongArray(FlashcardResultsFragment.ARG_MASTERED, toArray(mastered));
         args.putLongArray(FlashcardResultsFragment.ARG_REVIEW, toArray(review));
         args.putLong(FlashcardResultsFragment.ARG_SECONDS, seconds);
 
-        // Quay lai tu man ket qua thi bat dau luot moi, khong gui ket qua lan hai.
         deck.clear();
         mastered.clear();
         review.clear();
         index = 0;
 
+        // Bo man hoc khoi back stack: Back tu man ket qua ve thu vien, khong mo luot hoc moi.
+        NavOptions options = new NavOptions.Builder()
+                .setPopUpTo(R.id.cl_flashcard_card_base_root, true)
+                .build();
         NavController controller = NavHostFragment.findNavController(this);
-        NavRoutes.navigate(controller, R.id.cl_flashcard_results_root, null, args);
+        NavRoutes.navigate(controller, R.id.cl_flashcard_results_root, options, args);
     }
 
     @NonNull

@@ -338,7 +338,6 @@
                 android:textSize="@dimen/_12ssp"
                 android:fontFamily="@font/roboto"
                 app:layout_constraintTop_toBottomOf="@id/tv_calendar_upcoming_title"
-                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
 
@@ -352,8 +351,7 @@
                 android:nestedScrollingEnabled="false"
                 android:visibility="gone"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                app:layout_constraintTop_toBottomOf="@id/tv_calendar_empty_events"
-                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_calendar_upcoming_title"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 tools:listitem="@layout/s06_calendar_event_item"

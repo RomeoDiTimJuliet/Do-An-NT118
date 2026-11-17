@@ -282,6 +282,9 @@ CREATE TABLE IF NOT EXISTS study.schedule_events (
     -- "1,3,5" (1 = thu 2 ... 7 = chu nhat); rong khi khong CUSTOM
     weekdays VARCHAR(20) NOT NULL DEFAULT '',
 
+    -- "2026-11-20,2026-12-03" (migration v11); rong khi khong chon ngay cu the
+    custom_dates TEXT NOT NULL DEFAULT '',
+
     reminder_minutes INTEGER,
 
     -- APP: tao trong app. DEVICE: doc tu lich may. GOOGLE: de danh cho sau.

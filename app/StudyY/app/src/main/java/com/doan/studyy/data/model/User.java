@@ -60,6 +60,10 @@ public final class User {
     @SerializedName("hasPassword")
     private boolean hasPassword = true;
 
+    /** True khi tai khoan da lien ket Google; da lien ket thi khong doi duoc. */
+    @SerializedName("googleLinked")
+    private boolean googleLinked;
+
     /** Gson can constructor rong. */
     public User() {
     }
@@ -132,6 +136,10 @@ public final class User {
         return hasPassword;
     }
 
+    public boolean isGoogleLinked() {
+        return googleLinked;
+    }
+
     /** "Nguyễn An" — ten day du de hien thi. */
     @NonNull
     public String getDisplayName() {
@@ -202,6 +210,7 @@ public final class User {
                 && phoneVerified == other.phoneVerified
                 && totpEnabled == other.totpEnabled
                 && hasPassword == other.hasPassword
+                && googleLinked == other.googleLinked
                 && Objects.equals(phoneNumber, other.phoneNumber)
                 && Objects.equals(email, other.email)
                 && Objects.equals(firstName, other.firstName)
@@ -212,7 +221,7 @@ public final class User {
     @Override
     public int hashCode() {
         return Objects.hash(id, phoneNumber, email, firstName, lastName, avatarUrl,
-                phoneVerified, totpEnabled, hasPassword);
+                phoneVerified, totpEnabled, hasPassword, googleLinked);
     }
 
     @NonNull

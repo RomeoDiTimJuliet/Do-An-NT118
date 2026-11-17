@@ -65,14 +65,15 @@ public class ScreenRegistryTest {
         // 21 man hinh auth + home + study + statistics, cong 42 man hinh moi
         // cua cac module flashcard/test/group/calendar/mission/state/message/
         // meeting/notifications, cong 1 man doi mat khau, cong 1 man xac minh so
-        // dien thoai (bat buoc sau dang ky), cong 1 man hoan tat tai khoan Google, tru 1 spec bi loai
+        // dien thoai (bat buoc sau dang ky), cong 1 man hoan tat tai khoan Google,
+        // cong 1 man tai khoan lien ket, tru 1 spec bi loai
         // (cl_flashcard_set_root la card trong danh sach, khong phai man hinh)
         // va tru 1 spec trung lap (sv_auth_profile_edit_root dung chung layout
         // voi sv_auth_profile_root).
         //
         // Con so nay co y la hang so: no la "chot" de phat hien mot spec bi
         // xoa nham khi sua registry. Moi lan them man hinh that thi tang len.
-        assertEquals(64, ids.size());
+        assertEquals(65, ids.size());
     }
 
     /**

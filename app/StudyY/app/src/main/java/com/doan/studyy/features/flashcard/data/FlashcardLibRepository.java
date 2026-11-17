@@ -29,6 +29,11 @@ public class FlashcardLibRepository extends FlashcardRepository {
     }
 
     @NonNull
+    public ApiCall<Void> delete(long id) {
+        return ApiClient.get().api().deleteFlashcardSet(id);
+    }
+
+    @NonNull
     public ApiCall<List<FlashcardFolderRemote>> folders() {
         return ApiClient.get().api().flashcardFolders();
     }

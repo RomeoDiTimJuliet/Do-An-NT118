@@ -3,6 +3,7 @@ package com.example.demo.service;
 import com.example.demo.dto.DeleteAccountRequest;
 import com.example.demo.entity.User;
 import com.example.demo.repository.AuthSessionRepository;
+import com.example.demo.repository.PasskeyCredentialRepository;
 import com.example.demo.repository.RecoveryCodeRepository;
 import com.example.demo.repository.RefreshTokenRepository;
 import com.example.demo.repository.UserRepository;
@@ -18,6 +19,7 @@ public class UserService {
     private final AuthSessionRepository authSessionRepository;
     private final RefreshTokenRepository refreshTokenRepository;
     private final RecoveryCodeRepository recoveryCodeRepository;
+    private final PasskeyCredentialRepository passkeyCredentialRepository;
 
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
@@ -26,12 +28,14 @@ public class UserService {
             UserRepository userRepository,
             AuthSessionRepository authSessionRepository,
             RefreshTokenRepository refreshTokenRepository,
-            RecoveryCodeRepository recoveryCodeRepository
+            RecoveryCodeRepository recoveryCodeRepository,
+            PasskeyCredentialRepository passkeyCredentialRepository
     ) {
         this.userRepository = userRepository;
         this.authSessionRepository = authSessionRepository;
         this.refreshTokenRepository = refreshTokenRepository;
         this.recoveryCodeRepository = recoveryCodeRepository;
+        this.passkeyCredentialRepository = passkeyCredentialRepository;
     }
 
     @Transactional
@@ -68,6 +72,7 @@ public class UserService {
         refreshTokenRepository.deleteAllByUserId(userId);
         authSessionRepository.deleteAllByUserId(userId);
         recoveryCodeRepository.deleteAllByUser_Id(userId);
+        passkeyCredentialRepository.deleteAllByUser_Id(userId);
 
         userRepository.delete(user);
 

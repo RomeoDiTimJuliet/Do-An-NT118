@@ -3,12 +3,15 @@ package com.doan.studyy.features.flashcard.ui;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
@@ -96,7 +99,19 @@ public final class FlashcardLibFragment extends BaseScreenFragment {
 
         binding.btnFlashcardSort.setOnClickListener(v -> {
             boolean open = binding.llFlashcardSortMenu.getVisibility() == View.VISIBLE;
-            binding.llFlashcardSortMenu.setVisibility(open ? View.GONE : View.VISIBLE);
+            if (open) {
+                binding.llFlashcardSortMenu.setVisibility(View.GONE);
+            } else {
+                showSortMenu();
+            }
+        });
+        // Cham ra ngoai menu thi dong menu, van de danh sach tiep tuc cuon.
+        binding.nsvFlashcardBaseContent.setOnTouchListener((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN
+                    && binding.llFlashcardSortMenu.getVisibility() == View.VISIBLE) {
+                binding.llFlashcardSortMenu.setVisibility(View.GONE);
+            }
+            return false;
         });
         binding.cbFlashcardSortAz.setOnClickListener(
                 v -> sortBy(FlashcardLibViewModel.SORT_NAME_ASC));
@@ -108,6 +123,15 @@ public final class FlashcardLibFragment extends BaseScreenFragment {
                 v -> sortBy(FlashcardLibViewModel.SORT_OLDEST));
 
         viewModel.getSets().observe(getViewLifecycleOwner(), this::showSets);
+        viewModel.getDeleteState().observe(getViewLifecycleOwner(), state -> {
+            if (state == null || !state.isSuccess()) {
+                return;
+            }
+            viewModel.clearDeleteState();
+            Toast.makeText(requireContext(), R.string.toast_flashcard_deleted,
+                    Toast.LENGTH_SHORT).show();
+            viewModel.load();
+        });
         viewModel.getError().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
                 Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
@@ -130,7 +154,45 @@ public final class FlashcardLibFragment extends BaseScreenFragment {
     private void sortBy(@NonNull String sort) {
         binding.llFlashcardSortMenu.setVisibility(View.GONE);
         viewModel.setSort(sort);
+        syncSortChecks();
         viewModel.load();
+    }
+
+    /** Tick dung cach sap xep dang ap dung; luon dung mot lua chon. */
+    private void syncSortChecks() {
+        String sort = viewModel.getSort();
+        binding.cbFlashcardSortAz.setChecked(FlashcardLibViewModel.SORT_NAME_ASC.equals(sort));
+        binding.cbFlashcardSortZa.setChecked(FlashcardLibViewModel.SORT_NAME_DESC.equals(sort));
+        binding.cbFlashcardSortNewest.setChecked(FlashcardLibViewModel.SORT_NEWEST.equals(sort));
+        binding.cbFlashcardSortOldest.setChecked(FlashcardLibViewModel.SORT_OLDEST.equals(sort));
+    }
+
+    /** Dat menu ngay duoi nut "Sap xep" (vi tri nut doi theo man hinh nen khong dung margin co dinh). */
+    private void showSortMenu() {
+        syncSortChecks();
+
+        int[] button = new int[2];
+        int[] root = new int[2];
+        binding.btnFlashcardSort.getLocationInWindow(button);
+        binding.getRoot().getLocationInWindow(root);
+
+        ViewGroup.MarginLayoutParams params =
+                (ViewGroup.MarginLayoutParams) binding.llFlashcardSortMenu.getLayoutParams();
+        params.topMargin = button[1] - root[1] + binding.btnFlashcardSort.getHeight()
+                + dp(4);
+        binding.llFlashcardSortMenu.setLayoutParams(params);
+        binding.llFlashcardSortMenu.setVisibility(View.VISIBLE);
+        binding.llFlashcardSortMenu.bringToFront();
+    }
+
+    private void confirmDelete(@NonNull FlashcardSetRemote set) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.dlg_flashcard_delete_title)
+                .setMessage(getString(R.string.dlg_flashcard_delete_message, set.getName()))
+                .setPositiveButton(R.string.dlg_flashcard_delete_confirm,
+                        (dialog, which) -> viewModel.delete(set.getId()))
+                .setNegativeButton(R.string.dlg_flashcard_delete_cancel, null)
+                .show();
     }
 
     private void showSets(@Nullable Resource<FlashcardPage> resource) {
@@ -148,8 +210,31 @@ public final class FlashcardLibFragment extends BaseScreenFragment {
             row.tvFlashcardSetCount.setText(String.format(
                     Locale.getDefault(), "%d thẻ", set.getCardCount()));
             row.btnFlashcardSetRoot.setOnClickListener(v -> openSet(set.getId()));
-            list.addView(row.getRoot());
+
+            SwipeToDeleteLayout swipe = new SwipeToDeleteLayout(requireContext(), row.getRoot(),
+                    getString(R.string.flashcard_action_delete),
+                    getString(R.string.flashcard_action_edit));
+            swipe.setSwipeEnabled(set.isOwner());
+            swipe.setOnSwipeListener(() -> confirmDelete(set));
+            swipe.setOnEditListener(() -> openEdit(set.getId()));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            params.bottomMargin = dp(10);
+            list.addView(swipe, params);
         }
+    }
+
+    private int dp(int value) {
+        return Math.round(android.util.TypedValue.applyDimension(
+                android.util.TypedValue.COMPLEX_UNIT_DIP, value,
+                getResources().getDisplayMetrics()));
+    }
+
+    private void openEdit(long id) {
+        NavController controller = NavHostFragment.findNavController(this);
+        Bundle args = new Bundle();
+        args.putLong(ARG_SET_ID, id);
+        NavRoutes.navigate(controller, R.id.cl_flashcard_create_root, null, args);
     }
 
     private void openSet(long id) {

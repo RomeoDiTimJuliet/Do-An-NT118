@@ -3,8 +3,12 @@ package com.doan.studyy.features.calendar.data;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.TreeSet;
 import java.util.UUID;
 
 /**
@@ -26,9 +30,15 @@ public final class CalendarEvent {
         NONE,
         /** Lap moi ngay ke tu ngay bat dau. */
         DAILY,
-        /** Lap theo dung thu trong tuan cua ngay bat dau. */
+        /**
+         * Lap hang tuan vao cac thu trong {@link #weekdays}; danh sach rong thi
+         * lap theo dung thu cua ngay bat dau (su kien cu / lich may).
+         */
         WEEKLY,
-        /** Lap theo danh sach thu nguoi dung chon ({@link #weekdays}). */
+        /**
+         * Lap theo cac ngay cu the nguoi dung chon ({@link #customDates}); su kien
+         * cu khong co ngay cu the thi lap theo danh sach thu ({@link #weekdays}).
+         */
         CUSTOM
     }
 
@@ -44,6 +54,18 @@ public final class CalendarEvent {
     private Recurrence recurrence;
     @Nullable
     private List<Integer> weekdays;
+    /**
+     * Cac ngay cu the cua kieu {@code CUSTOM}, dang ISO {@code yyyy-MM-dd}. Rong
+     * (hoac thieu trong JSON cu) thi {@code CUSTOM} lap theo {@link #weekdays}.
+     */
+    @Nullable
+    private List<String> customDates;
+    /**
+     * Ngay cuoi cung (tinh ca ngay do) su kien lap con dien ra, dang ISO
+     * {@code yyyy-MM-dd}. Null = lap khong gioi han (UNTIL/COUNT cua lich may).
+     */
+    @Nullable
+    private String repeatUntil;
     /** Id su kien trong CalendarProvider cua thiet bi; null neu chi ton tai trong app. */
     @Nullable
     private String deviceEventId;
@@ -93,6 +115,8 @@ public final class CalendarEvent {
         copy.colorKey = colorKey;
         copy.recurrence = getRecurrence();
         copy.weekdays = new ArrayList<>(getWeekdays());
+        copy.customDates = customDates == null ? null : new ArrayList<>(customDates);
+        copy.repeatUntil = repeatUntil;
         copy.deviceEventId = deviceEventId;
         copy.fromDevice = fromDevice;
         copy.localOnly = localOnly;
@@ -204,6 +228,57 @@ public final class CalendarEvent {
 
     public void setWeekdays(@Nullable List<Integer> weekdays) {
         this.weekdays = weekdays == null ? new ArrayList<>() : new ArrayList<>(weekdays);
+    }
+
+    /**
+     * Cac ngay cu the cua kieu {@code CUSTOM}, tang dan, khong trung. Khong bao
+     * gio null; gia tri khong doc duoc bi bo qua.
+     */
+    @NonNull
+    public List<LocalDate> getCustomDates() {
+        TreeSet<LocalDate> sorted = new TreeSet<>();
+        if (customDates != null) {
+            for (String text : customDates) {
+                if (text == null) {
+                    continue;
+                }
+                try {
+                    sorted.add(LocalDate.parse(text));
+                } catch (DateTimeParseException e) {
+                    // Du lieu hong/sua tay: bo qua ngay do.
+                }
+            }
+        }
+        return new ArrayList<>(sorted);
+    }
+
+    public void setCustomDates(@Nullable Collection<LocalDate> dates) {
+        if (dates == null || dates.isEmpty()) {
+            this.customDates = new ArrayList<>();
+            return;
+        }
+        List<String> texts = new ArrayList<>();
+        for (LocalDate date : new TreeSet<>(dates)) {
+            texts.add(date.toString());
+        }
+        this.customDates = texts;
+    }
+
+    /** Ngay cuoi cung cua chuoi lap (gom ca ngay do); null neu lap mai mai. */
+    @Nullable
+    public LocalDate getRepeatUntil() {
+        if (repeatUntil == null) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(repeatUntil);
+        } catch (DateTimeParseException e) {
+            return null;
+        }
+    }
+
+    public void setRepeatUntil(@Nullable LocalDate date) {
+        this.repeatUntil = date == null ? null : date.toString();
     }
 
     public boolean isRecurring() {

@@ -169,6 +169,14 @@ Những điểm cần nhớ khi viết app:
 | 14 | POST | `/auth/oauth/google/phone/confirm` | Xác nhận mã TOTP, kích hoạt tài khoản Google, cấp session + mã khôi phục | Không (dùng `linkToken`) |
 | 15 | DELETE | `/users/me` | Xóa vĩnh viễn tài khoản của chính mình | Có |
 | 16 | GET | `/health` | Kiểm tra API còn sống | Không |
+| 17 | POST | `/auth/passkeys/login/options` | Xin challenge để đăng nhập bằng mã khóa (không cần tài khoản) | Không |
+| 18 | POST | `/auth/passkeys/login/finish` | Gửi chữ ký của mã khóa, nhận phiên đăng nhập | Không |
+| 19 | POST | `/auth/passkeys/register/options` | Xin challenge để tạo mã khóa mới | Có |
+| 20 | POST | `/auth/passkeys/register/finish` | Lưu mã khóa vừa tạo | Có |
+| 21 | GET | `/auth/passkeys` | Danh sách mã khóa của chính mình | Có |
+| 22 | DELETE | `/auth/passkeys/{id}` | Xóa một mã khóa của chính mình | Có |
+
+Chi tiết mã khóa (passkey) ở mục 3.1.1 bên dưới.
 
 ---
 
@@ -771,6 +779,105 @@ Tài khoản Google **chưa đặt mật khẩu** thì bỏ trống `password` (
 
 ---
 
+### 3.1.1. Đăng nhập bằng mã khóa (passkey / WebAuthn) — `/auth/passkeys`
+
+Thay cho nút "Tiếp tục với Google" trên màn đăng nhập. Người dùng đăng nhập bằng
+vân tay / khóa màn hình, không nhập tài khoản. Server dùng thư viện Yubico
+`webauthn-server-core` để kiểm tra chữ ký, challenge, rpId, origin và bộ đếm chữ ký.
+
+**Luồng đăng nhập (không cần token)**
+
+```
+1. POST /auth/passkeys/login/options          -> { requestId, options }
+2. App đưa `options` cho Credential Manager (GetPublicKeyCredentialOption)
+3. POST /auth/passkeys/login/finish { requestId, credential }  -> LoginResponse
+```
+
+**Luồng tạo mã khóa (đã đăng nhập, `Authorization: Bearer ...`)**
+
+```
+1. POST /auth/passkeys/register/options       -> { requestId, options }
+2. App đưa `options` cho Credential Manager (CreatePublicKeyCredentialRequest)
+3. POST /auth/passkeys/register/finish { requestId, credential, name? }  -> PasskeyInfo
+```
+
+`options` là **chuỗi JSON** đã bỏ lớp `publicKey`, đưa thẳng cho Credential Manager.
+`credential` là chuỗi JSON `authenticationResponseJson` / `registrationResponseJson`
+mà Credential Manager trả về, gửi nguyên văn. `requestId` dùng **một lần**, hết hạn
+sau 5 phút (`app.passkey.challenge-ttl`); gửi sai thì phải xin options mới.
+
+**Response `/login/options`** (`200`)
+
+```json
+{
+  "success": true,
+  "message": "Sẵn sàng đăng nhập bằng mã khóa",
+  "data": {
+    "requestId": "mZ1...",
+    "options": "{\"challenge\":\"...\",\"rpId\":\"example.com\",\"userVerification\":\"required\",...}"
+  }
+}
+```
+
+**Response `/login/finish`** (`200`): cùng hình dạng `LoginResponse` với `/auth/login`
+
+```json
+{
+  "success": true,
+  "message": "Đăng nhập thành công",
+  "data": { "accessToken": "...", "refreshToken": "...", "tokenType": "Bearer", "expiresInSeconds": 900 }
+}
+```
+
+**Response `/register/finish`** (`201`)
+
+```json
+{ "success": true, "message": "Đã tạo mã khóa",
+  "data": { "id": 3, "name": "Mã khóa 1", "createdAt": "2026-11-16T13:00:00Z", "lastUsedAt": null } }
+```
+
+`GET /auth/passkeys` trả mảng `PasskeyInfo`; `DELETE /auth/passkeys/{id}` trả `200`.
+Mỗi người dùng tối đa 10 mã khóa.
+
+| Mã | Khi nào |
+|---|---|
+| 400 | `requestId` hết hạn / đã dùng, chữ ký đăng ký sai, đạt 10 mã khóa |
+| 401 | Chữ ký đăng nhập sai, challenge sai, mã khóa không tồn tại (`Mã khóa không hợp lệ`) |
+| 403 | Tài khoản bị khóa, hoặc số điện thoại chưa xác minh |
+| 404 | `DELETE` mã khóa không tồn tại hoặc của người khác |
+| 429 | Vượt giới hạn tốc độ: đăng nhập theo IP (60 lượt / 15 phút), tạo mã khóa theo người dùng (20 / 15 phút) |
+| 503 | Máy chủ chưa đặt `app.passkey.rp-id` |
+
+**Cấu hình máy chủ** (`application.example.properties`, mục 8)
+
+| Property | Ý nghĩa |
+|---|---|
+| `app.passkey.rp-id` | Domain làm Relying Party ID, ví dụ `example.com`. Để trống = tắt tính năng (503) |
+| `app.passkey.rp-name` | Tên hiển thị, mặc định `StudyY` |
+| `app.passkey.origins` | Danh sách origin được chấp nhận, ngăn cách bằng dấu phẩy. App Android có dạng `android:apk-key-hash:<base64url của SHA-256 chứng chỉ ký>` |
+| `app.passkey.challenge-ttl` | Hạn của challenge, mặc định `PT5M` |
+
+Origin của bản debug hiện tại (keystore debug):
+`android:apk-key-hash:IDyoG8CCIYDva2aCpHK0vatgfmEsxErPxTMhA_AhFRc`.
+Bản release ký bằng keystore khác nên phải thêm origin tương ứng.
+
+**Điều kiện để chạy trên thiết bị thật**
+
+1. `rp-id` phải là domain người vận hành kiểm soát (không dùng IP, `localhost`, `10.0.2.2`).
+2. Domain đó phải phục vụ `https://<rp-id>/.well-known/assetlinks.json` (mẫu ở
+   [`passkeys-assetlinks.json`](passkeys-assetlinks.json)), khai báo package
+   `com.doan.studyy`, SHA-256 chứng chỉ ký và quan hệ
+   `delegate_permission/common.get_login_creds`. Không có file này, Credential
+   Manager từ chối ngay trên thiết bị.
+3. Chạy `database/migrate_v7_passkeys.sql` bằng role `studyy_app`.
+4. Kho challenge nằm **trong bộ nhớ** của tiến trình: đúng với một instance (VPS hiện
+   tại). Chạy nhiều instance phải chuyển sang Redis hoặc bảng DB; khởi động lại server
+   chỉ làm người dùng phải thử lại.
+5. Domain trong `app.passkey.rp-id`, trong trường `rpId` của `options` và domain phục vụ
+   `assetlinks.json` phải là cùng một giá trị.
+
+---
+
 ### 3.2. Nhóm học tập — study service
 
 Ba nhóm dưới đây chạy ở study service (cổng 8082). App vẫn gọi qua cùng Base URL
@@ -843,6 +950,36 @@ loại trong ngày (tính theo `tz`).
 
 **Tóm tắt tuần** (`GET /week`): mảng 7 phần tử `{ "date", "hasGoal", "targetSeconds" }`.
 
+**Thống kê thời gian học** — `GET /study-sessions/statistics?month=yyyy-MM&tz=Asia/Ho_Chi_Minh`
+
+Cả hai tham số đều tùy chọn (mặc định: tháng hiện tại, múi giờ `Asia/Ho_Chi_Minh`). Server cộng các
+đoạn học thật, cắt mốc ngày và giờ theo `tz`. Đoạn đang mở được chốt theo heartbeat cuối.
+
+```json
+{
+  "month": "2026-11",
+  "today": "2026-11-16",
+  "todayTotalSeconds": 2400,
+  "todayFlashcardSeconds": 1800,
+  "todayTestSeconds": 600,
+  "todayGroupStudySeconds": 0,
+  "todayOutsideStudySeconds": 0,
+  "monthTotalSeconds": 6000,
+  "monthFlashcardSeconds": 1800,
+  "monthTestSeconds": 600,
+  "monthGroupStudySeconds": 3600,
+  "monthOutsideStudySeconds": 0,
+  "monthElapsedDays": 16,
+  "monthActiveDays": 2,
+  "monthHourSeconds": [0, 0, "... 24 phần tử, giây học rơi vào từng giờ 0..23 của tháng"],
+  "last7DaysSeconds": [0, 0, "... 7 phần tử, từ 6 ngày trước đến hôm nay"],
+  "zone": "Asia/Ho_Chi_Minh",
+  "serverTime": "2026-11-16T14:00:00Z"
+}
+```
+
+`tz` hoặc `month` sai định dạng trả 400.
+
 #### 3.2.2. Lịch và sự kiện — `/schedule-events`
 
 Id sự kiện là UUID do client sinh. Server lưu bản sao của lịch trong app, xóa mềm.
@@ -868,13 +1005,18 @@ về một lần dưới dạng sự kiện gốc; app tự bung theo `recurrenc
   "colorKey": 2,
   "recurrence": "CUSTOM",
   "weekdays": [1, 3, 5],
+  "customDates": ["2026-11-20", "2026-12-03"],
   "reminderMinutes": 15
 }
 ```
 
 Response thêm `id`, `source` (`APP`, `DEVICE`, `GOOGLE`), `externalId`, `updatedAt`.
 `title` tối đa 200 ký tự, `note` tối đa 2000. `recurrence` là `NONE`, `DAILY`,
-`WEEKLY` hoặc `CUSTOM`; `weekdays` (1–7) dùng cho `CUSTOM`.
+`WEEKLY` hoặc `CUSTOM`. `CUSTOM` cần ít nhất một trong hai: `customDates` (các ngày
+cụ thể, `yyyy-MM-dd`, tối đa 400 ngày, server sắp tăng dần và bỏ trùng) hoặc
+`weekdays` (1–7, kiểu cũ). Khi có `customDates`, sự kiện chỉ xảy ra đúng các ngày đó
+và `weekdays` bị bỏ qua. Với kiểu khác `CUSTOM`, cả hai trường bị xoá.
+Cần chạy `database/migrate_v11_schedule_custom_dates.sql` trước khi dùng `customDates`.
 
 **Đồng bộ lịch thiết bị** (`POST /sync`, tối đa 500 sự kiện mỗi lần):
 

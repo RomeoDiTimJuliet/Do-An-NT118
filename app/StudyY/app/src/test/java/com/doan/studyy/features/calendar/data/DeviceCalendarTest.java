@@ -1,7 +1,9 @@
 package com.doan.studyy.features.calendar.data;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -94,5 +96,68 @@ public class DeviceCalendarTest {
 
         CalendarEvent none = CalendarEvent.create("n", null, monday(), monday() + HOUR);
         assertNull(DeviceCalendar.ruleOf(none));
+    }
+
+    @Test
+    public void untilEndsWeeklySeries() {
+        // Thu hai 2026-11-16, lap moi thu hai, ket thuc 2026-11-30.
+        CalendarEvent event = ruled("FREQ=WEEKLY;UNTIL=20261130T170000Z");
+
+        assertEquals(LocalDate.of(2026, 11, 30), event.getRepeatUntil());
+        assertTrue(CalendarRecurrence.occursOn(event, LocalDate.of(2026, 11, 30),
+                LocalDate.of(2026, 11, 16)));
+        assertFalse(CalendarRecurrence.occursOn(event, LocalDate.of(2026, 12, 7),
+                LocalDate.of(2026, 11, 16)));
+    }
+
+    @Test
+    public void countEndsWeeklySeriesByWeeks() {
+        // 3 lan: 16/11, 23/11, 30/11.
+        CalendarEvent event = ruled("FREQ=WEEKLY;COUNT=3");
+
+        assertEquals(LocalDate.of(2026, 11, 30), event.getRepeatUntil());
+        assertFalse(CalendarRecurrence.occursOn(event, LocalDate.of(2026, 12, 7),
+                LocalDate.of(2026, 11, 16)));
+    }
+
+    @Test
+    public void countEndsDailySeriesByDays() {
+        CalendarEvent event = ruled("FREQ=DAILY;COUNT=5");
+
+        assertEquals(LocalDate.of(2026, 11, 20), event.getRepeatUntil());
+    }
+
+    @Test
+    public void seriesWithoutEndIsUnbounded() {
+        assertNull(ruled("FREQ=WEEKLY").getRepeatUntil());
+    }
+
+    @Test
+    public void untilIsWrittenBack() {
+        CalendarEvent event = ruled("FREQ=WEEKLY;UNTIL=20261130T170000Z");
+        String rule = DeviceCalendar.ruleOf(event);
+
+        assertTrue(rule.startsWith("FREQ=WEEKLY;UNTIL="));
+    }
+
+    @Test
+    public void rdateRoundTripsCustomDates() {
+        CalendarEvent custom = CalendarEvent.create("c", null, monday(), monday() + HOUR);
+        custom.setRecurrence(CalendarEvent.Recurrence.CUSTOM);
+        custom.setCustomDates(Arrays.asList(
+                LocalDate.of(2026, 11, 16),
+                LocalDate.of(2026, 11, 20),
+                LocalDate.of(2026, 12, 3)));
+
+        assertNull(DeviceCalendar.ruleOf(custom));
+
+        String rdate = DeviceCalendar.rdateOf(custom);
+        assertEquals(true, rdate != null && rdate.contains("20261120T090000,20261203T090000"));
+
+        CalendarEvent read = CalendarEvent.create("r", null, monday(), monday() + HOUR);
+        DeviceCalendar.applyRdate(read, rdate, monday());
+
+        assertEquals(CalendarEvent.Recurrence.CUSTOM, read.getRecurrence());
+        assertEquals(custom.getCustomDates(), read.getCustomDates());
     }
 }

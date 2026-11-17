@@ -101,10 +101,11 @@ public final class ChangePasswordViewModel extends AuthViewModel {
     public void submit(
             @Nullable String currentPassword,
             @NonNull String newPassword,
-            @NonNull String confirmPassword
+            @NonNull String confirmPassword,
+            @Nullable String totpCode
     ) {
 
-        Integer error = validate(currentPassword, newPassword, confirmPassword);
+        Integer error = validate(currentPassword, newPassword, confirmPassword, totpCode);
 
         if (error != null) {
             localError.setValue(error);
@@ -115,7 +116,12 @@ public final class ChangePasswordViewModel extends AuthViewModel {
 
         String current = requiresCurrentPassword() ? currentPassword : null;
 
-        execute(repository.changePassword(newPassword, confirmPassword, current), submitState);
+        // Tai khoan Google chua co mat khau phai kem ma TOTP; tai khoan da co
+        // mat khau thi da xac thuc bang mat khau hien tai.
+        String totp = requiresCurrentPassword() || totpCode == null ? null : totpCode.trim();
+
+        execute(repository.changePassword(newPassword, confirmPassword, current, totp),
+                submitState);
     }
 
     /**
@@ -125,10 +131,11 @@ public final class ChangePasswordViewModel extends AuthViewModel {
     private Integer validate(
             @Nullable String currentPassword,
             @NonNull String newPassword,
-            @NonNull String confirmPassword
+            @NonNull String confirmPassword,
+            @Nullable String totpCode
     ) {
         return validationError(
-                requiresCurrentPassword(), currentPassword, newPassword, confirmPassword);
+                requiresCurrentPassword(), currentPassword, newPassword, confirmPassword, totpCode);
     }
 
     /**
@@ -145,11 +152,17 @@ public final class ChangePasswordViewModel extends AuthViewModel {
             boolean requiresCurrent,
             @Nullable String currentPassword,
             @NonNull String newPassword,
-            @NonNull String confirmPassword
+            @NonNull String confirmPassword,
+            @Nullable String totpCode
     ) {
 
         if (requiresCurrent && (currentPassword == null || currentPassword.isEmpty())) {
             return com.doan.studyy.R.string.msg_auth_current_password_required;
+        }
+
+        // Dat mat khau lan dau (tai khoan Google): bat buoc ma TOTP 6 so.
+        if (!requiresCurrent && (totpCode == null || !totpCode.trim().matches("\\d{6}"))) {
+            return com.doan.studyy.R.string.msg_auth_linked_code_invalid;
         }
 
         if (newPassword.length() < MIN_LENGTH) {

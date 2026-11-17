@@ -241,7 +241,7 @@
         android:layout_width="wrap_content"
         android:minWidth="@dimen/_150sdp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/_110sdp"
+        android:layout_marginTop="0dp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:orientation="vertical"
         android:background="@drawable/bg_rectangle_8radius_white_stroke_gray_light"
@@ -251,7 +251,7 @@
         android:paddingEnd="@dimen/_4sdp"
         android:elevation="8dp"
         android:visibility="gone"
-        app:layout_constraintTop_toTopOf="@id/nsv_flashcard_base_content"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <!-- Option 1: A->Z -->
@@ -262,7 +262,6 @@
             android:gravity="center_vertical"
             android:layoutDirection="rtl"
             android:textDirection="ltr"
-            android:checked="true"
             app:buttonTint="@color/sort_checkbox_tint"
             android:paddingStart="@dimen/_10sdp"
             android:paddingEnd="@dimen/_10sdp"

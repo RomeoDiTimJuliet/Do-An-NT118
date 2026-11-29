@@ -10,8 +10,13 @@
 <h2 align="center">ỨNG DỤNG HỖ TRỢ HỌC TẬP NHÓM</h2>
 
 <p align="center">
-  Tên dự án và một số thông tin trình bày hiện là tên tạm, sẽ được nhóm cập nhật sau.
+- Mã môn học: NT118<br>
+- Mã lớp: NT118.R15<br>
+- Năm học: HK1 (2026 - 2027)<br>
+- Giảng viên: TS. Thái Huy Tân<br>
 </p>
+
+
 
 
 ## Thành viên nhóm
@@ -395,13 +400,7 @@ File [Dac-ta-do-an.csv](Dac-ta-do-an.csv) là nguồn đặc tả chức năng v
 
 
 
-## Thông tin môn học
 
-- **Tên môn học:** Phát triển ứng dụng trên thiết bị di động
-- **Mã môn học:** NT118
-- **Mã lớp:** NT118.R15 
-- **Năm học:** HK1 (2026 - 2027)
-- **Giảng viên:** TS. Thái Huy Tân
 
 > Thông tin môn học ở trên được giữ theo nội dung nhóm cung cấp. Phạm vi kỹ thuật trong file đặc tả hiện tại lại là một ứng dụng Android với Java/XML và backend realtime; nhóm nên thống nhất lại cách trình bày nếu cần thể hiện đúng yêu cầu môn học.
 

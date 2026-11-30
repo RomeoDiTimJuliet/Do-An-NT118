@@ -19,6 +19,10 @@ APP_DIR=/opt/studyy
 DB_NAME=${DB_NAME:-studyy_dtb}
 DB_USER=${DB_USER:-studyy_app}
 SCHEMA_SRC=${SCHEMA_SRC:-/opt/studyy/db/schema.sql}
+MIGRATE_V8_SRC=${MIGRATE_V8_SRC:-/opt/studyy/db/migrate_v8_refresh_tokens_into_sessions.sql}
+# Database cu (v7) phai chay migration v8, va migration do XOA du lieu phien.
+# Dat FORCE_MIGRATE_V8=1 de cho phep script tu chay migration.
+FORCE_MIGRATE_V8=${FORCE_MIGRATE_V8:-0}
 
 log() { printf '\n\033[36m==> %s\033[0m\n' "$1"; }
 
@@ -87,7 +91,55 @@ else
     echo "database ${DB_NAME} da ton tai"
 fi
 
-log "5. Import schema"
+log "5. Phat hien schema cu (v7 -> v8)"
+# CREATE TABLE IF NOT EXISTS khong sua duoc bang auth_sessions da ton tai,
+# nen database cu BAT BUOC phai qua migration v8 truoc khi chay JAR moi.
+LEGACY=0
+
+if PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" \
+        -tAc "SELECT to_regclass(current_schema() || '.refresh_tokens') IS NOT NULL" \
+        2>/dev/null | grep -q '^t$'; then
+    LEGACY=1
+    echo "tim thay bang refresh_tokens (schema cu)"
+fi
+
+if PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" \
+        -tAc "SELECT NOT EXISTS (
+                  SELECT 1 FROM information_schema.columns
+                  WHERE table_schema = current_schema()
+                    AND table_name = 'auth_sessions'
+                    AND column_name = 'refresh_token_hash'
+              )" 2>/dev/null | grep -q '^t$'; then
+    LEGACY=1
+    echo "auth_sessions chua co cot refresh_token_hash (schema cu)"
+fi
+
+if [ "$LEGACY" -eq 1 ]; then
+    echo
+    echo "CANH BAO: migration v8 se XOA TOAN BO auth_sessions va bang refresh_tokens." >&2
+    echo "         Moi nguoi dung phai dang nhap lai; khong the hoan tac bang rollback JAR." >&2
+
+    if [ "$FORCE_MIGRATE_V8" != "1" ]; then
+        echo
+        echo "Dung lai. Chay lai voi FORCE_MIGRATE_V8=1 sau khi da:" >&2
+        echo "  - backup database (deploy/backup.sh)" >&2
+        echo "  - dung service: systemctl stop studyy-auth" >&2
+        exit 1
+    fi
+
+    if [ ! -f "$MIGRATE_V8_SRC" ]; then
+        echo "KHONG tim thay $MIGRATE_V8_SRC - khong the migrate" >&2
+        exit 1
+    fi
+
+    systemctl stop studyy-auth 2>/dev/null || true
+
+    PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" \
+        -v ON_ERROR_STOP=1 -q -f "$MIGRATE_V8_SRC"
+    echo "da chay migration v8"
+fi
+
+log "6. Import schema"
 if [ -f "$SCHEMA_SRC" ]; then
     PGPASSWORD="$DB_PASSWORD" psql -h 127.0.0.1 -U "$DB_USER" -d "$DB_NAME" \
         -v ON_ERROR_STOP=1 -q -f "$SCHEMA_SRC"
@@ -96,11 +148,11 @@ else
     echo "KHONG tim thay $SCHEMA_SRC - bo qua (upload truoc roi chay lai)" >&2
 fi
 
-log "6. Kiem tra ket qua"
+log "7. Kiem tra ket qua"
 su - postgres -c "psql -d ${DB_NAME} -c '\dt'" || true
 systemctl --failed --no-legend || true
 
-log "7. Thong tin (khong in secret)"
+log "8. Thong tin (khong in secret)"
 echo "  APP_DIR   : $APP_DIR"
 echo "  ENV_FILE  : $ENV_FILE"
 echo "  DB        : ${DB_NAME} @ 127.0.0.1:5432 (user ${DB_USER})"

@@ -460,8 +460,7 @@ FK đã đối chiếu khi chuẩn bị Delete Account:
 > **Cập nhật (v8):** bảng `refresh_tokens` đã bị bỏ. Refresh token hiện lưu dưới dạng
 > SHA-256 hex trong `auth_sessions.refresh_token_hash` (UNIQUE, NOT NULL) và được
 > xoay tại chỗ trên cùng một row. Xem
-> `StudyY_Authentication_Refactor_6_to_5_Tables.md` và
-> `authentication_backend/database/migrate_v8_refresh_tokens_into_sessions.sql`.
+> `StudyY_Authentication_Refactor_6_to_5_Tables.md`.
 
 **Hệ quả:** xóa một User sẽ kéo theo xóa các AuthSession (kèm refresh token hiện hành),
 OTP và Password Reset Token được liên kết. Chỉ xác nhận những FK trong phạm vi câu SQL đã chạy; dữ liệu học tập, hồ sơ, nội dung do người dùng tạo hoặc các bảng ngoài phạm vi cần được thiết kế chính sách riêng.

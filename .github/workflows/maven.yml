@@ -15,21 +15,34 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build:
-
+  discover:
     runs-on: ubuntu-latest
+    outputs:
+      poms: ${{ steps.find-poms.outputs.poms }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find-poms
+        run: |
+          poms=$(python3 -c "import json, pathlib; print(json.dumps(sorted(p.as_posix() for p in pathlib.Path('backend').rglob('pom.xml') if 'target' not in p.parts)))")
+          echo "poms=$poms" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: discover
+    if: ${{ needs.discover.outputs.poms != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        pom: ${{ fromJSON(needs.discover.outputs.poms) }}
 
     steps:
     - uses: actions/checkout@v4
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v4
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
         cache: maven
+        cache-dependency-path: '${{ matrix.pom }}'
     - name: Build with Maven
-      run: mvn -B package --file pom.xml
-
-    # Optional: Uploads the full dependency graph to GitHub to improve the quality of Dependabot alerts this repository can receive
-    - name: Update dependency graph
-      uses: advanced-security/maven-dependency-submission-action@571e99aab1055c2e71a1e2309b9691de18d6b7d6
+      run: mvn -B package --file "${{ matrix.pom }}"

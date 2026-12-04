@@ -14,15 +14,15 @@
 
     <fragment
         android:id="@+id/cl_test_explore_root"
-        android:name="com.doan.studyy.features.test.ui.TestExploreFragment" />
+        android:name="com.doan.studyy.features.test.ui.TestBaseFragment" />
 
     <fragment
         android:id="@+id/cl_test_my_tests_root"
-        android:name="com.doan.studyy.features.test.ui.TestMyTestsFragment" />
+        android:name="com.doan.studyy.features.test.ui.TestBaseFragment" />
 
     <fragment
         android:id="@+id/cl_test_completed_root"
-        android:name="com.doan.studyy.features.test.ui.TestCompletedFragment" />
+        android:name="com.doan.studyy.features.test.ui.TestBaseFragment" />
 
     <fragment
         android:id="@+id/cl_test_bookmarked_root"

@@ -45,7 +45,7 @@ public final class ScreenNavigator {
     private static final int TAB_HOME = R.id.cl_home_root;
 
     /** Tab Flashcard. */
-    private static final int TAB_FLASHCARD = R.id.cl_flashcard_lib_root;
+    private static final int TAB_FLASHCARD = R.id.cl_flashcard_base_root;
 
     /** Tab Luyen de. */
     private static final int TAB_TEST = R.id.cl_test_explore_root;

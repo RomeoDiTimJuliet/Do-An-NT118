@@ -5,18 +5,20 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Khuan dang response chung cua backend: {@code {success, message, data}}.
+ * Khuôn dạng (Envelope) Response chung mà Backend trả về: {success, message, data}.
  *
- * <p>Moi endpoint — thanh cong hay that bai — deu tra ve dung khuan nay,
- * nen app chi can mot lop de doc tat ca. Day chinh la kieu tra ve cua
- * {@link ApiService} (Retrofit + Gson doc thang {@code data} thanh model).
+ * Mọi endpoint từ Backend (bất kể thành công hay thất bại) đều được thiết kế trả về 
+ * đúng chuẩn JSON này. Nhờ vậy, App chỉ cần tạo đúng một class này để đón toàn bộ dữ liệu.
+ * Trong thư viện Retrofit + Gson, lớp này sẽ giúp tự động bóc tách phần `data` thành các Model (ví dụ: User, Session...).
  *
- * <p>Luu y: {@link #isSuccess()} va HTTP status la hai thu khac nhau.
- * Backend co the tra HTTP 200 kem {@code success=false} (loi nghiep vu), va
- * loi 4xx cung co envelope day du de lay {@code message} hien thi cho nguoi
- * dung. Vi vay tang network kiem tra ca hai.
+ * Lưu ý quan trọng: 
+ * Biến `success` bên trong JSON và Mã trạng thái HTTP (HTTP status) là hai thứ HOÀN TOÀN ĐỘC LẬP.
+ * Backend có thể trả về HTTP 200 OK nhưng `success = false` (gọi là Lỗi Nghiệp Vụ - Business Error).
+ * Ngược lại, những lỗi như HTTP 400 Bad Request cũng sẽ đi kèm vỏ bọc chuẩn này để App đọc được `message`
+ * và hiển thị lỗi tiếng Việt thân thiện lên màn hình.
+ * Đó là lý do tại sao ở tầng Network (file ApiClient) phải kiểm tra thủ công cả 2 cờ này.
  *
- * @param <T> kieu du lieu cua {@code data}
+ * @param <T> Kiểu dữ liệu thật sự nằm trong trường `data`.
  */
 public final class ApiResponse<T> {
 
@@ -31,11 +33,11 @@ public final class ApiResponse<T> {
     @Nullable
     private T data;
 
-    /** Gson can constructor rong. Khong dung truc tiep trong code app. */
+    /** Bắt buộc phải có constructor rỗng cho GSON sử dụng để parse dữ liệu. Không dùng thủ công trong App. */
     public ApiResponse() {
     }
 
-    /** Dung trong test va khi can dung envelope bang tay. */
+    /** Dùng để tạo Mock Response phục vụ cho việc viết Unit Test. */
     public ApiResponse(boolean success, @Nullable String message, @Nullable T data) {
         this.success = success;
         this.message = message;
@@ -46,7 +48,7 @@ public final class ApiResponse<T> {
         return success;
     }
 
-    /** Cau tieng Viet backend gui kem; co the null neu response thieu field. */
+    /** Trả về chuỗi thông báo tiếng Việt từ Backend. Có thể rỗng nếu Backend không thèm gửi. */
     @Nullable
     public String getMessage() {
         return message;
@@ -62,13 +64,14 @@ public final class ApiResponse<T> {
     }
 
     /**
-     * Lay du lieu, nem loi nghiep vu neu backend bao that bai. Dung khi
-     * caller coi {@code data == null} la bat thuong.
+     * Bóc tách và lấy dữ liệu lõi ra. 
+     * Nếu Server báo lỗi (success = false), nó sẽ chủ động ném ra ngoại lệ Nghiệp vụ (Validation Error).
+     * Hàm này thường dùng khi đoạn code gọi API mặc định rằng "nếu không có dữ liệu trả về thì chứng tỏ có lỗi".
      */
     public T requireData() throws ApiException {
         if (!success) {
             throw new ApiException(
-                    // success=false tren HTTP 200 la loi nghiep vu.
+                    // Lỗi Nghiệp Vụ (Business Logic) khi HTTP 200 nhưng success = false.
                     ApiException.Kind.VALIDATION,
                     200,
                     message

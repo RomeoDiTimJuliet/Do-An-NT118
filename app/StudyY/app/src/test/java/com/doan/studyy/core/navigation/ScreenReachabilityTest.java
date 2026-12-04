@@ -58,7 +58,7 @@ public final class ScreenReachabilityTest {
     /** Bốn tab trên thanh điều hướng dưới. */
     private static final Set<String> TAB_ROOTS = new HashSet<>(java.util.Arrays.asList(
             "cl_home_root",
-            "cl_flashcard_lib_root",
+            "cl_flashcard_base_root",
             "cl_test_explore_root",
             "cl_group_rooms_root"
     ));

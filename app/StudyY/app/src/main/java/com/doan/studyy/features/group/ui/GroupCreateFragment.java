@@ -14,6 +14,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
+import com.doan.studyy.databinding.S05GroupCreateFragmentBinding;
 import com.doan.studyy.features.group.data.GroupSampleData;
 import com.doan.studyy.features.group.data.GroupSampleData.Group;
 
@@ -21,6 +22,7 @@ import com.doan.studyy.features.group.data.GroupSampleData.Group;
 public final class GroupCreateFragment extends BaseScreenFragment {
 
     private static final int DEFAULT_MAX = 50;
+    private S05GroupCreateFragmentBinding binding;
 
     public GroupCreateFragment() {
     }
@@ -28,28 +30,22 @@ public final class GroupCreateFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding = S05GroupCreateFragmentBinding.bind(view);
 
         // Layout là bản Figma: ô nhập có sẵn chữ mẫu nên xóa đi để người dùng tự nhập.
-        EditText name = view.findViewById(R.id.et_group_name);
-        EditText desc = view.findViewById(R.id.et_group_description);
-        EditText max = view.findViewById(R.id.et_group_max_members);
-        EditText pass = view.findViewById(R.id.et_group_password);
-        CheckBox usePass = view.findViewById(R.id.cb_group_password);
+        binding.etGroupPassword.setVisibility(binding.cbGroupPassword.isChecked() ? View.VISIBLE : View.GONE);
+        binding.cbGroupPassword.setOnCheckedChangeListener((b, checked) ->
+                binding.etGroupPassword.setVisibility(checked ? View.VISIBLE : View.GONE));
+        binding.btnGroupPasswordContainer.setOnClickListener(v -> binding.cbGroupPassword.toggle());
 
-        pass.setVisibility(usePass.isChecked() ? View.VISIBLE : View.GONE);
-        usePass.setOnCheckedChangeListener((b, checked) ->
-                pass.setVisibility(checked ? View.VISIBLE : View.GONE));
-        View container = view.findViewById(R.id.btn_group_password_container);
-        container.setOnClickListener(v -> usePass.toggle());
-
-        view.findViewById(R.id.btn_group_create).setOnClickListener(v -> {
-            String n = name.getText().toString().trim();
+        binding.btnGroupCreate.setOnClickListener(v -> {
+            String n = binding.etGroupName.getText().toString().trim();
             if (n.isEmpty()) {
-                name.setError("Nhập tên nhóm");
+                binding.etGroupName.setError("Nhập tên nhóm");
                 return;
             }
             int limit = DEFAULT_MAX;
-            String m = max.getText().toString().trim();
+            String m = binding.etGroupMaxMembers.getText().toString().trim();
             if (!m.isEmpty()) {
                 try {
                     limit = Integer.parseInt(m);
@@ -57,20 +53,20 @@ public final class GroupCreateFragment extends BaseScreenFragment {
                     limit = 0;
                 }
                 if (limit < 2 || limit > 500) {
-                    max.setError("Từ 2 đến 500");
+                    binding.etGroupMaxMembers.setError("Từ 2 đến 500");
                     return;
                 }
             }
             String secret = null;
-            if (usePass.isChecked()) {
-                secret = pass.getText().toString();
+            if (binding.cbGroupPassword.isChecked()) {
+                secret = binding.etGroupPassword.getText().toString();
                 if (secret.length() < 4) {
-                    pass.setError("Mật khẩu tối thiểu 4 ký tự");
+                    binding.etGroupPassword.setError("Mật khẩu tối thiểu 4 ký tự");
                     return;
                 }
             }
 
-            Group g = GroupSampleData.create(n, desc.getText().toString().trim(), limit, secret);
+            Group g = GroupSampleData.create(n, binding.etGroupDescription.getText().toString().trim(), limit, secret);
             GroupSampleData.setCurrent(g.id);
             Toast.makeText(requireContext(), "Đã tạo nhóm", Toast.LENGTH_SHORT).show();
 
@@ -80,5 +76,11 @@ public final class GroupCreateFragment extends BaseScreenFragment {
             NavRoutes.navigate(NavHostFragment.findNavController(this),
                     R.id.cl_group_details_root, options);
         });
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

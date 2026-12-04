@@ -456,6 +456,13 @@
             <string name="notif_study_tracking_title">Đang ghi nhận thời gian học</string>
             <string name="notif_study_tracking_text">Đặt úp điện thoại để tính giờ, nhấc lên để tạm dừng.</string>
 
+        <!--Thông báo đồng hồ làm bài kiểm tra (foreground service, kênh studyy_test_timer)-->
+            <string name="notif_test_timer_channel">Đồng hồ làm bài kiểm tra</string>
+            <string name="notif_test_timer_channel_desc">Hiển thị thời gian còn lại của bài kiểm tra trên thanh thông báo khi tắt màn hình.</string>
+            <string name="notif_test_timer_title">Đang làm bài kiểm tra</string>
+            <string name="notif_test_timer_remaining">Thời gian còn lại: %1$s</string>
+            <string name="notif_test_timer_time_up">Hết thời gian, quay lại nhận kết quả</string>
+
         <!--Hộp thoại xin quyền thông báo trước khi vào phiên học ngoài app-->
             <string name="perm_notif_title">Cần quyền thông báo</string>
             <string name="perm_notif_message">Khi bạn đặt úp điện thoại, StudyY chạy một thông báo để giữ phiên học hoạt động lúc màn hình tắt — nhờ vậy thời gian vẫn được tính và bạn luôn dừng được phiên từ thông báo.\n\nNếu không cấp quyền, phiên vẫn chạy nhưng bạn sẽ không thấy thông báo đó.</string>
@@ -657,6 +664,10 @@
             <string name="tv_test_luu">Lưu</string>
         <!--s04_test_enter_questions_fragment.xml-->
             <string name="desc_test_icon_back_2">Icon / back</string>
+            <string name="tv_test_ten_bai_kiem_tra">Tên bài kiểm tra</string>
+            <string name="hint_test_nhap_ten_bai_kiem_tra_val">Nhập vào tên của bài kiểm tra...</string>
+            <string name="hint_test_nhap_mo_ta_val">Nhập mô tả...</string>
+            <string name="hint_test_nhap_thoi_gian_lam_bai">Nhập thời gian làm bài...</string>
             <string name="tv_test_nhap_cau_hoi">Nhập câu hỏi</string>
             <string name="tv_test_buoc_1_2_nhap_tep_hoac_soan_thu_cong">Bước 1/2 · Nhập tệp hoặc soạn thủ công</string>
             <string name="desc_test_icon_upload">Icon / upload</string>
@@ -664,6 +675,7 @@
             <string name="tv_test_pdf_docx_xlsx_csv">PDF · DOCX · XLSX · CSV</string>
             <string name="tv_test_chon_tep_tu_thiet_bi">Chọn tệp từ thiết bị</string>
             <string name="tv_test_tep_da_chon">Tệp đã chọn</string>
+            <string name="tv_test_chua_chon_tep">Bạn chưa chọn tệp nào để nhập câu hỏi</string>
             <string name="tv_test_value">✓</string>
             <string name="tv_test_kiem_tra_du_lieu_nhap">Kiểm tra dữ liệu nhập</string>
             <string name="tv_test_cau_hoi_cot_a_dap_an_a_d_cot_b_e_dap_an_dung_cot">Câu hỏi → Cột A&#10;Đáp án A–D → Cột B–E&#10;Đáp án đúng → Cột F</string>
@@ -671,8 +683,12 @@
             <string name="tv_test_tiep_tuc">Tiếp tục</string>
         <!--s04_test_exit_dialog.xml-->
             <string name="tv_test_thoat_bai_kiem_tra">Thoát bài kiểm tra?</string>
+            <string name="tv_test_exit_dialog_message">Bạn vẫn còn %1$s làm bài. Bạn có muốn thoát bài kiểm tra không?</string>
             <string name="tv_test_tiep_tuc_lam_bai">Tiếp tục làm bài</string>
             <string name="tv_test_thoat_bai">Thoát bài</string>
+            <string name="tv_test_nop_bai_kiem_tra">Nộp bài kiểm tra?</string>
+            <string name="tv_test_submit_dialog_message">Bạn còn %1$s để làm bài. Bạn chắc chắn muốn nộp bài ngay bây giờ?</string>
+            <string name="tv_test_nop_bai">Nộp bài</string>
         <!--s04_test_explore_fragment.xml-->
             <string name="tv_test_dn_2">ĐN</string>
             <string name="tv_test_kham_pha_de">Khám phá đề</string>
@@ -704,13 +720,10 @@
             <string name="et_question_title">Nhập nội dung câu hỏi *</string>
             <string name="et_choice_a">Nhập đáp án A *</string>
             <string name="cb_choice_a">Chọn đáp án đúng A</string>
-            <string name="cb_choice_a_2">B</string>
             <string name="et_choice_b">Nhập đáp án B *</string>
             <string name="cb_choice_b">Chọn đáp án đúng B</string>
-            <string name="cb_choice_b_2">C</string>
             <string name="et_choice_c">Nhập đáp án C *</string>
             <string name="cb_choice_c">Chọn đáp án đúng C</string>
-            <string name="cb_choice_c_2">D</string>
             <string name="et_choice_d">Nhập đáp án D *</string>
             <string name="cb_choice_d">Chọn đáp án đúng D</string>
             <string name="tv_correct_answer_note">Đáp án đúng: B · Chỉ chọn một đáp án</string>
@@ -740,7 +753,6 @@
             <string name="tv_test_ten_bo_kiem_tra_2">Tên bộ kiểm tra</string>
             <string name="hint_test_nhap_ten_bai_kiem_tra">Nhập tên bài kiểm tra</string>
             <string name="tv_test_thoi_gian_lam_bai_3">Thời gian làm bài</string>
-            <string name="hint_test_nhap_thoi_gian_lam_bai">Nhập thời gian làm bài</string>
             <string name="tv_test_mo_ta_2">Mô tả</string>
             <string name="hint_test_on_tap_danh_cho_nhom_nt118_2">Ôn tập dành cho nhóm NT118</string>
             <string name="tv_test_toy_chon_cau_hoi_2">Tùy chọn câu hỏi</string>
@@ -758,8 +770,8 @@
         <!--s04_test_taking_fragment.xml-->
             <string name="desc_test_icon_chevron_left_5">Icon / chevron-left</string>
             <string name="tv_test_lam_bai_kiem_tra">Làm bài kiểm tra</string>
-            <string name="tv_test_trac_nghiem_tu_luan">Trắc nghiệm / tự luận</string>
-            <string name="tv_test_danh_dau_cau_hoi">☆  Đánh dấu câu hỏi</string>
+            <string name="tv_test_trac_nghiem_tu_luan">Trắc nghiệm</string>
+            <string name="tv_test_danh_dau_cau_hoi">Đánh dấu câu hỏi</string>
             <string name="tv_test_danh_sach_cau_hoi_2">Danh sách câu hỏi</string>
             <string name="tv_test_tiep_theo">Tiếp theo →</string>
         <!--s05_group_blocks_fragment.xml-->

@@ -3,8 +3,10 @@ package com.doan.studyy.core.network;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.doan.studyy.core.network.body.BulkQuestionsBody;
 import com.doan.studyy.core.network.body.ChangePasswordBody;
 import com.doan.studyy.core.network.body.ChangePhoneBody;
+import com.doan.studyy.core.network.body.CreateTestBody;
 import com.doan.studyy.core.network.body.DeleteAccountBody;
 import com.doan.studyy.core.network.body.LinkGoogleBody;
 import com.doan.studyy.core.network.body.ForgotPasswordBody;
@@ -18,6 +20,7 @@ import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
+import com.doan.studyy.core.network.body.SaveAnswerBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
 import com.doan.studyy.core.network.body.DeviceSyncBody;
 import com.doan.studyy.core.network.body.FlashcardFolderBody;
@@ -40,19 +43,28 @@ import com.doan.studyy.core.network.body.UpdateStudyGoalBody;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
 import com.doan.studyy.core.network.body.UpdateProfileBody;
+import com.doan.studyy.core.network.body.UpdateTestBody;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
 import com.doan.studyy.data.model.GooglePhoneLinkResult;
 import com.doan.studyy.data.model.GoogleRegisterResult;
+import com.doan.studyy.data.model.OwnerQuestionRemote;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.StudyActivityType;
 import com.doan.studyy.data.model.StudyGoal;
 import com.doan.studyy.data.model.StudyGoalWeekDay;
 import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.data.model.StudyStatistics;
+import com.doan.studyy.data.model.TestAttemptMineRemote;
+import com.doan.studyy.data.model.TestAttemptRemote;
+import com.doan.studyy.data.model.TestDetailRemote;
+import com.doan.studyy.data.model.TestPage;
+import com.doan.studyy.data.model.TestReviewRemote;
+import com.doan.studyy.data.model.TestSummaryRemote;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
+import com.google.gson.JsonElement;
 
 import java.util.List;
 import java.util.Map;
@@ -62,298 +74,304 @@ import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.HTTP;
+import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 /**
- * Hop dong HTTP cua backend StudyY, viet duoi dang Retrofit interface.
+ * Hợp đồng HTTP của backend StudyY, viết dưới dạng Retrofit interface.
  *
- * <p>Moi phuong thuc tra ve {@link Call} cua envelope {@link ApiResponse}.
- * {@link ApiClient} chay call, boc envelope, chuan hoa loi va tra ve model.
+ * Mỗi phương thức trả về Call của envelope ApiResponse.
+ * ApiClient chạy call, bóc envelope, chuẩn hóa lỗi và trả về model.
  *
- * <p>Duong dan o day la **tuong doi** so voi {@code Constants.API_BASE_URL}
- * (mac dinh {@code https://studxy-api.finnvnoi.top/api/v1/}). Khong bat dau
- * bang '/' vi Retrofit se coi la duong dan tuyet doi va cat mat {@code /api/v1}.
+ * Đường dẫn ở đây là tương đối so với Constants.API_BASE_URL
+ * (mặc định https://studxy-api.finnvnoi.top/api/v1/). Không bắt đầu
+ * bằng '/' vì Retrofit sẽ coi là đường dẫn tuyệt đối và cắt mất /api/v1.
  *
- * <p>Endpoint study di qua auth service (proxy) nen app chi can mot base URL
- * va dung chung access token. Study service that van chi nghe loopback
- * {@code 127.0.0.1:8082}.
+ * Endpoint study đi qua auth service (proxy) nên app chỉ cần một base URL
+ * và dùng chung access token. Study service thật vẫn chỉ nghe loopback 127.0.0.1:8082.
  */
 public interface StudyYApi {
 
-    // ================================================================ dang ky
+    // ================================================================ đăng ký
 
-    /** {@code POST /auth/register} — tao tai khoan, nhan secret TOTP de ve QR. */
-    @NonNull
+    /** POST /auth/register — Tạo tài khoản, nhận secret TOTP để vẽ QR. */
     @POST("auth/register")
-    Call<ApiResponse<RegisterResult>> register(@NonNull @Body RegisterBody body);
+    Call<ApiResponse<RegisterResult>> register(
+            @NonNull @Body RegisterBody body
+    );
 
-    /** {@code POST /auth/totp/setup} — cap lai secret TOTP khi chua kich hoat. */
-    @NonNull
+    /** POST /auth/totp/setup — Cấp lại secret TOTP khi chưa kích hoạt. */
     @POST("auth/totp/setup")
-    Call<ApiResponse<TotpSetup>> setupTotp(@NonNull @Body TotpSetupBody body);
+    Call<ApiResponse<TotpSetup>> setupTotp(
+            @NonNull @Body TotpSetupBody body
+    );
 
-    /** {@code POST /auth/totp/confirm} — kich hoat tai khoan bang ma 6 so. */
-    @NonNull
+    /** POST /auth/totp/confirm — Kích hoạt tài khoản bằng mã 6 số. */
     @POST("auth/totp/confirm")
-    Call<ApiResponse<TotpConfirmResult>> confirmTotp(@NonNull @Body TotpConfirmBody body);
+    Call<ApiResponse<TotpConfirmResult>> confirmTotp(
+            @NonNull @Body TotpConfirmBody body
+    );
 
-    // ============================================================== dang nhap
+    // ============================================================== đăng nhập
 
     /**
-     * {@code POST /auth/login} — so dien thoai **hoac** email + mat khau.
+     * POST /auth/login — Số điện thoại hoặc email + mật khẩu.
      *
-     * <p>Dung {@link LoginBody#byPhone} hoac {@link LoginBody#byEmail}; chi
-     * truong tuong ung duoc gui trong JSON.
+     * Dùng LoginBody.byPhone hoặc LoginBody.byEmail; chỉ trường tương ứng được gửi trong JSON.
      */
-    @NonNull
     @POST("auth/login")
-    Call<ApiResponse<AuthSession>> login(@NonNull @Body LoginBody body);
+    Call<ApiResponse<AuthSession>> login(
+            @NonNull @Body LoginBody body
+    );
 
-    /** {@code POST /auth/refresh} — doi refresh token lay cap moi. */
-    @NonNull
+    /** POST /auth/refresh — Đổi refresh token lấy cặp mới. */
     @POST("auth/refresh")
-    Call<ApiResponse<AuthSession>> refresh(@NonNull @Body RefreshTokenBody body);
+    Call<ApiResponse<AuthSession>> refresh(
+            @NonNull @Body RefreshTokenBody body
+    );
 
     /**
-     * {@code POST /auth/logout} — thu hoi refresh token.
+     * POST /auth/logout — Thu hồi refresh token.
      *
-     * <p>Endpoint nay nam trong {@code permitAll} va xac dinh phien bang chinh
-     * {@code refreshToken} trong body, nen {@link ApiClient} khong gan Bearer:
-     * dang xuat van chay duoc khi access token da het han.
+     * Endpoint này nằm trong permitAll và xác định phiên bằng chính
+     * refreshToken trong body, nên ApiClient không gắn Bearer:
+     * đăng xuất vẫn chạy được khi access token đã hết hạn.
      */
-    @NonNull
     @POST("auth/logout")
-    Call<ApiResponse<Void>> logout(@NonNull @Body RefreshTokenBody body);
+    Call<ApiResponse<Void>> logout(
+            @NonNull @Body RefreshTokenBody body
+    );
 
-    /** {@code GET /auth/me} — ho so nguoi dung dang dang nhap. */
-    @NonNull
+    /** GET /auth/me — Hồ sơ người dùng đang đăng nhập. */
     @GET("auth/me")
     Call<ApiResponse<User>> me();
 
-    // ================================================================ mat khau
+    // ================================================================ mật khẩu
 
-    /** {@code POST /auth/password/forgot} — luon 200, khong lo tai khoan. */
-    @NonNull
+    /** POST /auth/password/forgot — Luôn 200, không lộ tài khoản. */
     @POST("auth/password/forgot")
-    Call<ApiResponse<Void>> forgotPassword(@NonNull @Body ForgotPasswordBody body);
+    Call<ApiResponse<Void>> forgotPassword(
+            @NonNull @Body ForgotPasswordBody body
+    );
 
-    /** {@code POST /auth/password/reset} — dat lai bang ma TOTP / ma khoi phuc. */
-    @NonNull
+    /** POST /auth/password/reset — Đặt lại bằng mã TOTP / mã khôi phục. */
     @POST("auth/password/reset")
-    Call<ApiResponse<Void>> resetPassword(@NonNull @Body ResetPasswordBody body);
+    Call<ApiResponse<Void>> resetPassword(
+            @NonNull @Body ResetPasswordBody body
+    );
 
-    /** {@code POST /auth/password/change} — doi (hoac dat lan dau) mat khau. */
-    @NonNull
+    /** POST /auth/password/change — Đổi (hoặc đặt lần đầu) mật khẩu. */
     @POST("auth/password/change")
-    Call<ApiResponse<Void>> changePassword(@NonNull @Body ChangePasswordBody body);
+    Call<ApiResponse<Void>> changePassword(
+            @NonNull @Body ChangePasswordBody body
+    );
 
     // ================================================================== google
 
-    /** {@code POST /auth/oauth/google} — doi Google ID token thanh phien StudyY. */
-    @NonNull
+    /** POST /auth/oauth/google — Đổi Google ID token thành phiên StudyY. */
     @POST("auth/oauth/google")
-    Call<ApiResponse<GoogleLoginResult>> loginWithGoogle(@NonNull @Body GoogleLoginBody body);
+    Call<ApiResponse<GoogleLoginResult>> loginWithGoogle(
+            @NonNull @Body GoogleLoginBody body
+    );
 
-    /** {@code POST /auth/oauth/google/phone} — gan so dien thoai, nhan QR. */
-    @NonNull
+    /** POST /auth/oauth/google/phone — Gắn số điện thoại, nhận QR. */
     @POST("auth/oauth/google/phone")
-    Call<ApiResponse<GooglePhoneLinkResult>> linkGooglePhone(@NonNull @Body GooglePhoneLinkBody body);
+    Call<ApiResponse<GooglePhoneLinkResult>> linkGooglePhone(
+            @NonNull @Body GooglePhoneLinkBody body
+    );
 
-    /** {@code POST /auth/oauth/google/phone/resume} — lay lai QR. */
-    @NonNull
+    /** POST /auth/oauth/google/phone/resume — Lấy lại QR. */
     @POST("auth/oauth/google/phone/resume")
-    Call<ApiResponse<GooglePhoneLinkResult>> resumeGooglePhoneLink(@NonNull @Body GooglePhoneLinkBody body);
+    Call<ApiResponse<GooglePhoneLinkResult>> resumeGooglePhoneLink(
+            @NonNull @Body GooglePhoneLinkBody body
+    );
 
-    /** {@code POST /auth/oauth/google/phone/confirm} — xac nhan ma, nhan phien. */
-    @NonNull
+    /** POST /auth/oauth/google/phone/confirm — Xác nhận mã, nhận phiên. */
     @POST("auth/oauth/google/phone/confirm")
-    Call<ApiResponse<GoogleRegisterResult>> confirmGooglePhoneLink(@NonNull @Body GooglePhoneConfirmBody body);
+    Call<ApiResponse<GoogleRegisterResult>> confirmGooglePhoneLink(
+            @NonNull @Body GooglePhoneConfirmBody body
+    );
 
     // ================================================================== passkey
 
-    /** {@code POST /auth/passkeys/login/options} - xin challenge dang nhap (cong khai). */
-    @NonNull
+    /** POST /auth/passkeys/login/options — Xin challenge đăng nhập (công khai). */
     @POST("auth/passkeys/login/options")
     Call<ApiResponse<PasskeyOptions>> passkeyLoginOptions();
 
-    /** {@code POST /auth/passkeys/login/finish} - doi ket qua Credential Manager lay phien. */
-    @NonNull
+    /** POST /auth/passkeys/login/finish — Đổi kết quả Credential Manager lấy phiên. */
     @POST("auth/passkeys/login/finish")
-    Call<ApiResponse<AuthSession>> passkeyLoginFinish(@NonNull @Body PasskeyFinishBody body);
+    Call<ApiResponse<AuthSession>> passkeyLoginFinish(
+            @NonNull @Body PasskeyFinishBody body
+    );
 
-    /** {@code POST /auth/passkeys/register/options} - xin challenge tao ma khoa (can token). */
-    @NonNull
+    /** POST /auth/passkeys/register/options — Xin challenge tạo mã khóa (cần token). */
     @POST("auth/passkeys/register/options")
     Call<ApiResponse<PasskeyOptions>> passkeyRegisterOptions();
 
-    /** {@code POST /auth/passkeys/register/finish} - luu ma khoa vua tao (can token). */
-    @NonNull
+    /** POST /auth/passkeys/register/finish — Lưu mã khóa vừa tạo (cần token). */
     @POST("auth/passkeys/register/finish")
-    Call<ApiResponse<PasskeyInfo>> passkeyRegisterFinish(@NonNull @Body PasskeyFinishBody body);
+    Call<ApiResponse<PasskeyInfo>> passkeyRegisterFinish(
+            @NonNull @Body PasskeyFinishBody body
+    );
 
-    // =============================================================== tai khoan
+    // =============================================================== tài khoản
 
     /**
-     * {@code PUT /users/me} — sua ho va ten cua chinh minh.
+     * PUT /users/me — Sửa họ và tên của chính mình.
      *
-     * <p>Tra ve cung hinh dang voi {@code GET /auth/me} de man hinh Profile cap
-     * nhat ngay ma khong phai goi them mot request.
+     * Trả về cùng hình dáng với GET /auth/me để màn hình Profile cập
+     * nhật ngay mà không phải gọi thêm một request.
      */
-    @NonNull
     @PUT("users/me")
-    Call<ApiResponse<User>> updateProfile(@NonNull @Body UpdateProfileBody body);
+    Call<ApiResponse<User>> updateProfile(
+            @NonNull @Body UpdateProfileBody body
+    );
 
-    /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP. */
-    @NonNull
+    /** PUT /users/me/phone — Đổi số điện thoại, cần mã TOTP. */
     @PUT("users/me/phone")
-    Call<ApiResponse<User>> changePhone(@NonNull @Body ChangePhoneBody body);
+    Call<ApiResponse<User>> changePhone(
+            @NonNull @Body ChangePhoneBody body
+    );
 
-    /** {@code POST /users/me/google} — lien ket Google, chi lam duoc mot lan. */
-    @NonNull
+    /** POST /users/me/google — Liên kết Google, chỉ làm được một lần. */
     @POST("users/me/google")
-    Call<ApiResponse<User>> linkGoogle(@NonNull @Body LinkGoogleBody body);
+    Call<ApiResponse<User>> linkGoogle(
+            @NonNull @Body LinkGoogleBody body
+    );
 
-    /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
-    @NonNull
+    /** DELETE /users/me — Xóa vĩnh viễn tài khoản. */
     @HTTP(method = "DELETE", path = "users/me", hasBody = true)
-    Call<ApiResponse<Void>> deleteAccount(@NonNull @Body DeleteAccountBody body);
+    Call<ApiResponse<Void>> deleteAccount(
+            @NonNull @Body DeleteAccountBody body
+    );
 
-    /** {@code GET /health} — kiem tra API con song. */
-    @NonNull
+    /** GET /health — Kiểm tra API còn sống. */
     @GET("health")
     Call<ApiResponse<Map<String, Object>>> health();
 
     // ================================================================== study
-    //
-    // Tat ca di qua proxy cua auth service, cung Bearer token voi auth.
-    // Study service tu xac thuc token bang cach goi nguoc lai /auth/me.
 
     /**
-     * {@code POST /study-sessions/start} — bat dau phien.
+     * POST /study-sessions/start — Bắt đầu phiên.
      *
-     * <p>Idempotent: neu da co phien dang hoat dong, server tra lai chinh
-     * phien do (200), khong tao phien moi va khong tra 409. Double-tap an toan.
+     * Idempotent: nếu đã có phiên đang hoạt động, server trả lại chính
+     * phiên đó (200), không tạo phiên mới và không trả 409. Double-tap an toàn.
      */
-    @NonNull
     @POST("study-sessions/start")
-    Call<ApiResponse<StudySession>> startStudySession(@NonNull @Body StartStudySessionBody body);
+    Call<ApiResponse<StudySession>> startStudySession(
+            @NonNull @Body StartStudySessionBody body
+    );
 
     /**
-     * {@code POST /study-sessions/{id}/end} — ket thuc phien, chot so giay.
+     * POST /study-sessions/{id}/end — Kết thúc phiên, chốt số giây.
      *
-     * <p>Idempotent: goi lan hai tra lai trang thai da ket thuc, khong doi so.
+     * Idempotent: gọi lần hai trả lại trạng thái đã kết thúc, không đổi số.
      */
-    @NonNull
     @POST("study-sessions/{sessionId}/end")
-    Call<ApiResponse<StudySession>> endStudySession(@Path("sessionId") long sessionId);
+    Call<ApiResponse<StudySession>> endStudySession(
+            @Path("sessionId") long sessionId
+    );
 
     /**
-     * {@code POST /study-sessions/{id}/heartbeat} — bao "toi van dang hoc".
+     * POST /study-sessions/{id}/heartbeat — Báo "tôi vẫn đang học".
      *
-     * <p>Goi moi 30-60 giay khi app con mo. Khong co heartbeat thi server
-     * khong phan biet duoc app bi kill voi nguoi dung dang hoc, va se chot
-     * thoi gian sai (hoac phong to len hang gio).
+     * Gọi mỗi 30-60 giây khi app còn mở. Không có heartbeat thì server
+     * không phân biệt được app bị kill với người dùng đang học, và sẽ chốt
+     * thời gian sai (hoặc phóng to lên hàng giờ).
      */
-    @NonNull
     @POST("study-sessions/{sessionId}/heartbeat")
-    Call<ApiResponse<StudySession>> heartbeat(@Path("sessionId") long sessionId);
+    Call<ApiResponse<StudySession>> heartbeat(
+            @Path("sessionId") long sessionId
+    );
 
     /**
-     * {@code POST /study-sessions/active/heartbeat} — heartbeat cho phien dang
-     * hoat dong ma app khong nho id.
+     * POST /study-sessions/active/heartbeat — Heartbeat cho phiên đang
+     * hoạt động mà app không nhớ id.
      *
-     * <p>204 khi khong co phien — do la trang thai binh thuong, khong phai loi.
+     * 204 khi không có phiên — đó là trạng thái bình thường, không phải lỗi.
      */
-    @NonNull
     @POST("study-sessions/active/heartbeat")
     Call<ApiResponse<StudySession>> heartbeatActive();
 
     /**
-     * {@code GET /study-sessions/active} — phien dang hoat dong.
+     * GET /study-sessions/active — Phiên đang hoạt động.
      *
-     * <p>200 + data khi co, 204 khi khong. Neu phien da treo qua han heartbeat,
-     * endpoint nay tu dong dong phien va tra ve COMPLETED voi
-     * {@code closedReason = STALE}.
+     * 200 + data khi có, 204 khi không. Nếu phiên đã treo quá hạn heartbeat,
+     * endpoint này tự động đóng phiên và trả về COMPLETED với closedReason = STALE.
      */
-    @NonNull
     @GET("study-sessions/active")
     Call<ApiResponse<StudySession>> activeStudySession();
 
     /**
-     * {@code POST /study-sessions/{id}/face-down} — up dien thoai xuong.
+     * POST /study-sessions/{id}/face-down — Úp điện thoại xuống.
      *
-     * <p>{@code WAITING} hoac {@code PAUSED} chuyen sang {@code STUDYING} va mo
-     * segment moi. Dang {@code STUDYING} thi tra lai trang thai (idempotent).
-     * Trang thai khac (da ket thuc) tra 409.
+     * WAITING hoặc PAUSED chuyển sang STUDYING và mở segment mới.
+     * Đang STUDYING thì trả lại trạng thái (idempotent).
+     * Trạng thái khác (đã kết thúc) trả 409.
      */
-    @NonNull
     @POST("study-sessions/{sessionId}/face-down")
-    Call<ApiResponse<StudySession>> faceDown(@Path("sessionId") long sessionId);
+    Call<ApiResponse<StudySession>> faceDown(
+            @Path("sessionId") long sessionId
+    );
 
     /**
-     * {@code POST /study-sessions/{id}/pick-up} — nhac dien thoai len.
+     * POST /study-sessions/{id}/pick-up — Nhấc điện thoại lên.
      *
-     * <p>{@code STUDYING} dong segment va cong don thoi gian. Dang
-     * {@code PAUSED} tra lai trang thai (idempotent).
+     * STUDYING đóng segment và cộng dồn thời gian. Đang
+     * PAUSED trả lại trạng thái (idempotent).
      */
-    @NonNull
     @POST("study-sessions/{sessionId}/pick-up")
-    Call<ApiResponse<StudySession>> pickUp(@Path("sessionId") long sessionId);
+    Call<ApiResponse<StudySession>> pickUp(
+            @Path("sessionId") long sessionId
+    );
 
     /**
-     * {@code GET /study-sessions/active/outside-study} — phien
-     * {@code OUTSIDE_STUDY} dang hoat dong; 204 neu khong co.
+     * GET /study-sessions/active/outside-study — Phiên
+     * OUTSIDE_STUDY đang hoạt động; 204 nếu không có.
      */
-    @NonNull
     @GET("study-sessions/active/outside-study")
     Call<ApiResponse<StudySession>> activeOutsideStudy();
 
     /**
-     * {@code GET /study-sessions/statistics} — thoi gian hoc that cua nguoi
-     * dang dang nhap.
+     * GET /study-sessions/statistics — Thời gian học thật của người đang đăng nhập.
      *
-     * <p>Tra ca ngay lan thang trong mot response: man Trang chu va man Tong
-     * thoi gian hoc can hai con so khac nhau nhung cung mot nguon, nen gop lai
-     * de chi mot vong goi mang va khong bao gio lech nhau.
+     * Trả cả ngày lẫn tháng trong một response: màn Trang chủ và màn Tổng
+     * thời gian học cần hai con số khác nhau nhưng cùng một nguồn, nên gộp lại
+     * để chỉ một vòng gọi mạng và không bao giờ lệch nhau.
      */
-    @NonNull
     @GET("study-sessions/statistics")
     Call<ApiResponse<StudyStatistics>> studyStatistics(
             @NonNull @Query("month") String month,
             @NonNull @Query("tz") String timeZone
     );
 
-    // ============================================================== muc tieu
+    // ============================================================== mục tiêu
 
-    /** {@code GET /study-goals?date=&tz=} - muc tieu hieu luc cua mot ngay kem tien do. */
-    @NonNull
+    /** GET /study-goals?date=&tz= — Mục tiêu hiệu lực của một ngày kèm tiến độ. */
     @GET("study-goals")
     Call<ApiResponse<List<StudyGoal>>> studyGoals(
             @NonNull @Query("date") String date,
             @NonNull @Query("tz") String timeZone
     );
 
-    /** {@code GET /study-goals/week?start=&tz=} - tom tat 7 ngay de to mau o thu. */
-    @NonNull
+    /** GET /study-goals/week?start=&tz= — Tóm tắt 7 ngày để tô màu ô thứ. */
     @GET("study-goals/week")
     Call<ApiResponse<List<StudyGoalWeekDay>>> studyGoalWeek(
             @NonNull @Query("start") String start,
             @NonNull @Query("tz") String timeZone
     );
 
-    /** {@code POST /study-goals} - tao muc tieu (201). */
-    @NonNull
+    /** POST /study-goals — Tạo mục tiêu (201). */
     @POST("study-goals")
     Call<ApiResponse<StudyGoal>> createStudyGoal(
             @NonNull @Query("tz") String timeZone,
             @NonNull @Body StudyGoalBody body
     );
 
-    /** {@code PUT /study-goals/{id}} - sua chi so cua muc tieu. */
-    @NonNull
+    /** PUT /study-goals/{id} — Sửa chỉ số của mục tiêu. */
     @PUT("study-goals/{id}")
     Call<ApiResponse<StudyGoal>> updateStudyGoal(
             @Path("id") long id,
@@ -361,43 +379,43 @@ public interface StudyYApi {
             @NonNull @Body UpdateStudyGoalBody body
     );
 
-    /** {@code DELETE /study-goals/{id}} - xoa muc tieu; server tra 204 khong body. */
-    @NonNull
+    /** DELETE /study-goals/{id} — Xóa mục tiêu; server trả 204 không body. */
     @DELETE("study-goals/{id}")
-    Call<ApiResponse<Void>> deleteStudyGoal(@Path("id") long id);
+    Call<ApiResponse<Void>> deleteStudyGoal(
+            @Path("id") long id
+    );
 
-    // ================================================================== lich
+    // ================================================================== lịch
 
-    /** {@code GET /schedule-events?from=&to=} - su kien goc co the roi vao khoang (toi da 92 ngay). */
-    @NonNull
+    /** GET /schedule-events?from=&to= — Sự kiện gốc có thể rơi vào khoảng (tối đa 92 ngày). */
     @GET("schedule-events")
     Call<ApiResponse<List<ScheduleEventRemote>>> scheduleEvents(
             @NonNull @Query("from") String from,
             @NonNull @Query("to") String to
     );
 
-    /** {@code PUT /schedule-events/{id}} - tao hoac sua theo id do client sinh. */
-    @NonNull
+    /** PUT /schedule-events/{id} — Tạo hoặc sửa theo id do client sinh. */
     @PUT("schedule-events/{id}")
     Call<ApiResponse<ScheduleEventRemote>> upsertScheduleEvent(
             @NonNull @Path("id") String id,
             @NonNull @Body ScheduleEventBody body
     );
 
-    /** {@code DELETE /schedule-events/{id}} - xoa mem; server tra 204 khong body. */
-    @NonNull
+    /** DELETE /schedule-events/{id} — Xóa mềm; server trả 204 không body. */
     @DELETE("schedule-events/{id}")
-    Call<ApiResponse<Void>> deleteScheduleEvent(@NonNull @Path("id") String id);
+    Call<ApiResponse<Void>> deleteScheduleEvent(
+            @NonNull @Path("id") String id
+    );
 
-    /** {@code POST /schedule-events/sync} - day su kien tu lich thiet bi len server. */
-    @NonNull
+    /** POST /schedule-events/sync — Đẩy sự kiện từ lịch thiết bị lên server. */
     @POST("schedule-events/sync")
-    Call<ApiResponse<DeviceSyncResult>> syncScheduleEvents(@NonNull @Body DeviceSyncBody body);
+    Call<ApiResponse<DeviceSyncResult>> syncScheduleEvents(
+            @NonNull @Body DeviceSyncBody body
+    );
 
     // =============================================================== flashcard
 
-    /** {@code GET /flashcards/sets} - thu vien co tim kiem, loc, sap xep, phan trang. */
-    @NonNull
+    /** GET /flashcards/sets — Thư viện có tìm kiếm, lọc, sắp xếp, phân trang. */
     @GET("flashcards/sets")
     Call<ApiResponse<FlashcardPage>> flashcardSets(
             @Nullable @Query("q") String query,
@@ -407,13 +425,13 @@ public interface StudyYApi {
             @Query("size") int size
     );
 
-    /** {@code POST /flashcards/sets} - tao bo kem danh sach the (201). */
-    @NonNull
+    /** POST /flashcards/sets — Tạo bộ kèm danh sách thẻ (201). */
     @POST("flashcards/sets")
-    Call<ApiResponse<FlashcardSetRemote>> createFlashcardSet(@NonNull @Body FlashcardSetBody body);
+    Call<ApiResponse<FlashcardSetRemote>> createFlashcardSet(
+            @NonNull @Body FlashcardSetBody body
+    );
 
-    /** {@code POST /flashcards/sets/import} - noi dung tep gui tho trong body (khong multipart). */
-    @NonNull
+    /** POST /flashcards/sets/import — Nội dung tệp gửi thô trong body (không multipart). */
     @POST("flashcards/sets/import")
     Call<ApiResponse<FlashcardSetRemote>> importFlashcardSet(
             @NonNull @Query("filename") String filename,
@@ -421,47 +439,46 @@ public interface StudyYApi {
             @NonNull @Body RequestBody content
     );
 
-    /** {@code GET /flashcards/sets/{id}} - bo kem day du the. */
-    @NonNull
+    /** GET /flashcards/sets/{id} — Bộ kèm đầy đủ thẻ. */
     @GET("flashcards/sets/{id}")
-    Call<ApiResponse<FlashcardSetRemote>> flashcardSet(@Path("id") long id);
+    Call<ApiResponse<FlashcardSetRemote>> flashcardSet(
+            @Path("id") long id
+    );
 
-    /** {@code PUT /flashcards/sets/{id}} - sua thong tin bo (chi chu so huu). */
-    @NonNull
+    /** PUT /flashcards/sets/{id} — Sửa thông tin bộ (chỉ chủ sở hữu). */
     @PUT("flashcards/sets/{id}")
     Call<ApiResponse<FlashcardSetRemote>> updateFlashcardSet(
             @Path("id") long id,
             @NonNull @Body FlashcardSetUpdateBody body
     );
 
-    /** {@code DELETE /flashcards/sets/{id}} - server tra 204 khong body. */
-    @NonNull
+    /** DELETE /flashcards/sets/{id} — Server trả 204 không body. */
     @DELETE("flashcards/sets/{id}")
-    Call<ApiResponse<Void>> deleteFlashcardSet(@Path("id") long id);
+    Call<ApiResponse<Void>> deleteFlashcardSet(
+            @Path("id") long id
+    );
 
-    /** {@code POST /flashcards/sets/{id}/cards} - them mot the (201). */
-    @NonNull
+    /** POST /flashcards/sets/{id}/cards — Thêm một thẻ (201). */
     @POST("flashcards/sets/{id}/cards")
     Call<ApiResponse<FlashcardRemote>> addFlashcard(
             @Path("id") long setId,
             @NonNull @Body FlashcardInputBody body
     );
 
-    /** {@code PUT /flashcards/cards/{id}} - sua noi dung the. */
-    @NonNull
+    /** PUT /flashcards/cards/{id} — Sửa nội dung thẻ. */
     @PUT("flashcards/cards/{id}")
     Call<ApiResponse<FlashcardRemote>> updateFlashcard(
             @Path("id") long id,
             @NonNull @Body FlashcardInputBody body
     );
 
-    /** {@code DELETE /flashcards/cards/{id}} - server tra 204 khong body. */
-    @NonNull
+    /** DELETE /flashcards/cards/{id} — Server trả 204 không body. */
     @DELETE("flashcards/cards/{id}")
-    Call<ApiResponse<Void>> deleteFlashcard(@Path("id") long id);
+    Call<ApiResponse<Void>> deleteFlashcard(
+            @Path("id") long id
+    );
 
-    /** {@code PUT /flashcards/cards/{id}/images/{side}} - anh JPEG/PNG/WebP toi da 1 MB, server tra 204. */
-    @NonNull
+    /** PUT /flashcards/cards/{id}/images/{side} — Ảnh JPEG/PNG/WebP tối đa 1 MB, server trả 204. */
     @PUT("flashcards/cards/{id}/images/{side}")
     Call<ApiResponse<Void>> putFlashcardImage(
             @Path("id") long id,
@@ -469,57 +486,167 @@ public interface StudyYApi {
             @NonNull @Body RequestBody content
     );
 
-    /** {@code DELETE /flashcards/cards/{id}/images/{side}} - server tra 204. */
-    @NonNull
+    /** DELETE /flashcards/cards/{id}/images/{side} — Server trả 204. */
     @DELETE("flashcards/cards/{id}/images/{side}")
     Call<ApiResponse<Void>> deleteFlashcardImage(
             @Path("id") long id,
             @NonNull @Path("side") String side
     );
 
-    /** {@code GET /flashcards/cards/{id}/images/{side}} - byte anh tho, khong boc envelope. */
-    @NonNull
+    /** GET /flashcards/cards/{id}/images/{side} — Byte ảnh thô, không bóc envelope. */
     @GET("flashcards/cards/{id}/images/{side}")
     Call<okhttp3.ResponseBody> flashcardImage(
             @Path("id") long id,
             @NonNull @Path("side") String side
     );
 
-    /** {@code POST /flashcards/sets/{id}/results} - ghi ket qua mot luot hoc (201). */
-    @NonNull
+    /** POST /flashcards/sets/{id}/results — Ghi kết quả một lượt học (201). */
     @POST("flashcards/sets/{id}/results")
     Call<ApiResponse<FlashcardResultRemote>> recordFlashcardResult(
             @Path("id") long setId,
             @NonNull @Body FlashcardResultBody body
     );
 
-    /** {@code GET /flashcards/sets/{id}/stats} - thong ke cua nguoi goi tren bo. */
-    @NonNull
+    /** GET /flashcards/sets/{id}/stats — Thống kê của người gọi trên bộ. */
     @GET("flashcards/sets/{id}/stats")
-    Call<ApiResponse<FlashcardStats>> flashcardStats(@Path("id") long setId);
+    Call<ApiResponse<FlashcardStats>> flashcardStats(
+            @Path("id") long setId
+    );
 
-    /** {@code GET /flashcards/folders}. */
-    @NonNull
+    /** GET /flashcards/folders. */
     @GET("flashcards/folders")
     Call<ApiResponse<List<FlashcardFolderRemote>>> flashcardFolders();
 
-    /** {@code POST /flashcards/folders} (201). */
-    @NonNull
+    /** POST /flashcards/folders (201). */
     @POST("flashcards/folders")
     Call<ApiResponse<FlashcardFolderRemote>> createFlashcardFolder(
             @NonNull @Body FlashcardFolderBody body
     );
 
-    /** {@code PUT /flashcards/folders/{id}} - doi ten. */
-    @NonNull
+    /** PUT /flashcards/folders/{id} — Đổi tên. */
     @PUT("flashcards/folders/{id}")
     Call<ApiResponse<FlashcardFolderRemote>> renameFlashcardFolder(
             @Path("id") long id,
             @NonNull @Body FlashcardFolderBody body
     );
 
-    /** {@code DELETE /flashcards/folders/{id}} - cac bo ben trong duoc giu lai. */
-    @NonNull
+    /** DELETE /flashcards/folders/{id} — Các bộ bên trong được giữ lại. */
     @DELETE("flashcards/folders/{id}")
-    Call<ApiResponse<Void>> deleteFlashcardFolder(@Path("id") long id);
+    Call<ApiResponse<Void>> deleteFlashcardFolder(
+            @Path("id") long id
+    );
+
+    // =============================================================== test
+
+    /** GET /public/tests — Danh sách đề thi công khai (không cần token). */
+    @GET("public/tests")
+    Call<ApiResponse<TestPage<TestSummaryRemote>>> publicTests(
+            @Nullable @Query("q") String query,
+            @Query("page") int page,
+            @Query("size") int size
+    );
+
+    /** GET /public/tests/{id} — Chi tiết đề thi công khai kèm câu hỏi (không kèm đáp án đúng). */
+    @GET("public/tests/{id}")
+    Call<ApiResponse<TestDetailRemote>> publicTest(
+            @Path("id") long id
+    );
+
+    /** GET /public/tests/code/{code} — Tìm đề thi công khai theo mã chia sẻ. */
+    @GET("public/tests/code/{code}")
+    Call<ApiResponse<TestDetailRemote>> publicTestByCode(
+            @NonNull @Path("code") String code
+    );
+
+    /** GET /tests/mine — Danh sách đề thi của tôi (DRAFT/PUBLISHED). */
+    @GET("tests/mine")
+    Call<ApiResponse<TestPage<TestSummaryRemote>>> myTests(
+            @Nullable @Query("status") String status,
+            @Query("page") int page,
+            @Query("size") int size
+    );
+
+    /** POST /tests — Tạo đề thi mới ở trạng thái DRAFT. */
+    @POST("tests")
+    Call<ApiResponse<TestSummaryRemote>> createTest(
+            @NonNull @Body CreateTestBody body
+    );
+
+    /** GET /tests/{id} — Thông tin đề thi của chủ sở hữu. */
+    @GET("tests/{id}")
+    Call<ApiResponse<TestSummaryRemote>> ownedTest(
+            @Path("id") long id
+    );
+
+    /** PATCH /tests/{id} — Cập nhật một phần thông tin đề thi (DRAFT). */
+    @PATCH("tests/{id}")
+    Call<ApiResponse<TestSummaryRemote>> updateTest(
+            @Path("id") long id,
+            @NonNull @Body UpdateTestBody body
+    );
+
+    /** DELETE /tests/{id} — Xóa đề thi của chủ sở hữu (204). */
+    @DELETE("tests/{id}")
+    Call<ApiResponse<Void>> deleteTest(
+            @Path("id") long id
+    );
+
+    /** GET /tests/{id}/questions — Danh sách câu hỏi kèm đáp án đúng cho chủ sở hữu. */
+    @GET("tests/{id}/questions")
+    Call<ApiResponse<List<OwnerQuestionRemote>>> ownedTestQuestions(
+            @Path("id") long id
+    );
+
+    /** POST /tests/{id}/questions/bulk — Thêm hàng loạt câu hỏi vào đề thi DRAFT. */
+    @POST("tests/{id}/questions/bulk")
+    Call<ApiResponse<List<OwnerQuestionRemote>>> addQuestionsBulk(
+            @Path("id") long id,
+            @NonNull @Body BulkQuestionsBody body
+    );
+
+    /** POST /tests/{id}/publish — Xuất bản đề thi DRAFT sang PUBLISHED. */
+    @POST("tests/{id}/publish")
+    Call<ApiResponse<TestSummaryRemote>> publishTest(
+            @Path("id") long id
+    );
+
+    /** POST /tests/{id}/attempts — Bắt đầu hoặc tiếp tục lượt làm bài. */
+    @POST("tests/{id}/attempts")
+    Call<ApiResponse<TestAttemptRemote>> startTestAttempt(
+            @Path("id") long id
+    );
+
+    /** PUT /attempts/{id}/answer — Lưu đáp án đang chọn cho một câu hỏi. */
+    @PUT("attempts/{id}/answer")
+    Call<ApiResponse<JsonElement>> saveTestAnswer(
+            @Path("id") long id,
+            @NonNull @Body SaveAnswerBody body
+    );
+
+    /** POST /attempts/{id}/submit — Nộp bài và chấm điểm. */
+    @POST("attempts/{id}/submit")
+    Call<ApiResponse<TestAttemptRemote>> submitTestAttempt(
+            @Path("id") long id
+    );
+
+    /** GET /attempts/{id}/result — Lấy kết quả lượt làm bài đã nộp. */
+    @GET("attempts/{id}/result")
+    Call<ApiResponse<TestAttemptRemote>> testAttemptResult(
+            @Path("id") long id
+    );
+
+    /** GET /attempts/mine — Lịch sử các lượt làm bài đã hoàn thành của tôi. */
+    @GET("attempts/mine")
+    Call<ApiResponse<TestPage<TestAttemptMineRemote>>> myTestAttempts(
+            @Query("page") int page,
+            @Query("size") int size
+    );
+
+    /** GET /attempts/{id}/review — Xem lại chi tiết câu hỏi/đáp án của lượt làm bài. */
+    @GET("attempts/{id}/review")
+    Call<ApiResponse<TestReviewRemote>> reviewTestAttempt(
+            @Path("id") long id,
+            @NonNull @Query("filter") String filter
+    );
+
 }

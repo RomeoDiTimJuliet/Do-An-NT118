@@ -10,11 +10,11 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/flashcard_nav"
-    app:startDestination="@id/cl_flashcard_lib_root">
+    app:startDestination="@id/cl_flashcard_base_root">
 
     <fragment
-        android:id="@+id/cl_flashcard_lib_root"
-        android:name="com.doan.studyy.features.flashcard.ui.FlashcardLibFragment" />
+        android:id="@+id/cl_flashcard_base_root"
+        android:name="com.doan.studyy.features.flashcard.ui.FlashcardBaseFragment" />
 
     <fragment
         android:id="@+id/cl_flashcard_create_root"

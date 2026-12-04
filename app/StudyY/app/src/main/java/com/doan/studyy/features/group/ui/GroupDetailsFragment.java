@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S05GroupDetailsFragmentBinding;
 import com.doan.studyy.features.group.data.GroupSampleData;
 
 /**
@@ -39,37 +40,40 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
     /** Tiền tố liên kết mời vào nhóm. Backend chưa có endpoint mời nhóm. */
     private static final String INVITE_LINK_PREFIX = "https://studyy.app/join/";
 
+    private S05GroupDetailsFragmentBinding binding;
+
     public GroupDetailsFragment() {
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding = S05GroupDetailsFragmentBinding.bind(view);
 
         GroupSampleData.Group group = GroupSampleData.current();
-        ((TextView) view.findViewById(R.id.tv_group_name)).setText(group.name);
-        ((TextView) view.findViewById(R.id.tv_group_description)).setText(
+        binding.tvGroupName.setText(group.name);
+        binding.tvGroupDescription.setText(
                 group.description + " (" + group.members() + "/" + group.max + " thành viên)");
 
-        bindShare(view);
-        bindLeave(view);
-        bindJoin(view, group);
+        bindShare();
+        bindLeave();
+        bindJoin(group);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 
     /** Nhóm chưa tham gia thì hiện "Tham gia", đã tham gia thì hiện "Rời nhóm". */
-    private void bindJoin(@NonNull View view, @NonNull GroupSampleData.Group group) {
+    private void bindJoin(@NonNull GroupSampleData.Group group) {
+        if (binding == null) return;
 
-        View join = view.findViewById(R.id.btn_group_join);
-        View leave = view.findViewById(R.id.btn_group_leave);
+        binding.btnGroupJoin.setVisibility(group.isJoined() ? View.GONE : View.VISIBLE);
+        binding.btnGroupLeave.setVisibility(group.isJoined() ? View.VISIBLE : View.GONE);
 
-        if (join == null || leave == null) {
-            return;
-        }
-
-        join.setVisibility(group.isJoined() ? View.GONE : View.VISIBLE);
-        leave.setVisibility(group.isJoined() ? View.VISIBLE : View.GONE);
-
-        join.setOnClickListener(v -> {
+        binding.btnGroupJoin.setOnClickListener(v -> {
             androidx.navigation.NavController controller =
                     androidx.navigation.fragment.NavHostFragment.findNavController(this);
             if (group.hasPassword) {
@@ -77,7 +81,7 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
                         controller, R.id.cl_group_join_pass_root);
             } else if (group.join()) {
                 Toast.makeText(requireContext(), "Đã tham gia nhóm", Toast.LENGTH_SHORT).show();
-                bindJoin(view, group);
+                bindJoin(group);
             } else {
                 Toast.makeText(requireContext(), "Nhóm đã đầy", Toast.LENGTH_SHORT).show();
             }
@@ -90,24 +94,14 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
      * <p>Mã nhóm lấy từ tên nhóm đang hiển thị vì chưa có API trả về id nhóm
      * thật. Khi module nhóm có backend, thay bằng id từ server.
      */
-    private void bindShare(@NonNull View view) {
+    private void bindShare() {
+        if (binding == null) return;
 
-        View share = view.findViewById(R.id.btn_group_share);
-
-        if (share == null) {
-            return;
-        }
-
-        share.setOnClickListener(v -> {
+        binding.btnGroupShare.setOnClickListener(v -> {
 
             Context context = requireContext();
 
-            String groupName = "";
-            View nameView = view.findViewById(R.id.tv_group_name);
-
-            if (nameView instanceof TextView) {
-                groupName = ((TextView) nameView).getText().toString().trim();
-            }
+            String groupName = binding.tvGroupName.getText().toString().trim();
 
             String link = INVITE_LINK_PREFIX + slugOf(groupName);
 
@@ -133,15 +127,10 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
      * route, người dùng bấm là bị đẩy về danh sách ngay mà không hiểu vừa xảy ra
      * chuyện gì. Đặt listener riêng đè lên route đã gắn.
      */
-    private void bindLeave(@NonNull View view) {
+    private void bindLeave() {
+        if (binding == null) return;
 
-        View leave = view.findViewById(R.id.btn_group_leave);
-
-        if (leave == null) {
-            return;
-        }
-
-        leave.setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+        binding.btnGroupLeave.setOnClickListener(v -> new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                 .setTitle("Rời nhóm")
                 .setMessage("Bạn có chắc muốn rời khỏi nhóm này?")
                 .setNegativeButton("Ở lại", (dialog, which) -> dialog.dismiss())

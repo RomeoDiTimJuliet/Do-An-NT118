@@ -170,14 +170,17 @@
                 app:layout_constraintBottom_toBottomOf="parent">
 
                 <include
+                    android:id="@+id/layout_explore"
                     layout="@layout/s04_test_explore_tab_page"
                     android:visibility="visible" />
 
                 <include
+                    android:id="@+id/layout_my_tests"
                     layout="@layout/s04_test_my_tests_tab_page"
                     android:visibility="gone" />
 
                 <include
+                    android:id="@+id/layout_completed"
                     layout="@layout/s04_test_completed_tab_page"
                     android:visibility="gone" />
 

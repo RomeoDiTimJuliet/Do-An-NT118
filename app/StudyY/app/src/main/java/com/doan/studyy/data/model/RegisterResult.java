@@ -3,7 +3,10 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.doan.studyy.core.utils.JsonUtils;
 import com.google.gson.annotations.SerializedName;
+
+import org.json.JSONObject;
 
 /**
  * Ket qua {@code POST /auth/register}.
@@ -43,15 +46,30 @@ public final class RegisterResult {
     public RegisterResult(
             long userId,
             @Nullable String phoneNumber,
+            @Nullable String email,
             boolean phoneVerified,
             boolean verificationRequired,
             @Nullable TotpSetup totp
     ) {
         this.userId = userId;
         this.phoneNumber = phoneNumber;
+        this.email = email;
         this.phoneVerified = phoneVerified;
         this.verificationRequired = verificationRequired;
         this.totp = totp;
+    }
+
+    @NonNull
+    public static RegisterResult fromJson(@NonNull JSONObject json) {
+        JSONObject totpJson = JsonUtils.optObject(json, "totp");
+        return new RegisterResult(
+                JsonUtils.optLong(json, "userId", 0L),
+                JsonUtils.optStringOrNull(json, "phoneNumber"),
+                JsonUtils.optStringOrNull(json, "email"),
+                JsonUtils.optBoolean(json, "phoneVerified", false),
+                JsonUtils.optBoolean(json, "verificationRequired", true),
+                totpJson == null ? null : TotpSetup.fromJson(totpJson)
+        );
     }
 
     public long getUserId() {
@@ -63,7 +81,6 @@ public final class RegisterResult {
         return phoneNumber;
     }
 
-    /** Email da dang ky; backend luu o dang chu thuong. */
     @Nullable
     public String getEmail() {
         return email;

@@ -14,11 +14,14 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
+import com.doan.studyy.databinding.S05GroupJoinPassFragmentBinding;
 import com.doan.studyy.features.group.data.GroupSampleData;
 import com.doan.studyy.features.group.data.GroupSampleData.Group;
 
 /** Màn "Nhập mật khẩu": kiểm tra mật khẩu và chỗ trống rồi mới cho vào nhóm. */
 public final class GroupJoinPassFragment extends BaseScreenFragment {
+
+    private S05GroupJoinPassFragmentBinding binding;
 
     public GroupJoinPassFragment() {
     }
@@ -26,20 +29,19 @@ public final class GroupJoinPassFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding = S05GroupJoinPassFragmentBinding.bind(view);
 
         Group group = GroupSampleData.current();
-        ((TextView) view.findViewById(R.id.tv_group_room_name)).setText(group.name);
-        ((TextView) view.findViewById(R.id.tv_group_member_status))
-                .setText(group.members() + "/" + group.max + " thành viên");
+        binding.tvGroupRoomName.setText(group.name);
+        binding.tvGroupMemberStatus.setText(group.members() + "/" + group.max + " thành viên");
 
-        EditText input = view.findViewById(R.id.et_group_password);
-        view.findViewById(R.id.btn_group_join_confirm).setOnClickListener(v -> {
+        binding.btnGroupJoinConfirm.setOnClickListener(v -> {
             if (group.isFull()) {
                 Toast.makeText(requireContext(), "Nhóm đã đầy", Toast.LENGTH_SHORT).show();
                 return;
             }
-            if (!group.checkPassword(input.getText().toString())) {
-                input.setError("Sai mật khẩu");
+            if (!group.checkPassword(binding.etGroupPassword.getText().toString())) {
+                binding.etGroupPassword.setError("Sai mật khẩu");
                 return;
             }
             group.join();
@@ -49,5 +51,11 @@ public final class GroupJoinPassFragment extends BaseScreenFragment {
             NavRoutes.navigate(NavHostFragment.findNavController(this),
                     R.id.cl_group_details_root, options);
         });
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

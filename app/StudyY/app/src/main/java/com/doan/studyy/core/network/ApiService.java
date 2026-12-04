@@ -3,8 +3,10 @@ package com.doan.studyy.core.network;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.doan.studyy.core.network.body.BulkQuestionsBody;
 import com.doan.studyy.core.network.body.ChangePasswordBody;
 import com.doan.studyy.core.network.body.ChangePhoneBody;
+import com.doan.studyy.core.network.body.CreateTestBody;
 import com.doan.studyy.core.network.body.DeleteAccountBody;
 import com.doan.studyy.core.network.body.LinkGoogleBody;
 import com.doan.studyy.core.network.body.ForgotPasswordBody;
@@ -18,6 +20,7 @@ import com.doan.studyy.data.model.PasskeyOptions;
 import com.doan.studyy.core.network.body.RefreshTokenBody;
 import com.doan.studyy.core.network.body.RegisterBody;
 import com.doan.studyy.core.network.body.ResetPasswordBody;
+import com.doan.studyy.core.network.body.SaveAnswerBody;
 import com.doan.studyy.core.network.body.StartStudySessionBody;
 import com.doan.studyy.core.network.body.DeviceSyncBody;
 import com.doan.studyy.core.network.body.FlashcardFolderBody;
@@ -43,17 +46,26 @@ import com.doan.studyy.data.model.StudyGoalWeekDay;
 import com.doan.studyy.core.network.body.TotpConfirmBody;
 import com.doan.studyy.core.network.body.TotpSetupBody;
 import com.doan.studyy.core.network.body.UpdateProfileBody;
+import com.doan.studyy.core.network.body.UpdateTestBody;
 import com.doan.studyy.data.model.AuthSession;
 import com.doan.studyy.data.model.GoogleLoginResult;
 import com.doan.studyy.data.model.GooglePhoneLinkResult;
 import com.doan.studyy.data.model.GoogleRegisterResult;
+import com.doan.studyy.data.model.OwnerQuestionRemote;
 import com.doan.studyy.data.model.RegisterResult;
 import com.doan.studyy.data.model.StudyActivityType;
 import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.data.model.StudyStatistics;
+import com.doan.studyy.data.model.TestAttemptMineRemote;
+import com.doan.studyy.data.model.TestAttemptRemote;
+import com.doan.studyy.data.model.TestDetailRemote;
+import com.doan.studyy.data.model.TestPage;
+import com.doan.studyy.data.model.TestReviewRemote;
+import com.doan.studyy.data.model.TestSummaryRemote;
 import com.doan.studyy.data.model.TotpConfirmResult;
 import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.data.model.User;
+import com.google.gson.JsonElement;
 
 import java.util.List;
 import java.util.Map;
@@ -83,21 +95,36 @@ public final class ApiService {
     /** {@code POST /auth/register} — tra ve secret TOTP de ve QR. */
     @NonNull
     public ApiCall<RegisterResult> register(@NonNull RegisterBody body) {
-        return call("POST auth/register", false, true, () -> api.register(body));
+        return call(
+                "POST auth/register",
+                false,
+                true,
+                () -> api.register(body)
+        );
     }
 
     /** {@code POST /auth/totp/setup} — cap lai secret khi chua kich hoat. */
     @NonNull
     public ApiCall<TotpSetup> setupTotp(@NonNull String phoneNumber, @NonNull String password) {
         TotpSetupBody body = new TotpSetupBody(phoneNumber, password);
-        return call("POST auth/totp/setup", false, true, () -> api.setupTotp(body));
+        return call(
+                "POST auth/totp/setup",
+                false,
+                true,
+                () -> api.setupTotp(body)
+        );
     }
 
     /** {@code POST /auth/totp/confirm} — kich hoat tai khoan, nhan ma khoi phuc. */
     @NonNull
     public ApiCall<TotpConfirmResult> confirmTotp(@NonNull String phoneNumber, @NonNull String code) {
         TotpConfirmBody body = new TotpConfirmBody(phoneNumber, code);
-        return call("POST auth/totp/confirm", false, true, () -> api.confirmTotp(body));
+        return call(
+                "POST auth/totp/confirm",
+                false,
+                true,
+                () -> api.confirmTotp(body)
+        );
     }
 
     // ============================================================== dang nhap
@@ -115,14 +142,24 @@ public final class ApiService {
     /** {@code POST /auth/login} voi body bat ky (email hoac so). */
     @NonNull
     public ApiCall<AuthSession> login(@NonNull LoginBody body) {
-        return call("POST auth/login", false, true, () -> api.login(body));
+        return call(
+                "POST auth/login",
+                false,
+                true,
+                () -> api.login(body)
+        );
     }
 
     /** {@code POST /auth/refresh} — doi refresh token lay cap moi. */
     @NonNull
     public ApiCall<AuthSession> refresh(@NonNull String refreshToken) {
         RefreshTokenBody body = new RefreshTokenBody(refreshToken);
-        return call("POST auth/refresh", false, true, () -> api.refresh(body));
+        return call(
+                "POST auth/refresh",
+                false,
+                true,
+                () -> api.refresh(body)
+        );
     }
 
     /**
@@ -134,13 +171,23 @@ public final class ApiService {
     @NonNull
     public ApiCall<Void> logout(@NonNull String refreshToken) {
         RefreshTokenBody body = new RefreshTokenBody(refreshToken);
-        return call("POST auth/logout", false, false, () -> api.logout(body));
+        return call(
+                "POST auth/logout",
+                false,
+                false,
+                () -> api.logout(body)
+        );
     }
 
     /** {@code GET /auth/me} — ho so nguoi dung dang dang nhap. */
     @NonNull
     public ApiCall<User> me() {
-        return call("GET auth/me", true, true, api::me);
+        return call(
+                "GET auth/me",
+                true,
+                true,
+                api::me
+        );
     }
 
     // ================================================================ mat khau
@@ -149,7 +196,12 @@ public final class ApiService {
     @NonNull
     public ApiCall<Void> forgotPassword(@NonNull String phoneNumber) {
         ForgotPasswordBody body = new ForgotPasswordBody(phoneNumber);
-        return call("POST auth/password/forgot", false, false, () -> api.forgotPassword(body));
+        return call(
+                "POST auth/password/forgot",
+                false,
+                false,
+                () -> api.forgotPassword(body)
+        );
     }
 
     /** {@code POST /auth/password/reset} — dat lai bang ma TOTP / ma khoi phuc. */
@@ -162,7 +214,12 @@ public final class ApiService {
     ) {
         ResetPasswordBody body = new ResetPasswordBody(
                 phoneNumber, code, newPassword, confirmPassword);
-        return call("POST auth/password/reset", false, false, () -> api.resetPassword(body));
+        return call(
+                "POST auth/password/reset",
+                false,
+                false,
+                () -> api.resetPassword(body)
+        );
     }
 
     /** {@code POST /auth/password/change} — doi (hoac dat lan dau) mat khau. */
@@ -175,7 +232,12 @@ public final class ApiService {
     ) {
         ChangePasswordBody body = new ChangePasswordBody(
                 newPassword, confirmPassword, currentPassword, totpCode);
-        return call("POST auth/password/change", true, false, () -> api.changePassword(body));
+        return call(
+                "POST auth/password/change",
+                true,
+                false,
+                () -> api.changePassword(body)
+        );
     }
 
     // ================================================================== google
@@ -184,7 +246,12 @@ public final class ApiService {
     @NonNull
     public ApiCall<GoogleLoginResult> loginWithGoogle(@NonNull String idToken) {
         GoogleLoginBody body = new GoogleLoginBody(idToken);
-        return call("POST auth/oauth/google", false, true, () -> api.loginWithGoogle(body));
+        return call(
+                "POST auth/oauth/google",
+                false,
+                true,
+                () -> api.loginWithGoogle(body)
+        );
     }
 
     /** {@code POST /auth/oauth/google/phone} — gan so dien thoai, nhan QR. */
@@ -197,7 +264,12 @@ public final class ApiService {
     ) {
         GooglePhoneLinkBody body =
                 GooglePhoneLinkBody.link(linkToken, phoneNumber, lastName, firstName);
-        return call("POST auth/oauth/google/phone", false, true, () -> api.linkGooglePhone(body));
+        return call(
+                "POST auth/oauth/google/phone",
+                false,
+                true,
+                () -> api.linkGooglePhone(body)
+        );
     }
 
     /** {@code POST /auth/oauth/google/phone/resume} — lay lai QR. */
@@ -232,7 +304,12 @@ public final class ApiService {
     /** {@code POST /auth/passkeys/login/options} - xin challenge dang nhap. */
     @NonNull
     public ApiCall<PasskeyOptions> passkeyLoginOptions() {
-        return call("POST auth/passkeys/login/options", false, true, api::passkeyLoginOptions);
+        return call(
+                "POST auth/passkeys/login/options",
+                false,
+                true,
+                api::passkeyLoginOptions
+        );
     }
 
     /** {@code POST /auth/passkeys/login/finish} - gui ket qua, nhan phien. */
@@ -242,13 +319,23 @@ public final class ApiService {
             @NonNull String credentialJson
     ) {
         PasskeyFinishBody body = new PasskeyFinishBody(requestId, credentialJson, null);
-        return call("POST auth/passkeys/login/finish", false, true, () -> api.passkeyLoginFinish(body));
+        return call(
+                "POST auth/passkeys/login/finish",
+                false,
+                true,
+                () -> api.passkeyLoginFinish(body)
+        );
     }
 
     /** {@code POST /auth/passkeys/register/options} - can dang nhap. */
     @NonNull
     public ApiCall<PasskeyOptions> passkeyRegisterOptions() {
-        return call("POST auth/passkeys/register/options", true, true, api::passkeyRegisterOptions);
+        return call(
+                "POST auth/passkeys/register/options",
+                true,
+                true,
+                api::passkeyRegisterOptions
+        );
     }
 
     /** {@code POST /auth/passkeys/register/finish} - can dang nhap. */
@@ -259,7 +346,12 @@ public final class ApiService {
             @Nullable String name
     ) {
         PasskeyFinishBody body = new PasskeyFinishBody(requestId, credentialJson, name);
-        return call("POST auth/passkeys/register/finish", true, true, () -> api.passkeyRegisterFinish(body));
+        return call(
+                "POST auth/passkeys/register/finish",
+                true,
+                true,
+                () -> api.passkeyRegisterFinish(body)
+        );
     }
 
     // =============================================================== tai khoan
@@ -273,34 +365,59 @@ public final class ApiService {
     @NonNull
     public ApiCall<User> updateProfile(@NonNull String lastName, @NonNull String firstName) {
         UpdateProfileBody body = new UpdateProfileBody(lastName, firstName);
-        return call("PUT users/me", true, true, () -> api.updateProfile(body));
+        return call(
+                "PUT users/me",
+                true,
+                true,
+                () -> api.updateProfile(body)
+        );
     }
 
     /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP hien tai. */
     @NonNull
     public ApiCall<User> changePhone(@NonNull String newPhone, @NonNull String code) {
         ChangePhoneBody body = new ChangePhoneBody(newPhone, code);
-        return call("PUT users/me/phone", true, true, () -> api.changePhone(body));
+        return call(
+                "PUT users/me/phone",
+                true,
+                true,
+                () -> api.changePhone(body)
+        );
     }
 
     /** {@code POST /users/me/google} — lien ket Google, chi lam duoc mot lan. */
     @NonNull
     public ApiCall<User> linkGoogle(@NonNull String idToken) {
         LinkGoogleBody body = new LinkGoogleBody(idToken);
-        return call("POST users/me/google", true, true, () -> api.linkGoogle(body));
+        return call(
+                "POST users/me/google",
+                true,
+                true,
+                () -> api.linkGoogle(body)
+        );
     }
 
     /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
     @NonNull
     public ApiCall<Void> deleteAccount(@Nullable String password) {
         DeleteAccountBody body = new DeleteAccountBody(password);
-        return call("DELETE users/me", true, false, () -> api.deleteAccount(body));
+        return call(
+                "DELETE users/me",
+                true,
+                false,
+                () -> api.deleteAccount(body)
+        );
     }
 
     /** {@code GET /health} — kiem tra API con song. */
     @NonNull
     public ApiCall<Map<String, Object>> health() {
-        return call("GET health", false, true, api::health);
+        return call(
+                "GET health",
+                false,
+                true,
+                api::health
+        );
     }
 
     // ================================================================== study
@@ -317,7 +434,12 @@ public final class ApiService {
     @NonNull
     public ApiCall<StudySession> startStudySession(@NonNull StudyActivityType type) {
         StartStudySessionBody body = new StartStudySessionBody(type);
-        return call("POST study-sessions/start", true, true, () -> api.startStudySession(body));
+        return call(
+                "POST study-sessions/start",
+                true,
+                true,
+                () -> api.startStudySession(body)
+        );
     }
 
     /** {@code POST /study-sessions/{id}/end} — ket thuc phien, chot so giay. */
@@ -357,7 +479,12 @@ public final class ApiService {
      */
     @NonNull
     public ApiCall<StudySession> heartbeatActive() {
-        return call("POST study-sessions/active/heartbeat", true, false, api::heartbeatActive);
+        return call(
+                "POST study-sessions/active/heartbeat",
+                true,
+                false,
+                api::heartbeatActive
+        );
     }
 
     /**
@@ -370,7 +497,12 @@ public final class ApiService {
      */
     @NonNull
     public ApiCall<StudySession> activeStudySession() {
-        return call("GET study-sessions/active", true, false, api::activeStudySession);
+        return call(
+                "GET study-sessions/active",
+                true,
+                false,
+                api::activeStudySession
+        );
     }
 
     /**
@@ -443,8 +575,12 @@ public final class ApiService {
             @NonNull String month,
             @NonNull String timeZone
     ) {
-        return call("GET study-sessions/statistics", true, true,
-                () -> api.studyStatistics(month, timeZone));
+        return call(
+                "GET study-sessions/statistics",
+                true,
+                true,
+                () -> api.studyStatistics(month, timeZone)
+        );
     }
 
     // ============================================================== muc tieu
@@ -452,7 +588,12 @@ public final class ApiService {
     /** {@code GET /study-goals} - muc tieu hieu luc cua {@code date} (yyyy-MM-dd). */
     @NonNull
     public ApiCall<List<StudyGoal>> studyGoals(@NonNull String date, @NonNull String timeZone) {
-        return call("GET study-goals", true, true, () -> api.studyGoals(date, timeZone));
+        return call(
+                "GET study-goals",
+                true,
+                true,
+                () -> api.studyGoals(date, timeZone)
+        );
     }
 
     /** {@code GET /study-goals/week} - 7 ngay bat dau tu {@code start}. */
@@ -461,7 +602,12 @@ public final class ApiService {
             @NonNull String start,
             @NonNull String timeZone
     ) {
-        return call("GET study-goals/week", true, true, () -> api.studyGoalWeek(start, timeZone));
+        return call(
+                "GET study-goals/week",
+                true,
+                true,
+                () -> api.studyGoalWeek(start, timeZone)
+        );
     }
 
     /** {@code POST /study-goals} - tao muc tieu. */
@@ -470,7 +616,12 @@ public final class ApiService {
             @NonNull StudyGoalBody body,
             @NonNull String timeZone
     ) {
-        return call("POST study-goals", true, true, () -> api.createStudyGoal(timeZone, body));
+        return call(
+                "POST study-goals",
+                true,
+                true,
+                () -> api.createStudyGoal(timeZone, body)
+        );
     }
 
     /** {@code PUT /study-goals/{id}} - sua chi so. */
@@ -491,7 +642,12 @@ public final class ApiService {
     /** {@code DELETE /study-goals/{id}} - xoa; server tra 204 khong body. */
     @NonNull
     public ApiCall<Void> deleteStudyGoal(long id) {
-        return call("DELETE study-goals/" + id, true, false, () -> api.deleteStudyGoal(id));
+        return call(
+                "DELETE study-goals/" + id,
+                true,
+                false,
+                () -> api.deleteStudyGoal(id)
+        );
     }
 
     // ================================================================== lich
@@ -502,7 +658,12 @@ public final class ApiService {
             @NonNull String from,
             @NonNull String to
     ) {
-        return call("GET schedule-events", true, true, () -> api.scheduleEvents(from, to));
+        return call(
+                "GET schedule-events",
+                true,
+                true,
+                () -> api.scheduleEvents(from, to)
+        );
     }
 
     /** {@code PUT /schedule-events/{id}} - idempotent, goi lai an toan khi mang chap chon. */
@@ -562,7 +723,12 @@ public final class ApiService {
 
     @NonNull
     public ApiCall<FlashcardSetRemote> createFlashcardSet(@NonNull FlashcardSetBody body) {
-        return call("POST flashcards/sets", true, true, () -> api.createFlashcardSet(body));
+        return call(
+                "POST flashcards/sets",
+                true,
+                true,
+                () -> api.createFlashcardSet(body)
+        );
     }
 
     /** {@code POST /flashcards/sets/import} - {@code content} la byte tho cua tep (toi da 5 MB). */
@@ -585,7 +751,12 @@ public final class ApiService {
 
     @NonNull
     public ApiCall<FlashcardSetRemote> flashcardSet(long id) {
-        return call("GET flashcards/sets/" + id, true, true, () -> api.flashcardSet(id));
+        return call(
+                "GET flashcards/sets/" + id,
+                true,
+                true,
+                () -> api.flashcardSet(id)
+        );
     }
 
     @NonNull
@@ -623,7 +794,12 @@ public final class ApiService {
 
     @NonNull
     public ApiCall<FlashcardRemote> updateFlashcard(long id, @NonNull FlashcardInputBody body) {
-        return call("PUT flashcards/cards/" + id, true, true, () -> api.updateFlashcard(id, body));
+        return call(
+                "PUT flashcards/cards/" + id,
+                true,
+                true,
+                () -> api.updateFlashcard(id, body)
+        );
     }
 
     @NonNull
@@ -661,7 +837,12 @@ public final class ApiService {
 
     @NonNull
     public ApiCall<List<FlashcardFolderRemote>> flashcardFolders() {
-        return call("GET flashcards/folders", true, true, api::flashcardFolders);
+        return call(
+                "GET flashcards/folders",
+                true,
+                true,
+                api::flashcardFolders
+        );
     }
 
     @NonNull
@@ -694,6 +875,214 @@ public final class ApiService {
                 true,
                 false,
                 () -> api.deleteFlashcardFolder(id)
+        );
+    }
+
+    // =================================================================== test
+
+    /** {@code GET /public/tests} — danh sach de thi cong khai, khong can Bearer. */
+    @NonNull
+    public ApiCall<TestPage<TestSummaryRemote>> publicTests(
+            @Nullable String query,
+            int page,
+            int size
+    ) {
+        return call(
+                "GET public/tests",
+                false,
+                true,
+                () -> api.publicTests(query, page, size)
+        );
+    }
+
+    /** {@code GET /public/tests/{id}} — chi tiet de thi cong khai kem cau hoi. */
+    @NonNull
+    public ApiCall<TestDetailRemote> publicTest(long id) {
+        return call(
+                "GET public/tests/" + id,
+                false,
+                true,
+                () -> api.publicTest(id)
+        );
+    }
+
+    /** {@code GET /public/tests/code/{code}} — tim de thi cong khai theo ma. */
+    @NonNull
+    public ApiCall<TestDetailRemote> publicTestByCode(@NonNull String code) {
+        return call(
+                "GET public/tests/code/" + code,
+                false,
+                true,
+                () -> api.publicTestByCode(code)
+        );
+    }
+
+    /** {@code GET /tests/mine} — danh sach de thi cua toi (status co the null). */
+    @NonNull
+    public ApiCall<TestPage<TestSummaryRemote>> myTests(
+            @Nullable String status,
+            int page,
+            int size
+    ) {
+        return call(
+                "GET tests/mine",
+                true,
+                true,
+                () -> api.myTests(status, page, size)
+        );
+    }
+
+    /** {@code POST /tests} — tao de thi moi o trang thai DRAFT. */
+    @NonNull
+    public ApiCall<TestSummaryRemote> createTest(@NonNull CreateTestBody body) {
+        return call(
+                "POST tests",
+                true,
+                true,
+                () -> api.createTest(body)
+        );
+    }
+
+    /** {@code GET /tests/{id}} — thong tin de thi cua chu so huu. */
+    @NonNull
+    public ApiCall<TestSummaryRemote> ownedTest(long id) {
+        return call(
+                "GET tests/" + id,
+                true,
+                true,
+                () -> api.ownedTest(id)
+        );
+    }
+
+    /** {@code PATCH /tests/{id}} — cap nhat thong tin de thi DRAFT. */
+    @NonNull
+    public ApiCall<TestSummaryRemote> updateTest(long id, @NonNull UpdateTestBody body) {
+        return call(
+                "PATCH tests/" + id,
+                true,
+                true,
+                () -> api.updateTest(id, body)
+        );
+    }
+
+    /** {@code DELETE /tests/{id}} — xoa de thi, server tra 204. */
+    @NonNull
+    public ApiCall<Void> deleteTest(long id) {
+        return call(
+                "DELETE tests/" + id,
+                true,
+                false,
+                () -> api.deleteTest(id)
+        );
+    }
+
+    /** {@code GET /tests/{id}/questions} — danh sach cau hoi cua chu so huu. */
+    @NonNull
+    public ApiCall<List<OwnerQuestionRemote>> ownedTestQuestions(long id) {
+        return call(
+                "GET tests/" + id + "/questions",
+                true,
+                true,
+                () -> api.ownedTestQuestions(id)
+        );
+    }
+
+    /** {@code POST /tests/{id}/questions/bulk} — them hang loat cau hoi vao de DRAFT. */
+    @NonNull
+    public ApiCall<List<OwnerQuestionRemote>> addQuestionsBulk(
+            long testId,
+            @NonNull BulkQuestionsBody body
+    ) {
+        return call(
+                "POST tests/" + testId + "/questions/bulk",
+                true,
+                true,
+                () -> api.addQuestionsBulk(testId, body)
+        );
+    }
+
+    /** {@code POST /tests/{id}/publish} — xuat ban de thi DRAFT. */
+    @NonNull
+    public ApiCall<TestSummaryRemote> publishTest(long testId) {
+        return call(
+                "POST tests/" + testId + "/publish",
+                true,
+                true,
+                () -> api.publishTest(testId)
+        );
+    }
+
+    /** {@code POST /tests/{id}/attempts} — bat dau hoac tiep tuc luot lam bai. */
+    @NonNull
+    public ApiCall<TestAttemptRemote> startTestAttempt(long testId) {
+        return call(
+                "POST tests/" + testId + "/attempts",
+                true,
+                true,
+                () -> api.startTestAttempt(testId)
+        );
+    }
+
+    /** {@code PUT /attempts/{id}/answer} — luu dap an cho mot cau hoi. */
+    @NonNull
+    public ApiCall<JsonElement> saveTestAnswer(
+            long attemptId,
+            long questionId,
+            long optionId
+    ) {
+        SaveAnswerBody body = new SaveAnswerBody(questionId, optionId);
+        return call(
+                "PUT attempts/" + attemptId + "/answer",
+                true,
+                true,
+                () -> api.saveTestAnswer(attemptId, body)
+        );
+    }
+
+    /** {@code POST /attempts/{id}/submit} — nop bai va cham diem. */
+    @NonNull
+    public ApiCall<TestAttemptRemote> submitTestAttempt(long attemptId) {
+        return call(
+                "POST attempts/" + attemptId + "/submit",
+                true,
+                true,
+                () -> api.submitTestAttempt(attemptId)
+        );
+    }
+
+    /** {@code GET /attempts/{id}/result} — ket qua luot lam bai da nop. */
+    @NonNull
+    public ApiCall<TestAttemptRemote> testAttemptResult(long attemptId) {
+        return call(
+                "GET attempts/" + attemptId + "/result",
+                true,
+                true,
+                () -> api.testAttemptResult(attemptId)
+        );
+    }
+
+    /** {@code GET /attempts/mine} — danh sach luot lam bai da hoan thanh. */
+    @NonNull
+    public ApiCall<TestPage<TestAttemptMineRemote>> myTestAttempts(int page, int size) {
+        return call(
+                "GET attempts/mine",
+                true,
+                true,
+                () -> api.myTestAttempts(page, size)
+        );
+    }
+
+    /** {@code GET /attempts/{id}/review} — xem lai dap an luot lam bai. */
+    @NonNull
+    public ApiCall<TestReviewRemote> reviewTestAttempt(
+            long attemptId,
+            @NonNull String filter
+    ) {
+        return call(
+                "GET attempts/" + attemptId + "/review",
+                true,
+                true,
+                () -> api.reviewTestAttempt(attemptId, filter)
         );
     }
 
@@ -748,12 +1137,21 @@ public final class ApiService {
         }
     }
 
+    /**
+     * khởi tạo instance call có kiểu generic để nhận các request
+     * description: mô tả endpoint của request
+     * requiresAuth: có yêu cầu đăng nhập hay không
+     * expectsData: có yêu cầu server trả về dữ liệu hay không
+     * factory: hàm tạo request
+     */
     @NonNull
     private static <T> ApiCall<T> call(
-            @NonNull String description,
+            @NonNull
+            String description,
             boolean requiresAuth,
             boolean expectsData,
-            @NonNull ApiCall.Factory<T> factory
+            @NonNull
+            ApiCall.Factory<T> factory
     ) {
         return new ApiCall<>(factory, description, requiresAuth, expectsData);
     }

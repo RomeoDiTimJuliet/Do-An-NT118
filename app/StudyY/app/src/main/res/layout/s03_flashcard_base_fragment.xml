@@ -183,29 +183,33 @@
                     android:focusable="true" />
             </RelativeLayout>
 
-            <!-- Include 1: Tất cả bộ thẻ (All Item - visibility="visible") -->
-            <include
-                android:id="@+id/inc_flashcard_all_item"
-                layout="@layout/s03_flashcard_all_item"
+            <FrameLayout
+                android:id="@+id/fl_flashcard_tab_content"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
                 android:layout_marginTop="@dimen/_10sdp"
-                android:visibility="visible"
                 app:layout_constraintTop_toBottomOf="@id/rl_flashcard_section_title"
+                app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                app:layout_constraintEnd_toEndOf="parent">
 
-            <!-- Include 2: Bộ thẻ của tôi (Mine Item - visibility="gone") -->
-            <include
-                android:id="@+id/inc_flashcard_mine_item"
-                layout="@layout/s03_flashcard_mine_item"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@id/rl_flashcard_section_title"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
+                <!-- Include 1: Tất cả bộ thẻ (All Item - visibility="visible") -->
+                <include
+                    android:id="@+id/inc_flashcard_all_item"
+                    layout="@layout/s03_flashcard_all_tab_page"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="visible" />
+
+                <!-- Include 2: Bộ thẻ của tôi (Mine Item - visibility="gone") -->
+                <include
+                    android:id="@+id/inc_flashcard_mine_item"
+                    layout="@layout/s03_flashcard_mine_tab_page"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+            </FrameLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>

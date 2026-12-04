@@ -163,190 +163,18 @@
                 app:layout_constraintTop_toBottomOf="@id/et_flashcard_description"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Container danh sách Flashcard xếp dọc (LinearLayout) -->
-            <LinearLayout
-                android:id="@+id/ll_flashcard_container"
+            <!-- Container danh sách Flashcard (RecyclerView) -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_flashcard_cards_container"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                app:layout_constraintTop_toBottomOf="@+id/iv_flashcard_divider"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/s03_flashcard_card_input_item"
+                app:layout_constraintTop_toBottomOf="@id/iv_flashcard_divider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
-
-                <!-- Card 1: Thẻ 1 -->
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/cl_flashcard_card_1"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/_16sdp"
-                    android:layout_marginTop="@dimen/_16sdp"
-                    android:layout_marginEnd="@dimen/_16sdp"
-                    android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_light"
-                    android:padding="@dimen/_12sdp"
-                    app:layout_constraintTop_toBottomOf="@id/iv_flashcard_divider"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent">
-
-                    <!-- Card 1 Header: Title & Trash -->
-                    <TextView
-                        android:id="@+id/tv_flashcard_card_title_1"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/roboto"
-                        android:letterSpacing="0"
-                        android:text="@string/tv_flashcard_card_title_1"
-                        android:textColor="@color/study_title_dark"
-                        android:textSize="@dimen/_13ssp"
-                        android:textStyle="bold"
-                        android:includeFontPadding="false"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
-
-                    <!-- Card 1 Front: Dot & Label -->
-                    <ImageView
-                        android:id="@+id/iv_flashcard_dot_front_1"
-                        android:layout_width="@dimen/_5sdp"
-                        android:layout_height="@dimen/_5sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:src="@drawable/ic_dot_indicator"
-                        android:scaleType="fitCenter"
-                        android:contentDescription="@string/iv_flashcard_dot_front_1"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_card_title_1" />
-
-                    <TextView
-                        android:id="@+id/tv_flashcard_front_label_1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_6sdp"
-                        android:fontFamily="@font/roboto"
-                        android:letterSpacing="0"
-                        android:text="@string/tv_flashcard_front_label_1"
-                        android:textColor="@color/study_muted"
-                        android:textSize="@dimen/_10ssp"
-                        android:includeFontPadding="false"
-                        app:layout_constraintStart_toEndOf="@id/iv_flashcard_dot_front_1"
-                        app:layout_constraintTop_toTopOf="@id/iv_flashcard_dot_front_1"
-                        app:layout_constraintBottom_toBottomOf="@id/iv_flashcard_dot_front_1" />
-
-                    <!-- Card 1 Front: Input + Image Button -->
-                    <LinearLayout
-                        android:id="@+id/ll_flashcard_front_1"
-                        android:layout_width="0dp"
-                        android:layout_height="@dimen/_32sdp"
-                        android:layout_marginTop="@dimen/_6sdp"
-                        android:orientation="horizontal"
-                        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_front_label_1"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent">
-
-                        <EditText
-                            android:id="@+id/et_flashcard_term_1"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_light"
-                            android:backgroundTint="@null"
-                            android:fontFamily="@font/roboto"
-                            android:gravity="center_vertical"
-                            android:hint="@string/et_flashcard_term_1"
-                            android:textColor="@color/study_navy"
-                            android:textColorHint="@color/study_muted"
-                            android:textSize="@dimen/_11ssp"
-                            android:paddingStart="@dimen/_8sdp"
-                            android:paddingEnd="@dimen/_8sdp"
-                            android:singleLine="true"
-                            android:inputType="text"
-                            android:importantForAutofill="no" />
-
-                        <ImageView
-                            android:id="@+id/btn_flashcard_image_front_1"
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="@dimen/_6sdp"
-                            android:padding="@dimen/_7sdp"
-                            android:background="@drawable/bg_rectangle_8radius_blue_tint_stroke_blue_tint"
-                            android:src="@drawable/ic_image_picker"
-                            android:scaleType="fitCenter"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:contentDescription="@string/btn_flashcard_image_front_1" />
-                    </LinearLayout>
-
-                    <!-- Card 1 Back: Dot & Label -->
-                    <ImageView
-                        android:id="@+id/iv_flashcard_dot_back_1"
-                        android:layout_width="@dimen/_5sdp"
-                        android:layout_height="@dimen/_5sdp"
-                        android:layout_marginTop="@dimen/_12sdp"
-                        android:src="@drawable/ic_dot_indicator"
-                        android:scaleType="fitCenter"
-                        android:contentDescription="@string/iv_flashcard_dot_back_1"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/ll_flashcard_front_1" />
-
-                    <TextView
-                        android:id="@+id/tv_flashcard_back_label_1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_6sdp"
-                        android:fontFamily="@font/roboto"
-                        android:letterSpacing="0"
-                        android:text="@string/tv_flashcard_back_label_1"
-                        android:textColor="@color/study_muted"
-                        android:textSize="@dimen/_10ssp"
-                        android:includeFontPadding="false"
-                        app:layout_constraintStart_toEndOf="@id/iv_flashcard_dot_back_1"
-                        app:layout_constraintTop_toTopOf="@id/iv_flashcard_dot_back_1"
-                        app:layout_constraintBottom_toBottomOf="@id/iv_flashcard_dot_back_1" />
-
-                    <!-- Card 1 Back: Input + Image Button -->
-                    <LinearLayout
-                        android:id="@+id/ll_flashcard_back_1"
-                        android:layout_width="0dp"
-                        android:layout_height="@dimen/_32sdp"
-                        android:layout_marginTop="@dimen/_6sdp"
-                        android:orientation="horizontal"
-                        app:layout_constraintTop_toBottomOf="@id/tv_flashcard_back_label_1"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent">
-
-                        <EditText
-                            android:id="@+id/et_flashcard_definition_1"
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_rectangle_8radius_white_stroke_slate_light"
-                            android:backgroundTint="@null"
-                            android:fontFamily="@font/roboto"
-                            android:gravity="center_vertical"
-                            android:hint="@string/et_flashcard_definition_1"
-                            android:textColor="@color/study_navy"
-                            android:textColorHint="@color/study_muted"
-                            android:textSize="@dimen/_11ssp"
-                            android:paddingStart="@dimen/_8sdp"
-                            android:paddingEnd="@dimen/_8sdp"
-                            android:singleLine="true"
-                            android:inputType="text"
-                            android:importantForAutofill="no" />
-
-                        <ImageView
-                            android:id="@+id/btn_flashcard_image_back_1"
-                            android:layout_width="@dimen/_32sdp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="@dimen/_6sdp"
-                            android:padding="@dimen/_7sdp"
-                            android:background="@drawable/bg_rectangle_8radius_blue_tint_stroke_blue_tint"
-                            android:src="@drawable/ic_image_picker"
-                            android:scaleType="fitCenter"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:contentDescription="@string/btn_flashcard_image_back_1" />
-                    </LinearLayout>
-                </androidx.constraintlayout.widget.ConstraintLayout>
-
-            </LinearLayout>
+                app:layout_constraintEnd_toEndOf="parent" />
 
             <!-- Row 2 Buttons: Import & Thêm flashcard -->
             <LinearLayout
@@ -357,7 +185,7 @@
                 android:layout_marginTop="@dimen/_16sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 android:orientation="horizontal"
-                app:layout_constraintTop_toBottomOf="@id/ll_flashcard_container"
+                app:layout_constraintTop_toBottomOf="@id/rv_flashcard_cards_container"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 

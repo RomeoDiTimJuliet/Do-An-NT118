@@ -1,71 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/ll_test_manual_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
     android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
     android:padding="@dimen/_14sdp"
     android:layout_marginBottom="@dimen/_14sdp">
 
     <!-- Header câu hỏi: Số thứ tự + badge kiểu trắc nghiệm + nút xóa câu -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:id="@+id/tv_test_index"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
+        android:text="@string/tv_question_index"
+        tools:text="Câu hỏi 01"
+        android:textSize="@dimen/_14ssp"
+        android:textColor="#ff18233c"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 
-        <TextView
-            android:id="@+id/tv_test_index"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tv_question_index"
-            tools:text="Câu hỏi 01"
-            android:textSize="@dimen/_14ssp"
-            android:textColor="#ff18233c"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
+    <TextView
+        android:id="@+id/tv_test_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_8sdp"
+        android:background="@drawable/bg_rectangle_8radius_blue_light"
+        android:paddingStart="@dimen/_8sdp"
+        android:paddingEnd="@dimen/_8sdp"
+        android:paddingTop="@dimen/_3sdp"
+        android:paddingBottom="@dimen/_3sdp"
+        android:text="@string/tv_question_type"
+        android:textColor="@color/study_blue"
+        android:textSize="@dimen/_9ssp"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toTopOf="@id/tv_test_index"
+        app:layout_constraintBottom_toBottomOf="@id/tv_test_index"
+        app:layout_constraintStart_toEndOf="@id/tv_test_index" />
 
-        <TextView
-            android:id="@+id/tv_test_type"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_8sdp"
-            android:background="@drawable/bg_rectangle_8radius_blue_light"
-            android:paddingStart="@dimen/_8sdp"
-            android:paddingEnd="@dimen/_8sdp"
-            android:paddingTop="@dimen/_3sdp"
-            android:paddingBottom="@dimen/_3sdp"
-            android:text="@string/tv_question_type"
-            android:textColor="@color/study_blue"
-            android:textSize="@dimen/_9ssp"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <TextView
-            android:id="@+id/btn_test_delete_question"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_delete_question"
-            android:textSize="@dimen/_11ssp"
-            android:textColor="#ffef4444"
-            android:fontFamily="@font/roboto"
-            android:includeFontPadding="false"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="@dimen/_4sdp" />
-    </LinearLayout>
+    <TextView
+        android:id="@+id/btn_test_delete_question"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_delete_question"
+        android:textSize="@dimen/_11ssp"
+        android:textColor="#ffef4444"
+        android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="@dimen/_4sdp"
+        app:layout_constraintTop_toTopOf="@id/tv_test_index"
+        app:layout_constraintBottom_toBottomOf="@id/tv_test_index"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Tiêu đề câu hỏi -->
     <TextView
+        android:id="@+id/tv_title_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
@@ -73,17 +70,18 @@
         android:textSize="@dimen/_10ssp"
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
-        android:includeFontPadding="false" />
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/tv_test_index"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <EditText
         android:id="@+id/et_test_title"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:minHeight="@dimen/_40sdp"
         android:layout_marginTop="@dimen/_4sdp"
         android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
         android:hint="@string/et_question_title"
-        
         android:textColor="#ff18233c"
         android:textColorHint="#ff5f6b84"
         android:textSize="@dimen/_11ssp"
@@ -95,10 +93,14 @@
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
         android:inputType="textMultiLine"
-        android:importantForAutofill="no" />
+        android:importantForAutofill="no"
+        app:layout_constraintTop_toBottomOf="@id/tv_title_label"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Tiêu đề phần đáp án -->
     <TextView
+        android:id="@+id/tv_answers_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_12sdp"
@@ -107,9 +109,12 @@
         android:textColor="#ff18233c"
         android:textStyle="bold"
         android:fontFamily="@font/roboto"
-        android:includeFontPadding="false" />
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/et_test_title"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
+        android:id="@+id/tv_answers_hint"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_2sdp"
@@ -117,40 +122,47 @@
         android:textSize="@dimen/_9ssp"
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
-        android:includeFontPadding="false" />
+        android:includeFontPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/tv_answers_label"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <!-- Đáp án A -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ll_choice_a"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_6sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
         android:paddingStart="@dimen/_8sdp"
-        android:paddingEnd="@dimen/_8sdp">
+        android:paddingEnd="@dimen/_8sdp"
+        app:layout_constraintTop_toBottomOf="@id/tv_answers_hint"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
+            android:id="@+id/tv_choice_a_label"
             android:layout_width="@dimen/_22sdp"
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            tools:text="A"
+            android:text="A"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <EditText
             android:id="@+id/et_test_choice_a"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_height="0dp"
             android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:background="@null"
             android:hint="@string/et_choice_a"
-            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -158,48 +170,63 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:inputType="text"
-            android:importantForAutofill="no" />
+            android:importantForAutofill="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_choice_a_label"
+            app:layout_constraintEnd_toStartOf="@id/cb_test_choice_a" />
 
         <CheckBox
             android:id="@+id/cb_test_choice_a"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@null"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="@string/cb_choice_a" />
-    </LinearLayout>
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:contentDescription="@string/cb_choice_a"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Đáp án B -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ll_choice_b"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_6sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
         android:paddingStart="@dimen/_8sdp"
-        android:paddingEnd="@dimen/_8sdp">
+        android:paddingEnd="@dimen/_8sdp"
+        app:layout_constraintTop_toBottomOf="@id/ll_choice_a"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
+            android:id="@+id/tv_choice_b_label"
             android:layout_width="@dimen/_22sdp"
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="@string/cb_choice_a_2"
+            android:text="B"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <EditText
             android:id="@+id/et_test_choice_b"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_height="0dp"
             android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:background="@null"
             android:hint="@string/et_choice_b"
-            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -207,48 +234,63 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:inputType="text"
-            android:importantForAutofill="no" />
+            android:importantForAutofill="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_choice_b_label"
+            app:layout_constraintEnd_toStartOf="@id/cb_test_choice_b" />
 
         <CheckBox
             android:id="@+id/cb_test_choice_b"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@null"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="@string/cb_choice_b" />
-    </LinearLayout>
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:contentDescription="@string/cb_choice_b"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Đáp án C -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ll_choice_c"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_6sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
         android:paddingStart="@dimen/_8sdp"
-        android:paddingEnd="@dimen/_8sdp">
+        android:paddingEnd="@dimen/_8sdp"
+        app:layout_constraintTop_toBottomOf="@id/ll_choice_b"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
+            android:id="@+id/tv_choice_c_label"
             android:layout_width="@dimen/_22sdp"
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="@string/cb_choice_b_2"
+            android:text="C"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <EditText
             android:id="@+id/et_test_choice_c"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_height="0dp"
             android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:background="@null"
             android:hint="@string/et_choice_c"
-            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -256,48 +298,63 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:inputType="text"
-            android:importantForAutofill="no" />
+            android:importantForAutofill="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_choice_c_label"
+            app:layout_constraintEnd_toStartOf="@id/cb_test_choice_c" />
 
         <CheckBox
             android:id="@+id/cb_test_choice_c"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@null"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="@string/cb_choice_c" />
-    </LinearLayout>
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:contentDescription="@string/cb_choice_c"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Đáp án D -->
-    <LinearLayout
-        android:layout_width="match_parent"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/ll_choice_d"
+        android:layout_width="0dp"
         android:layout_height="@dimen/_38sdp"
         android:layout_marginTop="@dimen/_6sdp"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:background="@drawable/bg_rectangle_14radius_white_stroke_slate_border"
         android:paddingStart="@dimen/_8sdp"
-        android:paddingEnd="@dimen/_8sdp">
+        android:paddingEnd="@dimen/_8sdp"
+        app:layout_constraintTop_toBottomOf="@id/ll_choice_c"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
+            android:id="@+id/tv_choice_d_label"
             android:layout_width="@dimen/_22sdp"
             android:layout_height="@dimen/_22sdp"
             android:background="@drawable/bg_rectangle_8radius_app_bg_light"
             android:gravity="center"
-            android:text="@string/cb_choice_c_2"
+            android:text="D"
             android:textColor="#ff18233c"
             android:textSize="@dimen/_11ssp"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
-            android:includeFontPadding="false" />
+            android:includeFontPadding="false"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <EditText
             android:id="@+id/et_test_choice_d"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_height="0dp"
             android:layout_marginStart="@dimen/_8sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
             android:background="@null"
             android:hint="@string/et_choice_d"
-            
             android:textColor="#ff18233c"
             android:textColorHint="#ff5f6b84"
             android:textSize="@dimen/_11ssp"
@@ -305,20 +362,30 @@
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false"
             android:inputType="text"
-            android:importantForAutofill="no" />
+            android:importantForAutofill="no"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tv_choice_d_label"
+            app:layout_constraintEnd_toStartOf="@id/cb_test_choice_d" />
 
         <CheckBox
             android:id="@+id/cb_test_choice_d"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@null"
             android:buttonTint="@color/study_blue"
-            android:contentDescription="@string/cb_choice_d" />
-    </LinearLayout>
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:contentDescription="@string/cb_choice_d"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- Ghi chú đáp án đúng đã chọn -->
     <TextView
         android:id="@+id/tv_test_correct_answer_note"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_10sdp"
         tools:text="Đáp án đúng: B"
@@ -326,6 +393,9 @@
         android:textColor="@color/study_blue"
         android:fontFamily="@font/roboto"
         android:includeFontPadding="false"
-        android:visibility="invisible"/>
+        android:visibility="invisible"
+        app:layout_constraintTop_toBottomOf="@id/ll_choice_d"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

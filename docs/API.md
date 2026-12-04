@@ -880,9 +880,11 @@ Bản release ký bằng keystore khác nên phải thêm origin tương ứng.
 
 ### 3.2. Nhóm học tập — study service
 
-Ba nhóm dưới đây chạy ở study service (cổng 8082). App vẫn gọi qua cùng Base URL
-production: auth backend chuyển tiếp `/study-goals`, `/schedule-events` và
-`/flashcards/**` sang study service và giữ nguyên header `Authorization`. Mọi
+Mục tiêu và Lịch chạy ở Time service (`backend/Time`, cổng 8082); Flashcard chạy ở
+Flashcard service (`backend/Flashcard`, cổng 8084, đã tách khỏi Time). App vẫn gọi
+qua cùng Base URL production: auth backend chuyển tiếp `/study-goals`,
+`/schedule-events` và `/flashcards/**` sang service tương ứng (proxy hiện vẫn trỏ
+`/flashcards/**` tới 8082, cần đổi sang 8084 khi deploy Flashcard) và giữ nguyên header `Authorization`. Mọi
 endpoint đều cần token. Response dùng envelope ở mục 1.1. Request `DELETE` thành
 công trả `204`, không có body.
 
@@ -1138,6 +1140,61 @@ tối đa 1 MB; server kiểm tra magic byte và bỏ qua `Content-Type` của c
 Migration liên quan: `v10` tạo bảng `study.flashcard_images`.
 
 ---
+
+### 3.3. Bài kiểm tra — Test Service (đi qua Auth Proxy)
+
+Các endpoint Test được gọi qua cùng Base URL của ứng dụng. Auth Service chuyển tiếp request sang Test Service nội bộ và giữ nguyên Bearer token.
+
+| Method | Endpoint | Quyền | Mô tả |
+|---|---|---|---|
+| GET | `/public/tests?q={keyword}&page=0&size=10` | Công khai | Tìm kiếm bài kiểm tra đã xuất bản |
+| GET | `/public/tests/{testId}` | Công khai | Chi tiết bài kiểm tra |
+| GET | `/public/tests/code/{code}` | Công khai | Tìm bài kiểm tra bằng mã chia sẻ |
+| POST | `/tests` | Bearer | Tạo bài kiểm tra nháp |
+| GET | `/tests/mine?status=DRAFT&page=0&size=10` | Bearer | Danh sách bài kiểm tra do mình tạo; bỏ `status` để lấy mọi trạng thái |
+| GET | `/tests/{testId}` | Bearer | Chi tiết bài kiểm tra của chủ sở hữu |
+| PATCH | `/tests/{testId}` | Bearer | Cập nhật bài kiểm tra nháp |
+| POST | `/tests/{testId}/publish` | Bearer | Xuất bản bài kiểm tra |
+| POST | `/tests/{testId}/questions` | Bearer | Thêm một câu hỏi |
+| POST | `/tests/{testId}/questions/bulk` | Bearer | Tạo nhiều câu hỏi và đáp án trong một transaction |
+| GET | `/tests/{testId}/questions` | Bearer | Lấy câu hỏi của bài do mình sở hữu |
+| POST | `/tests/{testId}/questions/{questionId}/options` | Bearer | Thêm đáp án cho một câu hỏi |
+| POST | `/tests/{testId}/attempts` | Bearer | Bắt đầu hoặc tiếp tục lượt làm bài |
+| PUT | `/attempts/{attemptId}/answer` | Bearer | Lưu hoặc đổi đáp án |
+| POST | `/attempts/{attemptId}/submit` | Bearer | Nộp bài; lượt hết giờ được tự đóng với `TIME_EXPIRED` |
+| GET | `/attempts/{attemptId}/result` | Bearer | Xem kết quả lượt đã nộp |
+| GET | `/attempts/{attemptId}/review?filter=all` | Bearer | Xem lại câu trả lời |
+| GET | `/attempts/mine?page=0&size=10` | Bearer | Danh sách lượt đã hoàn thành của người dùng |
+
+#### Bulk create questions
+
+`POST /tests/{testId}/questions/bulk` yêu cầu bài kiểm tra thuộc người dùng hiện tại và vẫn ở trạng thái có thể chỉnh sửa (DRAFT).
+
+Body:
+
+```json
+{
+  "questions": [
+    {
+      "content": "Câu hỏi thứ nhất?",
+      "options": [
+        { "content": "Đáp án A", "correct": true },
+        { "content": "Đáp án B", "correct": false }
+      ]
+    }
+  ]
+}
+```
+
+Quy tắc: danh sách câu hỏi không được rỗng; nội dung mỗi câu hỏi/đáp án không được rỗng; mỗi câu có ít nhất 2 đáp án và đúng 1 đáp án đúng. Backend tự sinh thứ tự câu hỏi/đáp án. Toàn bộ request là một transaction: nếu bất kỳ câu hỏi nào không hợp lệ hoặc lưu thất bại, toàn bộ thay đổi bị rollback và `questionCount` không tăng.
+
+#### Completed attempts
+
+`GET /attempts/mine?page=0&size=10` chỉ trả các lượt có status `SUBMITTED`, bao gồm cả lượt người dùng nộp và lượt tự đóng do hết thời gian. Lượt `IN_PROGRESS` không xuất hiện. Mỗi phần tử có `attemptId`, `testId`, `title`, `correctCount`, `totalQuestions`, `submittedAt`.
+
+Mọi response thành công của Test API dùng envelope `{ "success": true, "message": "...", "data": ... }`; lỗi dùng `success=false`, `data=null` và có thể kèm `errors` / `timestamp`.
+
+> Bookmark / Saved tests không nằm trong phạm vi backend của đợt này.
 
 ## 4. Nhóm API quản trị — `/admin`
 

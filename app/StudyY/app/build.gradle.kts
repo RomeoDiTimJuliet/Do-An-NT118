@@ -97,6 +97,7 @@ android {
         }
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -152,6 +153,7 @@ dependencies {
     implementation(libs.zxing)
     // Phong goi: WebRTC qua LiveKit (server tu host o lk.finnvnoi.top).
     implementation(libs.livekit)
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
     implementation(libs.fragment)

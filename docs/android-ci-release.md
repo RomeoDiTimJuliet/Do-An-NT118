@@ -12,9 +12,13 @@ APK debug được lưu trong GitHub Actions artifact trong 14 ngày.
 
 Runner GitHub hiện dùng Android SDK 36 cho CI/release; cấu hình mặc định của app vẫn giữ SDK 37 và có thể build local khi SDK 37 được cài.
 
+Các workflow mẫu Azure/Package/AI không có cấu hình triển khai thật đã được bỏ để không tạo check đỏ giả. Maven CI chỉ build các backend POM thực tế trong `backend/`.
+
 ## Release
 
 Workflow [`android-release.yml`](../.github/workflows/android-release.yml) chạy khi push tag SemVer dạng `v1.2.3`. Workflow ký `release` APK và tạo GitHub Release có file `StudyY-1.2.3.apk`.
+
+Release cũng đính kèm file SHA-256 để kiểm tra APK sau khi tải.
 
 Tạo bốn repository secrets:
 

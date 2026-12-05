@@ -1,5 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
+
+    //add the google services gradle plugin
+    id("com.google.gms.google-services")
 }
 
 // Backend base URL. Override at build time with:
@@ -97,6 +100,9 @@ dependencies {
     implementation(libs.zxing)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
+    //import the firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-analytics")
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.mockwebserver)

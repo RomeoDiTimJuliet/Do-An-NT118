@@ -41,15 +41,28 @@ public class GroupProxyController {
         this.restClient = RestClient.builder().baseUrl(baseUrl).requestFactory(factory).build();
     }
 
+    /** Tep dinh kem chat nhom: toi da 5 MB (cong them phan dau cho tham so). */
+    static final int FILE_BODY_LIMIT = 5 * 1024 * 1024 + 1024;
+
+    private static final java.util.regex.Pattern FILE_PATH =
+            java.util.regex.Pattern.compile(".*/groups/\\d+/messages/files$");
+
+    /** Gioi han body theo duong dan: chi diem gui file moi duoc nhan body lon. */
+    static int bodyLimit(String method, String path) {
+        return "POST".equals(method) && FILE_PATH.matcher(path).matches()
+                ? FILE_BODY_LIMIT : BODY_LIMIT;
+    }
+
     @RequestMapping("/api/v1/groups/**")
     public ResponseEntity<byte[]> forward(HttpServletRequest request) throws IOException {
 
-        if (request.getContentLengthLong() > BODY_LIMIT) {
+        int limit = bodyLimit(request.getMethod(), request.getRequestURI());
+        if (request.getContentLengthLong() > limit) {
             return error(HttpStatus.PAYLOAD_TOO_LARGE, "Dữ liệu gửi lên quá lớn.");
         }
 
-        byte[] body = request.getInputStream().readNBytes(BODY_LIMIT + 1);
-        if (body.length > BODY_LIMIT) {
+        byte[] body = request.getInputStream().readNBytes(limit + 1);
+        if (body.length > limit) {
             return error(HttpStatus.PAYLOAD_TOO_LARGE, "Dữ liệu gửi lên quá lớn.");
         }
 

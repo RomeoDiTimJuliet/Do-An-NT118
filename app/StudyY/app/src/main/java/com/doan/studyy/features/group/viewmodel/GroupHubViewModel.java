@@ -98,6 +98,17 @@ public final class GroupHubViewModel extends GroupViewModel {
         execute(api().sendGroupMessage(id, content), sent);
     }
 
+    public final MutableLiveData<Resource<GroupMessageRemote>> recalled = new MutableLiveData<>();
+
+    public void sendFile(long id, @NonNull String filename, @Nullable String caption,
+                         @NonNull String contentType, @NonNull byte[] content) {
+        execute(api().sendGroupFile(id, filename, caption, contentType, content), sent);
+    }
+
+    public void recall(long id, long messageId) {
+        execute(api().recallGroupMessage(id, messageId), recalled);
+    }
+
     /** Đánh dấu kết quả đã xử lý. */
     public void consume(@NonNull MutableLiveData<?> target) {
         target.setValue(null);

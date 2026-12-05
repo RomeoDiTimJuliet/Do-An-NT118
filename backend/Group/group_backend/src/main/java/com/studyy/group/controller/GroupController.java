@@ -12,9 +12,12 @@ import com.studyy.group.dto.GroupDtos.MessageView;
 import com.studyy.group.dto.GroupDtos.SendMessageRequest;
 import com.studyy.group.service.GroupService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,6 +29,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -124,6 +128,48 @@ public class GroupController {
             Authentication auth, @PathVariable long id, @Valid @RequestBody SendMessageRequest req) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ok("Đã gửi", service.send(uid(auth), id, req.content())));
+    }
+
+    /**
+     * Gui file: noi dung tep nam thang trong body (khong multipart), ten tep o {@code filename}
+     * va kieu o Content-Type; {@code caption} la chu thich tuy chon.
+     */
+    @PostMapping("/{id}/messages/files")
+    public ResponseEntity<ApiResponse<MessageView>> sendFile(
+            Authentication auth, @PathVariable long id, HttpServletRequest request,
+            @RequestParam String filename, @RequestParam(required = false) String caption)
+            throws IOException {
+        if (request.getContentLengthLong() > GroupService.MAX_FILE_BYTES) {
+            throw new IllegalArgumentException("Tệp tối đa 5 MB");
+        }
+        byte[] body = request.getInputStream().readNBytes(GroupService.MAX_FILE_BYTES + 1);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ok("Đã gửi",
+                service.sendFile(uid(auth), id, filename, request.getContentType(), caption, body)));
+    }
+
+    /** Thu hoi tin cua minh. */
+    @DeleteMapping("/{id}/messages/{messageId}")
+    public ApiResponse<MessageView> recall(
+            Authentication auth, @PathVariable long id, @PathVariable long messageId) {
+        return ok("Đã thu hồi", service.recall(uid(auth), id, messageId));
+    }
+
+    @GetMapping("/{id}/messages/{messageId}/file")
+    public ResponseEntity<byte[]> file(
+            Authentication auth, @PathVariable long id, @PathVariable long messageId) {
+        GroupService.StoredFile f = service.file(uid(auth), id, messageId);
+        MediaType type;
+        try {
+            type = MediaType.parseMediaType(f.contentType());
+        } catch (IllegalArgumentException e) {
+            type = MediaType.APPLICATION_OCTET_STREAM;
+        }
+        return ResponseEntity.ok()
+                .contentType(type)
+                .header("X-Content-Type-Options", "nosniff")
+                .header("Content-Disposition", ContentDisposition.attachment()
+                        .filename(f.name(), java.nio.charset.StandardCharsets.UTF_8).build().toString())
+                .body(f.data());
     }
 
     private static long uid(Authentication auth) {

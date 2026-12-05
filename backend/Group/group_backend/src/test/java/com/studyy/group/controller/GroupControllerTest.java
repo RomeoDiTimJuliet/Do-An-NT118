@@ -153,6 +153,90 @@ class GroupControllerTest {
     }
 
     @Test
+    void ownMessageCanBeRecalledAndOthersCannotRecallIt() throws Exception {
+        long id = createGroup("Nhom R", null);
+        json(BOB, "/api/v1/groups/" + id + "/join", "{\"displayName\":\"Bob\"}");
+
+        String sent = json(OWNER, "/api/v1/groups/" + id + "/messages", "{\"content\":\"bi mat\"}");
+        long mid = ((Number) JsonPath.read(sent, "$.data.id")).longValue();
+
+        // Nguoi khac khong thu hoi duoc.
+        mvc.perform(delete("/api/v1/groups/" + id + "/messages/" + mid).principal(BOB))
+                .andExpect(status().isForbidden());
+
+        mvc.perform(delete("/api/v1/groups/" + id + "/messages/" + mid).principal(OWNER))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.deleted").value(true))
+                .andExpect(jsonPath("$.data.content").value(""));
+
+        // Tin van con trong danh sach nhung da thu hoi, may khac cung thay.
+        mvc.perform(get("/api/v1/groups/" + id + "/messages").principal(BOB))
+                .andExpect(jsonPath("$.data.length()").value(1))
+                .andExpect(jsonPath("$.data[0].deleted").value(true))
+                .andExpect(jsonPath("$.data[0].content").value(""));
+
+        // Nguoi ngoai nhom khong thu hoi duoc, tin khong ton tai thi 404.
+        mvc.perform(delete("/api/v1/groups/" + id + "/messages/" + mid).principal(EVE))
+                .andExpect(status().isForbidden());
+        mvc.perform(delete("/api/v1/groups/" + id + "/messages/99999").principal(OWNER))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void fileCanBeSentDownloadedByMembersAndGoneAfterRecall() throws Exception {
+        long id = createGroup("Nhom F", null);
+        json(BOB, "/api/v1/groups/" + id + "/join", "{\"displayName\":\"Bob\"}");
+
+        byte[] data = {1, 2, 3, 4, 5};
+        String res = mvc.perform(post("/api/v1/groups/" + id + "/messages/files").param("filename", "bai tap.pdf").param("caption", "xem nhe")
+                        .principal(OWNER).contentType("application/pdf").content(data))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.attachmentName").value("bai tap.pdf"))
+                .andExpect(jsonPath("$.data.attachmentSize").value(5))
+                .andExpect(jsonPath("$.data.content").value("xem nhe"))
+                .andReturn().getResponse().getContentAsString();
+        long mid = ((Number) JsonPath.read(res, "$.data.id")).longValue();
+
+        byte[] got = mvc.perform(get("/api/v1/groups/" + id + "/messages/" + mid + "/file").principal(BOB))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        org.junit.jupiter.api.Assertions.assertArrayEquals(data, got);
+
+        // Nguoi ngoai nhom khong tai duoc.
+        mvc.perform(get("/api/v1/groups/" + id + "/messages/" + mid + "/file").principal(EVE))
+                .andExpect(status().isForbidden());
+
+        mvc.perform(delete("/api/v1/groups/" + id + "/messages/" + mid).principal(OWNER))
+                .andExpect(status().isOk());
+        mvc.perform(get("/api/v1/groups/" + id + "/messages/" + mid + "/file").principal(BOB))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void fileValidationRejectsEmptyOversizedAndNonMembers() throws Exception {
+        long id = createGroup("Nhom V", null);
+
+        mvc.perform(post("/api/v1/groups/" + id + "/messages/files").param("filename", "a.txt")
+                        .principal(OWNER).contentType("text/plain").content(new byte[0]))
+                .andExpect(status().isBadRequest());
+
+        mvc.perform(post("/api/v1/groups/" + id + "/messages/files").param("filename", "a.bin")
+                        .principal(OWNER).contentType("application/octet-stream")
+                        .content(new byte[5 * 1024 * 1024 + 1]))
+                .andExpect(status().isBadRequest());
+
+        mvc.perform(post("/api/v1/groups/" + id + "/messages/files").param("filename", "a.txt")
+                        .principal(BOB).contentType("text/plain").content(new byte[]{1}))
+                .andExpect(status().isForbidden());
+
+        // Ten tep co duong dan chi giu phan cuoi.
+        mvc.perform(post("/api/v1/groups/" + id + "/messages/files").param("filename", "../../etc/passwd")
+                        .principal(OWNER).contentType("text/plain").content(new byte[]{1}))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.attachmentName").value("passwd"));
+    }
+
+    @Test
     void ownerCanBlockAndBlockedUserCannotRejoin() throws Exception {
         long id = createGroup("Nhom E", null);
         json(BOB, "/api/v1/groups/" + id + "/join", "{\"displayName\":\"Bob\"}");

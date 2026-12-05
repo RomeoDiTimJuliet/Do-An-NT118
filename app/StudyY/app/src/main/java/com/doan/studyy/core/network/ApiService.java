@@ -1285,6 +1285,45 @@ public final class ApiService {
                 () -> api.sendGroupMessage(id, body));
     }
 
+    @NonNull
+    public ApiCall<com.doan.studyy.data.model.GroupMessageRemote> sendGroupFile(
+            long id, @NonNull String filename, @Nullable String caption,
+            @NonNull String contentType, @NonNull byte[] content) {
+        MediaType type = MediaType.parse(contentType);
+        return call("POST groups/" + id + "/messages/files", true, true,
+                () -> api.sendGroupFile(id, filename, caption, RequestBody.create(
+                        content, type == null
+                                ? MediaType.parse("application/octet-stream") : type)));
+    }
+
+    @NonNull
+    public ApiCall<com.doan.studyy.data.model.GroupMessageRemote> recallGroupMessage(
+            long id, long messageId) {
+        return call("DELETE groups/" + id + "/messages/" + messageId, true, true,
+                () -> api.recallGroupMessage(id, messageId));
+    }
+
+    /** Tai tep dinh kem (toi da {@code maxBytes}); null neu loi hoac qua lon. */
+    @Nullable
+    public byte[] groupMessageFileBytes(long id, long messageId, long maxBytes) {
+        try {
+            retrofit2.Response<okhttp3.ResponseBody> response =
+                    api.groupMessageFile(id, messageId).execute();
+            okhttp3.ResponseBody body = response.body();
+            if (!response.isSuccessful() || body == null) {
+                return null;
+            }
+            try (okhttp3.ResponseBody opened = body) {
+                if (opened.contentLength() > maxBytes) {
+                    return null;
+                }
+                return opened.bytes();
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
     /**
      * khởi tạo instance call có kiểu generic để nhận các request
      * description: mô tả endpoint của request

@@ -75,7 +75,11 @@ public final class GroupDtos {
             String senderName,
             String content,
             Instant createdAt,
-            boolean mine
+            boolean mine,
+            boolean deleted,
+            String attachmentName,
+            String attachmentType,
+            Integer attachmentSize
     ) {
     }
 }

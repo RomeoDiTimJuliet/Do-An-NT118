@@ -1204,6 +1204,8 @@
         <string name="desc_meeting_network">Chất lượng kết nối</string>
         <string name="desc_meeting_next">Tiếp tục</string>
         <string name="desc_meeting_avatar">Ảnh đại diện</string>
+        <string name="desc_meeting_exit_view">Thoát xem màn hình chia sẻ</string>
+        <string name="desc_meeting_flip_camera">Đổi camera trước/sau</string>
         <string name="tv_meeting_devices_title">Thiết bị &amp; kết nối</string>
         <string name="tv_meeting_devices_subtitle">Mic / Camera / Loa / Network</string>
         <string name="tv_meeting_devices_section_title">Thiết bị của bạn</string>

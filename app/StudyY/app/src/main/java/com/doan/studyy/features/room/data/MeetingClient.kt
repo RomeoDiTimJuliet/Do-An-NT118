@@ -1,21 +1,30 @@
 package com.doan.studyy.features.room.data
 
 import android.content.Context
+import android.os.Build
 import com.doan.studyy.R
-import io.livekit.android.renderer.TextureViewRenderer
-import io.livekit.android.room.track.Track
-import io.livekit.android.room.track.VideoTrack
-import livekit.org.webrtc.RendererCommon
+import com.twilio.audioswitch.AudioDevice
 import io.livekit.android.LiveKit
+import io.livekit.android.audio.ScreenAudioCapturer
+import io.livekit.android.renderer.TextureViewRenderer
 import io.livekit.android.room.Room
 import io.livekit.android.room.participant.Participant
+import io.livekit.android.room.track.CameraPosition
+import io.livekit.android.room.track.LocalAudioTrack
+import io.livekit.android.room.track.LocalVideoTrack
+import io.livekit.android.room.track.RemoteAudioTrack
+import io.livekit.android.room.track.Track
+import io.livekit.android.room.track.VideoCaptureParameter
+import io.livekit.android.room.track.VideoTrack
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
+import livekit.org.webrtc.RendererCommon
+import java.util.concurrent.CopyOnWriteArrayList
 
 /**
  * Cau noi giua UI (Java) va LiveKit (Kotlin, coroutine). Giu mot [Room] duy nhat
@@ -45,6 +54,19 @@ object MeetingClient {
     private var roomName: String? = null
     private var listener: Listener? = null
 
+    /** Nguoi nghe trang thai chung (vd. banner "dang trong cuoc goi" o MainActivity). */
+    private val stateListeners = CopyOnWriteArrayList<Runnable>()
+
+    // Cai dat cua nguoi dung, giu trong suot cuoc goi.
+    private var shareAudio = false
+    private var deafened = false
+    private var quality = QUALITY_HIGH
+    private var screenAudio: ScreenAudioCapturer? = null
+
+    const val QUALITY_LOW = 0
+    const val QUALITY_MEDIUM = 1
+    const val QUALITY_HIGH = 2
+
     @JvmStatic
     @get:JvmName("isActive")
     val active: Boolean get() = room != null
@@ -63,11 +85,30 @@ object MeetingClient {
         if (listener === value) listener = null
     }
 
+    @JvmStatic
+    fun addStateListener(value: Runnable) {
+        stateListeners.addIfAbsent(value)
+    }
+
+    @JvmStatic
+    fun removeStateListener(value: Runnable) {
+        stateListeners.remove(value)
+    }
+
+    /** Bao cho UI ve lai (vd. khi vao/ra cua so PiP). */
+    @JvmStatic
+    fun notifyState() = fire()
+
+    private fun fire() {
+        listener?.onChanged()
+        for (s in stateListeners) s.run()
+    }
+
     /** Vao phong. Neu dang o dung phong nay thi bo qua (mo lai man hinh sau khi vao Menu). */
     @JvmStatic
     fun join(context: Context, url: String, token: String, name: String) {
         if (room != null && roomName == name) {
-            listener?.onChanged()
+            fire()
             return
         }
         leave()
@@ -79,10 +120,16 @@ object MeetingClient {
             try {
                 val r = LiveKit.create(app)
                 room = r
-                launch { r.events.events.collect { listener?.onChanged() } }
+                applyQuality(r)
+                launch {
+                    r.events.events.collect {
+                        if (deafened) applyDeafen()
+                        fire()
+                    }
+                }
                 r.connect(url, token)
                 runCatching { r.localParticipant.setMicrophoneEnabled(true) }
-                listener?.onChanged()
+                fire()
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -106,7 +153,10 @@ object MeetingClient {
     private fun toPerson(p: Participant, local: Boolean): Person {
         val id = p.identity?.value ?: ""
         val name = p.name?.takeIf { it.isNotBlank() } ?: id
-        return Person(id, name, local, p.isSpeaking, p.isMicrophoneEnabled, p.isCameraEnabled, p.isScreenShareEnabled)
+        // Dang chia se = con ban publish man hinh va chua bi tat/muted; het chia se thi o dong ngay.
+        val screen = p.getTrackPublication(Track.Source.SCREEN_SHARE)
+        val sharing = screen != null && !screen.muted
+        return Person(id, name, local, p.isSpeaking, p.isMicrophoneEnabled, p.isCameraEnabled, sharing)
     }
 
     @JvmStatic
@@ -120,7 +170,7 @@ object MeetingClient {
         val r = room ?: return
         scope?.launch {
             runCatching { r.localParticipant.setMicrophoneEnabled(!r.localParticipant.isMicrophoneEnabled) }
-            listener?.onChanged()
+            fire()
         }
     }
 
@@ -129,7 +179,23 @@ object MeetingClient {
         val r = room ?: return
         scope?.launch {
             runCatching { r.localParticipant.setCameraEnabled(!r.localParticipant.isCameraEnabled) }
-            listener?.onChanged()
+            fire()
+        }
+    }
+
+    /** Doi camera truoc/sau cua chinh minh (chi co tac dung khi camera dang bat). */
+    @JvmStatic
+    fun flipCamera() {
+        val r = room ?: return
+        val track = r.localParticipant.getTrackPublication(Track.Source.CAMERA)?.track as? LocalVideoTrack
+            ?: return
+        val next = if (track.options.position == CameraPosition.BACK) CameraPosition.FRONT
+        else CameraPosition.BACK
+        track.switchCamera(null, next)
+        // Vi tri moi chi cap nhat sau khi camera mo xong; ve lai de cap nhat guong soi.
+        scope?.launch {
+            delay(700)
+            fire()
         }
     }
 
@@ -146,10 +212,11 @@ object MeetingClient {
                     true,
                     io.livekit.android.room.track.screencapture.ScreenCaptureParams(permissionData),
                 )
+                if (shareAudio) attachScreenAudio(r)
             } catch (e: Exception) {
                 listener?.onShareFailed(e.message ?: "Không chia sẻ được màn hình")
             }
-            listener?.onChanged()
+            fire()
         }
     }
 
@@ -158,9 +225,118 @@ object MeetingClient {
         val r = room ?: return
         scope?.launch {
             runCatching { r.localParticipant.setScreenShareEnabled(false) }
-            listener?.onChanged()
+            releaseScreenAudio()
+            fire()
         }
     }
+
+    /** Tron am thanh he thong (media) vao luong mic; can Android 10+ va mic dang co track. */
+    private fun attachScreenAudio(r: Room) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            listener?.onShareFailed("Chia sẻ kèm âm thanh cần Android 10 trở lên.")
+            return
+        }
+        val screen = r.localParticipant.getTrackPublication(Track.Source.SCREEN_SHARE)?.track
+            ?: return
+        val mic = r.localParticipant.getTrackPublication(Track.Source.MICROPHONE)?.track as? LocalAudioTrack
+        if (mic == null) {
+            listener?.onShareFailed("Hãy bật mic để chia sẻ kèm âm thanh.")
+            return
+        }
+        releaseScreenAudio()
+        val capturer = ScreenAudioCapturer.createFromScreenShareTrack(screen)
+        screenAudio = capturer
+        mic.setAudioBufferCallback(capturer)
+    }
+
+    private fun releaseScreenAudio() {
+        screenAudio?.releaseAudioResources()
+        screenAudio = null
+    }
+
+    // ---- Cai dat ----------------------------------------------------------------------
+
+    @JvmStatic
+    fun isShareAudio(): Boolean = shareAudio
+
+    @JvmStatic
+    fun setShareAudio(value: Boolean) {
+        shareAudio = value
+    }
+
+    @JvmStatic
+    fun isDeafened(): Boolean = deafened
+
+    /** Tat nghe: dat am luong moi nguoi khac ve 0 (mic cua minh khong doi). */
+    @JvmStatic
+    fun setDeafened(value: Boolean) {
+        deafened = value
+        applyDeafen()
+        fire()
+    }
+
+    private fun applyDeafen() {
+        val r = room ?: return
+        val volume = if (deafened) 0.0 else 1.0
+        for (p in r.remoteParticipants.values) {
+            for ((_, t) in p.audioTrackPublications) {
+                (t as? RemoteAudioTrack)?.setVolume(volume)
+            }
+        }
+    }
+
+    @JvmStatic
+    fun getQuality(): Int = quality
+
+    @JvmStatic
+    fun setQuality(level: Int) {
+        quality = level
+        val r = room ?: return
+        applyQuality(r)
+        // Camera dang chay thi khoi dong lai voi thong so moi.
+        val track = r.localParticipant.getTrackPublication(Track.Source.CAMERA)?.track as? LocalVideoTrack
+        track?.restartTrack(r.localParticipant.videoTrackCaptureDefaults, null)
+    }
+
+    private fun applyQuality(r: Room) {
+        val params = when (quality) {
+            QUALITY_LOW -> VideoCaptureParameter(640, 360, 15)
+            QUALITY_MEDIUM -> VideoCaptureParameter(960, 540, 24)
+            else -> VideoCaptureParameter(1280, 720, 30)
+        }
+        r.localParticipant.videoTrackCaptureDefaults =
+            r.localParticipant.videoTrackCaptureDefaults.copy(captureParams = params)
+    }
+
+    /** Ten hien thi cua cac thiet bi am thanh dau ra (loa trong, loa ngoai, bluetooth, tai nghe). */
+    @JvmStatic
+    fun audioOutputs(): List<String> =
+        room?.audioSwitchHandler?.availableAudioDevices?.map { label(it) } ?: emptyList()
+
+    /** Vi tri thiet bi dang dung trong [audioOutputs]; -1 neu chua biet. */
+    @JvmStatic
+    fun currentAudioOutput(): Int {
+        val h = room?.audioSwitchHandler ?: return -1
+        return h.availableAudioDevices.indexOf(h.selectedAudioDevice)
+    }
+
+    @JvmStatic
+    fun selectAudioOutput(index: Int) {
+        val h = room?.audioSwitchHandler ?: return
+        val device = h.availableAudioDevices.getOrNull(index) ?: return
+        h.selectDevice(device)
+        fire()
+    }
+
+    private fun label(d: AudioDevice): String = when (d) {
+        is AudioDevice.Earpiece -> "Loa trong"
+        is AudioDevice.Speakerphone -> "Loa ngoài"
+        is AudioDevice.BluetoothHeadset -> "Bluetooth · ${d.name}"
+        is AudioDevice.WiredHeadset -> "Tai nghe có dây"
+        else -> d.name
+    }
+
+    // ---- Video ------------------------------------------------------------------------
 
     // View nao da duoc initVideoRenderer (chi duoc goi mot lan tren moi view).
     private val ready: MutableSet<TextureViewRenderer> =
@@ -171,14 +347,24 @@ object MeetingClient {
      * Goi lai nhieu lan an toan: cung track thi khong lam gi. Tra ve true khi co track de ve.
      */
     @JvmStatic
-    fun bindVideo(view: TextureViewRenderer, identity: String): Boolean {
+    fun bindVideo(view: TextureViewRenderer, identity: String): Boolean =
+        bindVideo(view, identity, true)
+
+    /**
+     * [screen] = true chi lay man hinh chia se (o "man hinh cua X"), false chi lay camera.
+     * Track dang tat (muted) coi nhu khong co: o tro ve avatar thay vi giu khung hinh cuoi.
+     */
+    @JvmStatic
+    fun bindVideo(view: TextureViewRenderer, identity: String, screen: Boolean): Boolean {
         val r = room ?: return false
-        val p: io.livekit.android.room.participant.Participant? =
+        val p: Participant? =
             if (r.localParticipant.identity?.value == identity) r.localParticipant
             else r.remoteParticipants.values.firstOrNull { it.identity?.value == identity }
-        val screenTrack = p?.getTrackPublication(Track.Source.SCREEN_SHARE)?.track as? VideoTrack
-        val track = screenTrack ?: p?.getTrackPublication(Track.Source.CAMERA)?.track as? VideoTrack
-        val screen = screenTrack != null
+        val pub = p?.getTrackPublication(if (screen) Track.Source.SCREEN_SHARE else Track.Source.CAMERA)
+        val track = if (pub != null && !pub.muted) pub.track as? VideoTrack else null
+
+        val back = (track as? LocalVideoTrack)?.options?.position == CameraPosition.BACK
+        view.setMirror(p === r.localParticipant && !screen && !back)
 
         val current = view.getTag(R.id.trv_meeting_video) as? VideoTrack
         if (current === track) return track != null
@@ -191,7 +377,6 @@ object MeetingClient {
             if (screen) RendererCommon.ScalingType.SCALE_ASPECT_FIT
             else RendererCommon.ScalingType.SCALE_ASPECT_FILL,
         )
-        view.setMirror(p === r.localParticipant && !screen)
         track.addRenderer(view)
         return true
     }
@@ -206,11 +391,14 @@ object MeetingClient {
 
     @JvmStatic
     fun leave() {
+        releaseScreenAudio()
         room?.disconnect()
         room?.release()
         room = null
         roomName = null
         scope?.cancel()
         scope = null
+        deafened = false
+        for (s in stateListeners) s.run()
     }
 }

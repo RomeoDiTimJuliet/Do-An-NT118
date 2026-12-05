@@ -14,5 +14,7 @@ public interface GroupMessageRepository extends JpaRepository<GroupMessage, Long
     /** Tin sau moc {@code after}, cu -> moi (polling). */
     List<GroupMessage> findByGroupIdAndIdGreaterThanOrderByIdAsc(Long groupId, Long after, Pageable pageable);
 
+    List<GroupMessage> findAllByGroupId(Long groupId);
+
     void deleteByGroupId(Long groupId);
 }

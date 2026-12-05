@@ -752,4 +752,25 @@ public interface StudyYApi {
     Call<ApiResponse<com.doan.studyy.data.model.GroupMessageRemote>> sendGroupMessage(
             @Path("id") long id,
             @NonNull @Body com.doan.studyy.core.network.body.GroupMessageBody body);
+
+    /** Gui tep: noi dung tep gui tho trong body, ten tep va chu thich o query. */
+    @NonNull
+    @POST("groups/{id}/messages/files")
+    Call<ApiResponse<com.doan.studyy.data.model.GroupMessageRemote>> sendGroupFile(
+            @Path("id") long id,
+            @NonNull @Query("filename") String filename,
+            @Nullable @Query("caption") String caption,
+            @NonNull @Body RequestBody content);
+
+    /** Thu hoi tin cua minh. */
+    @NonNull
+    @DELETE("groups/{id}/messages/{messageId}")
+    Call<ApiResponse<com.doan.studyy.data.model.GroupMessageRemote>> recallGroupMessage(
+            @Path("id") long id, @Path("messageId") long messageId);
+
+    /** Byte tep dinh kem, khong boc envelope. */
+    @NonNull
+    @GET("groups/{id}/messages/{messageId}/file")
+    Call<okhttp3.ResponseBody> groupMessageFile(
+            @Path("id") long id, @Path("messageId") long messageId);
 }

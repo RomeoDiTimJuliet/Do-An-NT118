@@ -32,6 +32,19 @@ public class GroupMessage {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
+    /** Khac null = nguoi gui da thu hoi; noi dung va file khong con duoc tra ve. */
+    @Column(name = "deleted_at")
+    private Instant deletedAt;
+
+    @Column(name = "attachment_name", length = 200)
+    private String attachmentName;
+
+    @Column(name = "attachment_type", length = 100)
+    private String attachmentType;
+
+    @Column(name = "attachment_size")
+    private Integer attachmentSize;
+
     protected GroupMessage() {
     }
 
@@ -42,10 +55,30 @@ public class GroupMessage {
         this.content = content;
     }
 
+    public void attach(String name, String type, int size) {
+        this.attachmentName = name;
+        this.attachmentType = type;
+        this.attachmentSize = size;
+    }
+
+    /** Thu hoi: xoa noi dung that, giu dong de cac may khac nhan ra "da thu hoi". */
+    public void recall() {
+        this.deletedAt = Instant.now();
+        this.content = "";
+        this.attachmentName = null;
+        this.attachmentType = null;
+        this.attachmentSize = null;
+    }
+
     public Long getId() { return id; }
     public Long getGroupId() { return groupId; }
     public Long getSenderUserId() { return senderUserId; }
     public String getSenderName() { return senderName; }
     public String getContent() { return content; }
     public Instant getCreatedAt() { return createdAt; }
+    public Instant getDeletedAt() { return deletedAt; }
+    public String getAttachmentName() { return attachmentName; }
+    public String getAttachmentType() { return attachmentType; }
+    public Integer getAttachmentSize() { return attachmentSize; }
+    public boolean isDeleted() { return deletedAt != null; }
 }

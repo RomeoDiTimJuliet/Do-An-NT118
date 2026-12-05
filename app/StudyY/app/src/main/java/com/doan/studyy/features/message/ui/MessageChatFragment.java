@@ -1,19 +1,34 @@
 package com.doan.studyy.features.message.ui;
 
+import android.content.ContentResolver;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.OpenableColumns;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.core.network.ApiClient;
+import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.data.model.GroupMessageRemote;
 import com.doan.studyy.data.model.GroupRemote;
 import com.doan.studyy.databinding.S11MessageChatFragmentBinding;
@@ -21,26 +36,55 @@ import com.doan.studyy.databinding.S11MessageChatItemBinding;
 import com.doan.studyy.features.group.data.GroupState;
 import com.doan.studyy.features.group.viewmodel.GroupHubViewModel;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
+import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 import java.util.TimeZone;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
- * Màn "Trò chuyện" của nhóm đang mở: tải tin nhắn thật, gửi tin, và hỏi tin mới
- * mỗi {@value #POLL_MS} ms khi màn hình còn hiển thị.
+ * Màn "Trò chuyện" của nhóm đang mở: tải tin nhắn thật, gửi tin và tệp, thu hồi tin của mình
+ * (nhấn giữ), và hỏi tin mới mỗi {@value #POLL_MS} ms khi màn hình còn hiển thị.
+ *
+ * <p>Mỗi lần hỏi lấy lại các tin mới nhất rồi đối chiếu theo id: tin mới thì thêm vào, tin đã có
+ * thì cập nhật (để thấy tin bị người khác thu hồi). Ô nhập luôn nằm trên bàn phím.
  */
 public final class MessageChatFragment extends BaseScreenFragment {
 
     private static final long POLL_MS = 3000;
+    private static final int MAX_FILE_BYTES = 5 * 1024 * 1024;
+    private static final ExecutorService IO = Executors.newFixedThreadPool(2);
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private GroupHubViewModel vm;
     private S11MessageChatFragmentBinding binding;
     private long groupId;
-    private long lastId;
     private boolean polling;
+
+    /** Hàng đã vẽ theo id tin nhắn, để cập nhật tại chỗ khi tin bị thu hồi. */
+    private final Map<Long, S11MessageChatItemBinding> rows = new HashMap<>();
+    /** Tin đã tải ảnh (hoặc đang tải), để không tải lại mỗi lần hỏi. */
+    private final Set<Long> imageRequested = new HashSet<>();
+    @Nullable
+    private GroupMessageRemote pendingDownload;
+
+    private final ActivityResultLauncher<String> filePicker =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::onFilePicked);
+
+    private final ActivityResultLauncher<String> saveTarget =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("*/*"),
+                    this::onSaveTarget);
 
     private final Runnable poll = new Runnable() {
         @Override
@@ -48,7 +92,7 @@ public final class MessageChatFragment extends BaseScreenFragment {
             if (binding == null || !polling) {
                 return;
             }
-            vm.loadMessages(groupId, lastId == 0 ? null : lastId);
+            vm.loadMessages(groupId, null);
             handler.postDelayed(this, POLL_MS);
         }
     };
@@ -71,12 +115,16 @@ public final class MessageChatFragment extends BaseScreenFragment {
 
         binding.tvMessageChatTitle.setText(group.getName());
         binding.tvMessageChatSubtitle.setText(group.getMemberCount() + " thành viên");
-        // Màn cài đặt chat và đính kèm chưa có chức năng thật.
+        // Màn cài đặt chat chưa có chức năng thật.
         binding.ivMessageChatSettings.setVisibility(View.GONE);
-        binding.ivMessageAttach.setVisibility(View.GONE);
 
         binding.llMessagesContainer.removeAllViews();
+        rows.clear();
+        imageRequested.clear();
 
+        setupKeyboardInsets();
+
+        binding.ivMessageAttach.setOnClickListener(v -> filePicker.launch("*/*"));
         binding.ivMessageSend.setOnClickListener(v -> {
             String text = binding.etMessageInput.getText().toString().trim();
             if (text.isEmpty()) {
@@ -90,21 +138,51 @@ public final class MessageChatFragment extends BaseScreenFragment {
             if (r == null || !r.isSuccess() || r.getData() == null) {
                 return;
             }
-            append(r.getData());
+            reconcile(r.getData());
         });
         vm.sent.observe(getViewLifecycleOwner(), r -> {
             if (r == null || r.isLoading()) {
                 return;
             }
             if (r.isSuccess() && r.getData() != null) {
-                append(java.util.Collections.singletonList(r.getData()));
+                reconcile(Collections.singletonList(r.getData()));
             } else if (r.isError()) {
                 Toast.makeText(requireContext(), r.getErrorMessage(), Toast.LENGTH_SHORT).show();
             }
             vm.consume(vm.sent);
         });
+        vm.recalled.observe(getViewLifecycleOwner(), r -> {
+            if (r == null || r.isLoading()) {
+                return;
+            }
+            if (r.isSuccess() && r.getData() != null) {
+                reconcile(Collections.singletonList(r.getData()));
+            } else if (r.isError()) {
+                Toast.makeText(requireContext(), r.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+            vm.consume(vm.recalled);
+        });
 
         vm.loadMessages(groupId, null);
+    }
+
+    /**
+     * Bàn phím hiện thì đẩy cả màn lên để ô nhập nằm ngay trên bàn phím (Activity vẽ tràn viền
+     * nên hệ thống không tự thu nhỏ cửa sổ). Phần thanh điều hướng đã được Activity chừa sẵn.
+     */
+    private void setupKeyboardInsets() {
+        final View root = binding.getRoot();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets ime = insets.getInsets(WindowInsetsCompat.Type.ime());
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            int extra = Math.max(0, ime.bottom - bars.bottom);
+            if (v.getPaddingBottom() != extra) {
+                v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), extra);
+                scrollToEnd();
+            }
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
     }
 
     @Override
@@ -124,46 +202,301 @@ public final class MessageChatFragment extends BaseScreenFragment {
     @Override
     public void onDestroyView() {
         handler.removeCallbacks(poll);
+        if (binding != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), null);
+        }
+        rows.clear();
+        imageRequested.clear();
         binding = null;
         super.onDestroyView();
     }
 
-    /** Thêm các tin chưa có (theo id) vào cuối danh sách rồi cuộn xuống. */
-    private void append(@NonNull List<GroupMessageRemote> items) {
+    // ---- Danh sách tin ---------------------------------------------------------------------
+
+    /** Thêm tin mới (theo id tăng dần) và cập nhật các tin đã có (thu hồi). */
+    private void reconcile(@NonNull List<GroupMessageRemote> items) {
         if (binding == null) {
             return;
         }
         LayoutInflater inflater = LayoutInflater.from(requireContext());
-        int pad = (int) (48 * getResources().getDisplayMetrics().density);
+        long last = 0;
+        for (Long id : rows.keySet()) {
+            last = Math.max(last, id);
+        }
         boolean added = false;
         for (GroupMessageRemote m : items) {
-            if (m.getId() <= lastId) {
-                continue;
+            S11MessageChatItemBinding row = rows.get(m.getId());
+            if (row == null) {
+                // Chỉ thêm ở cuối: tin cũ hơn tin đã có không xen vào giữa.
+                if (m.getId() <= last) {
+                    continue;
+                }
+                row = S11MessageChatItemBinding.inflate(inflater, binding.llMessagesContainer, false);
+                rows.put(m.getId(), row);
+                binding.llMessagesContainer.addView(row.getRoot());
+                last = m.getId();
+                added = true;
             }
-            lastId = m.getId();
-            S11MessageChatItemBinding row =
-                    S11MessageChatItemBinding.inflate(inflater, binding.llMessagesContainer, false);
-            String who = m.isMine() ? "Bạn" : m.getSenderName();
-            row.tvMessageSenderInfo.setText(who + " · " + time(m.getCreatedAt()));
-            row.tvMessageContent.setText(m.getContent());
-
-            ViewGroup.LayoutParams lp = row.getRoot().getLayoutParams();
-            if (lp instanceof LinearLayout.LayoutParams) {
-                LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) lp;
-                p.setMarginStart(m.isMine() ? pad : p.getMarginStart());
-                p.setMarginEnd(m.isMine() ? p.getMarginEnd() : pad);
-                row.getRoot().setLayoutParams(p);
-            }
-            binding.llMessagesContainer.addView(row.getRoot());
-            added = true;
+            bind(row, m);
         }
         if (added) {
-            binding.scrollMessages.post(() -> {
-                if (binding != null) {
-                    binding.scrollMessages.fullScroll(View.FOCUS_DOWN);
+            scrollToEnd();
+        }
+    }
+
+    private void scrollToEnd() {
+        if (binding == null) {
+            return;
+        }
+        binding.scrollMessages.post(() -> {
+            if (binding != null) {
+                binding.scrollMessages.fullScroll(View.FOCUS_DOWN);
+            }
+        });
+    }
+
+    private void bind(@NonNull S11MessageChatItemBinding row, @NonNull GroupMessageRemote m) {
+        boolean mine = m.isMine();
+        String who = mine ? "Bạn" : m.getSenderName();
+        row.tvMessageSenderInfo.setText(who + " · " + time(m.getCreatedAt()));
+
+        String initialSource = mine && SessionManager.get().getUserName() != null
+                ? SessionManager.get().getUserName() : m.getSenderName();
+        row.tvMessageAvatar.setText(initialSource == null || initialSource.trim().isEmpty()
+                ? "?" : initialSource.trim().substring(0, 1).toUpperCase(Locale.getDefault()));
+
+        // Tin của mình căn phải (avatar ở cuối hàng), của người khác căn trái.
+        android.widget.LinearLayout rowView = (android.widget.LinearLayout) row.getRoot();
+        rowView.setGravity(mine ? Gravity.END | Gravity.TOP : Gravity.START | Gravity.TOP);
+        View avatar = row.flMessageAvatar;
+        int wantIndex = mine ? rowView.getChildCount() - 1 : 0;
+        if (rowView.indexOfChild(avatar) != wantIndex) {
+            rowView.removeView(avatar);
+            rowView.addView(avatar, wantIndex);
+        }
+        row.llMessageBubbleContainer.setBackgroundResource(mine
+                ? R.drawable.bg_rectangle_16radius_blue_light
+                : R.drawable.bg_rectangle_16radius_white_stroke_slate_border);
+
+        if (m.isDeleted()) {
+            row.tvMessageContent.setVisibility(View.VISIBLE);
+            row.tvMessageContent.setText("Tin nhắn đã được thu hồi");
+            row.tvMessageContent.setTypeface(null, Typeface.ITALIC);
+            row.tvMessageContent.setAlpha(0.6f);
+            row.ivMessageImage.setVisibility(View.GONE);
+            row.tvMessageFile.setVisibility(View.GONE);
+            row.llMessageBubbleContainer.setOnClickListener(null);
+            row.llMessageBubbleContainer.setOnLongClickListener(null);
+            row.llMessageBubbleContainer.setClickable(false);
+            return;
+        }
+
+        row.tvMessageContent.setTypeface(null, Typeface.NORMAL);
+        row.tvMessageContent.setAlpha(1f);
+        row.tvMessageContent.setText(m.getContent());
+        row.tvMessageContent.setVisibility(m.getContent().isEmpty() ? View.GONE : View.VISIBLE);
+
+        if (m.hasAttachment()) {
+            if (m.isImage()) {
+                row.tvMessageFile.setVisibility(View.GONE);
+                row.ivMessageImage.setVisibility(View.VISIBLE);
+                loadImage(row, m);
+                row.ivMessageImage.setOnClickListener(v -> askSave(m));
+            } else {
+                row.ivMessageImage.setVisibility(View.GONE);
+                row.tvMessageFile.setVisibility(View.VISIBLE);
+                row.tvMessageFile.setText("📎 " + m.getAttachmentName() + " · "
+                        + size(m.getAttachmentSize()));
+                row.tvMessageFile.setOnClickListener(v -> askSave(m));
+            }
+        } else {
+            row.ivMessageImage.setVisibility(View.GONE);
+            row.tvMessageFile.setVisibility(View.GONE);
+        }
+
+        // Nhấn giữ tin của mình để thu hồi.
+        if (mine) {
+            View.OnLongClickListener l = v -> {
+                confirmRecall(m);
+                return true;
+            };
+            row.llMessageBubbleContainer.setOnLongClickListener(l);
+            row.ivMessageImage.setOnLongClickListener(l);
+            row.tvMessageFile.setOnLongClickListener(l);
+            row.tvMessageContent.setOnLongClickListener(l);
+        } else {
+            row.llMessageBubbleContainer.setOnLongClickListener(null);
+            row.ivMessageImage.setOnLongClickListener(null);
+            row.tvMessageFile.setOnLongClickListener(null);
+            row.tvMessageContent.setOnLongClickListener(null);
+        }
+    }
+
+    private void confirmRecall(@NonNull GroupMessageRemote m) {
+        if (getContext() == null) {
+            return;
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Thu hồi tin nhắn?")
+                .setMessage("Mọi người trong nhóm sẽ thấy tin này đã được thu hồi.")
+                .setPositiveButton("Thu hồi", (d, w) -> vm.recall(groupId, m.getId()))
+                .setNegativeButton("Hủy", null)
+                .show();
+    }
+
+    // ---- Gửi tệp ---------------------------------------------------------------------------
+
+    private void onFilePicked(@Nullable Uri uri) {
+        if (uri == null || getContext() == null) {
+            return;
+        }
+        final android.content.Context app = requireContext().getApplicationContext();
+        final String name = displayName(app.getContentResolver(), uri);
+        final String type = app.getContentResolver().getType(uri);
+        final String caption = binding == null ? "" : binding.etMessageInput.getText().toString();
+        IO.execute(() -> {
+            byte[] data = readLimited(app.getContentResolver(), uri);
+            handler.post(() -> {
+                if (binding == null) {
+                    return;
+                }
+                if (data == null) {
+                    Toast.makeText(requireContext(), "Không đọc được tệp", Toast.LENGTH_SHORT).show();
+                } else if (data.length > MAX_FILE_BYTES) {
+                    Toast.makeText(requireContext(), "Tệp tối đa 5 MB", Toast.LENGTH_SHORT).show();
+                } else if (data.length == 0) {
+                    Toast.makeText(requireContext(), "Tệp rỗng", Toast.LENGTH_SHORT).show();
+                } else {
+                    binding.etMessageInput.setText("");
+                    vm.sendFile(groupId, name, caption.trim().isEmpty() ? null : caption.trim(),
+                            type == null ? "application/octet-stream" : type, data);
                 }
             });
+        });
+    }
+
+    /** Đọc tối đa {@code MAX_FILE_BYTES + 1} byte; null nếu không đọc được. */
+    @Nullable
+    private static byte[] readLimited(@NonNull ContentResolver resolver, @NonNull Uri uri) {
+        try (InputStream in = resolver.openInputStream(uri)) {
+            if (in == null) {
+                return null;
+            }
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+                if (out.size() > MAX_FILE_BYTES) {
+                    break;
+                }
+            }
+            return out.toByteArray();
+        } catch (IOException | SecurityException e) {
+            return null;
         }
+    }
+
+    @NonNull
+    private static String displayName(@NonNull ContentResolver resolver, @NonNull Uri uri) {
+        try (Cursor c = resolver.query(uri, new String[]{OpenableColumns.DISPLAY_NAME},
+                null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                String n = c.getString(0);
+                if (n != null && !n.isEmpty()) {
+                    return n;
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // dùng tên mặc định bên dưới
+        }
+        String last = uri.getLastPathSegment();
+        return last == null || last.isEmpty() ? "tep" : last;
+    }
+
+    // ---- Tải tệp / ảnh ---------------------------------------------------------------------
+
+    private void loadImage(@NonNull S11MessageChatItemBinding row, @NonNull GroupMessageRemote m) {
+        if (!imageRequested.add(m.getId())) {
+            return;
+        }
+        final long id = m.getId();
+        final long gid = groupId;
+        IO.execute(() -> {
+            byte[] data = ApiClient.get().api().groupMessageFileBytes(gid, id, MAX_FILE_BYTES);
+            Bitmap bmp = data == null ? null : decode(data, 600);
+            handler.post(() -> {
+                S11MessageChatItemBinding current = rows.get(id);
+                if (binding == null || current == null) {
+                    return;
+                }
+                if (bmp == null) {
+                    imageRequested.remove(id); // lần hỏi sau thử lại
+                    return;
+                }
+                current.ivMessageImage.setImageBitmap(bmp);
+            });
+        });
+    }
+
+    @Nullable
+    private static Bitmap decode(@NonNull byte[] data, int maxSide) {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        BitmapFactory.decodeByteArray(data, 0, data.length, bounds);
+        int sample = 1;
+        while (bounds.outWidth / (sample * 2) >= maxSide && bounds.outHeight / (sample * 2) >= maxSide) {
+            sample *= 2;
+        }
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inSampleSize = sample;
+        return BitmapFactory.decodeByteArray(data, 0, data.length, opts);
+    }
+
+    private void askSave(@NonNull GroupMessageRemote m) {
+        pendingDownload = m;
+        saveTarget.launch(m.getAttachmentName() == null ? "tep" : m.getAttachmentName());
+    }
+
+    private void onSaveTarget(@Nullable Uri uri) {
+        final GroupMessageRemote m = pendingDownload;
+        pendingDownload = null;
+        if (uri == null || m == null || getContext() == null) {
+            return;
+        }
+        final android.content.Context app = requireContext().getApplicationContext();
+        final long gid = groupId;
+        IO.execute(() -> {
+            byte[] data = ApiClient.get().api().groupMessageFileBytes(gid, m.getId(), MAX_FILE_BYTES);
+            boolean ok = false;
+            if (data != null) {
+                try (OutputStream out = app.getContentResolver().openOutputStream(uri)) {
+                    if (out != null) {
+                        out.write(data);
+                        ok = true;
+                    }
+                } catch (IOException | SecurityException ignored) {
+                    ok = false;
+                }
+            }
+            final boolean saved = ok;
+            handler.post(() -> Toast.makeText(app,
+                    saved ? "Đã lưu tệp" : "Không tải được tệp (có thể đã bị thu hồi)",
+                    Toast.LENGTH_SHORT).show());
+        });
+    }
+
+    // ---- Định dạng -------------------------------------------------------------------------
+
+    @NonNull
+    private static String size(int bytes) {
+        if (bytes < 1024) {
+            return bytes + " B";
+        }
+        if (bytes < 1024 * 1024) {
+            return String.format(Locale.getDefault(), "%.0f KB", bytes / 1024.0);
+        }
+        return String.format(Locale.getDefault(), "%.1f MB", bytes / (1024.0 * 1024.0));
     }
 
     /** ISO UTC (vd 2026-12-04T11:09:09Z) sang giờ máy HH:mm. */

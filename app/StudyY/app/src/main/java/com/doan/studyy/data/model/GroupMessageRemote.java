@@ -27,6 +27,55 @@ public final class GroupMessageRemote {
     @SerializedName("mine")
     private boolean mine;
 
+    @SerializedName("senderUserId")
+    private long senderUserId;
+
+    /** Da bi nguoi gui thu hoi: noi dung rong, khong con tep. */
+    @SerializedName("deleted")
+    private boolean deleted;
+
+    @SerializedName("attachmentName")
+    @Nullable
+    private String attachmentName;
+
+    @SerializedName("attachmentType")
+    @Nullable
+    private String attachmentType;
+
+    @SerializedName("attachmentSize")
+    @Nullable
+    private Integer attachmentSize;
+
+    public long getSenderUserId() {
+        return senderUserId;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    @Nullable
+    public String getAttachmentName() {
+        return attachmentName;
+    }
+
+    @Nullable
+    public String getAttachmentType() {
+        return attachmentType;
+    }
+
+    public int getAttachmentSize() {
+        return attachmentSize == null ? 0 : attachmentSize;
+    }
+
+    public boolean hasAttachment() {
+        return !deleted && attachmentName != null;
+    }
+
+    public boolean isImage() {
+        return hasAttachment() && attachmentType != null && attachmentType.startsWith("image/");
+    }
+
     public long getId() {
         return id;
     }

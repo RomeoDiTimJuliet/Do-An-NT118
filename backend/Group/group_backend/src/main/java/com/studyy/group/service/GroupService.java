@@ -8,6 +8,8 @@ import com.studyy.group.dto.GroupDtos.MessageView;
 import com.studyy.group.entity.GroupBlock;
 import com.studyy.group.entity.GroupMember;
 import com.studyy.group.entity.GroupMessage;
+import com.studyy.group.entity.GroupMessageFile;
+import com.studyy.group.repository.GroupMessageFileRepository;
 import com.studyy.group.entity.StudyGroup;
 import com.studyy.group.exception.ApiException;
 import com.studyy.group.repository.GroupBlockRepository;
@@ -38,11 +40,14 @@ public class GroupService {
     private static final String CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     private static final int CODE_LENGTH = 6;
     private static final int MESSAGE_PAGE = 100;
+    /** Gioi han file dinh kem cua mot tin nhan. */
+    public static final int MAX_FILE_BYTES = 5 * 1024 * 1024;
 
     private final StudyGroupRepository groups;
     private final GroupMemberRepository members;
     private final GroupBlockRepository blocks;
     private final GroupMessageRepository messages;
+    private final GroupMessageFileRepository files;
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     private final SecureRandom random = new SecureRandom();
@@ -51,12 +56,14 @@ public class GroupService {
             StudyGroupRepository groups,
             GroupMemberRepository members,
             GroupBlockRepository blocks,
-            GroupMessageRepository messages
+            GroupMessageRepository messages,
+            GroupMessageFileRepository files
     ) {
         this.groups = groups;
         this.members = members;
         this.blocks = blocks;
         this.messages = messages;
+        this.files = files;
     }
 
     // ------------------------------------------------------------ nhom
@@ -261,6 +268,83 @@ public class GroupService {
         return toView(saved, userId);
     }
 
+    /** Gui file (anh, tai lieu...) vao chat nhom; {@code caption} co the rong. */
+    public MessageView sendFile(long userId, long groupId, String fileName, String contentType,
+                                String caption, byte[] data) {
+        find(groupId);
+        GroupMember me = requireMember(groupId, userId);
+        if (data.length == 0) {
+            throw ApiException.badRequest("Tệp rỗng");
+        }
+        if (data.length > MAX_FILE_BYTES) {
+            throw ApiException.badRequest("Tệp tối đa 5 MB");
+        }
+        String name = cleanFileName(fileName);
+        String type = contentType == null || contentType.isBlank()
+                ? "application/octet-stream" : contentType.trim();
+        if (type.length() > 100) {
+            type = "application/octet-stream";
+        }
+        String text = caption == null ? "" : caption.trim();
+        if (text.length() > 2000) {
+            throw ApiException.badRequest("Chú thích tối đa 2000 ký tự");
+        }
+        GroupMessage msg = new GroupMessage(groupId, userId, me.getDisplayName(), text);
+        msg.attach(name, type, data.length);
+        GroupMessage saved = messages.save(msg);
+        files.save(new GroupMessageFile(saved.getId(), data));
+        return toView(saved, userId);
+    }
+
+    /** Thu hoi tin cua chinh minh: xoa noi dung + file, cac may khac thay "da thu hoi". */
+    public MessageView recall(long userId, long groupId, long messageId) {
+        find(groupId);
+        requireMember(groupId, userId);
+        GroupMessage m = messages.findById(messageId)
+                .filter(x -> x.getGroupId().equals(groupId))
+                .orElseThrow(() -> ApiException.notFound("Không tìm thấy tin nhắn"));
+        if (!m.getSenderUserId().equals(userId)) {
+            throw ApiException.forbidden("Bạn chỉ thu hồi được tin của mình");
+        }
+        if (!m.isDeleted()) {
+            m.recall();
+            messages.save(m);
+            files.deleteById(messageId);
+        }
+        return toView(m, userId);
+    }
+
+    /** Noi dung file cua mot tin; chi thanh vien nhom, va khong con sau khi thu hoi. */
+    @Transactional(readOnly = true)
+    public StoredFile file(long userId, long groupId, long messageId) {
+        find(groupId);
+        requireMember(groupId, userId);
+        GroupMessage m = messages.findById(messageId)
+                .filter(x -> x.getGroupId().equals(groupId) && !x.isDeleted()
+                        && x.getAttachmentName() != null)
+                .orElseThrow(() -> ApiException.notFound("Không có tệp đính kèm"));
+        GroupMessageFile f = files.findById(messageId)
+                .orElseThrow(() -> ApiException.notFound("Không có tệp đính kèm"));
+        return new StoredFile(m.getAttachmentName(), m.getAttachmentType(), f.getData());
+    }
+
+    public record StoredFile(String name, String contentType, byte[] data) {
+    }
+
+    /** Bo duong dan va ky tu dieu khien, giu ten ngan de luu va tra ve an toan. */
+    static String cleanFileName(String raw) {
+        String n = raw == null ? "" : raw.trim();
+        int slash = Math.max(n.lastIndexOf('/'), n.lastIndexOf('\\'));
+        if (slash >= 0) {
+            n = n.substring(slash + 1);
+        }
+        n = n.replaceAll("[\\p{Cntrl}\"<>:*?|]", "_").trim();
+        if (n.isEmpty()) {
+            n = "tep";
+        }
+        return n.length() > 200 ? n.substring(n.length() - 200) : n;
+    }
+
     // ------------------------------------------------------ noi bo
 
     /** Dung cho service khac (vd Meeting) kiem tra quyen vao phong cua nhom. */
@@ -292,6 +376,10 @@ public class GroupService {
     }
 
     private void purge(StudyGroup group) {
+        // Tep dinh kem phai bi xoa truoc tin nhan (khong dua vao cascade cua DB).
+        for (GroupMessage m : messages.findAllByGroupId(group.getId())) {
+            files.deleteById(m.getId());
+        }
         messages.deleteByGroupId(group.getId());
         blocks.deleteByGroupId(group.getId());
         members.deleteByGroupId(group.getId());
@@ -321,7 +409,9 @@ public class GroupService {
 
     private static MessageView toView(GroupMessage m, long userId) {
         return new MessageView(m.getId(), m.getSenderUserId(), m.getSenderName(),
-                m.getContent(), m.getCreatedAt(), m.getSenderUserId().equals(userId));
+                m.getContent(), m.getCreatedAt(), m.getSenderUserId().equals(userId),
+                m.isDeleted(), m.getAttachmentName(), m.getAttachmentType(),
+                m.getAttachmentSize());
     }
 
     private String newCode() {

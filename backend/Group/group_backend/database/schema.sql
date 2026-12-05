@@ -45,3 +45,14 @@ CREATE TABLE IF NOT EXISTS grp.group_messages (
     created_at      TIMESTAMPTZ   NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_group_messages_group ON grp.group_messages (group_id, id);
+
+-- Thu hoi tin nhan va gui file (xem migrate_v2_message_files.sql)
+ALTER TABLE grp.group_messages ADD COLUMN IF NOT EXISTS deleted_at       TIMESTAMPTZ;
+ALTER TABLE grp.group_messages ADD COLUMN IF NOT EXISTS attachment_name  VARCHAR(200);
+ALTER TABLE grp.group_messages ADD COLUMN IF NOT EXISTS attachment_type  VARCHAR(100);
+ALTER TABLE grp.group_messages ADD COLUMN IF NOT EXISTS attachment_size  INTEGER;
+
+CREATE TABLE IF NOT EXISTS grp.group_message_files (
+    message_id  BIGINT PRIMARY KEY REFERENCES grp.group_messages (id) ON DELETE CASCADE,
+    data        BYTEA  NOT NULL
+);

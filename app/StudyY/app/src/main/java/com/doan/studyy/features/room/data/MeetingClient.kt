@@ -63,6 +63,18 @@ object MeetingClient {
     private var quality = QUALITY_HIGH
     private var screenAudio: ScreenAudioCapturer? = null
 
+    /** Callback khong tron them gi, dung de thay cho bo thu am thanh man hinh da giai phong. */
+    private val NO_AUDIO_MIX = object : io.livekit.android.audio.AudioBufferCallback {
+        override fun onBuffer(
+            buffer: java.nio.ByteBuffer,
+            audioFormat: Int,
+            channelCount: Int,
+            sampleRate: Int,
+            bytesRead: Int,
+            captureTimeNs: Long,
+        ): Long = captureTimeNs
+    }
+
     const val QUALITY_LOW = 0
     const val QUALITY_MEDIUM = 1
     const val QUALITY_HIGH = 2
@@ -250,6 +262,10 @@ object MeetingClient {
     }
 
     private fun releaseScreenAudio() {
+        // Thao callback khoi mic truoc, neu khong mic van goi vao bo thu da giai phong.
+        val r = room
+        val mic = r?.localParticipant?.getTrackPublication(Track.Source.MICROPHONE)?.track as? LocalAudioTrack
+        runCatching { mic?.setAudioBufferCallback(NO_AUDIO_MIX) }
         screenAudio?.releaseAudioResources()
         screenAudio = null
     }
@@ -293,9 +309,15 @@ object MeetingClient {
         quality = level
         val r = room ?: return
         applyQuality(r)
-        // Camera dang chay thi khoi dong lai voi thong so moi.
+        // Chi khi camera dang bat moi khoi dong lai (khong tu bat lai camera da tat), giu
+        // nguyen huong truoc/sau dang dung.
+        if (!r.localParticipant.isCameraEnabled) return
         val track = r.localParticipant.getTrackPublication(Track.Source.CAMERA)?.track as? LocalVideoTrack
-        track?.restartTrack(r.localParticipant.videoTrackCaptureDefaults, null)
+            ?: return
+        track.restartTrack(
+            track.options.copy(captureParams = r.localParticipant.videoTrackCaptureDefaults.captureParams),
+            null,
+        )
     }
 
     private fun applyQuality(r: Room) {

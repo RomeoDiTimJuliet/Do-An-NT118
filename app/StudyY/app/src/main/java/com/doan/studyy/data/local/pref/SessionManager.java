@@ -174,6 +174,10 @@ public final class SessionManager implements TokenStore {
                 .remove(Constants.KEY_USER_INITIALS)
                 .apply();
 
+        // Cuoc goi va nhom dang mo la cua tai khoan vua thoat: ngat mic va khong de ban sau thay.
+        com.doan.studyy.features.room.data.MeetingClient.leave();
+        com.doan.studyy.features.group.data.GroupState.set(null);
+
         // Lich luu cuc bo la cua tai khoan vua thoat: khong de nguoi dang nhap sau thay hoac day len.
         CalendarRepository.get(appContext).clear();
 

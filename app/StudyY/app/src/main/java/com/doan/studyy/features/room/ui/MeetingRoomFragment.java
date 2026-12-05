@@ -97,6 +97,8 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
     private AlertDialog dialog;
 
     @Nullable
+    private BottomSheetDialog settingsSheet;
+    @Nullable
     private String pinnedId;
     @Nullable
     private String dismissedShare;
@@ -124,6 +126,15 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
                             Toast.LENGTH_LONG).show();
                 }
                 connect();
+            });
+
+    /** Xin quyền Bluetooth rồi mở cài đặt dù được hay không (từ chối thì chỉ thiếu loa Bluetooth). */
+    private final ActivityResultLauncher<String> bluetoothPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                MeetingPip.setSuppressed(false);
+                if (binding != null) {
+                    showSettings();
+                }
             });
 
     private final ActivityResultLauncher<String> cameraPermission =
@@ -232,6 +243,12 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
         });
 
         MeetingClient.setListener(listener);
+
+        if (MeetingClient.isActive() && !roomName.equals(MeetingClient.currentRoom())) {
+            // Đang gọi ở nhóm khác: hỏi trước khi chuyển, không trộn người của hai phòng.
+            confirmSwitchRoom();
+            return;
+        }
         render();
 
         if (MeetingClient.isActive() && roomName.equals(MeetingClient.currentRoom())) {
@@ -266,6 +283,12 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
     @Override
     public void onDestroyView() {
         MeetingPip.setRoomVisible(false);
+        // Hộp thoại xin quyền có thể không bao giờ trả kết quả nếu màn bị hủy giữa chừng.
+        MeetingPip.setSuppressed(false);
+        if (settingsSheet != null) {
+            settingsSheet.dismiss();
+            settingsSheet = null;
+        }
         MeetingClient.clearListener(listener);
         if (dialog != null) {
             dialog.dismiss();
@@ -281,6 +304,31 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
             return;
         }
         viewModel.requestGrant(roomName, SessionManager.get().getUserName());
+    }
+
+    /** Đang trong cuộc gọi của nhóm khác: rời cuộc gọi đó để vào phòng này, hoặc quay lại. */
+    private void confirmSwitchRoom() {
+        dialog = new AlertDialog.Builder(requireContext())
+                .setTitle("Bạn đang trong cuộc gọi khác")
+                .setMessage("Vào phòng này sẽ rời cuộc gọi của nhóm kia.")
+                .setCancelable(false)
+                .setPositiveButton("Chuyển phòng", (d, w) -> {
+                    MeetingClient.leave();
+                    if (binding != null) {
+                        render();
+                        if (ContextCompat.checkSelfPermission(requireContext(),
+                                Manifest.permission.RECORD_AUDIO)
+                                == PackageManager.PERMISSION_GRANTED) {
+                            connect();
+                        } else {
+                            MeetingPip.setSuppressed(true);
+                            audioPermission.launch(Manifest.permission.RECORD_AUDIO);
+                        }
+                    }
+                })
+                .setNegativeButton("Ở lại cuộc gọi cũ", (d, w) ->
+                        NavHostFragment.findNavController(this).popBackStack())
+                .show();
     }
 
     private void toggleCamera() {
@@ -511,7 +559,9 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
                 MeetingClient.isCameraOn() ? View.VISIBLE : View.GONE);
 
         // Đang ở cửa sổ nổi (PiP): bỏ hết phần tử điều khiển, chỉ còn hình.
-        boolean pip = MeetingPip.isInPip();
+        // Trạng thái thật của Activity, không dùng cờ tĩnh (đóng cửa sổ nổi bằng X có thể
+        // không báo "ra khỏi PiP" kịp, khiến lần mở phòng sau mất hết nút điều khiển).
+        boolean pip = isAdded() && requireActivity().isInPictureInPictureMode();
         if (pip) {
             binding.llMeetingTop.setVisibility(View.GONE);
             binding.llBottomControls.setVisibility(View.GONE);
@@ -773,7 +823,17 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
 
     /** Bottom sheet cài đặt: mic, tắt nghe, âm thanh khi chia sẻ, thiết bị âm thanh, chất lượng hình. */
     private void showSettings() {
+        // Android 12+: không có quyền này thì danh sách thiết bị không có tai nghe/loa Bluetooth.
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+                && ContextCompat.checkSelfPermission(requireContext(),
+                        Manifest.permission.BLUETOOTH_CONNECT)
+                != PackageManager.PERMISSION_GRANTED) {
+            MeetingPip.setSuppressed(true);
+            bluetoothPermission.launch(Manifest.permission.BLUETOOTH_CONNECT);
+            return;
+        }
         BottomSheetDialog sheet = new BottomSheetDialog(requireContext());
+        settingsSheet = sheet;
         S12MeetingSettingsSheetBinding sb =
                 S12MeetingSettingsSheetBinding.inflate(getLayoutInflater());
         sheet.setContentView(sb.getRoot());

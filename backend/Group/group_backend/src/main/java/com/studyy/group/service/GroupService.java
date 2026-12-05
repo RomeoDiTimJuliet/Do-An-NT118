@@ -42,6 +42,8 @@ public class GroupService {
     private static final int MESSAGE_PAGE = 100;
     /** Gioi han file dinh kem cua mot tin nhan. */
     public static final int MAX_FILE_BYTES = 5 * 1024 * 1024;
+    /** Chu thich nam trong query nen gioi han ngan de khong vuot gioi han dong yeu cau. */
+    public static final int MAX_CAPTION = 300;
 
     private final StudyGroupRepository groups;
     private final GroupMemberRepository members;
@@ -280,14 +282,10 @@ public class GroupService {
             throw ApiException.badRequest("Tệp tối đa 5 MB");
         }
         String name = cleanFileName(fileName);
-        String type = contentType == null || contentType.isBlank()
-                ? "application/octet-stream" : contentType.trim();
-        if (type.length() > 100) {
-            type = "application/octet-stream";
-        }
+        String type = safeContentType(contentType);
         String text = caption == null ? "" : caption.trim();
-        if (text.length() > 2000) {
-            throw ApiException.badRequest("Chú thích tối đa 2000 ký tự");
+        if (text.length() > MAX_CAPTION) {
+            throw ApiException.badRequest("Chú thích tối đa " + MAX_CAPTION + " ký tự");
         }
         GroupMessage msg = new GroupMessage(groupId, userId, me.getDisplayName(), text);
         msg.attach(name, type, data.length);
@@ -309,7 +307,7 @@ public class GroupService {
         if (!m.isDeleted()) {
             m.recall();
             messages.save(m);
-            files.deleteById(messageId);
+            files.deleteByMessageId(messageId);
         }
         return toView(m, userId);
     }
@@ -331,18 +329,45 @@ public class GroupService {
     public record StoredFile(String name, String contentType, byte[] data) {
     }
 
-    /** Bo duong dan va ky tu dieu khien, giu ten ngan de luu va tra ve an toan. */
+    /** Anh duoc hien truc tiep trong chat; moi kieu khac chi duoc tai ve (octet-stream). */
+    private static final Set<String> INLINE_TYPES =
+            Set.of("image/jpeg", "image/png", "image/gif", "image/webp");
+
+    /**
+     * Chi tin kieu anh an toan; HTML, SVG, kieu co ky tu dai dien (image/*) hay ma thieu deu
+     * thanh octet-stream de khong bi trinh duyet / client dien giai thanh noi dung chay duoc.
+     */
+    static String safeContentType(String raw) {
+        if (raw == null) {
+            return "application/octet-stream";
+        }
+        int semi = raw.indexOf(';');
+        String base = (semi >= 0 ? raw.substring(0, semi) : raw).trim().toLowerCase(Locale.ROOT);
+        return INLINE_TYPES.contains(base) ? base : "application/octet-stream";
+    }
+
+    /** Bo duong dan, ky tu dieu khien (ke ca bidi U+202E) va ky tu cam; giu ten ngan. */
     static String cleanFileName(String raw) {
         String n = raw == null ? "" : raw.trim();
         int slash = Math.max(n.lastIndexOf('/'), n.lastIndexOf('\\'));
         if (slash >= 0) {
             n = n.substring(slash + 1);
         }
-        n = n.replaceAll("[\\p{Cntrl}\"<>:*?|]", "_").trim();
-        if (n.isEmpty()) {
+        n = n.replaceAll("[\\p{Cntrl}\\p{Cf}\"<>:*?|]", "_").trim();
+        if (n.isEmpty() || n.equals(".") || n.equals("..")) {
             n = "tep";
         }
         return n.length() > 200 ? n.substring(n.length() - 200) : n;
+    }
+
+    /**
+     * Kiem tra quyen truoc khi doc body tep (tranh doc 5 MB cho nguoi khong co quyen).
+     * Controller goi ham nay truoc {@code readNBytes}.
+     */
+    @Transactional(readOnly = true)
+    public void requireCanSend(long userId, long groupId) {
+        find(groupId);
+        requireMember(groupId, userId);
     }
 
     // ------------------------------------------------------ noi bo
@@ -376,10 +401,9 @@ public class GroupService {
     }
 
     private void purge(StudyGroup group) {
-        // Tep dinh kem phai bi xoa truoc tin nhan (khong dua vao cascade cua DB).
-        for (GroupMessage m : messages.findAllByGroupId(group.getId())) {
-            files.deleteById(m.getId());
-        }
+        // Tep dinh kem xoa truoc tin nhan bang mot cau lenh, khong nap noi dung vao bo nho
+        // va khong phu thuoc vao ON DELETE CASCADE (H2 cua test khong co khoa ngoai).
+        files.deleteByGroupId(group.getId());
         messages.deleteByGroupId(group.getId());
         blocks.deleteByGroupId(group.getId());
         members.deleteByGroupId(group.getId());

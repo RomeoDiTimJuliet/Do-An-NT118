@@ -19,6 +19,7 @@ import com.doan.studyy.core.navigation.ScreenNavigator;
 import com.doan.studyy.core.navigation.ScreenRegistry;
 import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.features.auth.ui.LoginFragment;
+import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.features.group.data.GroupState;
 import com.doan.studyy.features.room.data.MeetingClient;
 import com.doan.studyy.features.room.ui.MeetingPip;
@@ -110,7 +111,13 @@ public class MainActivity extends AppCompatActivity {
             MeetingClient.addStateListener(meetingStateListener);
             mainNav.addOnDestinationChangedListener((c, d, a) -> updateMeetingBanner());
             findViewById(R.id.tv_meeting_banner).setOnClickListener(v -> {
-                if (MeetingClient.isActive() && GroupState.current() != null) {
+                if (!MeetingClient.isActive() || GroupState.current() == null
+                        || !SessionManager.get().isLoggedIn()) {
+                    return;
+                }
+                // Đã có phòng họp trong back stack (vd. phòng → chat) thì quay về nó, không
+                // chồng một phòng thứ hai lên.
+                if (!mainNav.popBackStack(R.id.cl_meeting_room_root, false)) {
                     NavRoutes.navigate(mainNav, R.id.cl_meeting_room_root);
                 }
             });

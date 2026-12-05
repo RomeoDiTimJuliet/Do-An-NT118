@@ -101,6 +101,16 @@ public class GroupProxyController {
                 if (type != null) {
                     builder.contentType(type);
                 }
+                // Header bao ve cua tep tai ve phai toi duoc client, neu khong tep HTML/SVG
+                // co the bi hien thi thay vi tai ve.
+                for (String header : new String[]{
+                        HttpHeaders.CONTENT_DISPOSITION, "X-Content-Type-Options",
+                        HttpHeaders.CACHE_CONTROL}) {
+                    String value = inbound.getHeaders().getFirst(header);
+                    if (value != null) {
+                        builder.header(header, value);
+                    }
+                }
                 return builder.body(payload.length == 0 ? null : payload);
             });
 

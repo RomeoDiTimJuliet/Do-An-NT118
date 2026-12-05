@@ -74,8 +74,13 @@ public final class MessageChatFragment extends BaseScreenFragment {
 
     /** Hàng đã vẽ theo id tin nhắn, để cập nhật tại chỗ khi tin bị thu hồi. */
     private final Map<Long, S11MessageChatItemBinding> rows = new HashMap<>();
+    /** Id các tin đã thu hồi (đã thấy), để bản trả về cũ không hồi sinh tin. */
+    private final Set<Long> recalled = new HashSet<>();
     /** Tin đã tải ảnh (hoặc đang tải), để không tải lại mỗi lần hỏi. */
     private final Set<Long> imageRequested = new HashSet<>();
+    /** Chữ vừa gửi, trả lại ô nhập nếu gửi lỗi. */
+    @Nullable
+    private String pendingText;
     @Nullable
     private GroupMessageRemote pendingDownload;
 
@@ -130,6 +135,7 @@ public final class MessageChatFragment extends BaseScreenFragment {
             if (text.isEmpty()) {
                 return;
             }
+            pendingText = text;
             binding.etMessageInput.setText("");
             vm.send(groupId, text);
         });
@@ -145,9 +151,16 @@ public final class MessageChatFragment extends BaseScreenFragment {
                 return;
             }
             if (r.isSuccess() && r.getData() != null) {
+                pendingText = null;
                 reconcile(Collections.singletonList(r.getData()));
             } else if (r.isError()) {
                 Toast.makeText(requireContext(), r.getErrorMessage(), Toast.LENGTH_SHORT).show();
+                // Gửi lỗi: trả chữ lại ô nhập (nếu bạn chưa gõ gì mới) để khỏi mất.
+                if (pendingText != null && binding.etMessageInput.getText().length() == 0) {
+                    binding.etMessageInput.setText(pendingText);
+                    binding.etMessageInput.setSelection(pendingText.length());
+                }
+                pendingText = null;
             }
             vm.consume(vm.sent);
         });
@@ -206,6 +219,7 @@ public final class MessageChatFragment extends BaseScreenFragment {
             ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), null);
         }
         rows.clear();
+        recalled.clear();
         imageRequested.clear();
         binding = null;
         super.onDestroyView();
@@ -219,27 +233,35 @@ public final class MessageChatFragment extends BaseScreenFragment {
             return;
         }
         LayoutInflater inflater = LayoutInflater.from(requireContext());
-        long last = 0;
-        for (Long id : rows.keySet()) {
-            last = Math.max(last, id);
-        }
-        boolean added = false;
+        boolean addedAtEnd = false;
         for (GroupMessageRemote m : items) {
+            // Đã thu hồi thì không bao giờ quay lại (một lần hỏi chậm có thể về sau lần thu hồi).
+            if (!m.isDeleted() && recalled.contains(m.getId())) {
+                continue;
+            }
+            if (m.isDeleted()) {
+                recalled.add(m.getId());
+            }
             S11MessageChatItemBinding row = rows.get(m.getId());
             if (row == null) {
-                // Chỉ thêm ở cuối: tin cũ hơn tin đã có không xen vào giữa.
-                if (m.getId() <= last) {
-                    continue;
-                }
                 row = S11MessageChatItemBinding.inflate(inflater, binding.llMessagesContainer, false);
+                // Chèn đúng thứ tự id: tin của người khác đến trước tin mình vừa gửi vẫn
+                // nằm đúng chỗ thay vì bị bỏ qua.
+                int index = 0;
+                for (Long id : rows.keySet()) {
+                    if (id < m.getId()) {
+                        index++;
+                    }
+                }
                 rows.put(m.getId(), row);
-                binding.llMessagesContainer.addView(row.getRoot());
-                last = m.getId();
-                added = true;
+                binding.llMessagesContainer.addView(row.getRoot(), index);
+                if (index == rows.size() - 1) {
+                    addedAtEnd = true;
+                }
             }
             bind(row, m);
         }
-        if (added) {
+        if (addedAtEnd) {
             scrollToEnd();
         }
     }
@@ -353,7 +375,9 @@ public final class MessageChatFragment extends BaseScreenFragment {
         final android.content.Context app = requireContext().getApplicationContext();
         final String name = displayName(app.getContentResolver(), uri);
         final String type = app.getContentResolver().getType(uri);
-        final String caption = binding == null ? "" : binding.etMessageInput.getText().toString();
+        // Chú thích đi trong URL nên giới hạn ngắn (khớp máy chủ), cắt phần dư thay vì báo lỗi.
+        String typed = binding == null ? "" : binding.etMessageInput.getText().toString().trim();
+        final String caption = typed.length() > 300 ? typed.substring(0, 300) : typed;
         IO.execute(() -> {
             byte[] data = readLimited(app.getContentResolver(), uri);
             handler.post(() -> {
@@ -423,7 +447,7 @@ public final class MessageChatFragment extends BaseScreenFragment {
         final long id = m.getId();
         final long gid = groupId;
         IO.execute(() -> {
-            byte[] data = ApiClient.get().api().groupMessageFileBytes(gid, id, MAX_FILE_BYTES);
+            final byte[] data = ApiClient.get().api().groupMessageFileBytes(gid, id, MAX_FILE_BYTES);
             Bitmap bmp = data == null ? null : decode(data, 600);
             handler.post(() -> {
                 S11MessageChatItemBinding current = rows.get(id);
@@ -431,7 +455,11 @@ public final class MessageChatFragment extends BaseScreenFragment {
                     return;
                 }
                 if (bmp == null) {
-                    imageRequested.remove(id); // lần hỏi sau thử lại
+                    // Mạng lỗi (data null) thì lần hỏi sau thử lại; giải mã hỏng thì giữ nguyên
+                    // dấu "đã thử" để không tải lại tệp 5 MB mỗi 3 giây.
+                    if (data == null) {
+                        imageRequested.remove(id);
+                    }
                     return;
                 }
                 current.ivMessageImage.setImageBitmap(bmp);

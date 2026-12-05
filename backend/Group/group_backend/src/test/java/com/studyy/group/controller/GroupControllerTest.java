@@ -20,6 +20,8 @@ import java.security.Principal;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.hamcrest.Matchers.startsWith;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -210,6 +212,52 @@ class GroupControllerTest {
                 .andExpect(status().isOk());
         mvc.perform(get("/api/v1/groups/" + id + "/messages/" + mid + "/file").principal(BOB))
                 .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void downloadIsAttachmentWithNosniffAndNotReachableThroughAnotherGroup() throws Exception {
+        long id = createGroup("Nhom T", null);
+        long other = createGroup("Nhom U", null);
+
+        String html = mvc.perform(post("/api/v1/groups/" + id + "/messages/files")
+                        .param("filename", "trang.html").principal(OWNER)
+                        .contentType("text/html").content("<script>x</script>".getBytes()))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.attachmentType").value("application/octet-stream"))
+                .andReturn().getResponse().getContentAsString();
+        long mid = ((Number) JsonPath.read(html, "$.data.id")).longValue();
+
+        mvc.perform(get("/api/v1/groups/" + id + "/messages/" + mid + "/file").principal(OWNER))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Content-Disposition", startsWith("attachment")));
+
+        // Tin cua nhom nay khong tai/thu hoi duoc qua duong dan cua nhom khac.
+        mvc.perform(get("/api/v1/groups/" + other + "/messages/" + mid + "/file").principal(OWNER))
+                .andExpect(status().isNotFound());
+        mvc.perform(delete("/api/v1/groups/" + other + "/messages/" + mid).principal(OWNER))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void deletingGroupThatHasFilesSucceeds() throws Exception {
+        long id = createGroup("Nhom X", null);
+        mvc.perform(post("/api/v1/groups/" + id + "/messages/files")
+                        .param("filename", "a.png").principal(OWNER)
+                        .contentType("image/png").content(new byte[]{1, 2, 3}))
+                .andExpect(status().isCreated());
+
+        mvc.perform(delete("/api/v1/groups/" + id).principal(OWNER))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void outsiderIsRejectedBeforeBodyIsRead() throws Exception {
+        long id = createGroup("Nhom Y", null);
+        mvc.perform(post("/api/v1/groups/" + id + "/messages/files")
+                        .param("filename", "a.bin").principal(EVE)
+                        .contentType("application/octet-stream").content(new byte[]{1}))
+                .andExpect(status().isForbidden());
     }
 
     @Test

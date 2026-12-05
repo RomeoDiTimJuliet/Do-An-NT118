@@ -139,6 +139,8 @@ public class GroupController {
             Authentication auth, @PathVariable long id, HttpServletRequest request,
             @RequestParam String filename, @RequestParam(required = false) String caption)
             throws IOException {
+        // Kiem tra quyen truoc khi doc body de nguoi ngoai nhom khong bat server doc 5 MB.
+        service.requireCanSend(uid(auth), id);
         if (request.getContentLengthLong() > GroupService.MAX_FILE_BYTES) {
             throw new IllegalArgumentException("Tệp tối đa 5 MB");
         }

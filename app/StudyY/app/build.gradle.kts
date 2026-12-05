@@ -1,5 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
+
+    //add the google services gradle plugin
+    id("com.google.gms.google-services")
 }
 
 // Backend base URL. Override at build time with:
@@ -74,6 +77,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    // MeetingClient.kt dung Kotlin 2.2 cua AGP, con thu vien Firebase (BoM 35) bien dich bang Kotlin 2.4:
+    // bo kiem tra phien ban metadata de doc duoc ma van bien dich dung.
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+    }
+
     testOptions {
         unitTests {
             // org.json comes from the JVM artifact on the unit test classpath;
@@ -129,6 +138,9 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
+    //import the firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-analytics")
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.mockwebserver)

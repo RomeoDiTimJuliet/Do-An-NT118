@@ -117,6 +117,8 @@ dependencies {
     // cua he dieu hanh bi kill (may vivo). Di thang qua GMS, khong qua OEM.
     implementation(libs.play.services.auth)
     implementation(libs.zxing)
+    // Phong goi: WebRTC qua LiveKit (server tu host o lk.finnvnoi.top).
+    implementation(libs.livekit)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
     implementation(libs.fragment)

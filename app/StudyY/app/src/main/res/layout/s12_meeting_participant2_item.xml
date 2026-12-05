@@ -13,8 +13,15 @@
     android:longClickable="true"
     android:focusable="true">
 
+    <io.livekit.android.renderer.TextureViewRenderer
+        android:id="@+id/trv_meeting_video"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_130sdp"
+        android:visibility="gone" />
+
     <!-- Avatar / Logo (để trống) -->
     <FrameLayout
+        android:id="@+id/fl_meeting_avatar_box"
         android:layout_width="@dimen/_44sdp"
         android:layout_height="@dimen/_44sdp"
         android:background="@drawable/bg_circle_navy"

@@ -11,8 +11,15 @@
     android:background="@drawable/bg_rectangle_16radius_navy_blue"
     android:padding="@dimen/_12sdp">
 
+    <io.livekit.android.renderer.TextureViewRenderer
+        android:id="@+id/trv_meeting_video"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_170sdp"
+        android:visibility="gone" />
+
     <!-- Avatar / Logo (để trống) -->
     <FrameLayout
+        android:id="@+id/fl_meeting_avatar_box"
         android:layout_width="@dimen/_64sdp"
         android:layout_height="@dimen/_64sdp">
 

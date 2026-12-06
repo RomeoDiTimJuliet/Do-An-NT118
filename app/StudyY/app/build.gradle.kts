@@ -77,6 +77,12 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    // MeetingClient.kt dung Kotlin 2.2 cua AGP, con thu vien Firebase (BoM 35) bien dich bang Kotlin 2.4:
+    // bo kiem tra phien ban metadata de doc duoc ma van bien dich dung.
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+    }
+
     testOptions {
         unitTests {
             // org.json comes from the JVM artifact on the unit test classpath;
@@ -120,6 +126,8 @@ dependencies {
     // cua he dieu hanh bi kill (may vivo). Di thang qua GMS, khong qua OEM.
     implementation(libs.play.services.auth)
     implementation(libs.zxing)
+    // Phong goi: WebRTC qua LiveKit (server tu host o lk.finnvnoi.top).
+    implementation(libs.livekit)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
     implementation(libs.fragment)

@@ -127,6 +127,27 @@ public class TestEditQuestionsViewModel extends TestViewModel {
         });
     }
 
+    public void add(@NonNull String content, @NonNull List<String> options, int correctIndex) {
+        if (Boolean.TRUE.equals(busy.getValue())) {
+            return;
+        }
+        busy.setValue(true);
+        IO.execute(() -> {
+            try {
+                repository.addQuestion(testId, content, options, correctIndex);
+                message.postValue("Đã thêm câu hỏi");
+                TestEditQuestionsRepository.Loaded loaded = repository.load(testId);
+                applyList(loaded.questions);
+            } catch (ApiException e) {
+                message.postValue(e.getUserMessage());
+            } catch (RuntimeException e) {
+                message.postValue("Không thêm được câu hỏi.");
+            } finally {
+                busy.postValue(false);
+            }
+        });
+    }
+
     public void delete(long questionId) {
         if (Boolean.TRUE.equals(busy.getValue())) {
             return;

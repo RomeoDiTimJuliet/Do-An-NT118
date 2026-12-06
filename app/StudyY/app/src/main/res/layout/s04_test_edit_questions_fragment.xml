@@ -109,4 +109,19 @@
         app:layout_constraintTop_toTopOf="@id/rv_test_edit_questions"
         android:layout_marginTop="@dimen/_40sdp" />
 
+    <!-- Nút nổi góc dưới phải: thêm câu hỏi (chỉ khi đề còn là bản nháp) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_test_add_question"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:contentDescription="@string/desc_test_add_question"
+        android:src="@drawable/ic_add_plus"
+        android:visibility="gone"
+        app:backgroundTint="@color/study_blue"
+        app:tint="@android:color/white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

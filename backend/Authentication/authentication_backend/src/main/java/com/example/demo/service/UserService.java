@@ -18,6 +18,7 @@ public class UserService {
     private final AuthSessionRepository authSessionRepository;
     private final RecoveryCodeRepository recoveryCodeRepository;
     private final PasskeyCredentialRepository passkeyCredentialRepository;
+    private final com.example.demo.repository.UserAvatarRepository userAvatarRepository;
 
     private final BCryptPasswordEncoder passwordEncoder =
             new BCryptPasswordEncoder();
@@ -26,8 +27,10 @@ public class UserService {
             UserRepository userRepository,
             AuthSessionRepository authSessionRepository,
             RecoveryCodeRepository recoveryCodeRepository,
-            PasskeyCredentialRepository passkeyCredentialRepository
+            PasskeyCredentialRepository passkeyCredentialRepository,
+            com.example.demo.repository.UserAvatarRepository userAvatarRepository
     ) {
+        this.userAvatarRepository = userAvatarRepository;
         this.userRepository = userRepository;
         this.authSessionRepository = authSessionRepository;
         this.recoveryCodeRepository = recoveryCodeRepository;
@@ -68,6 +71,7 @@ public class UserService {
         authSessionRepository.deleteAllByUserId(userId);
         recoveryCodeRepository.deleteAllByUser_Id(userId);
         passkeyCredentialRepository.deleteAllByUser_Id(userId);
+        userAvatarRepository.deleteById(userId);
 
         userRepository.delete(user);
 

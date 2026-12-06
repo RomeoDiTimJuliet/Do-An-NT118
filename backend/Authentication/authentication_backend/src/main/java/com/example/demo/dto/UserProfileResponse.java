@@ -10,6 +10,10 @@ package com.example.demo.dto;
  *
  * hasPassword = false voi tai khoan tao bang Google chua dat mat khau.
  * App dung co nay de hien "Dat mat khau" thay vi "Doi mat khau".
+ *
+ * avatarVersion: moc phien ban anh tu tai len (epoch millis), null = chua co.
+ * App dung no lam khoa cache: doi la tai lai anh o GET /api/v1/users/{id}/avatar.
+ * avatarUrl: anh Google khi nguoi dung chua tu tai anh len (co the null).
  */
 public record UserProfileResponse(
         Long id,
@@ -20,6 +24,8 @@ public record UserProfileResponse(
         boolean phoneVerified,
         boolean totpEnabled,
         boolean hasPassword,
-        boolean googleLinked
+        boolean googleLinked,
+        Long avatarVersion,
+        String avatarUrl
 ) {
 }

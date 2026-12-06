@@ -27,6 +27,11 @@ public final class StudySessionTracker {
 
     private static final long HEARTBEAT_MILLIS = 45_000L;
 
+    /** Executor dung chung de moi lenh start/end toi server di theo dung thu tu. */
+    public static ExecutorService sharedExecutor() {
+        return EXECUTOR;
+    }
+
     private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor(r -> {
         Thread thread = new Thread(r, "studyy-study-session");
         thread.setDaemon(true);
@@ -42,6 +47,8 @@ public final class StudySessionTracker {
     }
 
     private boolean running;
+    /** Đang giữ chỗ so với phiên học nhóm (xem {@link GroupStudyTracker}). */
+    private boolean holdingGroup;
     @Nullable
     private Long sessionId;
     @Nullable
@@ -70,13 +77,19 @@ public final class StudySessionTracker {
             return;
         }
         running = true;
+        // Học nhóm nhường chỗ: đóng phiên nhóm trước khi phiên này gửi yêu cầu bắt đầu,
+        // để cùng lúc chỉ có một phiên tính giờ (không cộng đôi).
+        if (type != StudyActivityType.GROUP_STUDY && !holdingGroup) {
+            holdingGroup = true;
+            GroupStudyTracker.hold();
+        }
         EXECUTOR.execute(() -> {
             try {
                 StudySession session = repository.start(type).execute();
                 // Server tra lai phien dang mo cua loai khac. Phien WAITING/PAUSED khong tinh gio
                 // va server khong tu dong, nen no chan flashcard mai mai: dong no roi bat dau lai.
-                if (session != null && session.getActivityType() != type
-                        && !session.isFinished() && !session.isCounting()) {
+                if (session != null && GroupStudyGate.mustCloseOther(type,
+                        session.getActivityType(), session.isFinished(), session.isCounting())) {
                     repository.end(session.getSessionId()).execute();
                     session = repository.start(type).execute();
                 }
@@ -104,6 +117,11 @@ public final class StudySessionTracker {
         main.postDelayed(beat, HEARTBEAT_MILLIS);
     }
 
+    /** Dang chay nhung chua co phien tren server (start bi chan hoac loi mang). */
+    boolean needsRetry() {
+        return running && sessionId == null;
+    }
+
     /** Ket thuc phien dang chay (neu co). */
     public void stop() {
         running = false;
@@ -112,6 +130,11 @@ public final class StudySessionTracker {
         sessionId = null;
         if (id != null) {
             end(id);
+        }
+        // Sau khi yêu cầu kết thúc đã vào hàng đợi: phiên nhóm (nếu còn trong cuộc gọi) mở lại sau.
+        if (holdingGroup) {
+            holdingGroup = false;
+            GroupStudyTracker.release();
         }
     }
 

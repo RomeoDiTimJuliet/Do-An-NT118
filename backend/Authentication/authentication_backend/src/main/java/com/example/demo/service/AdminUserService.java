@@ -57,14 +57,17 @@ public class AdminUserService {
     private final RecoveryCodeRepository recoveryCodeRepository;
     private final PasskeyCredentialRepository passkeyCredentialRepository;
     private final AdminAuditLogRepository auditLogRepository;
+    private final com.example.demo.repository.UserAvatarRepository userAvatarRepository;
 
     public AdminUserService(
             UserRepository userRepository,
             AuthSessionRepository authSessionRepository,
             RecoveryCodeRepository recoveryCodeRepository,
             PasskeyCredentialRepository passkeyCredentialRepository,
-            AdminAuditLogRepository auditLogRepository
+            AdminAuditLogRepository auditLogRepository,
+            com.example.demo.repository.UserAvatarRepository userAvatarRepository
     ) {
+        this.userAvatarRepository = userAvatarRepository;
         this.userRepository = userRepository;
         this.authSessionRepository = authSessionRepository;
         this.recoveryCodeRepository = recoveryCodeRepository;
@@ -452,6 +455,7 @@ public class AdminUserService {
         authSessionRepository.deleteAllByUserId(userId);
         recoveryCodeRepository.deleteAllByUser_Id(userId);
         passkeyCredentialRepository.deleteAllByUser_Id(userId);
+        userAvatarRepository.deleteById(userId);
 
         String phone = displayName(user);
 

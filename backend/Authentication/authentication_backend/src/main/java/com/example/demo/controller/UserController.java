@@ -6,15 +6,21 @@ import com.example.demo.dto.DeleteAccountRequest;
 import com.example.demo.dto.LinkGoogleRequest;
 import com.example.demo.dto.UpdateProfileRequest;
 import com.example.demo.dto.UserProfileResponse;
+import com.example.demo.entity.UserAvatar;
 import com.example.demo.service.AuthService;
+import com.example.demo.service.AvatarService;
 import com.example.demo.service.LinkedAccountService;
 import com.example.demo.service.UserService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.io.IOException;
 
 /**
  * Thao tac tren tai khoan dang dang nhap ({@code /api/v1/users}).
@@ -31,12 +37,15 @@ public class UserController {
     private final AuthService authService;
 
     private final LinkedAccountService linkedAccountService;
+    private final AvatarService avatarService;
 
     public UserController(
             UserService userService,
             AuthService authService,
-            LinkedAccountService linkedAccountService
+            LinkedAccountService linkedAccountService,
+            AvatarService avatarService
     ) {
+        this.avatarService = avatarService;
         this.userService = userService;
         this.authService = authService;
         this.linkedAccountService = linkedAccountService;
@@ -99,6 +108,49 @@ public class UserController {
                         authService.updateProfile(userId, request)
                 )
         );
+    }
+
+    /**
+     * Dat anh dai dien: body la byte anh (JPEG/PNG/WebP, toi da 2 MB), khong dung multipart.
+     * Tra ve ho so moi (co avatarVersion) de app cap nhat ngay.
+     */
+    @PutMapping("/me/avatar")
+    public ResponseEntity<ApiResponse<UserProfileResponse>> setAvatar(
+            HttpServletRequest request,
+            Authentication authentication
+    ) throws IOException {
+        Long userId = Long.parseLong(authentication.getName());
+        if (request.getContentLengthLong() > AvatarService.MAX_BYTES) {
+            throw new IllegalArgumentException("Ảnh tối đa 2 MB");
+        }
+        // Doc toi da MAX+1 byte: du de phat hien anh qua lon ma khong nap het body vao RAM.
+        byte[] body = request.getInputStream().readNBytes(AvatarService.MAX_BYTES + 1);
+        avatarService.save(userId, body);
+        return ResponseEntity.ok(new ApiResponse<>(
+                true, "Đã cập nhật ảnh đại diện", authService.getProfile(userId)));
+    }
+
+    /** Xoa anh tu tai len (quay ve anh Google hoac chu cai dau). */
+    @DeleteMapping("/me/avatar")
+    public ResponseEntity<ApiResponse<UserProfileResponse>> clearAvatar(
+            Authentication authentication
+    ) {
+        Long userId = Long.parseLong(authentication.getName());
+        avatarService.delete(userId);
+        return ResponseEntity.ok(new ApiResponse<>(
+                true, "Đã xóa ảnh đại diện", authService.getProfile(userId)));
+    }
+
+    /** Anh dai dien cua mot nguoi (nguoi dang nhap nao cung xem duoc, vd. thanh vien nhom). */
+    @GetMapping("/{id}/avatar")
+    public ResponseEntity<byte[]> avatar(@PathVariable Long id) {
+        UserAvatar a = avatarService.get(id);
+        return ResponseEntity.ok()
+                .contentType(MediaType.parseMediaType(a.getContentType()))
+                .header("X-Content-Type-Options", "nosniff")
+                // URL co ?v=avatarVersion nen cache lau duoc; anh doi thi URL doi.
+                .header("Cache-Control", "private, max-age=86400")
+                .body(a.getData());
     }
 
     @DeleteMapping("/me")

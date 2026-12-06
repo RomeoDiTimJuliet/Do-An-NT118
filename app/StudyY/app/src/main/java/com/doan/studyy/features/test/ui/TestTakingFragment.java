@@ -546,13 +546,9 @@ public final class TestTakingFragment extends BaseScreenFragment {
                 R.string.tv_test_exit_dialog_message,
                 remainingTime,
                 R.string.tv_test_thoat_bai,
-                () -> {
-                    isTestFinishedOrExited = true;
-                    TestTimeService.stop(requireContext());
-                    // lưu tiến độ làm bài hiện tại vào roomdb
-                    viewModel.sendData(false);
-                    NavHostFragment.findNavController(this).popBackStack();
-                },
+                // Thoát = nộp bài luôn; màn kết quả mở khi nộp xong (observeSubmissionAndErrors).
+                // Nộp lỗi (vd. mất mạng, chưa đủ đáp án) thì báo lỗi và ở lại bài để thử lại.
+                this::submitAndNavigateToResults,
                 changingStateBtnAndBackPressed ? binding.btnBack : null
         );
     }

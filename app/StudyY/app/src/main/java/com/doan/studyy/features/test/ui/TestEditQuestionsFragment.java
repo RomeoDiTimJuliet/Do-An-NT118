@@ -26,6 +26,7 @@ import com.doan.studyy.data.model.OwnerQuestionRemote;
 import com.doan.studyy.databinding.S04TestEditQuestionDialogBinding;
 import com.doan.studyy.databinding.S04TestEditQuestionItemBinding;
 import com.doan.studyy.databinding.S04TestEditQuestionsFragmentBinding;
+import com.doan.studyy.features.flashcard.ui.SwipeToDeleteLayout;
 import com.doan.studyy.features.test.data.TestEditQuestionsRepository;
 import com.doan.studyy.features.test.data.model.TestNavArgs;
 import com.doan.studyy.features.test.viewmodel.TestEditQuestionsViewModel;
@@ -70,6 +71,7 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
         adapter = new QuestionAdapter();
         binding.rvTestEditQuestions.setAdapter(adapter);
 
+        binding.fabTestAddQuestion.setOnClickListener(v -> showAddDialog());
         setupSearch();
         observe();
         viewModel.load(testId);
@@ -122,6 +124,9 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
         });
         viewModel.getDraft().observe(getViewLifecycleOwner(), d -> {
             draft = Boolean.TRUE.equals(d);
+            if (binding != null) {
+                binding.fabTestAddQuestion.setVisibility(draft ? View.VISIBLE : View.GONE);
+            }
             if (adapter != null) {
                 adapter.notifyDataSetChanged();
             }
@@ -141,6 +146,76 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
                 .setPositiveButton("Xóa", (d, w) -> viewModel.delete(q.getId()))
                 .setNegativeButton("Hủy", null)
                 .show();
+    }
+
+    /** Hộp thoại thêm câu hỏi mới: 2-4 đáp án (ô 3, 4 có thể để trống), chọn một đáp án đúng. */
+    private void showAddDialog() {
+        S04TestEditQuestionDialogBinding d = S04TestEditQuestionDialogBinding.inflate(getLayoutInflater());
+        EditText[] edits = {d.etDialogOption1, d.etDialogOption2, d.etDialogOption3, d.etDialogOption4};
+        RadioButton[] radios = {d.rbDialogOption1, d.rbDialogOption2, d.rbDialogOption3, d.rbDialogOption4};
+        d.llDialogOption3.setVisibility(View.VISIBLE);
+        d.llDialogOption4.setVisibility(View.VISIBLE);
+        for (int i = 0; i < radios.length; i++) {
+            radios[i].setChecked(false);
+            final int index = i;
+            radios[i].setOnCheckedChangeListener((button, checked) -> {
+                if (!checked) {
+                    return;
+                }
+                for (int k = 0; k < radios.length; k++) {
+                    if (k != index) {
+                        radios[k].setChecked(false);
+                    }
+                }
+            });
+        }
+
+        AlertDialog dialog = new AlertDialog.Builder(requireContext())
+                .setTitle("Thêm câu hỏi")
+                .setView(d.getRoot())
+                .setPositiveButton("Thêm", null)
+                .setNegativeButton("Hủy", null)
+                .create();
+        dialog.setOnShowListener(x -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String content = d.etDialogQuestion.getText().toString().trim();
+            if (TextUtils.isEmpty(content)) {
+                Toast.makeText(requireContext(), "Nội dung câu hỏi không được để trống", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            int chosen = -1;
+            for (int i = 0; i < radios.length; i++) {
+                if (radios[i].isChecked()) {
+                    chosen = i;
+                }
+            }
+            if (chosen < 0) {
+                Toast.makeText(requireContext(), "Hãy chọn đáp án đúng", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            List<String> texts = new ArrayList<>();
+            int correct = -1;
+            for (int i = 0; i < edits.length; i++) {
+                String t = edits[i].getText().toString().trim();
+                if (t.isEmpty()) {
+                    if (i == chosen) {
+                        Toast.makeText(requireContext(), "Đáp án đúng không được để trống", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    continue;
+                }
+                if (i == chosen) {
+                    correct = texts.size();
+                }
+                texts.add(t);
+            }
+            if (texts.size() < 2) {
+                Toast.makeText(requireContext(), "Cần ít nhất 2 đáp án", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            viewModel.add(content, texts, correct);
+            dialog.dismiss();
+        }));
+        dialog.show();
     }
 
     private void showEditDialog(@NonNull OwnerQuestionRemote q) {
@@ -235,8 +310,15 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
         @NonNull
         @Override
         public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            return new Holder(S04TestEditQuestionItemBinding.inflate(
-                    LayoutInflater.from(parent.getContext()), parent, false));
+            S04TestEditQuestionItemBinding item = S04TestEditQuestionItemBinding.inflate(
+                    LayoutInflater.from(parent.getContext()), parent, false);
+            SwipeToDeleteLayout swipe = new SwipeToDeleteLayout(
+                    parent.getContext(), item.getRoot(), "Xóa", "Sửa");
+            RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            swipe.setLayoutParams(lp);
+            swipe.setPadding(0, Math.round(8f * parent.getResources().getDisplayMetrics().density), 0, 0);
+            return new Holder(item, swipe);
         }
 
         @Override
@@ -247,10 +329,12 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
 
         final class Holder extends RecyclerView.ViewHolder {
             private final S04TestEditQuestionItemBinding b;
+            private final SwipeToDeleteLayout swipe;
 
-            Holder(@NonNull S04TestEditQuestionItemBinding binding) {
-                super(binding.getRoot());
+            Holder(@NonNull S04TestEditQuestionItemBinding binding, @NonNull SwipeToDeleteLayout swipe) {
+                super(swipe);
                 this.b = binding;
+                this.swipe = swipe;
             }
 
             void bind(@NonNull OwnerQuestionRemote q, int number) {
@@ -268,9 +352,10 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
                 }
                 b.tvQuestionItemOptions.setText(sb);
                 b.btnQuestionItemEdit.setOnClickListener(v -> showEditDialog(q));
-                // Server chỉ cho xóa câu hỏi khi đề còn là bản nháp.
-                b.btnQuestionItemDelete.setVisibility(draft ? View.VISIBLE : View.GONE);
-                b.btnQuestionItemDelete.setOnClickListener(v -> confirmDelete(q));
+                // Server chỉ cho xóa câu hỏi khi đề còn là bản nháp: vuốt phải sang trái để xóa.
+                swipe.setSwipeEnabled(draft);
+                swipe.setOnSwipeListener(() -> confirmDelete(q));
+                swipe.setOnEditListener(() -> showEditDialog(q));
             }
         }
     }

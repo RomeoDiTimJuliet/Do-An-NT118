@@ -566,6 +566,7 @@
             <string name="tv_flashcard_name_label">Tên bộ thẻ</string>
             <string name="et_flashcard_set_name">Ví dụ: Mạng máy tính cơ bản</string>
             <string name="tv_flashcard_description_label">Mô tả</string>
+            <string name="sw_flashcard_public">Công khai (mọi người thấy ở tab Tất cả)</string>
             <string name="et_flashcard_description">Nhập mô tả bộ thẻ...</string>
             <string name="iv_flashcard_divider">Divider / Mô tả - Thẻ</string>
             <string name="tv_flashcard_card_title_1">Thẻ 1</string>
@@ -710,9 +711,9 @@
             <string name="tv_test_tiep_tuc">Tiếp tục</string>
         <!--s04_test_exit_dialog.xml-->
             <string name="tv_test_thoat_bai_kiem_tra">Thoát bài kiểm tra?</string>
-            <string name="tv_test_exit_dialog_message">Bạn vẫn còn %1$s làm bài. Bạn có muốn thoát bài kiểm tra không?</string>
+            <string name="tv_test_exit_dialog_message">Bạn vẫn còn %1$s làm bài. Thoát bây giờ bài sẽ được nộp luôn với những câu đã làm. Bạn chắc chắn thoát?</string>
             <string name="tv_test_tiep_tuc_lam_bai">Tiếp tục làm bài</string>
-            <string name="tv_test_thoat_bai">Thoát bài</string>
+            <string name="tv_test_thoat_bai">Thoát và nộp bài</string>
             <string name="tv_test_nop_bai_kiem_tra">Nộp bài kiểm tra?</string>
             <string name="tv_test_submit_dialog_message">Bạn còn %1$s để làm bài. Bạn chắc chắn muốn nộp bài ngay bây giờ?</string>
             <string name="tv_test_nop_bai">Nộp bài</string>
@@ -1237,6 +1238,7 @@
     <string name="tv_test_khong_co_cau_hoi">Không có câu hỏi nào</string>
     <string name="btn_test_sua">Sửa</string>
     <string name="btn_test_xoa">Xóa</string>
+    <string name="desc_test_add_question">Thêm câu hỏi</string>
     <string name="hint_test_noi_dung_cau_hoi">Nội dung câu hỏi</string>
     <string name="tv_test_chon_dap_an_dung">Chọn vòng tròn ở đáp án đúng</string>
     <string name="hint_test_dap_an_a">Đáp án A</string>

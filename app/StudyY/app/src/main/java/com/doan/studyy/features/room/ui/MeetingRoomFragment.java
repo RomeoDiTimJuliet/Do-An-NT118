@@ -92,6 +92,7 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
     private MeetingRoomViewModel viewModel;
     private S12MeetingRoomFragmentBinding binding;
     private String roomName;
+    private GroupRemote roomGroup;
     private final Map<String, Slot> slots = new HashMap<>();
     @Nullable
     private AlertDialog dialog;
@@ -102,6 +103,9 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
     private String pinnedId;
     @Nullable
     private String dismissedShare;
+    /** Người khác nói gần nhất, dùng cho ô duy nhất của cửa sổ nổi. */
+    @Nullable
+    private String lastSpeakerId;
     private boolean overlaysHidden;
     @Nullable
     private MeetingStagePlanner.Mode lastMode;
@@ -198,6 +202,7 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
         }
         binding = S12MeetingRoomFragmentBinding.bind(view);
         roomName = "group-" + group.getId();
+        roomGroup = group;
         binding.tvMeetingRoomTitle.setText(group.getName());
 
         binding.btnMeetingMic.setOnClickListener(v -> MeetingClient.toggleMic());
@@ -229,6 +234,7 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
             }
             MeetingGrant g = r.getData();
             viewModel.clearGrant();
+            GroupState.setCall(roomGroup);
             MeetingClient.join(requireContext().getApplicationContext(),
                     g.getUrl(), g.getToken(), roomName);
         });
@@ -277,6 +283,7 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
 
     /** Rời màn hình nhưng giữ cuộc gọi đang chạy. */
     private void leaveScreen() {
+        GroupState.exitCall();
         NavHostFragment.findNavController(this).popBackStack();
     }
 
@@ -326,8 +333,7 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
                         }
                     }
                 })
-                .setNegativeButton("Ở lại cuộc gọi cũ", (d, w) ->
-                        NavHostFragment.findNavController(this).popBackStack())
+                .setNegativeButton("Ở lại cuộc gọi cũ", (d, w) -> leaveScreen())
                 .show();
     }
 
@@ -378,6 +384,7 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
         // Trả renderer trước khi room bị giải phóng.
         releaseAllSlots();
         MeetingClient.leave();
+        GroupState.exitCall();
         NavHostFragment.findNavController(this).popBackStack();
     }
 
@@ -460,9 +467,19 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
             lastMode = plan.mode;
         }
 
+        for (MeetingClient.Person p : people) {
+            if (p.speaking && !p.local) {
+                lastSpeakerId = p.identity;
+            }
+        }
+
         // Các ô cần có (theo thứ tự hiện), key ổn định theo vai trò + người để khỏi nháy video.
         Map<String, Spec> want = new LinkedHashMap<>();
-        switch (plan.mode) {
+        if (inPip()) {
+            // Cửa sổ nổi nhỏ: chỉ một ô, đúng người/màn hình đang ghim hoặc đang trình chiếu,
+            // nếu không thì người vừa nói gần nhất.
+            want.put(KEY_MAIN, new Spec(binding.flMeetingMain, pipTile(plan, people), false, 0));
+        } else switch (plan.mode) {
             case GRID:
                 for (String id : plan.grid) {
                     want.put("g:" + id, new Spec(binding.glMeetingGrid, id, false, 0));
@@ -536,6 +553,39 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
         }
     }
 
+    private boolean inPip() {
+        return isAdded() && requireActivity().isInPictureInPictureMode();
+    }
+
+    /**
+     * Ô duy nhất của cửa sổ nổi. Đang ghim một người hoặc đang xem màn hình chia sẻ thì luôn là ô
+     * đó; chưa ghim ai thì người khác nói gần nhất, chưa ai nói thì người khác đầu tiên.
+     */
+    @Nullable
+    private String pipTile(@NonNull MeetingStagePlanner.Plan plan,
+                           @NonNull List<MeetingClient.Person> people) {
+        if ((plan.mode == MeetingStagePlanner.Mode.FOCUS
+                || plan.mode == MeetingStagePlanner.Mode.PRESENT) && plan.mainId != null) {
+            return plan.mainId;
+        }
+        String first = null;
+        for (MeetingClient.Person p : people) {
+            if (p.local) {
+                continue;
+            }
+            if (p.identity.equals(lastSpeakerId)) {
+                return p.identity;
+            }
+            if (first == null) {
+                first = p.identity;
+            }
+        }
+        if (first != null) {
+            return first;
+        }
+        return people.isEmpty() ? null : people.get(0).identity; // một mình: chỉ thấy mình
+    }
+
     private void showContainers(@Nullable MeetingStagePlanner.Plan plan) {
         MeetingStagePlanner.Mode mode = plan == null ? MeetingStagePlanner.Mode.GRID : plan.mode;
         boolean hidden = overlaysHidden && MeetingStagePlanner.canHideOverlays(mode);
@@ -561,8 +611,9 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
         // Đang ở cửa sổ nổi (PiP): bỏ hết phần tử điều khiển, chỉ còn hình.
         // Trạng thái thật của Activity, không dùng cờ tĩnh (đóng cửa sổ nổi bằng X có thể
         // không báo "ra khỏi PiP" kịp, khiến lần mở phòng sau mất hết nút điều khiển).
-        boolean pip = isAdded() && requireActivity().isInPictureInPictureMode();
-        if (pip) {
+        if (inPip()) {
+            binding.glMeetingGrid.setVisibility(View.GONE);
+            binding.flMeetingMain.setVisibility(View.VISIBLE);
             binding.llMeetingTop.setVisibility(View.GONE);
             binding.llBottomControls.setVisibility(View.GONE);
             binding.hsvMeetingStrip.setVisibility(View.GONE);

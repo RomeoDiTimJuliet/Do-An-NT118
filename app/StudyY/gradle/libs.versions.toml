@@ -24,6 +24,7 @@ playServicesAuth = "21.1.1"
 zxing = "3.5.3"
 room = "2.6.1"
 livekit = "2.31.0"
+firebaseMessaging = "26.0.2"
 
 [libraries]
 livekit = { group = "io.livekit", name = "livekit-android", version.ref = "livekit" }
@@ -58,6 +59,7 @@ play-services-auth = { group = "com.google.android.gms", name = "play-services-a
 zxing = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

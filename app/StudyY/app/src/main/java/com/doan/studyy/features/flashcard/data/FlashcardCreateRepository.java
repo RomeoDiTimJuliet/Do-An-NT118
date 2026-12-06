@@ -141,7 +141,7 @@ public class FlashcardCreateRepository extends FlashcardRepository {
         boolean owner = existing == null || existing.isOwner;
         if (visibility == null) {
             visibility = existing != null && existing.visibility != null
-                    ? existing.visibility : "PRIVATE";
+                    ? existing.visibility : FlashcardSetRemote.PUBLIC;
         }
         flashcardDao.upsertSet(new StudyYDb.FlashcardSetEntity(
                 setId, name, description, visibility, owner, cardCount

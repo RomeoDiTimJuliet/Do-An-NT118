@@ -50,9 +50,6 @@ public final class FlashcardCreateFragment extends BaseScreenFragment {
 
     /** Khác 0 khi đang sửa bộ đã có. */
     private long editSetId;
-    /** Che do sua: da biet visibility that (tu cache/server hoac nguoi dung vua gat) hay chua. */
-    private boolean visibilityKnown;
-    private boolean visibilityTouchedByUser;
 
     private final ActivityResultLauncher<String> imagePicker =
             registerForActivityResult(new ActivityResultContracts.GetContent(), this::onImagePicked);
@@ -133,17 +130,6 @@ public final class FlashcardCreateFragment extends BaseScreenFragment {
             if (binding != null && name != null
                     && !name.equals(binding.etFlashcardSetName.getText().toString())) {
                 binding.etFlashcardSetName.setText(name);
-            }
-        });
-
-        binding.swFlashcardPublic.setOnClickListener(v -> {
-            visibilityTouchedByUser = true;
-            visibilityKnown = true;
-        });
-        viewModel.getPublicSet().observe(getViewLifecycleOwner(), isPublic -> {
-            if (binding != null && isPublic != null && !visibilityTouchedByUser) {
-                binding.swFlashcardPublic.setChecked(isPublic);
-                visibilityKnown = true;
             }
         });
 
@@ -469,13 +455,8 @@ public final class FlashcardCreateFragment extends BaseScreenFragment {
         viewModel.update(editSetId, name, description, visibility(), cards, removed);
     }
 
-    /** null (khong doi) khi dang sua ma chua biet visibility that cua bo the. */
-    @androidx.annotation.Nullable
+    /** Mọi bộ thẻ đều công khai; server cũng luôn ghi PUBLIC bất kể giá trị gửi lên. */
     private String visibility() {
-        if (editSetId != 0L && !visibilityKnown) {
-            return null;
-        }
-        return binding.swFlashcardPublic.isChecked()
-                ? FlashcardSetRemote.PUBLIC : FlashcardSetRemote.PRIVATE;
+        return FlashcardSetRemote.PUBLIC;
     }
 }

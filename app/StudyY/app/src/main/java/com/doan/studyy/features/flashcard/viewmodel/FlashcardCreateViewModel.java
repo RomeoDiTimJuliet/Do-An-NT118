@@ -124,7 +124,6 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
     private final MutableLiveData<List<CardDraft>> draftsLiveData = new MutableLiveData<>(new ArrayList<>());
     private final MutableLiveData<String> setNameLiveData = new MutableLiveData<>("");
     private final MutableLiveData<String> setDescriptionLiveData = new MutableLiveData<>("");
-    private final MutableLiveData<Boolean> publicSetLiveData = new MutableLiveData<>();
     private final MutableLiveData<Resource<FlashcardSetRemote>> editSetState = new MutableLiveData<>();
     private final MutableLiveData<Resource<FlashcardSetRemote>> saveState = new MutableLiveData<>();
     private final MutableLiveData<Integer> imageFailures = new MutableLiveData<>();
@@ -156,12 +155,6 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
     @NonNull
     public LiveData<String> getSetName() {
         return setNameLiveData;
-    }
-
-    /** Bộ đang sửa có công khai không (để đặt công tắc). */
-    @NonNull
-    public LiveData<Boolean> getPublicSet() {
-        return publicSetLiveData;
     }
 
     @NonNull
@@ -267,7 +260,6 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
             if (set != null) {
                 setNameLiveData.setValue(set.name != null ? set.name : "");
                 setDescriptionLiveData.setValue(set.description != null ? set.description : "");
-                publicSetLiveData.setValue(FlashcardSetRemote.PUBLIC.equals(set.visibility));
             }
             if (cards != null && !cards.isEmpty()) {
                 applyCachedItems(cards);
@@ -282,8 +274,6 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
                         setDescriptionLiveData.postValue(
                                 remote.getDescription() != null ? remote.getDescription() : ""
                         );
-                        publicSetLiveData.postValue(
-                                FlashcardSetRemote.PUBLIC.equals(remote.getVisibility()));
                         repository.loadCachedSet(setId, (set, cards) -> {
                             if (cards != null && !cards.isEmpty()) {
                                 applyCachedItems(cards);

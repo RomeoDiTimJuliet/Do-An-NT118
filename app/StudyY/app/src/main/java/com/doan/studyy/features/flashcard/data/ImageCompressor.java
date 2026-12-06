@@ -83,6 +83,53 @@ public final class ImageCompressor {
         }
     }
 
+    /**
+     * Doc anh de hien thi/cat (thu nho canh dai nhat xuong {@link #MAX_SIDE}, xoay theo EXIF),
+     * chua nen. Null khi khong doc duoc.
+     */
+    @Nullable
+    public static Bitmap decode(@NonNull ContentResolver resolver, @NonNull Uri uri) {
+        try {
+            BitmapFactory.Options bounds = new BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream in = resolver.openInputStream(uri)) {
+                if (in == null) {
+                    return null;
+                }
+                BitmapFactory.decodeStream(in, null, bounds);
+            }
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
+                return null;
+            }
+
+            BitmapFactory.Options options = new BitmapFactory.Options();
+            options.inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight, MAX_SIDE);
+            Bitmap decoded;
+            try (InputStream in = resolver.openInputStream(uri)) {
+                if (in == null) {
+                    return null;
+                }
+                decoded = BitmapFactory.decodeStream(in, null, options);
+            }
+            if (decoded == null) {
+                return null;
+            }
+
+            int degrees = rotationDegrees(resolver, uri);
+            float scale = Math.min(1f, (float) MAX_SIDE / Math.max(decoded.getWidth(), decoded.getHeight()));
+            if (degrees == 0 && scale >= 1f) {
+                return decoded;
+            }
+            Matrix matrix = new Matrix();
+            matrix.postScale(scale, scale);
+            matrix.postRotate(degrees);
+            return Bitmap.createBitmap(
+                    decoded, 0, 0, decoded.getWidth(), decoded.getHeight(), matrix, true);
+        } catch (IOException | RuntimeException | OutOfMemoryError e) {
+            return null;
+        }
+    }
+
     /** Nen mot bitmap da co san (vi du anh vua cat) thanh JPEG; null khi khong nen du nho. */
     @Nullable
     public static byte[] compress(@NonNull Bitmap bitmap) {

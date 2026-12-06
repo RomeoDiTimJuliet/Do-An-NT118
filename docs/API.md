@@ -1073,14 +1073,15 @@ Chưa có: đồng bộ Google Calendar, thông báo nhắc lịch.
 {
   "name": "Từ vựng Unit 1",
   "description": "Tiếng Anh",
-  "visibility": "PRIVATE",
+  "visibility": "PUBLIC",
   "folderId": null,
   "cards": [{ "term": "apple", "definition": "quả táo" }]
 }
 ```
 
-`visibility` là `PRIVATE` (mặc định, chỉ chủ sở hữu thấy) hoặc `PUBLIC` (mọi người
-xem và học được). Tên tối đa 200 ký tự, mỗi bộ tối đa 500 thẻ, `term` tối đa 500
+Mọi bộ thẻ đều công khai: `visibility` luôn là `PUBLIC` (mọi người xem và học được).
+Trường này vẫn nhận trong body để tương thích với bản app cũ nhưng giá trị gửi lên
+bị bỏ qua, kể cả khi sửa bộ (không thể chuyển về `PRIVATE`). Tên tối đa 200 ký tự, mỗi bộ tối đa 500 thẻ, `term` tối đa 500
 ký tự, `definition` tối đa 2000. Bộ `PUBLIC` của người khác chỉ xem và ghi kết quả
 học; sửa hoặc xóa bộ, thẻ đó trả `404`. Xóa thư mục không xóa bộ, các bộ bên trong
 về trạng thái không thuộc thư mục nào.

@@ -1,5 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
+
+    //add the google services gradle plugin
+    id("com.google.gms.google-services")
 }
 
 // Backend base URL. Override at build time with:
@@ -127,6 +130,10 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
+
+    //import the firebase BoM
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation("com.google.firebase:firebase-analytics")
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.mockwebserver)

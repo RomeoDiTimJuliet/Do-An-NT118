@@ -14,6 +14,7 @@ import com.studyy.flashcard.enums.FlashcardVisibility;
 import com.studyy.flashcard.exception.FlashcardNotFoundException;
 import com.studyy.flashcard.repository.FlashcardImageRepository;
 import com.studyy.flashcard.repository.FlashcardRepository;
+import com.studyy.flashcard.entity.FlashcardSet;
 import com.studyy.flashcard.repository.FlashcardSetRepository;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -70,17 +71,29 @@ class FlashcardServiceTest {
         return service.createSet(user, new FlashcardSetRequest(name, null, visibility, null, input));
     }
 
+    /**
+     * Bộ cũ còn PRIVATE trong DB (chưa chạy migrate_v11). Service không còn tạo được loại này,
+     * nên ép thẳng qua repository để vẫn kiểm tra quy tắc truy cập của bộ riêng tư.
+     */
+    private FlashcardSetResponse legacyPrivate(Long user, String name, int cardCount) {
+        FlashcardSetResponse created = create(user, name, FlashcardVisibility.PUBLIC, cardCount);
+        FlashcardSet entity = sets.findById(created.id()).orElseThrow();
+        entity.setVisibility(FlashcardVisibility.PRIVATE);
+        sets.saveAndFlush(entity);
+        return created;
+    }
+
     // ------------------------------------------------------------- set
 
     @Test
-    void createDefaultsToPrivateAndKeepsCardOrder() {
+    void createDefaultsToPublicAndKeepsCardOrder() {
 
         FlashcardSetResponse created = service.createSet(USER, new FlashcardSetRequest(
                 "  Tu vung  ", "mo ta", null, null,
                 List.of(card("b", "2"), card("a", "1"))));
 
         assertEquals("Tu vung", created.name());
-        assertEquals(FlashcardVisibility.PRIVATE, created.visibility());
+        assertEquals(FlashcardVisibility.PUBLIC, created.visibility());
         assertTrue(created.owner());
         assertEquals(2, created.cardCount());
         assertEquals("b", created.cards().get(0).term());
@@ -88,16 +101,46 @@ class FlashcardServiceTest {
     }
 
     @Test
-    void privateSetIsHiddenFromOthersButPublicIsReadable() {
+    void everySetIsPublicEvenWhenPrivateIsRequested() {
 
-        FlashcardSetResponse priv = create(USER, "rieng", FlashcardVisibility.PRIVATE, 1);
-        FlashcardSetResponse pub = create(USER, "chung", FlashcardVisibility.PUBLIC, 1);
+        FlashcardSetResponse requestedPrivate = create(USER, "rieng", FlashcardVisibility.PRIVATE, 1);
+        FlashcardSetResponse requestedPublic = create(USER, "chung", FlashcardVisibility.PUBLIC, 1);
 
-        assertThrows(FlashcardNotFoundException.class, () -> service.getSet(OTHER, priv.id()));
+        assertEquals(FlashcardVisibility.PUBLIC, requestedPrivate.visibility());
+        assertEquals(FlashcardVisibility.PUBLIC, requestedPublic.visibility());
 
-        FlashcardSetResponse seen = service.getSet(OTHER, pub.id());
+        // Người khác đọc được cả hai, nhưng vẫn không phải chủ.
+        FlashcardSetResponse seen = service.getSet(OTHER, requestedPrivate.id());
         assertFalse(seen.owner());
         assertEquals(1, seen.cards().size());
+        assertFalse(service.getSet(OTHER, requestedPublic.id()).owner());
+    }
+
+    @Test
+    void updateCannotMakeASetPrivate() {
+
+        FlashcardSetResponse created = create(USER, "bo", FlashcardVisibility.PUBLIC, 1);
+
+        FlashcardSetResponse updated = service.updateSet(USER, created.id(),
+                new FlashcardSetUpdateRequest(null, null, FlashcardVisibility.PRIVATE, null));
+
+        assertEquals(FlashcardVisibility.PUBLIC, updated.visibility());
+        assertEquals(1, service.getSet(OTHER, created.id()).cardCount());
+    }
+
+    @Test
+    void editingALegacyPrivateSetMakesItPublic() {
+
+        // Bộ cũ còn PRIVATE (chưa chạy migrate_v11): chỉ cần chủ sở hữu sửa là bộ thành công khai,
+        // kể cả khi request không nhắc tới visibility. Đây là hành vi chủ ý ("mọi bộ đều công khai").
+        FlashcardSetResponse legacy = legacyPrivate(USER, "cu", 1);
+        assertThrows(FlashcardNotFoundException.class, () -> service.getSet(OTHER, legacy.id()));
+
+        FlashcardSetResponse renamed = service.updateSet(USER, legacy.id(),
+                new FlashcardSetUpdateRequest("moi", null, null, null));
+
+        assertEquals(FlashcardVisibility.PUBLIC, renamed.visibility());
+        assertEquals("moi", service.getSet(OTHER, legacy.id()).name());
     }
 
     @Test
@@ -218,10 +261,25 @@ class FlashcardServiceTest {
         FlashcardPage english = service.list(USER, "  tIENG anh ", "all", "name_asc", 0, 20);
 
         assertEquals(2, mine.total());
-        assertEquals(3, all.total());
-        assertEquals(2, english.total());
+        // Mọi bộ đều công khai: "all" thấy cả 4 bộ, kể cả bộ của người khác.
+        assertEquals(4, all.total());
+        assertEquals(3, english.total());
         assertEquals("Tieng Anh", english.items().get(0).name());
         assertEquals(2, english.items().get(1).cardCount());
+    }
+
+    @Test
+    void listStillHidesLegacyPrivateSetsOfOthers() {
+
+        // Bộ PRIVATE còn sót trong DB (chưa chạy migrate_v11) không được lộ qua danh sách "all".
+        legacyPrivate(OTHER, "an", 1);
+        create(OTHER, "hien", FlashcardVisibility.PUBLIC, 1);
+
+        FlashcardPage all = service.list(USER, null, "all", "name_asc", 0, 20);
+
+        assertEquals(1, all.total());
+        assertEquals("hien", all.items().get(0).name());
+        assertEquals(0, service.list(USER, "an", "all", "name_asc", 0, 20).total());
     }
 
     @Test
@@ -327,7 +385,7 @@ class FlashcardServiceTest {
         assertThrows(IllegalArgumentException.class, () -> service.recordResult(USER, set.id(),
                 new FlashcardResultRequest(List.of(mine), List.of(), -5L, null)));
 
-        FlashcardSetResponse priv = create(OTHER, "rieng", FlashcardVisibility.PRIVATE, 1);
+        FlashcardSetResponse priv = legacyPrivate(OTHER, "rieng", 1);
         assertThrows(FlashcardNotFoundException.class, () -> service.recordResult(USER, priv.id(),
                 new FlashcardResultRequest(List.of(), List.of(), 1L, null)));
     }
@@ -424,7 +482,7 @@ class FlashcardServiceTest {
     void imageAccessFollowsSetVisibility() {
 
         Long publicCard = firstCardId(create(USER, "chung", FlashcardVisibility.PUBLIC, 1));
-        Long privateCard = firstCardId(create(USER, "rieng", FlashcardVisibility.PRIVATE, 1));
+        Long privateCard = firstCardId(legacyPrivate(USER, "rieng", 1));
         service.putImage(USER, publicCard, FlashcardImageSide.FRONT, png());
         service.putImage(USER, privateCard, FlashcardImageSide.FRONT, png());
 

@@ -40,6 +40,10 @@
             <string name="tv_auth_profile_subtitle">Thông tin về bạn</string>
             <string name="desc_auth_user_avatar">Ảnh đại diện người dùng</string>
             <string name="desc_auth_edit_avatar">Sửa ảnh đại diện</string>
+            <string name="auth_avatar_crop_hint">Kéo và chụm để chọn phần hiển thị trong vòng tròn</string>
+            <string name="auth_avatar_crop_apply">Cắt ảnh</string>
+            <string name="auth_avatar_crop_another">Chọn ảnh khác</string>
+            <string name="auth_avatar_crop_cancel">Hủy</string>
             <string name="et_auth_username"></string>
             <string name="hint_auth_enter_name">Nhập vào tên</string>
             <string name="desc_auth_clear_name">Xóa tên đã nhập</string>
@@ -566,7 +570,7 @@
             <string name="tv_flashcard_name_label">Tên bộ thẻ</string>
             <string name="et_flashcard_set_name">Ví dụ: Mạng máy tính cơ bản</string>
             <string name="tv_flashcard_description_label">Mô tả</string>
-            <string name="sw_flashcard_public">Công khai (mọi người thấy ở tab Tất cả)</string>
+            <string name="sw_flashcard_public">Bộ thẻ luôn công khai: mọi người đều xem và học được ở tab Tất cả</string>
             <string name="et_flashcard_description">Nhập mô tả bộ thẻ...</string>
             <string name="iv_flashcard_divider">Divider / Mô tả - Thẻ</string>
             <string name="tv_flashcard_card_title_1">Thẻ 1</string>

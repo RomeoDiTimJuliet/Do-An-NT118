@@ -1,5 +1,6 @@
 package com.doan.studyy.features.auth.ui;
 
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -22,6 +23,7 @@ import com.doan.studyy.data.model.User;
 import com.doan.studyy.databinding.S01AuthProfileFragmentBinding;
 import com.doan.studyy.features.auth.data.AvatarLoader;
 import com.doan.studyy.features.auth.viewmodel.ProfileViewModel;
+import com.doan.studyy.features.flashcard.data.ImageCompressor;
 
 public final class ProfileFragment extends AuthFragment {
 
@@ -29,15 +31,15 @@ public final class ProfileFragment extends AuthFragment {
     private ProfileViewModel profileViewModel;
     private boolean isEditing = false;
 
+    /** Màn cắt ảnh đang mở; phải đóng khi view bị hủy (xoay màn hình) để không rò cửa sổ. */
+    @Nullable
+    private android.app.Dialog cropDialog;
+
     /** True trong lúc đang chờ server lưu tên; chặn bấm hai lần. */
     private boolean isSaving = false;
 
     private final ActivityResultLauncher<String> avatarPickerLauncher =
-            registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
-                if (uri != null && profileViewModel != null) {
-                    profileViewModel.uploadAvatar(requireContext().getContentResolver(), uri);
-                }
-            });
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::onAvatarPicked);
 
     // Bind views, observe ViewModel state directly, and attach UI listeners
     @Override
@@ -160,6 +162,41 @@ public final class ProfileFragment extends AuthFragment {
         profileViewModel.loadProfile();
     }
 
+    /** Đọc ảnh vừa chọn ở luồng nền rồi mở màn cắt tròn; hủy ở màn cắt thì giữ nguyên ảnh cũ. */
+    private void onAvatarPicked(@Nullable Uri uri) {
+        if (uri == null || binding == null) {
+            return;
+        }
+        final android.content.ContentResolver resolver = requireContext().getContentResolver();
+        final View root = binding.getRoot();
+        new Thread(() -> {
+            final Bitmap decoded = ImageCompressor.decode(resolver, uri);
+            root.post(() -> {
+                if (binding == null || !isAdded() || requireActivity().isFinishing()) {
+                    return;
+                }
+                if (decoded == null) {
+                    showToast(getString(R.string.toast_flashcard_image_unreadable));
+                    return;
+                }
+                dismissCropDialog();
+                cropDialog = AvatarCropDialog.show(requireContext(), decoded, new AvatarCropDialog.Listener() {
+                    @Override
+                    public void onCropped(@NonNull Bitmap square) {
+                        if (profileViewModel != null) {
+                            profileViewModel.uploadAvatar(square);
+                        }
+                    }
+
+                    @Override
+                    public void onPickAnother() {
+                        avatarPickerLauncher.launch("image/*");
+                    }
+                });
+            });
+        }, "studyy-avatar-decode").start();
+    }
+
     private void showAvatar() {
         if (binding == null) {
             return;
@@ -235,6 +272,14 @@ public final class ProfileFragment extends AuthFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        dismissCropDialog();
         binding = null;
+    }
+
+    private void dismissCropDialog() {
+        if (cropDialog != null) {
+            cropDialog.dismiss();
+            cropDialog = null;
+        }
     }
 }

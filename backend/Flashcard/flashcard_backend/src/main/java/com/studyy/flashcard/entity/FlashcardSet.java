@@ -32,7 +32,7 @@ public class FlashcardSet {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "visibility", nullable = false, length = 10)
-    private FlashcardVisibility visibility = FlashcardVisibility.PRIVATE;
+    private FlashcardVisibility visibility = FlashcardVisibility.PUBLIC;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;

@@ -2,10 +2,12 @@ package com.doan.studyy.features.auth.data;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Outline;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.LruCache;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -61,6 +63,7 @@ public final class AvatarLoader {
         if (image == null) {
             return;
         }
+        makeRound(image);
         SessionManager session = SessionManager.get();
         boolean self = userId > 0L && userId == session.getUserId();
         long version = self ? session.getUserAvatarVersion() : 0L;
@@ -90,6 +93,26 @@ public final class AvatarLoader {
                 initials.setVisibility(View.GONE);
             }
         });
+    }
+
+    /** Outline hình tròn theo kích thước hiện tại của view (đường kính = cạnh ngắn). */
+    private static final ViewOutlineProvider OVAL = new ViewOutlineProvider() {
+        @Override
+        public void getOutline(View view, Outline outline) {
+            int size = Math.min(view.getWidth(), view.getHeight());
+            int dx = (view.getWidth() - size) / 2;
+            int dy = (view.getHeight() - size) / 2;
+            outline.setOval(dx, dy, dx + size, dy + size);
+        }
+    };
+
+    /**
+     * Luôn cắt ảnh theo hình tròn, bất kể nền của khung chứa. Trước đây chỉ dựa vào
+     * {@code clipToOutline} của khung cha có nền vector (không có outline) nên ảnh hiện vuông.
+     */
+    private static void makeRound(@NonNull ImageView image) {
+        image.setOutlineProvider(OVAL);
+        image.setClipToOutline(true);
     }
 
     private static void showInitials(@NonNull ImageView image, @Nullable View initials) {

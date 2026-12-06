@@ -7,7 +7,7 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/** Body cua {@code POST /flashcards/sets}. {@code visibility} null thi server dung PRIVATE. */
+/** Body cua {@code POST /flashcards/sets}. server luon ghi PUBLIC bat ke {@code visibility}. */
 public final class FlashcardSetBody {
 
     @SerializedName("name")

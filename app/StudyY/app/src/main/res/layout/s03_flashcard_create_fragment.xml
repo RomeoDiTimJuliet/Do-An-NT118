@@ -148,8 +148,8 @@
                 app:layout_constraintTop_toBottomOf="@id/tv_flashcard_description_label"
                 app:layout_constraintEnd_toEndOf="parent" />
 
-            <!-- Công khai: bộ PUBLIC hiện ở tab "Tất cả" của mọi người -->
-            <androidx.appcompat.widget.SwitchCompat
+            <!-- Mọi bộ thẻ đều công khai: chỉ báo cho người dùng biết, không có công tắc -->
+            <TextView
                 android:id="@+id/sw_flashcard_public"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -160,7 +160,6 @@
                 android:text="@string/sw_flashcard_public"
                 android:textColor="@color/study_navy"
                 android:textSize="@dimen/_12ssp"
-                app:thumbTint="@color/white"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/et_flashcard_description"
                 app:layout_constraintEnd_toEndOf="parent" />

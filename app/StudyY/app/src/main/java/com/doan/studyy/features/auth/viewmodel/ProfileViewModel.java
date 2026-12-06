@@ -1,7 +1,6 @@
 package com.doan.studyy.features.auth.viewmodel;
 
-import android.content.ContentResolver;
-import android.net.Uri;
+import android.graphics.Bitmap;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -79,13 +78,13 @@ public class ProfileViewModel extends AuthViewModel {
     }
 
     /**
-     * Nén ảnh người dùng chọn (việc nặng, chạy nền) rồi tải lên ({@code PUT /users/me/avatar}).
-     * Kết quả báo qua {@link #getAvatarState()}; ảnh hiển thị lấy từ server, không giữ Uri cục bộ.
+     * Nén ảnh vuông đã cắt (việc nặng, chạy nền) rồi tải lên ({@code PUT /users/me/avatar}).
+     * Kết quả báo qua {@link #getAvatarState()}; ảnh hiển thị lấy từ server, không giữ bitmap cục bộ.
      */
-    public void uploadAvatar(@NonNull ContentResolver resolver, @NonNull Uri uri) {
+    public void uploadAvatar(@NonNull Bitmap square) {
         avatarState.setValue(Resource.loading());
         new Thread(() -> {
-            byte[] jpeg = ImageCompressor.compress(resolver, uri);
+            byte[] jpeg = ImageCompressor.compress(square);
             main.post(() -> {
                 if (jpeg == null) {
                     avatarState.setValue(Resource.error(new ApiException(

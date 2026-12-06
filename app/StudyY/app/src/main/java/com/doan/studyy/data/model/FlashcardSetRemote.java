@@ -62,7 +62,7 @@ public final class FlashcardSetRemote {
 
     @NonNull
     public String getVisibility() {
-        return visibility == null ? PRIVATE : visibility;
+        return visibility == null ? PUBLIC : visibility;
     }
 
     public boolean isOwner() {

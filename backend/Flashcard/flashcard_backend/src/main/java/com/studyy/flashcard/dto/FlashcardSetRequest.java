@@ -16,7 +16,7 @@ public record FlashcardSetRequest(
         @Size(max = 2000, message = "Mô tả tối đa 2000 ký tự")
         String description,
 
-        /** Null được hiểu là {@code PRIVATE}. */
+        /** Bị bỏ qua: server luôn ghi {@code PUBLIC}. Giữ trường để tương thích app cũ. */
         FlashcardVisibility visibility,
 
         Long folderId,

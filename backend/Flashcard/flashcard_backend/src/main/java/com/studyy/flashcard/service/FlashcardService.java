@@ -109,8 +109,9 @@ public class FlashcardService {
         set.setUserId(userId);
         set.setName(name);
         set.setDescription(description);
-        set.setVisibility(request.visibility() == null
-                ? FlashcardVisibility.PRIVATE : request.visibility());
+        // Mọi bộ thẻ đều công khai: ai tạo thì người dùng khác cũng thấy và học được.
+        // Giá trị client gửi lên (nếu có) bị bỏ qua.
+        set.setVisibility(FlashcardVisibility.PUBLIC);
         set.setFolderId(request.folderId());
         set = sets.saveAndFlush(set);
 
@@ -160,9 +161,8 @@ public class FlashcardService {
         if (request.description() != null) {
             set.setDescription(normalizeDescription(request.description()));
         }
-        if (request.visibility() != null) {
-            set.setVisibility(request.visibility());
-        }
+        // Không cho chuyển về riêng tư; bộ cũ còn PRIVATE thì được đưa về PUBLIC khi sửa.
+        set.setVisibility(FlashcardVisibility.PUBLIC);
         if (request.folderId() != null) {
             checkFolder(userId, request.folderId());
             set.setFolderId(request.folderId());

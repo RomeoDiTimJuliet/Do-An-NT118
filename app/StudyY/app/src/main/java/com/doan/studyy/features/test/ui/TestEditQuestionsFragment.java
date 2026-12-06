@@ -310,7 +310,22 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
 
                 @Override
                 public boolean areContentsTheSame(@NonNull OwnerQuestionRemote a, @NonNull OwnerQuestionRemote b) {
-                    return a == b;
+                    if (a.getQuestionOrder() != b.getQuestionOrder()
+                            || !a.getContent().equals(b.getContent())
+                            || a.getOptions().size() != b.getOptions().size()) {
+                        return false;
+                    }
+                    for (int i = 0; i < a.getOptions().size(); i++) {
+                        OwnerQuestionRemote.Option x = a.getOptions().get(i);
+                        OwnerQuestionRemote.Option y = b.getOptions().get(i);
+                        if (x.getId() != y.getId()
+                                || x.getOptionOrder() != y.getOptionOrder()
+                                || x.isCorrect() != y.isCorrect()
+                                || !x.getContent().equals(y.getContent())) {
+                            return false;
+                        }
+                    }
+                    return true;
                 }
             });
         }

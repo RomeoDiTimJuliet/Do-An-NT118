@@ -138,6 +138,7 @@ dependencies {
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)
+
     //import the firebase BoM
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")

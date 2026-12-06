@@ -13,11 +13,11 @@
 
     <ImageView
         android:id="@+id/btn_back"
-        android:layout_width="@dimen/_36sdp"
-        android:layout_height="@dimen/_36sdp"
-        android:layout_marginStart="@dimen/_12sdp"
-        android:layout_marginTop="@dimen/_16sdp"
-        android:padding="@dimen/_6sdp"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_14sdp"
+        android:padding="@dimen/_8sdp"
         android:src="@drawable/ic_arrow_back_nav"
         android:scaleType="fitCenter"
         android:clickable="true"
@@ -30,7 +30,7 @@
         android:id="@+id/tv_test_manual_questions"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_8sdp"
+        android:layout_marginStart="@dimen/_6sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:text="@string/tv_test_soan_cau_hoi_thu_cong"
         android:textSize="@dimen/_18ssp"
@@ -56,30 +56,22 @@
         app:layout_constraintEnd_toEndOf="@id/tv_test_manual_questions"
         app:layout_constraintTop_toBottomOf="@id/tv_test_manual_questions" />
 
-    <androidx.core.widget.NestedScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_test_questions_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_14sdp"
-        android:fillViewport="true"
         android:clipToPadding="false"
+        android:paddingStart="@dimen/_16sdp"
+        android:paddingEnd="@dimen/_16sdp"
         android:paddingBottom="@dimen/_80sdp"
         android:scrollbars="none"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/s04_test_question_manual_item"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_test_add_questions_step"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <LinearLayout
-            android:id="@+id/ll_test_questions_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:layout_marginEnd="@dimen/_16sdp"
-            android:orientation="vertical">
-
-            <include layout="@layout/s04_test_question_manual_item" />
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        app:layout_constraintBottom_toBottomOf="parent" />
 
     <LinearLayout
         android:id="@+id/ll_test_action_bar"

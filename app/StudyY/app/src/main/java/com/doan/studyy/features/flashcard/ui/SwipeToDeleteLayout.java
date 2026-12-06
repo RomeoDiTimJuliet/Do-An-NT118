@@ -20,9 +20,9 @@ import com.doan.studyy.R;
  * de lo nen "Sua". Tha tay qua nguong thi bao listener roi hang tu truot ve cho
  * cu (viec xoa/sua that do ben goi xu ly).
  */
-final class SwipeToDeleteLayout extends FrameLayout {
+public final class SwipeToDeleteLayout extends FrameLayout {
 
-    interface OnSwipeListener {
+    public interface OnSwipeListener {
         void onSwiped();
     }
 
@@ -40,7 +40,7 @@ final class SwipeToDeleteLayout extends FrameLayout {
     private float downY;
     private boolean dragging;
 
-    SwipeToDeleteLayout(
+    public SwipeToDeleteLayout(
             @NonNull Context context,
             @NonNull View content,
             @NonNull CharSequence deleteLabel,
@@ -83,16 +83,16 @@ final class SwipeToDeleteLayout extends FrameLayout {
     }
 
     /** Vuot trai: xoa. */
-    void setOnSwipeListener(@Nullable OnSwipeListener listener) {
+    public void setOnSwipeListener(@Nullable OnSwipeListener listener) {
         this.listener = listener;
     }
 
     /** Vuot phai: sua. */
-    void setOnEditListener(@Nullable OnSwipeListener listener) {
+    public void setOnEditListener(@Nullable OnSwipeListener listener) {
         this.editListener = listener;
     }
 
-    void setSwipeEnabled(boolean enabled) {
+    public void setSwipeEnabled(boolean enabled) {
         this.swipeEnabled = enabled;
     }
 

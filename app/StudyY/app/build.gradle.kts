@@ -36,7 +36,7 @@ android {
 
     defaultConfig {
         applicationId = "com.doan.studyy"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -45,6 +45,19 @@ android {
 
         buildConfigField("String", "API_BASE_URL", "\"$studyyApiBaseUrl\"")
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$studyyGoogleClientId\"")
+    }
+
+    packaging {
+        resources {
+            excludes += setOf(
+                "META-INF/DEPENDENCIES",
+                "META-INF/LICENSE",
+                "META-INF/LICENSE.txt",
+                "META-INF/NOTICE",
+                "META-INF/NOTICE.txt",
+                "META-INF/*.kotlin_module"
+            )
+        }
     }
 
     buildFeatures {
@@ -72,6 +85,16 @@ android {
             isReturnDefaultValues = true
         }
     }
+    sourceSets {
+        getByName("main") {
+            java {
+                srcDirs(
+                    "src\\main\\java",
+                    "src\\main\\java\\com\\doan\\studyy\\core\\network\\body\\test"
+                )
+            }
+        }
+    }
 }
 
 dependencies {
@@ -79,7 +102,6 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
-    implementation(libs.fragment)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
     implementation(libs.recyclerview)
@@ -100,6 +122,15 @@ dependencies {
     implementation(libs.zxing)
     implementation("io.github.chaosleung:pinview:1.4.4")
     implementation("com.github.Philjay:MPAndroidChart:v3.1.0")
+    implementation(libs.fragment)
+    implementation("org.apache.poi:poi:4.0.1")
+    implementation("org.apache.poi:poi-ooxml:4.0.1")
+    implementation("javax.xml.stream:stax-api:1.0-2")
+    implementation("com.fasterxml:aalto-xml:1.3.2")
+    implementation("com.tom-roush:pdfbox-android:2.0.27.0")
+    implementation(libs.room.runtime)
+    annotationProcessor(libs.room.compiler)
+
     //import the firebase BoM
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")

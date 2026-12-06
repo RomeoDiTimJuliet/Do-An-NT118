@@ -12,6 +12,8 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S05GroupBlocksFragmentBinding;
+import com.doan.studyy.databinding.S05GroupMemberBoxItemBinding;
 import com.doan.studyy.features.group.data.GroupSampleData;
 
 import java.util.ArrayList;
@@ -20,7 +22,7 @@ import java.util.List;
 /** Màn "Danh sách chặn": bấm dấu ba chấm để bỏ chặn. */
 public final class GroupBlocksFragment extends BaseScreenFragment {
 
-    private View root;
+    private S05GroupBlocksFragmentBinding binding;
 
     public GroupBlocksFragment() {
     }
@@ -28,13 +30,20 @@ public final class GroupBlocksFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        root = view;
+        binding = S05GroupBlocksFragmentBinding.bind(view);
         render();
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+
     private void render() {
-        LinearLayout list = root.findViewById(R.id.ll_group_blocks_container);
-        View empty = root.findViewById(R.id.tv_group_empty_text);
+        if (binding == null) return;
+        LinearLayout list = binding.llGroupBlocksContainer;
+        View empty = binding.tvGroupEmptyText;
 
         // Bỏ dòng mẫu của bản Figma, giữ lại dòng thông báo trống.
         for (int i = list.getChildCount() - 1; i >= 0; i--) {
@@ -46,11 +55,11 @@ public final class GroupBlocksFragment extends BaseScreenFragment {
         List<String> blocked = new ArrayList<>(GroupSampleData.blocked());
         empty.setVisibility(blocked.isEmpty() ? View.VISIBLE : View.GONE);
 
-        LayoutInflater inflater = LayoutInflater.from(root.getContext());
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
         for (String name : blocked) {
-            View row = inflater.inflate(R.layout.s05_group_member_box_item, list, false);
-            ((TextView) row.findViewById(R.id.tv_group_member_name)).setText(name);
-            row.findViewById(R.id.btn_group_member_more).setOnClickListener(v ->
+            S05GroupMemberBoxItemBinding rowBinding = S05GroupMemberBoxItemBinding.inflate(inflater, list, false);
+            rowBinding.tvGroupMemberName.setText(name);
+            rowBinding.btnGroupMemberMore.setOnClickListener(v ->
                     new AlertDialog.Builder(requireContext())
                             .setTitle(name)
                             .setMessage("Bỏ chặn thành viên này?")
@@ -60,7 +69,7 @@ public final class GroupBlocksFragment extends BaseScreenFragment {
                                 render();
                             })
                             .show());
-            list.addView(row);
+            list.addView(rowBinding.getRoot());
         }
     }
 }

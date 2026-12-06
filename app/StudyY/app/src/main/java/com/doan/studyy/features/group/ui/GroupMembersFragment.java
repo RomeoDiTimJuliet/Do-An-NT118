@@ -12,6 +12,8 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
+import com.doan.studyy.databinding.S05GroupMemberBoxItemBinding;
+import com.doan.studyy.databinding.S05GroupMembersFragmentBinding;
 import com.doan.studyy.features.group.data.GroupSampleData;
 import com.doan.studyy.features.group.data.GroupSampleData.Group;
 
@@ -20,7 +22,7 @@ import java.util.List;
 /** Màn "Thành viên": nhóm trưởng là người đầu tiên, các thành viên còn lại có thể bị chặn. */
 public final class GroupMembersFragment extends BaseScreenFragment {
 
-    private View root;
+    private S05GroupMembersFragmentBinding binding;
 
     public GroupMembersFragment() {
     }
@@ -28,33 +30,37 @@ public final class GroupMembersFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        root = view;
+        binding = S05GroupMembersFragmentBinding.bind(view);
         render();
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
+
     private void render() {
+        if (binding == null) return;
         Group group = GroupSampleData.current();
         List<String> members = GroupSampleData.members(group);
 
-        ((TextView) root.findViewById(R.id.tv_group_member_count))
-                .setText(members.size() + " thành viên hiện tại");
+        binding.tvGroupMemberCount.setText(members.size() + " thành viên hiện tại");
 
-        LinearLayout list = root.findViewById(R.id.ll_group_members_list);
+        LinearLayout list = binding.llGroupMembersList;
         list.removeAllViews();
-        LayoutInflater inflater = LayoutInflater.from(root.getContext());
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
 
         for (int i = 0; i < members.size(); i++) {
             String name = members.get(i);
             boolean leader = name.equals(GroupSampleData.MEMBER_POOL.get(0));
-            View row = inflater.inflate(R.layout.s05_group_member_box_item, list, false);
-            ((TextView) row.findViewById(R.id.tv_group_member_name))
-                    .setText(leader ? name + " (Nhóm trưởng)" : name);
+            S05GroupMemberBoxItemBinding rowBinding = S05GroupMemberBoxItemBinding.inflate(inflater, list, false);
+            rowBinding.tvGroupMemberName.setText(leader ? name + " (Nhóm trưởng)" : name);
 
-            View more = row.findViewById(R.id.btn_group_member_more);
             if (leader) {
-                more.setVisibility(View.GONE);
+                rowBinding.btnGroupMemberMore.setVisibility(View.GONE);
             } else {
-                more.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
+                rowBinding.btnGroupMemberMore.setOnClickListener(v -> new AlertDialog.Builder(requireContext())
                         .setTitle(name)
                         .setMessage("Chặn thành viên này khỏi nhóm?")
                         .setNegativeButton("Hủy", null)
@@ -64,7 +70,7 @@ public final class GroupMembersFragment extends BaseScreenFragment {
                         })
                         .show());
             }
-            list.addView(row);
+            list.addView(rowBinding.getRoot());
         }
     }
 }

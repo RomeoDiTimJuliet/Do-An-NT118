@@ -9,40 +9,41 @@ import java.util.List;
 import retrofit2.Call;
 
 /**
- * Mot loi goi API da cau hinh san nhung chua gui di.
+ * Đại diện cho một lời gọi API đã được cấu hình sẵn nhưng chưa thực thi.
  *
- * <p>Boc {@link Call} cua Retrofit de giu nguyen hai thu ma tang ViewModel can:
- * <ul>
- *   <li>{@link #execute()} chay blocking tren luong nen va nem dung mot
- *       {@link ApiException} cho moi loi (mang, HTTP, parse).</li>
- *   <li>{@link #cancel()} huy request khi man hinh dong.</li>
- * </ul>
+ * Lớp này bọc lớp Call của thư viện Retrofit nhằm cung cấp 2 tính năng chính cho tầng ViewModel:
+ * 1. Hàm execute(): Chạy đồng bộ (blocking) trên luồng nền và ném ra ApiException 
+ *    duy nhất cho mọi loại lỗi (mạng, HTTP, parse dữ liệu).
+ * 2. Hàm cancel(): Hủy request mạng khi giao diện bị đóng.
  *
- * <p>Vi sao can {@link Factory} chu khong giu thang mot {@link Call}: moi
- * {@code retrofit2.Call} chi chay duoc **mot lan**. Khi gap 401, {@link ApiClient}
- * phai refresh token roi goi lai, tuc la can tao mot call moi tren cung mot
- * endpoint.
+ * Tại sao cần sử dụng Factory thay vì giữ trực tiếp một đối tượng Call?
+ * Vì mỗi đối tượng Call của Retrofit chỉ có thể chạy một lần duy nhất. Khi gọi mạng gặp lỗi 401 
+ * (hết hạn token), ApiClient cần tự động làm mới (refresh) token và gọi lại, đồng nghĩa với việc
+ * nó phải tạo ra một lời gọi mạng hoàn toàn mới (clone) tới cùng endpoint đó.
  *
- * <p>Hai hook chay sau khi request xong, dung de luu/xoa token:
- * <ul>
- *   <li>{@link #andThen(SuccessAction)} — chi khi thanh cong.</li>
- *   <li>{@link #andThenAlways(Runnable)} — ca khi thanh cong lan that bai.</li>
- * </ul>
- * Loi trong hook bi nuot de khong bien mot request da thanh cong thanh that bai.
+ * Lớp này cung cấp các hook (callback) chạy sau khi request hoàn tất (thường dùng để lưu/xóa token):
+ * - Hàm andThen(): Chỉ chạy callback này khi gọi API thành công.
+ * - Hàm andThenAlways(): Luôn chạy callback này bất kể request thành công hay thất bại.
  *
- * @param <T> kieu du lieu tra ve khi thanh cong
+ * Lưu ý: Các exception sinh ra bên trong các hook này sẽ bị catch và bỏ qua (nuốt lỗi) 
+ * để tránh việc biến một request đã thực thi thành công trên server thành lỗi ở phía client.
+ *
+ * @param <T> Kiểu dữ liệu trả về khi gọi API thành công.
  */
 public final class ApiCall<T> {
 
-    /** Tao mot {@link Call} moi cho cung endpoint. */
+    /** Factory dùng để tạo một đối tượng Call mới cho cùng một endpoint. */
     public interface Factory<T> {
         @NonNull
         Call<ApiResponse<T>> newCall();
     }
 
-    /** Chay sau khi request thanh cong, voi du lieu da boc (co the null). */
+    /** Callback chạy sau khi request thành công, nhận vào dữ liệu đã được bóc tách (có thể null). */
     public interface SuccessAction<T> {
-        void run(@Nullable T value);
+        void run(
+                @Nullable
+                T value
+        );
     }
 
     private final Factory<T> factory;
@@ -87,8 +88,8 @@ public final class ApiCall<T> {
     }
 
     /**
-     * Ket qua tra ve ngay, khong gui request nao. Dung khi khong con gi de goi
-     * server (vi du dang xuat khi chua tung dang nhap).
+     * Tạo một ApiCall trả về kết quả ngay lập tức mà không gửi request mạng nào.
+     * Dùng cho các trường hợp không cần gọi Server (ví dụ: đăng xuất khi chưa từng đăng nhập).
      */
     @NonNull
     public static <T> ApiCall<T> completed(@Nullable T value) {
@@ -106,27 +107,27 @@ public final class ApiCall<T> {
         );
     }
 
-    /** Mo ta ngan gon endpoint, dung cho log va {@code toString()}. */
+    /** Mô tả ngắn gọn endpoint, dùng để in log và debug ({@code toString()}). */
     @NonNull
     public String getDescription() {
         return description;
     }
 
-    /** True neu endpoint can access token va duoc phep refresh khi 401. */
+    /** @return true nếu API này cần gửi kèm Access Token và được phép tự động refresh khi bị 401. */
     public boolean isAuthenticated() {
         return requiresAuth;
     }
 
-    /** True neu server phai tra ve {@code data} khac null khi thanh cong. */
+    /** @return true nếu Server bắt buộc phải trả về {@code data} khác null khi thành công. */
     public boolean expectsData() {
         return expectsData;
     }
 
     /**
-     * Dang ky mot hook chay sau khi request thanh cong.
+     * Đăng ký một hook chạy ngay sau khi request thành công.
      *
-     * <p>Tra ve chinh instance de noi chuoi:
-     * {@code api.login(body).andThen(session -> store.save(session))}.
+     * Trả về chính instance hiện tại để hỗ trợ viết chuỗi (chaining):
+     * Ví dụ: api.login(body).andThen(session -> store.save(session))
      */
     @NonNull
     public ApiCall<T> andThen(@NonNull SuccessAction<T> action) {
@@ -134,7 +135,9 @@ public final class ApiCall<T> {
         return this;
     }
 
-    /** Hook chay bat ke thanh cong hay that bai. */
+    /**
+     * Đăng ký một hook luôn chạy sau khi request kết thúc (bất kể thành công hay thất bại).
+     */
     @NonNull
     public ApiCall<T> andThenAlways(@NonNull Runnable action) {
         alwaysActions.add(action);
@@ -142,9 +145,11 @@ public final class ApiCall<T> {
     }
 
     /**
-     * Chay blocking. Nen goi tu luong nen (xem {@code BaseViewModel}).
+     * Thực thi lệnh gọi API một cách đồng bộ (blocking).
+     * Yêu cầu: Bắt buộc phải gọi từ luồng nền (background thread), ví dụ như trong BaseViewModel.
      *
-     * @throws ApiException moi loi mang, HTTP va parse deu duoc chuan hoa
+     * @return Dữ liệu bóc tách từ API (có thể null tùy API).
+     * @throws ApiException Ném ra lỗi đã được chuẩn hóa cho mọi lỗi mạng, HTTP hoặc parse dữ liệu.
      */
     @Nullable
     public T execute() throws ApiException {
@@ -157,7 +162,7 @@ public final class ApiCall<T> {
         }
     }
 
-    /** Tao mot call moi cho endpoint nay. Goi {@link ApiClient#execute(ApiCall)}. */
+    /** Tạo một request call mới cho endpoint này. Được dùng bởi ApiClient.execute(). */
     @NonNull
     Call<ApiResponse<T>> newCall() {
         return factory.newCall();
@@ -168,8 +173,8 @@ public final class ApiCall<T> {
             try {
                 action.run(value);
             } catch (RuntimeException ignored) {
-                // Loi trong hook (vi du SharedPreferences) khong duoc bien
-                // mot request da thanh cong thanh that bai.
+                // Lỗi trong hook (ví dụ: lỗi ghi SharedPreferences) không được phép 
+                // làm gián đoạn luồng chính hay biến một request thành công thành thất bại.
             }
         }
     }
@@ -179,12 +184,12 @@ public final class ApiCall<T> {
             try {
                 action.run();
             } catch (RuntimeException ignored) {
-                // Tuong tu: hook don dep khong duoc lam hong ket qua.
+                // Tương tự, hook dọn dẹp lỗi không được phép làm hỏng kết quả trả về.
             }
         }
     }
 
-    /** Huy request dang chay, neu co. An toan khi goi nhieu lan. */
+    /** Hủy request đang chạy (nếu có). Hoàn toàn an toàn kể cả khi gọi hàm này nhiều lần. */
     public void cancel() {
         Call<ApiResponse<T>> call = running;
         if (call != null) {

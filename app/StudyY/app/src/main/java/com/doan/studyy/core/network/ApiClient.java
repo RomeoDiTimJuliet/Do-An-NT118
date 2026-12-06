@@ -30,21 +30,23 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 /**
- * Diem duy nhat di ra backend, dung Retrofit + Gson lam tang HTTP.
+ * Điểm duy nhất chịu trách nhiệm giao tiếp với Backend, sử dụng thư viện Retrofit + Gson 
+ * để thiết lập cấu hình HTTP.
  *
- * <p>Nhiem vu:
- * <ol>
- *   <li>Gan {@code Authorization: Bearer <accessToken>} cho endpoint can token
- *       (xem {@link #isPublicPath}).</li>
- *   <li>Boc envelope {@code {success, message, data}} va tra ve model.</li>
- *   <li>Khi gap 401 o endpoint can token: refresh **mot lan** roi goi lai. Nhieu
- *       request cung 401 chi refresh mot lan (single-flight).</li>
- *   <li>Chuan hoa moi loi thanh {@link ApiException}.</li>
- * </ol>
+ * Nhiệm vụ chính của lớp này:
+ * - Gắn Header `Authorization: Bearer <accessToken>` vào các request cần xác thực 
+ *   (dựa vào danh sách `PUBLIC_PATHS`).
+ * - Bóc tách vỏ bọc `ApiResponse` ({success, message, data}) để lấy ra data thực sự.
+ * - Khi gặp lỗi 401 (Hết hạn Token), tự động gọi API Refresh Token **MỘT LẦN DUY NHẤT** 
+ *   để lấy Token mới, sau đó thử gọi lại API vừa bị lỗi. Các API khác gọi cùng lúc 
+ *   cũng sẽ dùng chung một lần refresh đó (cơ chế single-flight).
+ * - Chuẩn hóa mọi lỗi (Lỗi mạng, Lỗi server 500, Lỗi Parser...) thành một ngoại lệ 
+ *   duy nhất là ApiException.
  *
- * <p>Vi sao khong dat timeout ngan hon: backend that o VPS cach xa, nhung 15s
- * connect / 30s read du cho ca truong hop mang 3G cham. Dat ngan hon lam
- * nguoi dung nhin thay loi mang trong khi server van dang xu ly.
+ * Lưu ý:
+ * - Timeout được thiết lập cao (15s connect / 30s read) vì Server backend có thể phản 
+ *   hồi chậm khi mạng 3G/4G yếu. Việc đặt timeout quá ngắn có thể khiến người dùng 
+ *   bị báo lỗi mạng dù Server vẫn đang xử lý chưa xong.
  */
 public final class ApiClient {
 
@@ -53,8 +55,8 @@ public final class ApiClient {
     private static volatile Runnable sessionExpiredListener;
 
     /**
-     * Endpoint khong can token. Danh sach nay phai khop voi {@code permitAll}
-     * cua {@code SecurityConfig} ben backend.
+     * Danh sách các đường dẫn API KHÔNG yêu cầu xác thực (Public Endpoint).
+     * Danh sách này BẮT BUỘC phải khớp với cấu hình permitAll trong SecurityConfig ở phía Server.
      */
     private static final Set<String> PUBLIC_PATHS = new HashSet<>(Arrays.asList(
             "auth/register",
@@ -83,6 +85,14 @@ public final class ApiClient {
 
     private final Object refreshLock = new Object();
 
+
+    /**
+     * constructor cấu hình cho Retrofit qua retrofitBuilder
+     * tạo ra một đối tượng do Retrofit triển khai để khi gọi hàm trong api thì nó sẽ tự động
+     * dựa vào annotation tạo ra một call tương ứng
+     * tạo apiservice đóng gói các API thành các apicall
+     * qua apicall ta mới tạo 1 Call mới của retrofit và truyền cho apiclient để mak thực thi tiếp
+     */
     private ApiClient(
             @NonNull HttpUrl baseUrl,
             @NonNull TokenStore tokenStore,
@@ -110,9 +120,8 @@ public final class ApiClient {
     }
 
     /**
-     * Nhu {@link #create(HttpUrl, TokenStore)} nhung dung
-     * {@link OkHttpClient} rieng — de test gia lap timeout ngan thay vi cho
-     * 30 giay.
+     * Tương tự hàm create() phía trên nhưng cho phép truyền OkHttpClient tự chế.
+     * Thường dùng khi viết Unit Test để thiết lập Timeout rất ngắn thay vì phải chờ 30 giây.
      */
     @NonNull
     static ApiClient create(
@@ -124,9 +133,9 @@ public final class ApiClient {
     }
 
     /**
-     * Bo dau '/' o cuoi path nhung **giu lai** de Retrofit coi base URL la
-     * thu muc. Retrofit bat buoc base URL ket thuc bang '/', neu khong no nem
-     * {@code IllegalArgumentException} ngay khi tao.
+     * Bổ sung dấu '/' ở cuối đường dẫn (nếu thiếu).
+     * Bắt buộc giữ lại dấu '/' vì Retrofit coi baseUrl là một thư mục.
+     * Nếu không có '/', Retrofit sẽ báo lỗi IllegalArgumentException ngay lúc khởi tạo.
      */
     @NonNull
     private static HttpUrl normalize(@NonNull HttpUrl url) {
@@ -151,6 +160,10 @@ public final class ApiClient {
         return current;
     }
 
+    /**
+     * khởi tạo một instance chứa địa chỉ url của server
+     * và tạo đối tượng okhttp dựa trên tokenstore
+     */
     @NonNull
     public static ApiClient install(@NonNull TokenStore tokenStore) {
         ApiClient created = new ApiClient(
@@ -162,15 +175,14 @@ public final class ApiClient {
         return created;
     }
 
-    /** Dung cho test: thay client hien tai bang mot client tro ve MockWebServer. */
+    /** Dùng riêng trong Unit Test: Thay client hiện tại bằng client trỏ về MockWebServer. */
     static void setInstanceForTest(@Nullable ApiClient client) {
         instance = client;
     }
 
     /**
-     * Dung cho unit test o package khac: cai mot client tro ve
-     * {@link okhttp3.mockwebserver.MockWebServer} ma khong can
-     * {@code android.content.Context}.
+     * Dùng cho Unit Test (ở các package khác).
+     * Khởi tạo client trỏ đến MockWebServer mà không cần truyền Android Context.
      */
     @NonNull
     public static ApiClient installForTest(@NonNull HttpUrl baseUrl, @NonNull TokenStore tokenStore) {
@@ -179,7 +191,7 @@ public final class ApiClient {
         return created;
     }
 
-    /** Xoa client dung chung sau khi test xong. */
+    /** Dọn dẹp instance client sau khi chạy xong Unit Test. */
     public static void clearForTest() {
         instance = null;
     }
@@ -187,12 +199,20 @@ public final class ApiClient {
     @NonNull
     private static OkHttpClient buildHttpClient(@NonNull TokenStore tokenStore) {
         return new OkHttpClient.Builder()
+                //thời gian tối đa để thiết lập kết nối
                 .connectTimeout(Constants.CONNECT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                //thời gian tối đa để đọc dữ liệu
                 .readTimeout(Constants.READ_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                //thời gian tối đa để gửi dữ liệu
                 .writeTimeout(Constants.WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                //giới hạn thời gian tổng cho một request
                 .callTimeout(Constants.CALL_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+
                 .retryOnConnectionFailure(true)
+
+                //xử lý header chung
                 .addInterceptor(new JsonHeadersInterceptor())
+                //xử lý access token
                 .addInterceptor(new AuthInterceptor(tokenStore))
                 .build();
     }
@@ -215,13 +235,13 @@ public final class ApiClient {
         return baseUrl;
     }
 
-    /** Retrofit service tho — chi dung trong tang network va test. */
+    /** Trả về đối tượng Retrofit Api thuần — chỉ nên dùng trong các file tầng Network và Test. */
     @NonNull
     StudyYApi rawApi() {
         return api;
     }
 
-    /** Facade tra ve {@link ApiCall}: day la cai ma repository su dung. */
+    /** Trả về Facade ApiService — Đây mới là đối tượng mà tầng ViewModel/Repository gọi tới. */
     @NonNull
     public ApiService api() {
         return service;
@@ -229,26 +249,31 @@ public final class ApiClient {
 
     // ------------------------------------------------------------- interceptors
 
-    /** Header chung cho moi request. */
+    /** Interceptor gắn Header chung cho tất cả các Request bay lên.
+     * Content-Type: cho server biết dữ liệu gửi lên có định dạng JSON.
+     * Accept: cho server biết ứng dụng mong muốn nhận JSON.
+     * User-Agent: thông tin nhận diện ứng dụng gửi request.
+     */
     private static final class JsonHeadersInterceptor implements Interceptor {
         @NonNull
         @Override
         public okhttp3.Response intercept(@NonNull Chain chain) throws IOException {
             Request request = chain.request().newBuilder()
                     .header(Constants.HEADER_CONTENT_TYPE, Constants.CONTENT_TYPE_JSON)
-                    // Backend/Cloudflare tu choi request khong co User-Agent ro rang.
+                    // Cấu hình Header này để Backend/Cloudflare không chặn Request từ thiết bị di động
                     .header("Accept", "application/json")
                     .header("User-Agent", "StudyY-Android")
                     .build();
+            //sau khi chỉnh sửa request xong, tới bước tiếp theo của okhttp tức authinterceptor
             return chain.proceed(request);
         }
     }
 
     /**
-     * Gan Bearer token cho endpoint can token.
+     * Interceptor gắn Access Token (Bearer) vào Request (với những API cần xác thực).
      *
-     * <p>Doc token tai thoi diem gui, khong phai luc tao call: sau khi refresh
-     * xong, {@link ApiCall#newCall()} tao call moi va header tu lay token moi.
+     * Lưu ý quan trọng: Luôn đọc Token tại thời điểm gửi Request đi, KHÔNG đọc lúc khởi tạo ApiCall.
+     * Vì lỡ có gọi refresh token xong, gọi lại ApiCall thì interceptor vẫn lấy được Token mới nhất.
      */
     private static final class AuthInterceptor implements Interceptor {
 
@@ -272,6 +297,7 @@ public final class ApiClient {
                 return chain.proceed(request);
             }
 
+            //Authorization: Bearer token
             Request authorized = request.newBuilder()
                     .header(
                             Constants.HEADER_AUTHORIZATION,
@@ -282,7 +308,7 @@ public final class ApiClient {
         }
     }
 
-    /** Path tuong doi so voi base URL, vi du {@code auth/login}. */
+    /** Cắt và lấy đường dẫn tương đối (Path) so với BaseUrl. Ví dụ: "auth/login". */
     @NonNull
     private static String relativePath(@NonNull HttpUrl url) {
         List<String> segments = url.pathSegments();
@@ -306,32 +332,34 @@ public final class ApiClient {
     }
 
     private static boolean isPublicPath(@NonNull String path) {
-        return PUBLIC_PATHS.contains(path);
+        return PUBLIC_PATHS.contains(path)
+                || path.equals("public/tests")
+                || path.startsWith("public/tests/");
     }
 
     // ------------------------------------------------------------------ execute
 
     /**
-     * Chay mot {@link ApiCall} blocking. Goi tu luong nen.
+     * Thực thi chặn luồng (blocking) một lời gọi ApiCall. Chỉ gọi hàm này từ Luồng nền (Background).
      *
-     * @throws ApiException moi loi da duoc chuan hoa
+     * @throws ApiException Bất kì lỗi nào đều được ném ra ngoài dưới dạng chuẩn của ApiException.
      */
     @Nullable
     <T> T execute(@NonNull ApiCall<T> apiCall) throws ApiException {
-        // Token da dung cho request nay: can biet de phan biet "minh vua
-        // refresh" voi "luong khac da refresh xong trong luc minh cho khoa".
-        String tokenUsed = apiCall.isAuthenticated() ? tokenStore.getAccessToken() : null;
+        // Lưu lại Token đã dùng ở lần gửi đầu tiên, để biết được lát nữa lỡ có ai Refresh 
+        // Token xong thì đem so sánh (nếu giống nghĩa là chưa ai refresh, nếu khác là đã bị refresh rồi).
+        boolean isAuthenticated = apiCall.isAuthenticated();
+        String tokenUsed = isAuthenticated ? tokenStore.getAccessToken() : null;
 
         Response<ApiResponse<T>> response = send(apiCall.newCall(), apiCall);
 
-        if (response.code() == 401 && apiCall.isAuthenticated()) {
+        if (response.code() == 401 && isAuthenticated) {
             int status = response.code();
             String backendMessage = messageOf(response);
-            closeQuietly(response);
+            closeQuietly(response);   
 
-            // refreshAccessToken nem ApiException khi loi la tam thoi (mat mang,
-            // timeout): luc do KHONG duoc xoa phien, neu khong nguoi dung se bi
-            // dang xuat oan chi vi wifi chap chon.
+            // Hàm refreshAccessToken sẽ ném ra ApiException nếu bị rớt mạng hay timeout.
+            // Trong trường hợp rớt mạng, KHÔNG ĐƯỢC xoá Token và KHÔNG đưa user về Login.
             String refreshed = refreshAccessToken(tokenUsed);
             if (refreshed == null) {
                 expireSession();
@@ -344,7 +372,7 @@ public final class ApiClient {
                 );
             }
 
-            // Goi lai dung mot lan voi token moi.
+            // Đã có Token mới, thử gọi API một lần duy nhất với Token đó.
             response = send(apiCall.newCall(), apiCall);
             if (response.code() == 401) {
                 String retryMessage = messageOf(response);
@@ -364,8 +392,9 @@ public final class ApiClient {
     }
 
     /**
-     * Phien da chet o server: xoa token roi bao UI de dua nguoi dung ve man
-     * dang nhap. Chay tren luong nen; listener tu chuyen ve main thread.
+     * Phiên làm việc đã chết hoàn toàn trên máy chủ.
+     * Hàm này xóa Token ở Local (trong máy) rồi chạy Listener để đá người dùng ra màn hình Đăng Nhập.
+     * Lưu ý: Nó chạy ở luồng Background nên Listener tự đẩy UI update lên MainThread.
      */
     private void expireSession() {
         tokenStore.clear();
@@ -375,25 +404,32 @@ public final class ApiClient {
         }
     }
 
-    /** Dat boi MainActivity; null khi Activity bi huy de khong giu tham chieu. */
+    /** 
+     * Đặt Listener ở MainActivity. Bắt buộc truyền null khi Activity bị Hủy (onDestroy) 
+     * để tránh bị Memory Leak (treo rác bộ nhớ). 
+     */
     public static void setSessionExpiredListener(@Nullable Runnable listener) {
         sessionExpiredListener = listener;
     }
 
-    /** Gui mot lan, gan call vao ApiCall de {@link ApiCall#cancel()} huy duoc. */
+    /**
+     * Thực hiện gửi request đi.
+     * Cần nhúng call vào trong ApiCall để bất cứ lúc nào giao diện bị tắt, 
+     * nó có thể gọi hàm ApiCall.cancel() để ngưng việc gửi mạng này lại.(chạy detach)
+     */
     @NonNull
     private <T> Response<ApiResponse<T>> send(
             @NonNull Call<ApiResponse<T>> call,
             @NonNull ApiCall<T> apiCall
     ) throws ApiException {
+        //báo cho apiCall rằng nó đang chạy
         apiCall.attach(call);
         try {
             return call.execute();
         } catch (RuntimeException e) {
-            // Gson nem JsonSyntaxException / JsonIOException / IllegalStateException
-            // khi body khong dung kieu. Retrofit khong boc cac loi nay thanh
-            // IOException, nen phai bat rieng, neu khong no se thoat ra UI duoi
-            // dang RuntimeException va lam chet app.
+            // Thư viện GSON có thể văng các lỗi JsonSyntaxException / JsonIOException
+            // nếu cấu trúc Model không map đúng với JSON của API trả về.
+            // Phải bắt lỗi này và đóng gói thành PARSE Error, nếu không app sẽ bị Crash (RuntimeException).
             throw new ApiException(
                     ApiException.Kind.PARSE,
                     0,
@@ -402,7 +438,7 @@ public final class ApiClient {
             );
         } catch (IOException e) {
             if (e instanceof MalformedJsonException) {
-                // Body cat giua chung: loi dinh dang, khong phai loi mang.
+                // Lỗi bị cắt xén gói tin JSON giữa chừng do đường truyền (Lỗi format, không phải lỗi mạng).
                 throw new ApiException(
                         ApiException.Kind.PARSE,
                         0,
@@ -437,7 +473,7 @@ public final class ApiClient {
         }
     }
 
-    /** True neu IOException thuc chat la het thoi gian cho. */
+    /** Kiểm tra xem lỗi IOException này có thực chất là lỗi Hết thời gian chờ (Timeout) hay không. */
     private static boolean isTimeout(@NonNull IOException e) {
         if (e instanceof SocketTimeoutException || e instanceof InterruptedIOException) {
             return true;
@@ -454,11 +490,11 @@ public final class ApiClient {
     }
 
     /**
-     * Boc envelope va map sang model.
+     * Bóc lớp vỏ Envelope (tháo ApiResponse) và map sang kiểu dữ liệu đích (Model).
      *
-     * <p>HTTP status va {@code success} la hai thu doc lap: backend co the tra
-     * 200 kem {@code success=false}, va loi 4xx cung co envelope day du de lay
-     * {@code message} hien thi.
+     * Lưu ý: Mã lỗi HTTP (như 200, 400) và trường cờ `success` trong JSON body hoàn toàn độc lập!
+     * Server có thể trả về HTTP 200 OK nhưng body ghi là `success = false`,
+     * hoặc lỗi HTTP 400 nhưng Body vẫn chứa chuỗi JSON có trường `message` để in lỗi.
      */
     @Nullable
     private <T> T unwrap(
@@ -469,9 +505,9 @@ public final class ApiClient {
         int status = response.code();
         boolean httpOk = response.isSuccessful();
 
-        // Kiem tra status truoc khi doc body: 4xx/5xx co the kem body khong
-        // phai JSON (proxy, trang loi HTML) va van phai bao dung nhom loi theo
-        // status, khong phai PARSE.
+        // BẮT BUỘC kiểm tra HTTP Status trước khi đọc Body.
+        // Vì nếu dính lỗi Proxy hay Cloudflare trả về trang lỗi HTML thay vì JSON (lỗi 4xx/5xx),
+        // thì ta phải ném đúng lỗi Status Error chứ không phải lỗi Parse Data.
         if (!httpOk) {
             String message = messageOf(response);
             closeQuietly(response);
@@ -488,8 +524,8 @@ public final class ApiClient {
             errorBody.close();
         }
 
-        // 204 No Content: Retrofit tra body null. Chap nhan duoc voi endpoint
-        // khong tra du lieu (vi du study /active khi khong co phien).
+        // Lỗi HTTP 204 No Content: Báo hiệu API thực thi thành công nhưng Server rỗng Body trả về.
+        // Retrofit sẽ parse ra body là Null. Vẫn chấp nhận được nếu ApiCall cấu hình là expectData = false.
         if (envelope == null) {
             if (status == 204 || !apiCall.expectsData()) {
                 return null;
@@ -508,7 +544,7 @@ public final class ApiClient {
 
         if (!envelope.isSuccess()) {
             throw new ApiException(
-                    // 2xx + success=false la loi nghiep vu, khong phai UNKNOWN.
+                    // Lỗi Logic Nghiệp Vụ: Status 2xx nhưng Body báo success = false.
                     ApiException.Kind.VALIDATION,
                     status,
                     message
@@ -530,7 +566,7 @@ public final class ApiClient {
         return data;
     }
 
-    /** Doc {@code message} trong error body; null neu body rong hoac khong phai JSON envelope. */
+    /** Đọc giá trị trường `message` trong chuỗi JSON lỗi. Trả về Null nếu body trống hoặc parse thất bại. */
     @Nullable
     private static String messageOf(@NonNull Response<?> response) {
         ResponseBody body = response.errorBody();
@@ -556,22 +592,25 @@ public final class ApiClient {
     // ------------------------------------------------------------------ refresh
 
     /**
-     * Lay access token moi.
+     * Yêu cầu Backend cấp phát Access Token mới khi cái cũ hết hạn (Mã 401).
      *
-     * <p>Single-flight: neu hai request cung nhan 401, request vao khoa truoc se
-     * refresh, request sau thay token da doi thi dung luon token moi — tranh
-     * tinh trang refresh token bi rotate hai lan va ca hai cung hong.
+     * Chạy theo nguyên tắc Single-Flight (Tránh đụng độ luồng khi refresh đồng loạt).
+     * Nếu 2, 3 request cùng văng lỗi 401: 
+     * request nào chạy đến đây khóa Thread trước thì sẽ gọi API refresh. 
+     * Mấy request sau đứng chờ, khi cái đầu làm xong thì lập tức xài luôn Token mới 
+     * (thay vì dẫm chân lên nhau, rotate token 2 lần khiến cả 2 đều hỏng token).
      *
-     * @return access token moi, hoac null neu **server tu choi** refresh token
-     * @throws ApiException khi loi la tam thoi (mat mang, timeout) — caller
-     *                      khong duoc xoa phien trong truong hop nay
+     * @return Trả về Access Token mới vừa xin được. Hoặc Null nếu Server ĐÃ TỪ CHỐI cái Token cũ.
+     * @throws ApiException Trả về Lỗi Network nếu chỉ là rớt mạng tạm thời, lúc đó ĐỪNG CÓ xóa phiên đăng nhập.
      */
     @Nullable
     private String refreshAccessToken(@Nullable String staleAccess) throws ApiException {
         synchronized (refreshLock) {
             String currentAccess = tokenStore.getAccessToken();
             if (currentAccess != null && !currentAccess.equals(staleAccess)) {
-                // Luong khac da refresh xong trong luc ta cho khoa.
+                // Thấy Token trong máy khác với Token lỗi (staleAccess) truyền vào
+                // Nghĩa là một luồng khác đã gọi refresh thành công trong lúc hàm này đứng đợi Khóa.
+                // Lấy luôn Token đó ra xài.
                 return currentAccess;
             }
 
@@ -598,11 +637,12 @@ public final class ApiClient {
     }
 
     /**
-     * Goi {@code POST /auth/refresh} bang mot call rieng, khong qua
-     * {@link ApiCall} de tranh de quy vo han khi refresh cung tra 401.
+     * Gọi API POST /auth/refresh bằng một cái Call RIÊNG BIỆT (bắn chay).
+     * Tuyệt đối không qua hệ thống ApiCall ở trên, nếu không nó sẽ bị vòng lặp vô tận (đệ quy) 
+     * nếu hàm /auth/refresh này lại bắn ra lỗi 401 nữa.
      *
-     * <p>Duong dan nay nam trong {@link #PUBLIC_PATHS} nen
-     * {@link AuthInterceptor} khong gan Bearer — refresh token di trong body.
+     * Đường dẫn này thuộc PUBLIC_PATHS nên AuthInterceptor sẽ lướt qua, không gắn Header Bearer, 
+     * thay vào đó RefreshToken sẽ nằm trong Body.
      */
     @NonNull
     private RefreshOutcome requestRefresh(@NonNull String refreshToken) {
@@ -614,7 +654,8 @@ public final class ApiClient {
 
             if (!response.isSuccessful()) {
                 closeQuietly(response);
-                // 401/403: server tu choi. 5xx: loi phia server, con thu lai duoc.
+                // 401/403: Server đã từ chối thẳng thừng.
+                // >= 500: Máy chủ bị treo tạm thời, có thể thử lại sau.
                 return response.code() >= 500
                         ? RefreshOutcome.transientFailure()
                         : RefreshOutcome.rejected();
@@ -630,15 +671,15 @@ public final class ApiClient {
             }
             return RefreshOutcome.success(envelope.getData());
         } catch (IOException e) {
-            // Mat mang / timeout: khong ket luan duoc la phien da chet.
+            // Rớt mạng / Timeout: Chưa thể kết luận là tài khoản đã hết hạn nên không xóa.
             return RefreshOutcome.transientFailure();
         }
     }
 
-    /** Ket qua cua mot lan goi {@code /auth/refresh}. */
+    /** Struct chứa kết quả trả về của 1 lần gọi API Refresh Token. */
     private static final class RefreshOutcome {
         @Nullable final AuthSession session;
-        /** True khi loi tam thoi (mang/server 5xx) — KHONG duoc xoa phien. */
+        /** Flag báo hiệu lỗi tạm thời (Rớt mạng/ Server 500). Gặp cờ này thì KHÔNG được xóa phiên đăng nhập. */
         final boolean transientFailure;
 
         private RefreshOutcome(@Nullable AuthSession session, boolean transientFailure) {

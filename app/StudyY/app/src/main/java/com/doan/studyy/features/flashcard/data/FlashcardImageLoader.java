@@ -1,5 +1,6 @@
 package com.doan.studyy.features.flashcard.data;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Handler;
@@ -10,7 +11,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.doan.studyy.core.network.ApiClient;
+import com.doan.studyy.data.local.db.StudyYDb;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -69,6 +74,88 @@ public final class FlashcardImageLoader {
             final Bitmap result = bitmap;
             MAIN.post(() -> callback.onLoaded(result));
         });
+    }
+
+    /** Doc anh tu file cuc bo truoc; neu chua co thi tai tu server, luu file va cap nhat RoomDB. */
+    public static void load(
+            @NonNull Context context,
+            long cardId,
+            @NonNull String side,
+            @Nullable String localPath,
+            boolean hasRemoteImage,
+            @NonNull Callback callback
+    ) {
+        final String key = cardId + "/" + side;
+        final Context appContext = context.getApplicationContext();
+
+        Bitmap cached = CACHE.get(key);
+        if (cached != null) {
+            callback.onLoaded(cached);
+            return;
+        }
+
+        IO.execute(() -> {
+            Bitmap bitmap = null;
+            if (localPath != null && !localPath.isEmpty()) {
+                File localFile = new File(localPath);
+                if (localFile.exists()) {
+                    try {
+                        bitmap = BitmapFactory.decodeFile(localPath);
+                    } catch (RuntimeException | OutOfMemoryError ignored) {
+                        bitmap = null;
+                    }
+                }
+            }
+
+            if (bitmap == null && (hasRemoteImage || (localPath != null && !localPath.isEmpty()))) {
+                try {
+                    byte[] data = ApiClient.get().api().flashcardImageBytes(cardId, side);
+                    if (data != null) {
+                        bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
+                        if (bitmap != null) {
+                            String savedPath = saveToDisk(appContext, cardId, side, data);
+                            if (savedPath != null) {
+                                StudyYDb.FlashcardDao dao = StudyYDb.getInstance(appContext).flashcardDao();
+                                if ("front".equals(side)) {
+                                    dao.updateFrontImage(cardId, savedPath);
+                                } else {
+                                    dao.updateBackImage(cardId, savedPath);
+                                }
+                            }
+                        }
+                    }
+                } catch (RuntimeException | OutOfMemoryError ignored) {
+                    bitmap = null;
+                }
+            }
+
+            if (bitmap != null) {
+                CACHE.put(key, bitmap);
+            }
+            final Bitmap result = bitmap;
+            MAIN.post(() -> callback.onLoaded(result));
+        });
+    }
+
+    @Nullable
+    private static String saveToDisk(
+            @NonNull Context context,
+            long cardId,
+            @NonNull String side,
+            @NonNull byte[] bytes
+    ) {
+        File dir = new File(context.getFilesDir(), "flashcard_images");
+        if (!dir.exists() && !dir.mkdirs()) {
+            return null;
+        }
+        File file = new File(dir, cardId + "_" + side + ".jpg");
+        try (FileOutputStream out = new FileOutputStream(file)) {
+            out.write(bytes);
+            out.flush();
+            return file.getAbsolutePath();
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     /** Bo anh da luu dem cua mot mat the, goi sau khi anh tren server doi hoac bi xoa. */

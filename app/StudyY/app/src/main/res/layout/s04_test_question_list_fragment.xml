@@ -12,38 +12,24 @@
     android:focusableInTouchMode="true">
 
     <!-- Header: Back Button -->
-    <ImageView
-        android:id="@+id/btn_back"
-        android:layout_width="@dimen/_36sdp"
-        android:layout_height="@dimen/_36sdp"
-        android:padding="@dimen/_9sdp"
-        android:layout_marginStart="@dimen/_10sdp"
-        android:layout_marginTop="@dimen/_24sdp"
-        android:src="@drawable/ic_chevron_left"
-        android:scaleType="fitCenter"
-        android:clickable="true"
-        android:focusable="true"
-        android:contentDescription="@string/desc_test_icon_chevron_left_2"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Header: Title -->
     <TextView
         android:id="@+id/tv_test_question_list"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_8sdp"
-        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginTop="@dimen/_16sdp"
         android:fontFamily="@font/roboto"
+        android:includeFontPadding="false"
         android:letterSpacing="0"
         android:text="@string/tv_test_danh_sach_cau_hoi"
         android:textColor="#ff19243e"
         android:textSize="@dimen/_18ssp"
         android:textStyle="bold"
-        android:includeFontPadding="false"
-        app:layout_constraintStart_toEndOf="@id/btn_back"
-        app:layout_constraintTop_toTopOf="@id/btn_back"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_editor_absoluteY="31dp" />
 
     <!-- Header: Subtitle (Start-aligned with Title, marginStart=0dp) -->
     <TextView

@@ -1,5 +1,7 @@
 package com.doan.studyy.features.flashcard.viewmodel;
 
+import android.app.Application;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
@@ -10,19 +12,55 @@ import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.core.network.body.FlashcardInputBody;
 import com.doan.studyy.core.network.body.FlashcardSetBody;
 import com.doan.studyy.core.network.body.FlashcardSetUpdateBody;
+import com.doan.studyy.data.local.db.StudyYDb;
 import com.doan.studyy.data.model.FlashcardRemote;
 import com.doan.studyy.data.model.FlashcardSetRemote;
 import com.doan.studyy.features.flashcard.data.FlashcardCreateRepository;
 import com.doan.studyy.features.flashcard.data.FlashcardImageLoader;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/** Trang thai man tao bo the (nhap tay hoac nhap tu tep). */
+/** Trạng thái màn tạo / sửa bộ thẻ. */
 public class FlashcardCreateViewModel extends FlashcardViewModel {
 
-    /** Mot anh can gui sau khi bo da duoc tao. */
+    // ==================== KHỞI TẠO BIẾN CLASS ====================
+    public static final int MAX_CARDS = 500;
+
+    /** Dữ liệu nháp của một thẻ đang soạn trong RecyclerView. */
+    public static final class CardDraft {
+        @Nullable
+        public Long cardId;
+        @NonNull
+        public String term = "";
+        @NonNull
+        public String definition = "";
+        @Nullable
+        public String frontImagePath;
+        @Nullable
+        public String backImagePath;
+        @Nullable
+        public byte[] frontData;
+        @Nullable
+        public byte[] backData;
+        public boolean hadFront;
+        public boolean hadBack;
+        public boolean deleteFront;
+        public boolean deleteBack;
+
+        public boolean hasImage(boolean front) {
+            return front
+                    ? frontData != null
+                            || (frontImagePath != null && !frontImagePath.isEmpty() && !deleteFront)
+                            || (hadFront && !deleteFront)
+                    : backData != null
+                            || (backImagePath != null && !backImagePath.isEmpty() && !deleteBack)
+                            || (hadBack && !deleteBack);
+        }
+    }
+
+    /** Một ảnh cần gửi sau khi bộ đã được tạo. */
     public static final class PendingImage {
-        /** Vi tri cua the trong danh sach da gui khi tao bo. */
         public final int cardIndex;
         public final boolean front;
         @NonNull
@@ -35,54 +73,7 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         }
     }
 
-    private final FlashcardCreateRepository repository = new FlashcardCreateRepository();
-
-    private final MutableLiveData<Resource<FlashcardSetRemote>> saveState = new MutableLiveData<>();
-
-    /** So anh gui that bai sau lan tai len gan nhat; null khi chua co ket qua. */
-    private final MutableLiveData<Integer> imageFailures = new MutableLiveData<>();
-
-    public FlashcardCreateViewModel() {
-        super();
-    }
-
-    @NonNull
-    public LiveData<Resource<FlashcardSetRemote>> getSaveState() {
-        return saveState;
-    }
-
-    @NonNull
-    public LiveData<Integer> getImageFailures() {
-        return imageFailures;
-    }
-
-    public void clearImageResult() {
-        imageFailures.setValue(null);
-    }
-
-    /** {@code visibility}: {@code PRIVATE} hoac {@code PUBLIC}; null thi server dung PRIVATE. */
-    public void create(
-            @NonNull String name,
-            @Nullable String description,
-            @Nullable String visibility,
-            @NonNull List<FlashcardInputBody> cards
-    ) {
-        execute(
-                repository.create(new FlashcardSetBody(name, description, visibility, null, cards)),
-                saveState
-        );
-    }
-
-    /** Nhap tu noi dung tep ({@code .txt}, {@code .md}, {@code .csv}); {@code name} null thi lay ten tep. */
-    public void importFile(
-            @NonNull String filename,
-            @Nullable String name,
-            @NonNull byte[] content
-    ) {
-        execute(repository.importFile(filename, name, content), saveState);
-    }
-
-    /** Mot the khi sua bo: {@code cardId == null} la the moi them. */
+    /** Một thẻ khi sửa bộ: {@code cardId == null} là thẻ mới thêm. */
     public static final class EditCard {
         @Nullable
         public final Long cardId;
@@ -94,7 +85,6 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         public final byte[] frontImage;
         @Nullable
         public final byte[] backImage;
-        /** Xoa anh dang luu tren server (chi ap dung khi khong co anh moi cho mat do). */
         public final boolean deleteFront;
         public final boolean deleteBack;
 
@@ -117,7 +107,7 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         }
     }
 
-    /** Ket qua sua bo: {@code errorMessage == null} la thanh cong. */
+    /** Kết quả sửa bộ: {@code errorMessage == null} là thành công. */
     public static final class EditOutcome {
         @Nullable
         public final String errorMessage;
@@ -129,27 +119,232 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         }
     }
 
+    private final FlashcardCreateRepository repository;
+
+    private final MutableLiveData<List<CardDraft>> draftsLiveData = new MutableLiveData<>(new ArrayList<>());
+    private final MutableLiveData<String> setNameLiveData = new MutableLiveData<>("");
+    private final MutableLiveData<String> setDescriptionLiveData = new MutableLiveData<>("");
+    private final MutableLiveData<Resource<FlashcardSetRemote>> editSetState = new MutableLiveData<>();
+    private final MutableLiveData<Resource<FlashcardSetRemote>> saveState = new MutableLiveData<>();
+    private final MutableLiveData<Integer> imageFailures = new MutableLiveData<>();
     private final MutableLiveData<EditOutcome> editOutcome = new MutableLiveData<>();
+
+    private final List<CardDraft> drafts = new ArrayList<>();
+    private final List<Long> removedCardIds = new ArrayList<>();
+
+    public FlashcardCreateViewModel(@NonNull Application application) {
+        super(application);
+        repository = new FlashcardCreateRepository(application);
+        drafts.add(new CardDraft());
+        draftsLiveData.setValue(drafts);
+    }
+
+
+    // ==================== QUẢN LÝ DANH SÁCH THẺ NHÁP ====================
+
+    @NonNull
+    public LiveData<List<CardDraft>> getDrafts() {
+        return draftsLiveData;
+    }
+
+    @NonNull
+    public List<CardDraft> getCurrentDrafts() {
+        return drafts;
+    }
+
+    @NonNull
+    public LiveData<String> getSetName() {
+        return setNameLiveData;
+    }
+
+    @NonNull
+    public LiveData<String> getSetDescription() {
+        return setDescriptionLiveData;
+    }
+
+    @NonNull
+    public LiveData<Resource<FlashcardSetRemote>> getSaveState() {
+        return saveState;
+    }
+
+    @NonNull
+    public LiveData<Integer> getImageFailures() {
+        return imageFailures;
+    }
 
     @NonNull
     public LiveData<EditOutcome> getEditOutcome() {
         return editOutcome;
     }
 
+    public void clearImageResult() {
+        imageFailures.setValue(null);
+    }
+
     public void clearEditOutcome() {
         editOutcome.setValue(null);
     }
 
-    /**
-     * Luu thay doi mot bo: sua ten/mo ta, xoa cac the da bo, sua the cu, them the moi,
-     * roi gui cac anh moi chon. Chay tuan tu tren luong nen.
-     */
+    public boolean addCardDraft() {
+        if (drafts.size() >= MAX_CARDS) {
+            return false;
+        }
+        drafts.add(new CardDraft());
+        draftsLiveData.setValue(drafts);
+        return true;
+    }
+
+    public void removeCardDraft(int position) {
+        if (position < 0 || position >= drafts.size() || drafts.size() <= 1) {
+            return;
+        }
+        CardDraft removed = drafts.remove(position);
+        if (removed.cardId != null) {
+            removedCardIds.add(removed.cardId);
+        }
+        draftsLiveData.setValue(drafts);
+    }
+
+    public void setCardImage(int position, boolean front, @Nullable byte[] data) {
+        if (position < 0 || position >= drafts.size()) {
+            return;
+        }
+        CardDraft draft = drafts.get(position);
+        if (front) {
+            draft.frontData = data;
+            if (data != null) {
+                draft.deleteFront = false;
+            }
+        } else {
+            draft.backData = data;
+            if (data != null) {
+                draft.deleteBack = false;
+            }
+        }
+        draftsLiveData.setValue(drafts);
+    }
+
+    public boolean clearCardImage(int position, boolean front) {
+        if (position < 0 || position >= drafts.size()) {
+            return false;
+        }
+        CardDraft draft = drafts.get(position);
+        if (!draft.hasImage(front)) {
+            return false;
+        }
+        if (front) {
+            draft.deleteFront = draft.hadFront || draft.frontImagePath != null;
+            draft.frontData = null;
+            draft.frontImagePath = null;
+        } else {
+            draft.deleteBack = draft.hadBack || draft.backImagePath != null;
+            draft.backData = null;
+            draft.backImagePath = null;
+        }
+        draftsLiveData.setValue(drafts);
+        return true;
+    }
+
+    @NonNull
+    public List<Long> getRemovedCardIds() {
+        return new ArrayList<>(removedCardIds);
+    }
+
+
+    // ==================== LẤY & LƯU DỮ LIỆU (ROOMDB & SERVER) ====================
+
+    /** Nạp bộ thẻ khi ở chế độ sửa: đọc cache RoomDB trước rồi đồng bộ server API. */
+    public void loadForEdit(long setId) {
+        // lấy dữ liệu từ RoomDB trước
+        repository.loadCachedSet(setId, (set, cards) -> {
+            if (set != null) {
+                setNameLiveData.setValue(set.name != null ? set.name : "");
+                setDescriptionLiveData.setValue(set.description != null ? set.description : "");
+            }
+            if (cards != null && !cards.isEmpty()) {
+                applyCachedItems(cards);
+            }
+        });
+
+        // lấy dữ liệu từ server API rồi cập nhật lại RoomDB và giao diện
+        execute(
+                repository.getSet(setId).andThen(remote -> {
+                    if (remote != null) {
+                        setNameLiveData.postValue(remote.getName());
+                        setDescriptionLiveData.postValue(
+                                remote.getDescription() != null ? remote.getDescription() : ""
+                        );
+                        repository.loadCachedSet(setId, (set, cards) -> {
+                            if (cards != null && !cards.isEmpty()) {
+                                applyCachedItems(cards);
+                            } else {
+                                applyRemoteSet(remote);
+                            }
+                        });
+                    }
+                }),
+                editSetState
+        );
+    }
+
+    private void applyCachedItems(@NonNull List<StudyYDb.FlashcardItem> items) {
+        drafts.clear();
+        removedCardIds.clear();
+        for (StudyYDb.FlashcardItem item : items) {
+            CardDraft draft = new CardDraft();
+            draft.cardId = item.cardId;
+            draft.term = item.term != null ? item.term : "";
+            draft.definition = item.definition != null ? item.definition : "";
+            draft.frontImagePath = item.frontImage;
+            draft.backImagePath = item.backImage;
+            draft.hadFront = item.frontImage != null && !item.frontImage.isEmpty();
+            draft.hadBack = item.backImage != null && !item.backImage.isEmpty();
+            drafts.add(draft);
+        }
+        if (drafts.isEmpty()) {
+            drafts.add(new CardDraft());
+        }
+        draftsLiveData.setValue(drafts);
+    }
+
+    private void applyRemoteSet(@NonNull FlashcardSetRemote remote) {
+        drafts.clear();
+        removedCardIds.clear();
+        for (FlashcardRemote card : remote.getCards()) {
+            CardDraft draft = new CardDraft();
+            draft.cardId = card.getId();
+            draft.term = card.getTerm();
+            draft.definition = card.getDefinition();
+            draft.hadFront = card.hasFrontImage();
+            draft.hadBack = card.hasBackImage();
+            drafts.add(draft);
+        }
+        if (drafts.isEmpty()) {
+            drafts.add(new CardDraft());
+        }
+        draftsLiveData.setValue(drafts);
+    }
+
+    /** Tạo bộ thẻ mới lên server và lưu cache vào RoomDB. */
+    public void create(
+            @NonNull String name,
+            @Nullable String description,
+            @Nullable String visibility,
+            @NonNull List<FlashcardInputBody> cards
+    ) {
+        execute(
+                repository.create(new FlashcardSetBody(name, description, visibility, null, cards)),
+                saveState
+        );
+    }
+
+    /** Lưu thay đổi bộ thẻ lên server và cập nhật RoomDB (chạy tuần tự trên luồng nền). */
     public void update(
             long setId,
             @NonNull String name,
             @NonNull String description,
             @NonNull List<EditCard> cards,
-            @NonNull List<Long> removedCardIds
+            @NonNull List<Long> removedIds
     ) {
         new Thread(() -> {
             int failedImages = 0;
@@ -157,12 +352,13 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
                 repository.updateSet(setId,
                         new FlashcardSetUpdateBody(name, description, null, null)).execute();
 
-                for (Long id : removedCardIds) {
+                for (Long id : removedIds) {
                     try {
                         repository.deleteCard(id).execute();
                     } catch (ApiException e) {
-                        // The co the da bi xoa o lan luu truoc.
+                        // Thẻ có thể đã bị xóa ở lần lưu trước.
                     }
+                    repository.cacheDeletedCard(id);
                 }
 
                 for (EditCard card : cards) {
@@ -174,9 +370,11 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
                         repository.updateCard(card.cardId, body).execute();
                         cardId = card.cardId;
                     }
+                    repository.cacheUpsertedCard(cardId, setId, card.term, card.definition);
                     failedImages += syncImage(cardId, "front", card.frontImage, card.deleteFront);
                     failedImages += syncImage(cardId, "back", card.backImage, card.deleteBack);
                 }
+                repository.cacheUpdatedSet(setId, name, description, cards.size());
                 editOutcome.postValue(new EditOutcome(null, failedImages));
             } catch (ApiException e) {
                 editOutcome.postValue(new EditOutcome(e.getUserMessage(), failedImages));
@@ -186,7 +384,7 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         }, "flashcard-edit").start();
     }
 
-    /** @return 1 neu that bai, 0 neu thanh cong hoac khong co thay doi. */
+    /** @return 1 nếu thất bại, 0 nếu thành công hoặc không có thay đổi. */
     private int syncImage(long cardId, @NonNull String side, @Nullable byte[] data, boolean delete) {
         if (data == null && !delete) {
             return 0;
@@ -194,8 +392,10 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         try {
             if (data != null) {
                 repository.putImage(cardId, side, data).execute();
+                repository.cacheUploadedImage(cardId, side, data);
             } else {
                 repository.deleteImage(cardId, side).execute();
+                repository.cacheDeletedImage(cardId, side);
             }
             FlashcardImageLoader.evict(cardId, side);
             return 0;
@@ -204,10 +404,7 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
         }
     }
 
-    /**
-     * Gui lan luot cac anh len cac the vua tao (the thu i cua {@code cards} ung
-     * voi {@code cardIndex == i}), roi dat so anh loi vao {@link #getImageFailures()}.
-     */
+    /** Gửi lần lượt các ảnh lên server và lưu đường dẫn cục bộ vào RoomDB. */
     public void uploadImages(
             @NonNull List<FlashcardRemote> cards,
             @NonNull List<PendingImage> images
@@ -220,8 +417,10 @@ public class FlashcardCreateViewModel extends FlashcardViewModel {
                     continue;
                 }
                 long cardId = cards.get(image.cardIndex).getId();
+                String side = image.front ? "front" : "back";
                 try {
-                    repository.putImage(cardId, image.front ? "front" : "back", image.data).execute();
+                    repository.putImage(cardId, side, image.data).execute();
+                    repository.cacheUploadedImage(cardId, side, image.data);
                 } catch (ApiException | RuntimeException e) {
                     failed++;
                 }

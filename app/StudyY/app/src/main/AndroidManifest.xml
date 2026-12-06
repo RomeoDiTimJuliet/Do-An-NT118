@@ -61,6 +61,14 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="study_outside_app_time_tracking" />
         </service>
+        <service
+            android:name=".features.test.tracking.TestTimeService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="study_test_time_tracking" />
+        </service>
     </application>
 
 </manifest>

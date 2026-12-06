@@ -3,7 +3,10 @@ package com.doan.studyy.data.model;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.doan.studyy.core.utils.JsonUtils;
 import com.google.gson.annotations.SerializedName;
+
+import org.json.JSONObject;
 
 /**
  * Du lieu de ve ma QR cho Google Authenticator.
@@ -67,6 +70,20 @@ public final class TotpSetup {
         this.algorithm = algorithm;
         this.digits = digits;
         this.periodSeconds = periodSeconds;
+    }
+
+    @NonNull
+    public static TotpSetup fromJson(@NonNull JSONObject json) {
+        return new TotpSetup(
+                JsonUtils.optLong(json, "userId", 0L),
+                JsonUtils.optStringOrNull(json, "phoneNumber"),
+                JsonUtils.optString(json, "secret", ""),
+                JsonUtils.optString(json, "otpauthUri", ""),
+                JsonUtils.optString(json, "issuer", "StudyY"),
+                JsonUtils.optString(json, "algorithm", "SHA1"),
+                JsonUtils.optInt(json, "digits", 6),
+                JsonUtils.optInt(json, "periodSeconds", 30)
+        );
     }
 
     public long getUserId() {

@@ -7,6 +7,7 @@
     android:layout_height="wrap_content"
     android:minHeight="@dimen/_62sdp"
     android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_e8"
+    android:layout_marginBottom="@dimen/_7sdp"
     android:paddingStart="@dimen/_12sdp"
     android:paddingEnd="@dimen/_12sdp"
     android:clickable="true"

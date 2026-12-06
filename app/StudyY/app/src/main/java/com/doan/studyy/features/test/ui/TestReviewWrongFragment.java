@@ -1,21 +1,23 @@
 package com.doan.studyy.features.test.ui;
 
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.fragment.NavHostFragment;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
-import com.doan.studyy.features.test.data.TestSampleData.Question;
-import com.doan.studyy.features.test.data.TestSession;
+import com.doan.studyy.databinding.S04TestReviewWrongFragmentBinding;
+import com.doan.studyy.features.test.data.model.ReviewWrong;
+import com.doan.studyy.features.test.data.model.TestNavArgs;
+import com.doan.studyy.features.test.ui.adapter.ReviewWrongAdapter;
+import com.doan.studyy.features.test.viewmodel.TestReviewWrongViewModel;
+import com.doan.studyy.features.test.viewmodel.TestViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,81 +25,105 @@ import java.util.List;
 /** Màn "Xem lại câu sai": đáp án bạn chọn, đáp án đúng, và nút làm lại các câu sai. */
 public final class TestReviewWrongFragment extends BaseScreenFragment {
 
+    // ==================== KHỞI TẠO BIẾN CLASS ====================
+    private S04TestReviewWrongFragmentBinding binding;
+    private TestReviewWrongViewModel viewModel;
+
+    private long testId;
+    private long attemptId;
+
     public TestReviewWrongFragment() {
     }
 
+
+    // ==================== VÒNG ĐỜI (LIFECYCLE) ====================
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding = S04TestReviewWrongFragmentBinding.bind(view);
 
-        TestSession session = TestSession.current();
-        List<Integer> wrong = session.wrongIndexes();
+        viewModel = new ViewModelProvider(
+                this,
+                new TestViewModel.Factory(requireActivity().getApplication())
+        ).get(TestReviewWrongViewModel.class);
 
-        ((TextView) view.findViewById(R.id.tv_test_review_count))
-                .setText(wrong.size() + " CÂU CẦN ÔN LẠI");
+        readArguments();
 
-        View empty = view.findViewById(R.id.tv_test_empty_wrong);
-        RecyclerView list = view.findViewById(R.id.rv_test_wrong_list);
-        View retry = view.findViewById(R.id.btn_test_retry_wrong);
+        // ================= Gọi các hàm setup ban đầu =================
+        displayWrongQuestions();
+        setupRetryWrong();
 
-        empty.setVisibility(wrong.isEmpty() ? View.VISIBLE : View.GONE);
-        retry.setVisibility(wrong.isEmpty() ? View.GONE : View.VISIBLE);
-        list.setAdapter(new Adapter(session, wrong));
+        viewModel.loadWrongQuestions(testId, attemptId);
+    }
 
-        retry.setOnClickListener(v -> {
-            List<Question> questions = new ArrayList<>();
-            for (int i : wrong) {
-                questions.add(session.question(i));
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        // giải phóng view khi fragment bị hủy giao diện để tránh rò rỉ bộ nhớ
+        binding = null;
+    }
+
+    private void readArguments() {
+        Bundle args = getArguments();
+        testId = args != null ? args.getLong(TestNavArgs.ARG_TEST_ID, 0L) : 0L;
+        attemptId = args != null ? args.getLong(TestNavArgs.ARG_ATTEMPT_ID, 0L) : 0L;
+    }
+
+
+    // ==================== HIỂN THỊ DỮ LIỆU (DISPLAY DATA) ====================
+
+    // Hiển thị danh sách câu sai và trạng thái nút làm lại câu sai
+    private void displayWrongQuestions() {
+        viewModel.getWrongQuestions().observe(getViewLifecycleOwner(), wrongList -> {
+            if (binding == null) {
+                return;
             }
-            TestSession.startRetry(session.exam(), questions);
-            NavRoutes.navigate(NavHostFragment.findNavController(this),
-                    R.id.cl_test_taking_root);
+            List<ReviewWrong> items = wrongList != null ? wrongList : new ArrayList<>();
+            binding.tvTestReviewCount.setText(items.size() + " CÂU CẦN ÔN LẠI");
+            binding.tvTestEmptyWrong.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+            binding.btnTestRetryWrong.setVisibility(items.isEmpty() ? View.GONE : View.VISIBLE);
+            binding.rvTestWrongList.setAdapter(new ReviewWrongAdapter(items));
+        });
+
+        viewModel.getRetryReadyEvent().observe(getViewLifecycleOwner(), ready -> {
+            if (!Boolean.TRUE.equals(ready)) {
+                return;
+            }
+            viewModel.clearRetryReadyEvent();
+            if (binding != null) {
+                binding.btnTestRetryWrong.setEnabled(true);
+            }
+            Bundle args = new Bundle();
+            args.putLong(TestNavArgs.ARG_TEST_ID, testId);
+            args.putLong(TestNavArgs.ARG_ATTEMPT_ID, 0L);
+            args.putBoolean(TestNavArgs.ARG_RETRY_WRONG, true);
+            NavRoutes.navigate(
+                    NavHostFragment.findNavController(this),
+                    R.id.cl_test_taking_root,
+                    null,
+                    args
+            );
+        });
+
+        viewModel.getActionError().observe(getViewLifecycleOwner(), message -> {
+            if (message != null) {
+                viewModel.clearActionError();
+                if (binding != null) {
+                    binding.btnTestRetryWrong.setEnabled(true);
+                }
+                Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
+            }
         });
     }
 
-    private static final class Adapter extends RecyclerView.Adapter<Adapter.Holder> {
 
-        private final TestSession session;
-        private final List<Integer> indexes;
+    // ==================== ĐIỀU HƯỚNG & HÀNH ĐỘNG (NAVIGATION & ACTIONS) ====================
 
-        Adapter(TestSession session, List<Integer> indexes) {
-            this.session = session;
-            this.indexes = indexes;
-        }
-
-        @NonNull
-        @Override
-        public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View item = LayoutInflater.from(parent.getContext())
-                    .inflate(R.layout.s04_test_wrong_item, parent, false);
-            return new Holder(item);
-        }
-
-        @Override
-        public void onBindViewHolder(@NonNull Holder h, int position) {
-            int i = indexes.get(position);
-            Question q = session.question(i);
-            int picked = session.answer(i);
-
-            h.title.setText("Câu " + (i + 1) + ": " + q.text);
-            String yours = picked < 0 ? "Bạn chưa trả lời" : "Bạn chọn: " + q.options[picked];
-            h.details.setText(yours + "\nĐáp án đúng: " + q.options[q.correct]);
-        }
-
-        @Override
-        public int getItemCount() {
-            return indexes.size();
-        }
-
-        static final class Holder extends RecyclerView.ViewHolder {
-            final TextView title;
-            final TextView details;
-
-            Holder(@NonNull View itemView) {
-                super(itemView);
-                title = itemView.findViewById(R.id.tv_test_wrong_item_title);
-                details = itemView.findViewById(R.id.tv_test_wrong_item_details);
-            }
-        }
+    // Chuẩn bị lượt làm lại các câu sai cục bộ và chuyển sang màn hình làm bài
+    private void setupRetryWrong() {
+        binding.btnTestRetryWrong.setOnClickListener(v -> {
+            v.setEnabled(false);
+            viewModel.prepareRetryWrongQuestions(testId);
+        });
     }
 }

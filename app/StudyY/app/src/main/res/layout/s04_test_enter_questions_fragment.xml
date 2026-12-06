@@ -13,10 +13,11 @@
 
     <ImageView
         android:id="@+id/btn_back"
-        android:layout_width="@dimen/_22sdp"
-        android:layout_height="@dimen/_22sdp"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:padding="@dimen/_9sdp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_7sdp"
         android:src="@drawable/ic_arrow_back_circle"
         android:scaleType="fitCenter"
         android:clickable="true"
@@ -29,7 +30,7 @@
         android:id="@+id/tv_test_nhap_cau_hoi"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_1sdp"
         android:layout_marginEnd="@dimen/_16sdp"
         android:text="@string/tv_test_nhap_cau_hoi"
         android:textSize="@dimen/_18ssp"
@@ -64,11 +65,11 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         android:clipToPadding="false"
-        android:paddingBottom="@dimen/_24sdp"
+        android:paddingBottom="@dimen/_16sdp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_test_import_questions_step">
+        app:layout_constraintTop_toBottomOf="@id/tv_test_import_questions_step"
+        app:layout_constraintBottom_toTopOf="@id/btn_test_manual_questions_2">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -157,11 +158,9 @@
                 android:textColor="#ff17213b"
                 android:textSize="@dimen/_15ssp"
                 android:textStyle="bold"
-                android:visibility="gone"
                 app:layout_constraintTop_toBottomOf="@id/cl_test_input_box"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:visibility="visible" />
+                app:layout_constraintEnd_toEndOf="parent" />
 
             <!-- File Card Container -->
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -177,21 +176,39 @@
                 android:paddingEnd="@dimen/_14sdp"
                 android:paddingTop="@dimen/_10sdp"
                 android:paddingBottom="@dimen/_10sdp"
-                android:visibility="gone"
-                tools:visibility="visible"
+                android:visibility="visible"
                 app:layout_constraintTop_toBottomOf="@id/tv_test_selected_file"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent">
 
+                <TextView
+                    android:id="@+id/tv_test_question_mapping_empty"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tv_test_chua_chon_tep"
+                    android:textSize="@dimen/_12ssp"
+                    android:textColor="#ff637594"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
                 <LinearLayout
+                    android:id="@+id/ll_test_question_mapping_info"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_8sdp"
                     android:orientation="vertical"
+                    android:visibility="gone"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/tv_test_value"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    tools:visibility="visible">
 
                     <TextView
                         android:id="@+id/tv_test_question_mapping_title"
@@ -226,9 +243,11 @@
                     android:textColor="#ff0a8569"
                     android:textStyle="bold"
                     android:fontFamily="@font/roboto"
+                    android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    tools:visibility="visible" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Section Title: Kiểm tra dữ liệu nhập -->
@@ -259,6 +278,7 @@
                 android:layout_marginStart="@dimen/_16sdp"
                 android:layout_marginTop="@dimen/_8sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
+                android:layout_marginBottom="@dimen/_16sdp"
                 android:background="@drawable/bg_rectangle_16radius_white_stroke_slate_border"
                 android:backgroundTint="@null"
                 android:paddingStart="@dimen/_14sdp"
@@ -278,54 +298,53 @@
                 android:saveEnabled="true"
                 android:importantForAutofill="no"
                 app:layout_constraintTop_toBottomOf="@id/tv_test_validate_data"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <!-- Button: Soạn câu hỏi thủ công -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btn_test_manual_questions_2"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_20sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:background="@drawable/bg_rectangle_14radius_blue_light"
-                android:text="@string/tv_test_soan_cau_hoi_thu_cong_2"
-                android:textColor="@color/study_blue"
-                android:textSize="@dimen/_12ssp"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto"
-                android:textAllCaps="false"
-                android:stateListAnimator="@null"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintTop_toBottomOf="@id/et_test_question_mapping"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <!-- Button: Tiếp tục -->
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/btn_test_continue"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/_40sdp"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
-                android:layout_marginBottom="@dimen/_24sdp"
-                android:background="@drawable/bg_rectangle_14radius_blue_primary"
-                android:text="@string/tv_test_tiep_tuc"
-                android:textColor="#ffffffff"
-                android:textSize="@dimen/_12ssp"
-                android:textStyle="bold"
-                android:fontFamily="@font/roboto"
-                android:textAllCaps="false"
-                android:stateListAnimator="@null"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintTop_toBottomOf="@id/btn_test_manual_questions_2"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintEnd_toEndOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>
+
+    <!-- Button: Soạn câu hỏi thủ công (Outside ScrollView) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_test_manual_questions_2"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:background="@drawable/bg_rectangle_14radius_blue_light"
+        android:text="@string/tv_test_soan_cau_hoi_thu_cong_2"
+        android:textColor="@color/study_blue"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toTopOf="@id/btn_test_continue"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Button: Tiếp tục (Outside ScrollView) -->
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_test_continue"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginStart="@dimen/_16sdp"
+        android:layout_marginEnd="@dimen/_16sdp"
+        android:layout_marginBottom="@dimen/_16sdp"
+        android:background="@drawable/bg_rectangle_14radius_blue_primary"
+        android:text="@string/tv_test_tiep_tuc"
+        android:textColor="#ffffffff"
+        android:textSize="@dimen/_12ssp"
+        android:textStyle="bold"
+        android:fontFamily="@font/roboto"
+        android:textAllCaps="false"
+        android:stateListAnimator="@null"
+        android:clickable="true"
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

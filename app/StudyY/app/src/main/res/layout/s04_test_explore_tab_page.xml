@@ -23,26 +23,21 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Test List Container: Vertical list for test_box items -->
-    <ScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_test_list"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="@dimen/_16sdp"
         android:layout_marginTop="@dimen/_8sdp"
         android:layout_marginEnd="@dimen/_16sdp"
-        android:fillViewport="true"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/_16sdp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_test_new_tests"
-        app:layout_constraintBottom_toBottomOf="parent">
-
-        <LinearLayout
-            android:id="@+id/ll_test_list"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-    </ScrollView>
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:listitem="@layout/s04_test_box_item" />
 
     <!-- Empty State Content -->
     <TextView
@@ -56,7 +51,7 @@
         android:textSize="@dimen/_12ssp"
         android:textColor="#ff5f6b84"
         android:fontFamily="@font/roboto"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tv_test_new_tests"

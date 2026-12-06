@@ -14,10 +14,11 @@
     <!-- Back Button -->
     <ImageView
         android:id="@+id/btn_back"
-        android:layout_width="@dimen/_22sdp"
-        android:layout_height="@dimen/_22sdp"
-        android:layout_marginStart="@dimen/_16sdp"
-        android:layout_marginTop="@dimen/_16sdp"
+        android:layout_width="@dimen/_40sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:padding="@dimen/_9sdp"
+        android:layout_marginStart="@dimen/_7sdp"
+        android:layout_marginTop="@dimen/_7sdp"
         android:src="@drawable/ic_arrow_back_circle"
         android:scaleType="fitCenter"
         android:clickable="true"
@@ -31,7 +32,7 @@
         android:id="@+id/tv_test_edit"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginStart="@dimen/_1sdp"
         android:layout_marginEnd="@dimen/_8sdp"
         android:text="@string/tv_test_chinh_sua"
         android:textSize="@dimen/_18ssp"
@@ -340,38 +341,38 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tv_test_question_options">
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/tv_test_shuffle_questions"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:orientation="vertical"
+                    android:text="@string/tv_test_xao_tron_cau_hoi"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="#ff17213b"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/sw_test_shuffle_questions"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
+                    app:layout_constraintBottom_toTopOf="@id/tv_test_random_order"
+                    app:layout_constraintVertical_chainStyle="packed" />
 
-                    <TextView
-                        android:id="@+id/tv_test_shuffle_questions"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/tv_test_xao_tron_cau_hoi"
-                        android:textSize="@dimen/_13ssp"
-                        android:textColor="#ff17213b"
-                        android:textStyle="bold"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false" />
-
-                    <TextView
-                        android:id="@+id/tv_test_random_order"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:text="@string/tv_test_moi_luot_lam_co_thu_tu_khac_nhau"
-                        android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff637594"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false" />
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_test_random_order"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:text="@string/tv_test_moi_luot_lam_co_thu_tu_khac_nhau"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="#ff637594"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/sw_test_shuffle_questions"
+                    app:layout_constraintTop_toBottomOf="@id/tv_test_shuffle_questions"
+                    app:layout_constraintBottom_toBottomOf="parent" />
 
                 <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/sw_test_shuffle_questions"
@@ -380,7 +381,6 @@
                     android:checked="false"
                     app:thumbTint="@color/white"
                     android:showText="false"
-                    
                     android:contentDescription="@string/desc_test_switch_xao_tron_cau_hoi"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -406,38 +406,38 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cl_test_shuffle_questions_card">
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/tv_test_shuffle_answers"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:orientation="vertical"
+                    android:text="@string/tv_test_xao_tron_dap_an"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="#ff17213b"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/sw_test_shuffle_answers"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
+                    app:layout_constraintBottom_toTopOf="@id/tv_test_answer_order"
+                    app:layout_constraintVertical_chainStyle="packed" />
 
-                    <TextView
-                        android:id="@+id/tv_test_shuffle_answers"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/tv_test_xao_tron_dap_an"
-                        android:textSize="@dimen/_13ssp"
-                        android:textColor="#ff17213b"
-                        android:textStyle="bold"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false" />
-
-                    <TextView
-                        android:id="@+id/tv_test_answer_order"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:text="@string/tv_test_dao_thu_tu_a_b_c_d"
-                        android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff637594"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false" />
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_test_answer_order"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:text="@string/tv_test_dao_thu_tu_a_b_c_d"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="#ff637594"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/sw_test_shuffle_answers"
+                    app:layout_constraintTop_toBottomOf="@id/tv_test_shuffle_answers"
+                    app:layout_constraintBottom_toBottomOf="parent" />
 
                 <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/sw_test_shuffle_answers"
@@ -446,7 +446,6 @@
                     android:checked="false"
                     app:thumbTint="@color/white"
                     android:showText="false"
-                    
                     android:contentDescription="@string/desc_test_switch_xao_tron_dap_an"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -472,38 +471,38 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/cl_test_shuffle_answers_card">
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/tv_test_show_results"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="@dimen/_8sdp"
-                    android:orientation="vertical"
+                    android:text="@string/tv_test_hien_ket_qua_sau_khi_nop"
+                    android:textSize="@dimen/_13ssp"
+                    android:textColor="#ff17213b"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintEnd_toStartOf="@id/sw_test_show_results"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent">
+                    app:layout_constraintBottom_toTopOf="@id/tv_test_show_explanations"
+                    app:layout_constraintVertical_chainStyle="packed" />
 
-                    <TextView
-                        android:id="@+id/tv_test_show_results"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/tv_test_hien_ket_qua_sau_khi_nop"
-                        android:textSize="@dimen/_13ssp"
-                        android:textColor="#ff17213b"
-                        android:textStyle="bold"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false" />
-
-                    <TextView
-                        android:id="@+id/tv_test_show_explanations"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/_2sdp"
-                        android:text="@string/tv_test_cho_phep_xem_dap_an_va_giai_thich"
-                        android:textSize="@dimen/_10ssp"
-                        android:textColor="#ff637594"
-                        android:fontFamily="@font/roboto"
-                        android:includeFontPadding="false" />
-                </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_test_show_explanations"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_2sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:text="@string/tv_test_cho_phep_xem_dap_an_va_giai_thich"
+                    android:textSize="@dimen/_10ssp"
+                    android:textColor="#ff637594"
+                    android:fontFamily="@font/roboto"
+                    android:includeFontPadding="false"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/sw_test_show_results"
+                    app:layout_constraintTop_toBottomOf="@id/tv_test_show_results"
+                    app:layout_constraintBottom_toBottomOf="parent" />
 
                 <androidx.appcompat.widget.SwitchCompat
                     android:id="@+id/sw_test_show_results"
@@ -512,7 +511,6 @@
                     android:checked="false"
                     app:thumbTint="@color/white"
                     android:showText="false"
-                    
                     android:contentDescription="@string/desc_test_switch_hien_ket_qua_sau_khi_nop"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"

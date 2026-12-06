@@ -6,7 +6,7 @@
     android:id="@+id/cl_test_wrong_item_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/_8sdp"
+    android:layout_marginBottom="@dimen/_8sdp"
     android:background="@drawable/bg_rectangle_16radius_white_stroke_gray_border_light"
     android:padding="@dimen/_12sdp">
 

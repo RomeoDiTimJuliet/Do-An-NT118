@@ -139,7 +139,7 @@
         app:layout_constraintBottom_toTopOf="@id/btn_test_retry_wrong"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:itemCount="1"
+        tools:itemCount="2"
         tools:listitem="@layout/s04_test_wrong_item" />
 
     <!-- Bottom CTA Button -->

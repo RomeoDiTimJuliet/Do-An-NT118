@@ -765,7 +765,7 @@
       },
       {
         "view": "btn_flashcard_save",
-        "target": "cl_flashcard_lib_root",
+        "target": "cl_flashcard_base_root",
         "action": "navigate",
         "label": ""
       }
@@ -815,8 +815,8 @@
     "parent": ""
   },
   {
-    "id": "cl_flashcard_lib_root",
-    "name": "SCREEN cl_flashcard_lib_root | Thư viện thẻ",
+    "id": "cl_flashcard_base_root",
+    "name": "SCREEN cl_flashcard_base_root | Thư viện thẻ",
     "module": 3,
     "layout": "s03_flashcard_base_fragment",
     "background": "#fff6f8fd",
@@ -1615,12 +1615,6 @@
       {
         "view": "btn_test_question_list_2",
         "target": "cl_test_question_list_root",
-        "action": "navigate",
-        "label": "static sample flow"
-      },
-      {
-        "view": "btn_test_tiep_theo",
-        "target": "cl_test_results_root",
         "action": "navigate",
         "label": "static sample flow"
       }

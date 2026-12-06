@@ -4,14 +4,17 @@ import com.doan.studyy.R;
 import android.os.Bundle;
 import android.text.method.LinkMovementMethod;
 import android.view.View;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.text.HtmlCompat;
 import androidx.navigation.fragment.NavHostFragment;
 
+import com.doan.studyy.databinding.S01AuthTermsFragmentBinding;
+
 public final class TermsFragment extends AuthFragment {
+
+    private S01AuthTermsFragmentBinding binding;
 
     public TermsFragment() {
     }
@@ -19,19 +22,20 @@ public final class TermsFragment extends AuthFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        binding = S01AuthTermsFragmentBinding.bind(view);
 
-        TextView tvContent = view.findViewById(R.id.tv_auth_terms_content);
-        if (tvContent != null) {
-            String html = getString(R.string.tv_auth_terms_html);
-            tvContent.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_COMPACT));
-            tvContent.setMovementMethod(LinkMovementMethod.getInstance());
-        }
+        String html = getString(R.string.tv_auth_terms_html);
+        binding.tvAuthTermsContent.setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_COMPACT));
+        binding.tvAuthTermsContent.setMovementMethod(LinkMovementMethod.getInstance());
 
-        View btnUnderstand = view.findViewById(R.id.btn_auth_terms_agree);
-        if (btnUnderstand != null) {
-            btnUnderstand.setOnClickListener(v ->
-                    NavHostFragment.findNavController(this).popBackStack()
-            );
-        }
+        binding.btnAuthTermsAgree.setOnClickListener(v ->
+                NavHostFragment.findNavController(this).popBackStack()
+        );
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

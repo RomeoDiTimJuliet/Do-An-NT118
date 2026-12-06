@@ -18,7 +18,8 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.databinding.S03FlashcardImportFragmentBinding;
-import com.doan.studyy.features.flashcard.viewmodel.FlashcardCreateViewModel;
+import com.doan.studyy.features.flashcard.viewmodel.FlashcardImportViewModel;
+import com.doan.studyy.features.flashcard.viewmodel.FlashcardViewModel;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,21 +27,17 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Man hinh "Nhap the" (module 3), ban so luoc.
- *
- * <p>Cham vao o tai tep de chon {@code .txt}, {@code .md} hoac {@code .csv};
- * noi dung duoc gui nguyen van cho server tach thanh the va tao bo moi.
- * Giao dien chi tiet de nguoi lam giao dien hoan thien.
+ * Màn hình "Nhập thẻ" (module 3).
  */
 public final class FlashcardImportFragment extends BaseScreenFragment {
 
-    /** Khop {@code FlashcardImportParser.MAX_BYTES} cua study service. */
+    // ==================== KHỞI TẠO BIẾN CLASS ====================
+    /** Khớp {@code FlashcardImportParser.MAX_BYTES} của study service. */
     private static final int MAX_BYTES = 5 * 1024 * 1024;
-
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private S03FlashcardImportFragmentBinding binding;
-    private FlashcardCreateViewModel viewModel;
+    private FlashcardImportViewModel viewModel;
 
     private final ActivityResultLauncher<String> picker =
             registerForActivityResult(new ActivityResultContracts.GetContent(), this::onPicked);
@@ -48,23 +45,43 @@ public final class FlashcardImportFragment extends BaseScreenFragment {
     public FlashcardImportFragment() {
     }
 
+
+    // ==================== VÒNG ĐỜI (LIFECYCLE) ====================
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
         binding = S03FlashcardImportFragmentBinding.bind(view);
-        viewModel = new ViewModelProvider(this).get(FlashcardCreateViewModel.class);
 
-        binding.clFlashcardUploadCard.setOnClickListener(v -> picker.launch("*/*"));
+        viewModel = new ViewModelProvider(
+                this,
+                new FlashcardViewModel.Factory(requireActivity().getApplication())
+        ).get(FlashcardImportViewModel.class);
 
+        // ================= Gọi các hàm setup ban đầu =================
+        observeImportState();
+        setupFilePicker();
+    }
+
+    @Override
+    public void onDestroyView() {
+        binding = null;
+        super.onDestroyView();
+    }
+
+
+    // ==================== HIỂN THỊ DỮ LIỆU (DISPLAY DATA) ====================
+
+    // Lắng nghe kết quả nhập tệp và thông báo lỗi
+    private void observeImportState() {
         viewModel.getSaveState().observe(getViewLifecycleOwner(), resource -> {
             if (resource != null && resource.isSuccess()) {
                 NavController controller = NavHostFragment.findNavController(this);
-                if (!controller.popBackStack(R.id.cl_flashcard_lib_root, false)) {
+                if (!controller.popBackStack(R.id.cl_flashcard_base_root, false)) {
                     controller.popBackStack();
                 }
             }
         });
+
         viewModel.getError().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
                 toast(error.getUserMessage());
@@ -73,10 +90,12 @@ public final class FlashcardImportFragment extends BaseScreenFragment {
         });
     }
 
-    @Override
-    public void onDestroyView() {
-        binding = null;
-        super.onDestroyView();
+
+    // ==================== TƯƠNG TÁC NGƯỜI DÙNG (USER INTERACTION) ====================
+
+    // Thiết lập nút chọn tệp để nhập flashcard
+    private void setupFilePicker() {
+        binding.clFlashcardUploadCard.setOnClickListener(v -> picker.launch("*/*"));
     }
 
     private void onPicked(@Nullable Uri uri) {
@@ -94,7 +113,7 @@ public final class FlashcardImportFragment extends BaseScreenFragment {
                     post(() -> toast("Không đọc được tệp"));
                     return;
                 }
-                // Khong dung InputStream.readNBytes (API 33): minSdk la 24.
+                // Không dùng InputStream.readNBytes (API 33): minSdk là 24.
                 java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
                 byte[] buffer = new byte[8192];
                 int read;
@@ -134,13 +153,13 @@ public final class FlashcardImportFragment extends BaseScreenFragment {
                 }
             }
         } catch (RuntimeException ignored) {
-            // Provider khong tra ten: dung ten cuoi cua duong dan.
+            // Provider không trả tên: dùng tên cuối của đường dẫn.
         }
         String last = uri.getLastPathSegment();
         return last == null ? "import" : last;
     }
 
-    /** Chay tren luong chinh neu Fragment con gan vao man hinh. */
+    /** Chạy trên luồng chính nếu Fragment còn gắn vào màn hình. */
     private void post(@NonNull Runnable action) {
         View root = binding == null ? null : binding.getRoot();
         if (root != null) {

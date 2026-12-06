@@ -25,6 +25,7 @@ zxing = "3.5.3"
 room = "2.6.1"
 livekit = "2.31.0"
 firebaseMessaging = "26.0.2"
+desugarJdkLibs = "2.1.5"
 
 [libraries]
 livekit = { group = "io.livekit", name = "livekit-android", version.ref = "livekit" }
@@ -60,6 +61,7 @@ zxing = { group = "com.google.zxing", name = "core", version.ref = "zxing" }
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging", version.ref = "firebaseMessaging" }
+desugar-jdk-libs = { group = "com.android.tools", name = "desugar_jdk_libs", version.ref = "desugarJdkLibs" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

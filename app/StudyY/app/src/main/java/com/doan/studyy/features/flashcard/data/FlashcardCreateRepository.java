@@ -134,11 +134,15 @@ public class FlashcardCreateRepository extends FlashcardRepository {
             long setId,
             @NonNull String name,
             @Nullable String description,
+            @Nullable String visibility,
             int cardCount
     ) {
         StudyYDb.FlashcardSetEntity existing = flashcardDao.getSetById(setId);
-        String visibility = existing != null ? existing.visibility : FlashcardSetRemote.PRIVATE;
         boolean owner = existing == null || existing.isOwner;
+        if (visibility == null) {
+            visibility = existing != null && existing.visibility != null
+                    ? existing.visibility : "PRIVATE";
+        }
         flashcardDao.upsertSet(new StudyYDb.FlashcardSetEntity(
                 setId, name, description, visibility, owner, cardCount
         ));

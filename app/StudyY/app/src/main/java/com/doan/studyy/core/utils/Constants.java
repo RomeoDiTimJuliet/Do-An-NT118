@@ -50,6 +50,8 @@ public final class Constants {
      */
     public static final String KEY_USER_NAME = "pref_user_name";
     public static final String KEY_USER_INITIALS = "pref_user_initials";
+    /** Phien ban anh dai dien tai len cua chinh minh (0 = chua co). */
+    public static final String KEY_USER_AVATAR_VERSION = "pref_user_avatar_version";
 
     // --------------------------------------------------------------- endpoint
 

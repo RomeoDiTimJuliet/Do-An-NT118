@@ -3,6 +3,7 @@ package com.doan.studyy.features.room.data
 import android.content.Context
 import android.os.Build
 import com.doan.studyy.R
+import com.doan.studyy.features.study.ui.GroupStudyTracker
 import com.twilio.audioswitch.AudioDevice
 import io.livekit.android.LiveKit
 import io.livekit.android.audio.ScreenAudioCapturer
@@ -135,11 +136,16 @@ object MeetingClient {
                 applyQuality(r)
                 launch {
                     r.events.events.collect {
+                        if (it is io.livekit.android.events.RoomEvent.Disconnected) {
+                            GroupStudyTracker.setInCall(false)
+                        }
                         if (deafened) applyDeafen()
                         fire()
                     }
                 }
                 r.connect(url, token)
+                // Đã vào phòng: tính giờ học nhóm (nhường cho Flashcard / Luyện đề khi chúng mở).
+                GroupStudyTracker.setInCall(true)
                 runCatching { r.localParticipant.setMicrophoneEnabled(true) }
                 fire()
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -413,6 +419,7 @@ object MeetingClient {
 
     @JvmStatic
     fun leave() {
+        GroupStudyTracker.setInCall(false)
         releaseScreenAudio()
         room?.disconnect()
         room?.release()

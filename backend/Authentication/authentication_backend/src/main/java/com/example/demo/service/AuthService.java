@@ -42,6 +42,7 @@ public class AuthService {
     private final RefreshTokenService refreshTokenService;
     private final TotpService totpService;
     private final TotpEnrollmentService totpEnrollmentService;
+    private final com.example.demo.repository.UserAvatarRepository userAvatarRepository;
 
     public AuthService(
             UserRepository userRepository,
@@ -49,8 +50,10 @@ public class AuthService {
             AuthSessionRepository authSessionRepository,
             RefreshTokenService refreshTokenService,
             TotpService totpService,
-            TotpEnrollmentService totpEnrollmentService
+            TotpEnrollmentService totpEnrollmentService,
+            com.example.demo.repository.UserAvatarRepository userAvatarRepository
     ) {
+        this.userAvatarRepository = userAvatarRepository;
         this.userRepository = userRepository;
         this.jwtService = jwtService;
 
@@ -368,7 +371,10 @@ public class AuthService {
                 user.isPhoneVerified(),
                 user.isTotpEnabled(),
                 user.getPasswordHash() != null,
-                user.getGoogleSub() != null
+                user.getGoogleSub() != null,
+                userAvatarRepository.findUpdatedAtByUserId(userId)
+                        .map(t -> t.toInstant().toEpochMilli()).orElse(null),
+                user.getAvatarUrl()
         );
     }
 

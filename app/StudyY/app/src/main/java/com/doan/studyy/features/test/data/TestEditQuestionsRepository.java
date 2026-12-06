@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 
 import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.core.network.ApiException;
+import com.doan.studyy.core.network.body.BulkQuestionsBody;
 import com.doan.studyy.core.network.body.UpdateOptionBody;
 import com.doan.studyy.core.network.body.UpdateQuestionBody;
 import com.doan.studyy.data.model.OwnerQuestionRemote;
@@ -94,6 +95,17 @@ public class TestEditQuestionsRepository extends TestRepository {
                             new UpdateOptionBody(null, Boolean.TRUE))
                     .execute();
         }
+    }
+
+    /** Them mot cau hoi moi vao de nhap (server tu choi neu de da xuat ban). */
+    public void addQuestion(
+            long testId,
+            @NonNull String content,
+            @NonNull List<String> optionTexts,
+            int correctIndex
+    ) throws ApiException {
+        BulkQuestionsBody body = new BulkQuestionsBody().add(content, optionTexts, correctIndex);
+        ApiClient.get().api().addQuestionsBulk(testId, body).execute();
     }
 
     public void deleteQuestion(long testId, long questionId) throws ApiException {

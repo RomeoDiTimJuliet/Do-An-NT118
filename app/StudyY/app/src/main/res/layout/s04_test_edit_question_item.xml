@@ -49,18 +49,5 @@
             android:textStyle="bold"
             android:fontFamily="@font/roboto" />
 
-        <TextView
-            android:id="@+id/btn_question_item_delete"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_16sdp"
-            android:clickable="true"
-            android:focusable="true"
-            android:padding="@dimen/_4sdp"
-            android:text="@string/btn_test_xoa"
-            android:textColor="#ffc62828"
-            android:textSize="@dimen/_11ssp"
-            android:textStyle="bold"
-            android:fontFamily="@font/roboto" />
     </LinearLayout>
 </LinearLayout>

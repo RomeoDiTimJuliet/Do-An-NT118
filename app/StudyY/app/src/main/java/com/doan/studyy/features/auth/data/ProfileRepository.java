@@ -71,6 +71,18 @@ public class ProfileRepository extends BaseRepository {
                 .updateProfile(lastName, firstName);
     }
 
+    /** Đặt ảnh đại diện (PUT /users/me/avatar), trả về hồ sơ mới. */
+    @NonNull
+    public ApiCall<User> uploadAvatar(@NonNull byte[] jpeg) {
+        return com.doan.studyy.data.repository.AuthRepository.get().uploadAvatar(jpeg);
+    }
+
+    /** Bỏ ảnh đại diện (DELETE /users/me/avatar). */
+    @NonNull
+    public ApiCall<User> deleteAvatar() {
+        return com.doan.studyy.data.repository.AuthRepository.get().deleteAvatar();
+    }
+
     /**
      * Xóa vĩnh viễn tài khoản đang đăng nhập (DELETE /users/me)
      */

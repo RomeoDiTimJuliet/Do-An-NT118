@@ -12,6 +12,8 @@ import com.doan.studyy.core.network.ApiCall;
 import com.doan.studyy.core.network.ApiException;
 import com.doan.studyy.data.model.StudyActivityType;
 import com.doan.studyy.data.model.StudySession;
+import com.doan.studyy.features.study.ui.GroupStudyTracker;
+import com.doan.studyy.features.study.ui.StudySessionTracker;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -58,11 +60,11 @@ public final class StudySessionController {
     private static volatile StudySessionController instance;
 
     private final StudyRepository repository;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "studyy-study-session");
-        thread.setDaemon(true);
-        return thread;
-    });
+    /** Chung hang doi voi tracker Flashcard / Luyen de / Hoc nhom de lenh toi server dung thu tu. */
+    private final ExecutorService executor = StudySessionTracker.sharedExecutor();
+
+    /** Dang giu cho so voi phien hoc nhom (server chi cho mot phien dang mo). */
+    private boolean holdingGroup;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
@@ -195,6 +197,10 @@ public final class StudySessionController {
      * nhay sang trang tong ket cua phien truoc.
      */
     public void startOutsideStudy() {
+        if (!holdingGroup) {
+            holdingGroup = true;
+            GroupStudyTracker.hold();
+        }
         generation++;
         pendingFinish = false;
         session.setValue(null);
@@ -311,6 +317,7 @@ public final class StudySessionController {
         displaySeconds.setValue(0L);
         pendingFaceDown = false;
         pendingFinish = false;
+        releaseGroup();
     }
 
     // ------------------------------------------------------------------ internals
@@ -441,9 +448,19 @@ public final class StudySessionController {
         });
     }
 
+    private void releaseGroup() {
+        if (holdingGroup) {
+            holdingGroup = false;
+            GroupStudyTracker.release();
+        }
+    }
+
     private void applySession(@Nullable StudySession result) {
         starting = false;
         session.setValue(result);
+        if (result == null || result.isFinished()) {
+            releaseGroup();
+        }
 
         if (result == null) {
             stopTimers();

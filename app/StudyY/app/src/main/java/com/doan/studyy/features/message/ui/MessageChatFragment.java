@@ -286,6 +286,8 @@ public final class MessageChatFragment extends BaseScreenFragment {
                 ? SessionManager.get().getUserName() : m.getSenderName();
         row.tvMessageAvatar.setText(initialSource == null || initialSource.trim().isEmpty()
                 ? "?" : initialSource.trim().substring(0, 1).toUpperCase(Locale.getDefault()));
+        com.doan.studyy.features.auth.data.AvatarLoader.bind(row.ivMessageAvatar, row.tvMessageAvatar,
+                mine ? SessionManager.get().getUserId() : m.getSenderUserId());
 
         // Tin của mình căn phải (avatar ở cuối hàng), của người khác căn trái.
         android.widget.LinearLayout rowView = (android.widget.LinearLayout) row.getRoot();

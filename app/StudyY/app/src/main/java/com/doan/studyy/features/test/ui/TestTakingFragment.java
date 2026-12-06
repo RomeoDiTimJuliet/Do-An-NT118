@@ -55,6 +55,8 @@ public final class TestTakingFragment extends BaseScreenFragment {
     private boolean isDialogOpen = false;
     // cờ đánh dấu người dùng đã nộp bài hoặc chủ động thoát bài
     private boolean isTestFinishedOrExited = false;
+    /** Đang nộp bài vì người dùng bấm thoát: nộp lỗi thì cho thoát không nộp (lưu tiến độ). */
+    private boolean exitSubmitPending = false;
     // tính thời gian làm bài vào thống kê Luyện đề (study-session loại TEST)
     private final StudySessionTracker sessionTracker =
             new StudySessionTracker(com.doan.studyy.data.model.StudyActivityType.TEST);
@@ -363,6 +365,11 @@ public final class TestTakingFragment extends BaseScreenFragment {
         viewModel.getActionError().observe(getViewLifecycleOwner(), message -> {
             if (message != null) {
                 viewModel.clearActionError();
+                if (exitSubmitPending) {
+                    exitSubmitPending = false;
+                    showExitFallbackDialog(message);
+                    return;
+                }
                 Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show();
             }
         });
@@ -546,15 +553,32 @@ public final class TestTakingFragment extends BaseScreenFragment {
                 R.string.tv_test_exit_dialog_message,
                 remainingTime,
                 R.string.tv_test_thoat_bai,
+                // Thoát = nộp bài luôn; màn kết quả mở khi nộp xong (observeSubmissionAndErrors).
+                // Nộp lỗi (vd. mất mạng, chưa đủ đáp án) thì báo lỗi và ở lại bài để thử lại.
                 () -> {
-                    isTestFinishedOrExited = true;
-                    TestTimeService.stop(requireContext());
-                    // lưu tiến độ làm bài hiện tại vào roomdb
-                    viewModel.sendData(false);
-                    NavHostFragment.findNavController(this).popBackStack();
+                    exitSubmitPending = true;
+                    submitAndNavigateToResults();
                 },
                 changingStateBtnAndBackPressed ? binding.btnBack : null
         );
+    }
+
+    // Nộp bài khi thoát bị lỗi (mất mạng, chưa đủ đáp án): vẫn cho thoát và lưu tiến độ để làm tiếp.
+    private void showExitFallbackDialog(@NonNull String message) {
+        if (!isAdded() || binding == null) {
+            return;
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Chưa nộp được bài")
+                .setMessage(message + "\nBạn có thể ở lại để thử nộp lại, hoặc thoát và lưu tiến độ để làm tiếp sau.")
+                .setPositiveButton("Thoát, lưu tiến độ", (d, w) -> {
+                    isTestFinishedOrExited = true;
+                    TestTimeService.stop(requireContext());
+                    viewModel.sendData(false);
+                    NavHostFragment.findNavController(this).popBackStack();
+                })
+                .setNegativeButton("Ở lại", null)
+                .show();
     }
 
     // hiển thị dialog xác nhận từ layout s04_test_exit_dialog

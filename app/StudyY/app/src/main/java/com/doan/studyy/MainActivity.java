@@ -124,10 +124,12 @@ public class MainActivity extends AppCompatActivity {
             MeetingClient.addStateListener(meetingStateListener);
             mainNav.addOnDestinationChangedListener((c, d, a) -> updateMeetingBanner());
             findViewById(R.id.tv_meeting_banner).setOnClickListener(v -> {
-                if (!MeetingClient.isActive() || GroupState.current() == null
-                        || !SessionManager.get().isLoggedIn()) {
+                com.doan.studyy.data.model.GroupRemote call = GroupState.callGroup();
+                if (call == null || !SessionManager.get().isLoggedIn()) {
                     return;
                 }
+                // Phòng đọc nhóm từ GroupState: trỏ về nhóm của cuộc gọi, không phải nhóm đang xem.
+                GroupState.enterCall(call);
                 // Đã có phòng họp trong back stack (vd. phòng → chat) thì quay về nó, không
                 // chồng một phòng thứ hai lên.
                 if (!mainNav.popBackStack(R.id.cl_meeting_room_root, false)) {

@@ -138,21 +138,16 @@ public class BaseScreenFragment extends Fragment {
 
         String initials = SessionManager.get().getUserInitials();
 
-        if (initials == null || initials.isEmpty()) {
-            return;
+        View initialsView = view.findViewById(R.id.tv_auth_avatar_initials);
+        if (initialsView instanceof android.widget.TextView && initials != null && !initials.isEmpty()) {
+            ((android.widget.TextView) initialsView).setText(initials);
         }
 
-        int[] avatarIds = {
-                R.id.tv_auth_avatar_initials
-        };
-
-        for (int id : avatarIds) {
-
-            View avatar = view.findViewById(id);
-
-            if (avatar instanceof android.widget.TextView) {
-                ((android.widget.TextView) avatar).setText(initials);
-            }
+        // Co anh tai len thi hien anh thay cho chu cai (khong co thi AvatarLoader giu nguyen chu cai).
+        View image = view.findViewById(R.id.iv_avatar_image);
+        if (image instanceof android.widget.ImageView) {
+            com.doan.studyy.features.auth.data.AvatarLoader.bind(
+                    (android.widget.ImageView) image, initialsView, SessionManager.get().getUserId());
         }
     }
 

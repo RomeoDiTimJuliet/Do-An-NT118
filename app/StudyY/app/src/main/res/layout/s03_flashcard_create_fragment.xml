@@ -148,6 +148,23 @@
                 app:layout_constraintTop_toBottomOf="@id/tv_flashcard_description_label"
                 app:layout_constraintEnd_toEndOf="parent" />
 
+            <!-- Công khai: bộ PUBLIC hiện ở tab "Tất cả" của mọi người -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/sw_flashcard_public"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_14sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:fontFamily="@font/roboto"
+                android:text="@string/sw_flashcard_public"
+                android:textColor="@color/study_navy"
+                android:textSize="@dimen/_12ssp"
+                app:thumbTint="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/et_flashcard_description"
+                app:layout_constraintEnd_toEndOf="parent" />
+
             <!-- Divider Line -->
             <ImageView
                 android:id="@+id/iv_flashcard_divider"
@@ -160,7 +177,7 @@
                 android:scaleType="fitXY"
                 android:contentDescription="@string/iv_flashcard_divider"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/et_flashcard_description"
+                app:layout_constraintTop_toBottomOf="@id/sw_flashcard_public"
                 app:layout_constraintEnd_toEndOf="parent" />
 
             <!-- Container danh sách Flashcard (RecyclerView) -->

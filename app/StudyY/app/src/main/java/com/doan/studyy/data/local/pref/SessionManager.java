@@ -110,6 +110,15 @@ public final class SessionManager implements TokenStore {
         return prefs.getLong(Constants.KEY_USER_ID, 0L);
     }
 
+    /** Luu phien ban anh dai dien cua minh (0 = chua co) de header hien dung anh ngay. */
+    public void saveUserAvatarVersion(long version) {
+        prefs.edit().putLong(Constants.KEY_USER_AVATAR_VERSION, Math.max(0L, version)).apply();
+    }
+
+    public long getUserAvatarVersion() {
+        return prefs.getLong(Constants.KEY_USER_AVATAR_VERSION, 0L);
+    }
+
     /**
      * Luu ten hien thi va chu viet tat de avatar o header cac tab hien dung.
      *
@@ -164,6 +173,9 @@ public final class SessionManager implements TokenStore {
     public void clear() {
         // Giu lai khong xoa toan bo file de sau nay con key khac (cai dat, theme...);
         // chi xoa dung cac key cua phien dang nhap.
+        // Roi phong truoc khi xoa token: lenh dong phien hoc nhom can token de toi duoc server.
+        com.doan.studyy.features.room.data.MeetingClient.leave();
+
         prefs.edit()
                 .remove(Constants.KEY_ACCESS_TOKEN)
                 .remove(Constants.KEY_REFRESH_TOKEN)
@@ -172,10 +184,9 @@ public final class SessionManager implements TokenStore {
                 .remove(Constants.KEY_USER_ID)
                 .remove(Constants.KEY_USER_NAME)
                 .remove(Constants.KEY_USER_INITIALS)
+                .remove(Constants.KEY_USER_AVATAR_VERSION)
                 .apply();
 
-        // Cuoc goi va nhom dang mo la cua tai khoan vua thoat: ngat mic va khong de ban sau thay.
-        com.doan.studyy.features.room.data.MeetingClient.leave();
         com.doan.studyy.features.group.data.GroupState.set(null);
 
         // Lich luu cuc bo la cua tai khoan vua thoat: khong de nguoi dang nhap sau thay hoac day len.
@@ -183,6 +194,7 @@ public final class SessionManager implements TokenStore {
 
         // De, ket qua va flashcard cuc bo cung la cua tai khoan vua thoat.
         FlashcardImageLoader.clear();
+        com.doan.studyy.features.auth.data.AvatarLoader.clear();
         new Thread(() -> {
             try {
                 StudyYDb.getInstance(appContext).clearAllTables();

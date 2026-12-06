@@ -75,8 +75,12 @@ public class HomeFragment extends BaseScreenFragment {
                 binding.tvHomeSubtitle.setText(subtitle));
 
         // Observe user avatar initials
-        homeViewModel.getAvatar().observe(getViewLifecycleOwner(), avatar ->
-                binding.btnHomeAvatar.tvAuthAvatarInitials.setText(avatar));
+        homeViewModel.getAvatar().observe(getViewLifecycleOwner(), avatar -> {
+            binding.btnHomeAvatar.tvAuthAvatarInitials.setText(avatar);
+            com.doan.studyy.features.auth.data.AvatarLoader.bind(binding.btnHomeAvatar.ivAvatarImage,
+                    binding.btnHomeAvatar.tvAuthAvatarInitials,
+                    com.doan.studyy.data.local.pref.SessionManager.get().getUserId());
+        });
 
         observeUpcomingEvent(homeViewModel);
     }

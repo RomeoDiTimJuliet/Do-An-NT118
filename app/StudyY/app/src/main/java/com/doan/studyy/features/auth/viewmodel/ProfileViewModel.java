@@ -1,13 +1,20 @@
 package com.doan.studyy.features.auth.viewmodel;
 
+import android.content.ContentResolver;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.doan.studyy.core.network.ApiException;
 import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.User;
 import com.doan.studyy.features.auth.data.ProfileRepository;
+import com.doan.studyy.features.flashcard.data.ImageCompressor;
 
 /**
  * Màn hồ sơ cá nhân.
@@ -22,13 +29,14 @@ public class ProfileViewModel extends AuthViewModel {
 
     private final MutableLiveData<String> nameLiveData = new MutableLiveData<>("");
     private final MutableLiveData<String> emailLiveData = new MutableLiveData<>("");
-    private final MutableLiveData<String> avatarLiveData = new MutableLiveData<>("");
     private final MutableLiveData<String> initialsLiveData = new MutableLiveData<>(calculateInitials(""));
     private final MutableLiveData<Boolean> nameChangedLiveData = new MutableLiveData<>(false);
 
     // LiveData trạng thái gọi API từ Repository
     private final MutableLiveData<Resource<User>> profileState = new MutableLiveData<>();
     private final MutableLiveData<Resource<User>> updateState = new MutableLiveData<>();
+    private final MutableLiveData<Resource<User>> avatarState = new MutableLiveData<>();
+    private final Handler main = new Handler(Looper.getMainLooper());
     private final MutableLiveData<Resource<Void>> logoutState = new MutableLiveData<>();
     private final MutableLiveData<Resource<Void>> changePasswordState = new MutableLiveData<>();
 
@@ -38,12 +46,12 @@ public class ProfileViewModel extends AuthViewModel {
 
     public LiveData<String> getNameLiveData() { return nameLiveData; }
     public LiveData<String> getEmailLiveData() { return emailLiveData; }
-    public LiveData<String> getAvatarLiveData() { return avatarLiveData; }
     public LiveData<String> getInitialsLiveData() { return initialsLiveData; }
     public LiveData<Boolean> getNameChangedLiveData() { return nameChangedLiveData; }
 
     public LiveData<Resource<User>> getProfileState() { return profileState; }
     public LiveData<Resource<User>> getUpdateState() { return updateState; }
+    public LiveData<Resource<User>> getAvatarState() { return avatarState; }
     public LiveData<Resource<Void>> getLogoutState() { return logoutState; }
     public LiveData<Resource<Void>> getChangePasswordState() { return changePasswordState; }
 
@@ -70,11 +78,29 @@ public class ProfileViewModel extends AuthViewModel {
                 changePasswordState);
     }
 
-    // Update avatar URI state when user selects a new image
-    public void uploadAvatar(String avatarUriString) {
-        if (avatarUriString != null && !avatarUriString.isEmpty()) {
-            avatarLiveData.setValue(avatarUriString);
-        }
+    /**
+     * Nén ảnh người dùng chọn (việc nặng, chạy nền) rồi tải lên ({@code PUT /users/me/avatar}).
+     * Kết quả báo qua {@link #getAvatarState()}; ảnh hiển thị lấy từ server, không giữ Uri cục bộ.
+     */
+    public void uploadAvatar(@NonNull ContentResolver resolver, @NonNull Uri uri) {
+        avatarState.setValue(Resource.loading());
+        new Thread(() -> {
+            byte[] jpeg = ImageCompressor.compress(resolver, uri);
+            main.post(() -> {
+                if (jpeg == null) {
+                    avatarState.setValue(Resource.error(new ApiException(
+                            ApiException.Kind.UNKNOWN, 0,
+                            "Không đọc được ảnh này hoặc ảnh quá lớn. Hãy chọn ảnh khác.")));
+                    return;
+                }
+                execute(profileRepository.uploadAvatar(jpeg).andThen(this::applyUser), avatarState);
+            });
+        }, "studyy-avatar-compress").start();
+    }
+
+    /** Bỏ ảnh tải lên, quay về chữ cái đầu. */
+    public void deleteAvatar() {
+        execute(profileRepository.deleteAvatar().andThen(this::applyUser), avatarState);
     }
 
     /**
@@ -144,10 +170,6 @@ public class ProfileViewModel extends AuthViewModel {
         nameLiveData.postValue(displayName);
         initialsLiveData.postValue(user.getInitials());
         emailLiveData.postValue(contact);
-
-        if (user.getAvatarUrl() != null && !user.getAvatarUrl().isEmpty()) {
-            avatarLiveData.postValue(user.getAvatarUrl());
-        }
 
         nameChangedLiveData.postValue(false);
     }

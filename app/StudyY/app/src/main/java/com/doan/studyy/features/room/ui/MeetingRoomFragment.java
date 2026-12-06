@@ -106,6 +106,8 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
     /** Người khác nói gần nhất, dùng cho ô duy nhất của cửa sổ nổi. */
     @Nullable
     private String lastSpeakerId;
+    /** Những người đang nói ở lần vẽ trước: ai vừa bắt đầu nói mới là người nói gần nhất. */
+    private final java.util.Set<String> prevSpeaking = new java.util.HashSet<>();
     private boolean overlaysHidden;
     @Nullable
     private MeetingStagePlanner.Mode lastMode;
@@ -467,11 +469,17 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
             lastMode = plan.mode;
         }
 
+        java.util.Set<String> speakingNow = new java.util.HashSet<>();
         for (MeetingClient.Person p : people) {
             if (p.speaking && !p.local) {
-                lastSpeakerId = p.identity;
+                speakingNow.add(p.identity);
+                if (!prevSpeaking.contains(p.identity)) {
+                    lastSpeakerId = p.identity;
+                }
             }
         }
+        prevSpeaking.clear();
+        prevSpeaking.addAll(speakingNow);
 
         // Các ô cần có (theo thứ tự hiện), key ổn định theo vai trò + người để khỏi nháy video.
         Map<String, Spec> want = new LinkedHashMap<>();
@@ -680,6 +688,13 @@ public final class MeetingRoomFragment extends BaseScreenFragment {
         t.tvMeetingParticipantName.setVisibility(isPip ? View.GONE : View.VISIBLE);
         t.tvMeetingParticipantInitials.setText(
                 name.isEmpty() ? "?" : name.substring(0, 1).toUpperCase());
+        long avatarUserId;
+        try {
+            avatarUserId = Long.parseLong(p.identity);
+        } catch (NumberFormatException e) {
+            avatarUserId = 0L;
+        }
+        com.doan.studyy.features.auth.data.AvatarLoader.bind(t.ivMeetingAvatar, t.tvMeetingParticipantInitials, avatarUserId);
 
         boolean hasVideo = MeetingClient.bindVideo(t.trvMeetingVideo, p.identity, screenTile);
         t.trvMeetingVideo.setVisibility(hasVideo ? View.VISIBLE : View.GONE);

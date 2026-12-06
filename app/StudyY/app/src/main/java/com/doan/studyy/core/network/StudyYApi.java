@@ -500,6 +500,18 @@ public interface StudyYApi {
             @NonNull @Path("side") String side
     );
 
+    /** PUT /users/me/avatar — Body là byte ảnh (JPEG/PNG/WebP, tối đa 2 MB), trả về hồ sơ mới. */
+    @PUT("users/me/avatar")
+    Call<ApiResponse<User>> putAvatar(@NonNull @Body RequestBody content);
+
+    /** DELETE /users/me/avatar — Bỏ ảnh tải lên, trả về hồ sơ mới. */
+    @DELETE("users/me/avatar")
+    Call<ApiResponse<User>> deleteAvatar();
+
+    /** GET /users/{id}/avatar — Byte ảnh thô, không bóc envelope; 404 khi chưa có ảnh. */
+    @GET("users/{id}/avatar")
+    Call<okhttp3.ResponseBody> avatar(@Path("id") long id);
+
     /** POST /flashcards/sets/{id}/results — Ghi kết quả một lượt học (201). */
     @POST("flashcards/sets/{id}/results")
     Call<ApiResponse<FlashcardResultRemote>> recordFlashcardResult(

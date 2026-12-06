@@ -1190,6 +1190,53 @@ public final class ApiService {
         }
     }
 
+    // ================================================================ avatar
+
+    /** {@code PUT /users/me/avatar} - body la byte anh, tra ve ho so moi. */
+    @NonNull
+    public ApiCall<User> putAvatar(@NonNull byte[] jpeg) {
+        return call(
+                "PUT users/me/avatar",
+                true,
+                true,
+                () -> api.putAvatar(RequestBody.create(jpeg, MediaType.parse("image/jpeg")))
+        );
+    }
+
+    /** {@code DELETE /users/me/avatar} - tra ve ho so moi. */
+    @NonNull
+    public ApiCall<User> deleteAvatar() {
+        return call(
+                "DELETE users/me/avatar",
+                true,
+                true,
+                api::deleteAvatar
+        );
+    }
+
+    /**
+     * {@code GET /users/{id}/avatar} - blocking, goi tu luong nen. Null khi nguoi do chua co anh
+     * hoac co loi: anh chi de trang tri nen khong dung duong refresh token cua {@link ApiCall}.
+     */
+    @Nullable
+    public byte[] avatarBytes(long userId) {
+        try {
+            retrofit2.Response<okhttp3.ResponseBody> response = api.avatar(userId).execute();
+            okhttp3.ResponseBody body = response.body();
+            if (!response.isSuccessful() || body == null) {
+                return null;
+            }
+            try (okhttp3.ResponseBody opened = body) {
+                if (opened.contentLength() > 2L * 1024 * 1024 + 16) {
+                    return null;
+                }
+                return opened.bytes();
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
     // ================================================================ meeting
 
     /** {@code POST /meetings/token} - ten phong chi gom chu, so, '-' va '_'. */

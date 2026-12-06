@@ -115,8 +115,7 @@ public class TestEditQuestionsViewModel extends TestViewModel {
             try {
                 repository.saveQuestion(testId, original, content, options, correctIndex);
                 message.postValue("Đã lưu câu hỏi");
-                TestEditQuestionsRepository.Loaded loaded = repository.load(testId);
-                applyList(loaded.questions);
+                reload();
             } catch (ApiException e) {
                 message.postValue(e.getUserMessage());
             } catch (RuntimeException e) {
@@ -136,8 +135,7 @@ public class TestEditQuestionsViewModel extends TestViewModel {
             try {
                 repository.addQuestion(testId, content, options, correctIndex);
                 message.postValue("Đã thêm câu hỏi");
-                TestEditQuestionsRepository.Loaded loaded = repository.load(testId);
-                applyList(loaded.questions);
+                reload();
             } catch (ApiException e) {
                 message.postValue(e.getUserMessage());
             } catch (RuntimeException e) {
@@ -157,8 +155,7 @@ public class TestEditQuestionsViewModel extends TestViewModel {
             try {
                 repository.deleteQuestion(testId, questionId);
                 message.postValue("Đã xóa câu hỏi");
-                TestEditQuestionsRepository.Loaded loaded = repository.load(testId);
-                applyList(loaded.questions);
+                reload();
             } catch (ApiException e) {
                 message.postValue(e.getUserMessage());
             } catch (RuntimeException e) {
@@ -167,6 +164,15 @@ public class TestEditQuestionsViewModel extends TestViewModel {
                 busy.postValue(false);
             }
         });
+    }
+
+    /** Tải lại danh sách sau khi sửa/thêm/xóa; lỗi tải lại không được đè thông báo thành công. */
+    private void reload() {
+        try {
+            applyList(repository.load(testId).questions);
+        } catch (ApiException | RuntimeException ignored) {
+            // Thao tác đã thành công; danh sách sẽ tải lại ở lần mở sau.
+        }
     }
 
     private void applyList(@NonNull List<OwnerQuestionRemote> list) {

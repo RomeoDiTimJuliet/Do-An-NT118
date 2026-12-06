@@ -212,6 +212,10 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
                 Toast.makeText(requireContext(), "Cần ít nhất 2 đáp án", Toast.LENGTH_SHORT).show();
                 return;
             }
+            if (Boolean.TRUE.equals(viewModel.getBusy().getValue())) {
+                Toast.makeText(requireContext(), "Đang xử lý, thử lại sau giây lát", Toast.LENGTH_SHORT).show();
+                return;
+            }
             viewModel.add(content, texts, correct);
             dialog.dismiss();
         }));
@@ -280,6 +284,10 @@ public final class TestEditQuestionsFragment extends BaseScreenFragment {
             }
             if (newCorrect < 0) {
                 Toast.makeText(requireContext(), "Hãy chọn đáp án đúng", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (Boolean.TRUE.equals(viewModel.getBusy().getValue())) {
+                Toast.makeText(requireContext(), "Đang xử lý, thử lại sau giây lát", Toast.LENGTH_SHORT).show();
                 return;
             }
             viewModel.save(q, content, texts, newCorrect);

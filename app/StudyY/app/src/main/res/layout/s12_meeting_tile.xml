@@ -23,7 +23,16 @@
         android:layout_width="@dimen/_48sdp"
         android:layout_height="@dimen/_48sdp"
         android:layout_gravity="center"
-        android:background="@drawable/bg_circle_charcoal">
+        android:background="@drawable/bg_circle_charcoal"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/iv_meeting_avatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/tv_meeting_participant_initials"

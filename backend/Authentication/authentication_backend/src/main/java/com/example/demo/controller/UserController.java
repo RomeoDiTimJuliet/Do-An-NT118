@@ -20,6 +20,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.dao.DataIntegrityViolationException;
+
 import java.io.IOException;
 
 /**
@@ -125,7 +127,12 @@ public class UserController {
         }
         // Doc toi da MAX+1 byte: du de phat hien anh qua lon ma khong nap het body vao RAM.
         byte[] body = request.getInputStream().readNBytes(AvatarService.MAX_BYTES + 1);
-        avatarService.save(userId, body);
+        try {
+            avatarService.save(userId, body);
+        } catch (DataIntegrityViolationException e) {
+            // Hai lan tai len dau tien chay song song: lan sau ghi de len ban vua tao.
+            avatarService.save(userId, body);
+        }
         return ResponseEntity.ok(new ApiResponse<>(
                 true, "Đã cập nhật ảnh đại diện", authService.getProfile(userId)));
     }
@@ -143,13 +150,24 @@ public class UserController {
 
     /** Anh dai dien cua mot nguoi (nguoi dang nhap nao cung xem duoc, vd. thanh vien nhom). */
     @GetMapping("/{id}/avatar")
-    public ResponseEntity<byte[]> avatar(@PathVariable Long id) {
+    public ResponseEntity<byte[]> avatar(
+            @PathVariable Long id,
+            @RequestHeader(value = "If-None-Match", required = false) String ifNoneMatch
+    ) {
         UserAvatar a = avatarService.get(id);
+        // Anh doi thi ETag doi; client luon hoi lai, gap ETag cu thi nhan 304 (khong cache cu 24 gio).
+        String etag = "\"" + a.getUpdatedAt().toInstant().toEpochMilli() + "\"";
+        if (etag.equals(ifNoneMatch)) {
+            return ResponseEntity.status(304)
+                    .eTag(etag)
+                    .header("Cache-Control", "private, no-cache")
+                    .build();
+        }
         return ResponseEntity.ok()
                 .contentType(MediaType.parseMediaType(a.getContentType()))
                 .header("X-Content-Type-Options", "nosniff")
-                // URL co ?v=avatarVersion nen cache lau duoc; anh doi thi URL doi.
-                .header("Cache-Control", "private, max-age=86400")
+                .header("Cache-Control", "private, no-cache")
+                .eTag(etag)
                 .body(a.getData());
     }
 

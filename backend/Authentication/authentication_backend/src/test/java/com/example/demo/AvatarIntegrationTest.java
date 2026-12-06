@@ -127,6 +127,20 @@ class AvatarIntegrationTest {
     }
 
     @Test
+    void etagGives304WhenUnchanged() throws Exception {
+        mockMvc.perform(put("/api/v1/users/me/avatar").header("Authorization", bearer())
+                .contentType(MediaType.IMAGE_PNG).content(PNG)).andExpect(status().isOk());
+        String etag = mockMvc.perform(get("/api/v1/users/" + userId + "/avatar")
+                        .header("Authorization", bearer()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getHeader("ETag");
+        assertTrue(etag != null && !etag.isEmpty());
+        mockMvc.perform(get("/api/v1/users/" + userId + "/avatar")
+                        .header("Authorization", bearer()).header("If-None-Match", etag))
+                .andExpect(status().isNotModified());
+    }
+
+    @Test
     void deleteRemovesAvatar() throws Exception {
         mockMvc.perform(put("/api/v1/users/me/avatar").header("Authorization", bearer())
                 .contentType(MediaType.IMAGE_PNG).content(PNG)).andExpect(status().isOk());

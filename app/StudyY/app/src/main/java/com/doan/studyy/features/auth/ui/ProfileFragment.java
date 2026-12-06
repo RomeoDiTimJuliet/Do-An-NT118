@@ -10,13 +10,17 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.navigation.NavRoutes;
+import com.doan.studyy.data.local.pref.SessionManager;
+import com.doan.studyy.data.model.User;
 import com.doan.studyy.databinding.S01AuthProfileFragmentBinding;
+import com.doan.studyy.features.auth.data.AvatarLoader;
 import com.doan.studyy.features.auth.viewmodel.ProfileViewModel;
 
 public final class ProfileFragment extends AuthFragment {
@@ -31,7 +35,7 @@ public final class ProfileFragment extends AuthFragment {
     private final ActivityResultLauncher<String> avatarPickerLauncher =
             registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
                 if (uri != null && profileViewModel != null) {
-                    profileViewModel.uploadAvatar(uri.toString());
+                    profileViewModel.uploadAvatar(requireContext().getContentResolver(), uri);
                 }
             });
 
@@ -58,17 +62,21 @@ public final class ProfileFragment extends AuthFragment {
         profileViewModel.getEmailLiveData().observe(getViewLifecycleOwner(), email ->
                 binding.tvAuthUserEmail.setText(email));
 
-        profileViewModel.getAvatarLiveData().observe(getViewLifecycleOwner(), uri -> {
-            if (uri != null && !uri.isEmpty()) {
-                android.widget.ImageView ivAvatar = binding.flAvatar.findViewById(R.id.iv_avatar_image);
-                android.widget.TextView tvInitials = binding.flAvatar.findViewById(R.id.tv_auth_avatar_initials);
-                if (ivAvatar != null) {
-                    ivAvatar.setImageURI(Uri.parse(uri));
-                    ivAvatar.setVisibility(View.VISIBLE);
-                }
-                if (tvInitials != null) {
-                    tvInitials.setVisibility(View.GONE);
-                }
+        // Ảnh đại diện lấy từ server: hiện lại mỗi khi hồ sơ hoặc ảnh vừa đổi.
+        profileViewModel.getProfileState().observe(getViewLifecycleOwner(), resource -> {
+            if (resource != null && resource.isSuccess()) {
+                showAvatar();
+            }
+        });
+        profileViewModel.getAvatarState().observe(getViewLifecycleOwner(), resource -> {
+            if (resource == null) {
+                return;
+            }
+            binding.btnAuthEditAvatar.setEnabled(!resource.isLoading());
+            if (resource.isError()) {
+                showToast(resource.getErrorMessage());
+            } else if (resource.isSuccess()) {
+                showAvatar();
             }
         });
 
@@ -88,7 +96,21 @@ public final class ProfileFragment extends AuthFragment {
         // Nút Đăng xuất
         binding.btnAuthLogout.setOnClickListener(v -> profileViewModel.logout());
 
-        binding.btnAuthEditAvatar.setOnClickListener(v -> avatarPickerLauncher.launch("image/*"));
+        binding.btnAuthEditAvatar.setOnClickListener(v -> {
+            if (SessionManager.get().getUserAvatarVersion() > 0L) {
+                new AlertDialog.Builder(requireContext())
+                        .setItems(new String[]{"Chọn ảnh mới", "Xóa ảnh đại diện"}, (d, which) -> {
+                            if (which == 0) {
+                                avatarPickerLauncher.launch("image/*");
+                            } else {
+                                profileViewModel.deleteAvatar();
+                            }
+                        })
+                        .show();
+            } else {
+                avatarPickerLauncher.launch("image/*");
+            }
+        });
         binding.btnAuthEditProfile.setOnClickListener(v -> {
             if (isEditing) requestSaveName();
             else startEditingName();
@@ -136,6 +158,17 @@ public final class ProfileFragment extends AuthFragment {
 
         // Tải thông tin người dùng từ server khi màn hình được tạo
         profileViewModel.loadProfile();
+    }
+
+    private void showAvatar() {
+        if (binding == null) {
+            return;
+        }
+        android.widget.ImageView image = binding.flAvatar.findViewById(R.id.iv_avatar_image);
+        View initials = binding.flAvatar.findViewById(R.id.tv_auth_avatar_initials);
+        User user = profileViewModel.getCurrentUser();
+        AvatarLoader.bind(image, initials,
+                user != null ? user.getId() : SessionManager.get().getUserId());
     }
 
     private void showToast(@Nullable String message) {

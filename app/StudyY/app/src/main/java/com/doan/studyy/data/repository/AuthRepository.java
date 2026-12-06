@@ -303,6 +303,18 @@ public final class AuthRepository {
         return api.updateProfile(lastName, firstName).andThen(this::remember);
     }
 
+    /** {@code PUT /users/me/avatar} — dat anh dai dien (JPEG da nen). */
+    @NonNull
+    public ApiCall<User> uploadAvatar(@NonNull byte[] jpeg) {
+        return api.putAvatar(jpeg).andThen(this::remember);
+    }
+
+    /** {@code DELETE /users/me/avatar} — bo anh tai len, quay ve chu cai dau. */
+    @NonNull
+    public ApiCall<User> deleteAvatar() {
+        return api.deleteAvatar().andThen(this::remember);
+    }
+
     /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP hien tai. */
     @NonNull
     public ApiCall<User> changePhone(@NonNull String newPhone, @NonNull String code) {
@@ -361,6 +373,7 @@ public final class AuthRepository {
 
         session.saveUserId(user.getId());
         session.saveUserIdentity(user.getDisplayName(), user.getInitials());
+        session.saveUserAvatarVersion(user.getAvatarVersion());
     }
 
     /** Luu token cua ket qua {@link AuthSession} khi goi thanh cong. */

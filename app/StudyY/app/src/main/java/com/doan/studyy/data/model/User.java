@@ -50,6 +50,11 @@ public final class User {
     @Nullable
     private String avatarUrl;
 
+    /** Moc phien ban anh tai len (epoch millis); null khi chua co anh. */
+    @SerializedName("avatarVersion")
+    @Nullable
+    private Long avatarVersion;
+
     @SerializedName("phoneVerified")
     private boolean phoneVerified;
 
@@ -118,6 +123,11 @@ public final class User {
     @Nullable
     public String getAvatarUrl() {
         return avatarUrl;
+    }
+
+    /** Phien ban anh tai len, 0 khi chua co (khi do hien chu cai dau). */
+    public long getAvatarVersion() {
+        return avatarVersion == null ? 0L : avatarVersion;
     }
 
     public boolean isPhoneVerified() {

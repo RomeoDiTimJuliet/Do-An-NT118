@@ -17,7 +17,16 @@
         android:id="@+id/fl_message_avatar"
         android:layout_width="@dimen/_30sdp"
         android:layout_height="@dimen/_30sdp"
-        android:background="@drawable/bg_circle_navy">
+        android:background="@drawable/bg_circle_navy"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/iv_message_avatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            android:importantForAccessibility="no" />
 
         <TextView
             android:id="@+id/tv_message_avatar"

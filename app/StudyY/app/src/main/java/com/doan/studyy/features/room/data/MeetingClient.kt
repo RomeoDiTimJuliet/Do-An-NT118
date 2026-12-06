@@ -262,7 +262,13 @@ object MeetingClient {
             return
         }
         releaseScreenAudio()
-        val capturer = ScreenAudioCapturer.createFromScreenShareTrack(screen)
+        val capturer = try {
+            ScreenAudioCapturer.createFromScreenShareTrack(screen)
+        } catch (e: SecurityException) {
+            // Chưa được cấp quyền ghi âm: vẫn chia sẻ hình, chỉ thiếu tiếng hệ thống.
+            listener?.onShareFailed("Cần cấp quyền ghi âm để chia sẻ kèm âm thanh.")
+            return
+        }
         screenAudio = capturer
         mic.setAudioBufferCallback(capturer)
     }
@@ -272,7 +278,10 @@ object MeetingClient {
         val r = room
         val mic = r?.localParticipant?.getTrackPublication(Track.Source.MICROPHONE)?.track as? LocalAudioTrack
         runCatching { mic?.setAudioBufferCallback(NO_AUDIO_MIX) }
-        screenAudio?.releaseAudioResources()
+        // screenAudio chỉ khác null khi đã tạo ở Android 10+ (xem attachScreenAudio).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            screenAudio?.releaseAudioResources()
+        }
         screenAudio = null
     }
 

@@ -119,6 +119,15 @@ public class FlashcardCardViewModel extends FlashcardViewModel {
         return toArray(review);
     }
 
+    /** Tối đa {@code count} thẻ ngay sau thẻ hiện tại, để tải trước ảnh. */
+    public List<StudyYDb.FlashcardItem> getUpcomingCards(int count) {
+        List<StudyYDb.FlashcardItem> out = new ArrayList<>();
+        for (int i = currentIndex + 1; i < deck.size() && out.size() < count; i++) {
+            out.add(deck.get(i));
+        }
+        return out;
+    }
+
     public long getElapsedSeconds() {
         return elapsedSeconds;
     }

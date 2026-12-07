@@ -33,6 +33,8 @@ public final class FlashcardImageLoader {
     }
 
     private static final ExecutorService IO = Executors.newFixedThreadPool(2);
+    /** Tải trước ảnh các thẻ kế tiếp, tách riêng để không chặn ảnh của thẻ đang xem. */
+    private static final ExecutorService PREFETCH = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private static final LruCache<String, Bitmap> CACHE =
@@ -95,46 +97,83 @@ public final class FlashcardImageLoader {
         }
 
         IO.execute(() -> {
-            Bitmap bitmap = null;
-            if (localPath != null && !localPath.isEmpty()) {
-                File localFile = new File(localPath);
-                if (localFile.exists()) {
-                    try {
-                        bitmap = BitmapFactory.decodeFile(localPath);
-                    } catch (RuntimeException | OutOfMemoryError ignored) {
-                        bitmap = null;
-                    }
-                }
-            }
-
-            if (bitmap == null && (hasRemoteImage || (localPath != null && !localPath.isEmpty()))) {
-                try {
-                    byte[] data = ApiClient.get().api().flashcardImageBytes(cardId, side);
-                    if (data != null) {
-                        bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
-                        if (bitmap != null) {
-                            String savedPath = saveToDisk(appContext, cardId, side, data);
-                            if (savedPath != null) {
-                                StudyYDb.FlashcardDao dao = StudyYDb.getInstance(appContext).flashcardDao();
-                                if ("front".equals(side)) {
-                                    dao.updateFrontImage(cardId, savedPath);
-                                } else {
-                                    dao.updateBackImage(cardId, savedPath);
-                                }
-                            }
-                        }
-                    }
-                } catch (RuntimeException | OutOfMemoryError ignored) {
-                    bitmap = null;
-                }
-            }
-
+            Bitmap bitmap = fetch(appContext, cardId, side, localPath, hasRemoteImage);
             if (bitmap != null) {
                 CACHE.put(key, bitmap);
             }
             final Bitmap result = bitmap;
             MAIN.post(() -> callback.onLoaded(result));
         });
+    }
+
+    /** Tải sẵn ảnh (về đĩa và bộ nhớ đệm) cho thẻ sắp học; không trả kết quả. */
+    public static void prefetch(
+            @NonNull Context context,
+            long cardId,
+            @NonNull String side,
+            @Nullable String localPath
+    ) {
+        if (localPath == null || localPath.isEmpty()) {
+            return;
+        }
+        final String key = cardId + "/" + side;
+        if (CACHE.get(key) != null) {
+            return;
+        }
+        final Context appContext = context.getApplicationContext();
+        PREFETCH.execute(() -> {
+            if (CACHE.get(key) != null) {
+                return;
+            }
+            Bitmap bitmap = fetch(appContext, cardId, side, localPath, true);
+            if (bitmap != null) {
+                CACHE.put(key, bitmap);
+            }
+        });
+    }
+
+    @Nullable
+    private static Bitmap fetch(
+            @NonNull Context appContext,
+            long cardId,
+            @NonNull String side,
+            @Nullable String localPath,
+            boolean hasRemoteImage
+    ) {
+        Bitmap bitmap = null;
+        if (localPath != null && !localPath.isEmpty()) {
+            File localFile = new File(localPath);
+            if (localFile.exists()) {
+                try {
+                    bitmap = BitmapFactory.decodeFile(localPath);
+                } catch (RuntimeException | OutOfMemoryError ignored) {
+                    bitmap = null;
+                }
+            }
+        }
+
+        if (bitmap == null && (hasRemoteImage || (localPath != null && !localPath.isEmpty()))) {
+            try {
+                byte[] data = ApiClient.get().api().flashcardImageBytes(cardId, side);
+                if (data != null) {
+                    bitmap = BitmapFactory.decodeByteArray(data, 0, data.length);
+                    if (bitmap != null) {
+                        String savedPath = saveToDisk(appContext, cardId, side, data);
+                        if (savedPath != null) {
+                            StudyYDb.FlashcardDao dao = StudyYDb.getInstance(appContext).flashcardDao();
+                            if ("front".equals(side)) {
+                                dao.updateFrontImage(cardId, savedPath);
+                            } else {
+                                dao.updateBackImage(cardId, savedPath);
+                            }
+                        }
+                    }
+                }
+            } catch (RuntimeException | OutOfMemoryError ignored) {
+                bitmap = null;
+            }
+        }
+        return bitmap;
     }
 
     @Nullable

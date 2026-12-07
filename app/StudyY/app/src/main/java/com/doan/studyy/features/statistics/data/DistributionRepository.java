@@ -16,4 +16,9 @@ public class DistributionRepository extends StatisticsRepository {
     public ApiCall<StudyStatistics> statistics(@NonNull YearMonth month) {
         return statisticsOf(month);
     }
+
+    @NonNull
+    public ApiCall<StudyStatistics> day(@NonNull java.time.LocalDate date) {
+        return statisticsOfDay(date);
+    }
 }

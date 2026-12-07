@@ -15,6 +15,15 @@ public abstract class StatisticsRepository extends BaseRepository {
         super();
     }
 
+    /** Số liệu ngày và tuần của {@code date}; tháng chứa ngày đó đi kèm để máy chủ giữ nguyên hợp đồng cũ. */
+    @NonNull
+    protected ApiCall<StudyStatistics> statisticsOfDay(@NonNull java.time.LocalDate date) {
+        return ApiClient.get().api().studyStatistics(
+                YearMonth.from(date).toString(),
+                ZoneId.systemDefault().getId(),
+                date.toString());
+    }
+
     /** {@code GET /study-sessions/statistics} cho một tháng, cắt theo múi giờ của máy. */
     @NonNull
     protected ApiCall<StudyStatistics> statisticsOf(@NonNull YearMonth month) {

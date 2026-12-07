@@ -33,6 +33,10 @@
         android:name="com.doan.studyy.features.group.ui.GroupBlocksFragment" />
 
     <fragment
+        android:id="@+id/cl_banned_root"
+        android:name="com.doan.studyy.features.ban.ui.BannedFragment" />
+
+    <fragment
         android:id="@+id/cl_group_join_pass_root"
         android:name="com.doan.studyy.features.group.ui.GroupJoinPassFragment" />
 

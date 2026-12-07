@@ -15,6 +15,7 @@ public final class GroupPush {
     public static final String TYPE_MESSAGE_CANCEL = "group_message_cancel";
     public static final String TYPE_CALL = "group_call";
     public static final String TYPE_CALL_CANCEL = "group_call_cancel";
+    public static final String TYPE_BLOCKED = "group_blocked";
 
     /** Mã thông báo cố định theo (loại, nhóm[, tin]) để có thể thay thế / gỡ đúng cái cần gỡ. */
     private static final int ID_BASE_CALL = 1_000_000;
@@ -25,7 +26,20 @@ public final class GroupPush {
 
     public static boolean isGroupType(@Nullable String type) {
         return TYPE_MESSAGE.equals(type) || TYPE_MESSAGE_CANCEL.equals(type)
-                || TYPE_CALL.equals(type) || TYPE_CALL_CANCEL.equals(type);
+                || TYPE_CALL.equals(type) || TYPE_CALL_CANCEL.equals(type)
+                || TYPE_BLOCKED.equals(type);
+    }
+
+    /** "group-12" thành 12; tên phòng khác thì 0. */
+    public static long groupIdOfRoom(@Nullable String room) {
+        if (room == null || !room.startsWith("group-")) {
+            return 0L;
+        }
+        try {
+            return Math.max(0L, Long.parseLong(room.substring(6)));
+        } catch (NumberFormatException e) {
+            return 0L;
+        }
     }
 
     public static boolean isCancel(@Nullable String type) {

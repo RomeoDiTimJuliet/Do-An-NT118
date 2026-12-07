@@ -80,4 +80,14 @@ public class ApiExceptionTest {
         ApiException exception = new ApiException(ApiException.Kind.UNKNOWN, 0, "Lỗi", cause);
         assertEquals(cause, exception.getCause());
     }
+
+    @Test
+    public void accountLockIsToldApartFromUnverifiedPhone() {
+        assertTrue(new ApiException(ApiException.Kind.FORBIDDEN, 403,
+                "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.").isAccountLocked());
+        assertFalse(new ApiException(ApiException.Kind.FORBIDDEN, 403,
+                "Số điện thoại chưa được xác minh").isAccountLocked());
+        assertFalse(new ApiException(ApiException.Kind.UNAUTHORIZED, 401,
+                "Tài khoản đã bị khóa").isAccountLocked());
+    }
 }

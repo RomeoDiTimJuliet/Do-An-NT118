@@ -284,17 +284,19 @@ public class AuthService {
         OffsetDateTime now =
                 OffsetDateTime.now(ZoneOffset.UTC);
 
+        // Kiểm tra khóa TRƯỚC: khóa tài khoản thu hồi mọi phiên, nên nếu kiểm sau thì
+        // người bị khóa chỉ nhận "phiên hết hạn" và app không biết để hiện màn hình bị khóa.
+        if (session.getUser().isLocked()) {
+            throw new AccountLockedException(
+                    "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
+            );
+        }
+
         if (session.getRevokedAt() != null
                 || !now.isBefore(session.getExpiresAt())) {
 
             throw new InvalidRefreshTokenException(
                     "Refresh Token không hợp lệ hoặc đã hết hạn"
-            );
-        }
-
-        if (session.getUser().isLocked()) {
-            throw new AccountLockedException(
-                    "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
 

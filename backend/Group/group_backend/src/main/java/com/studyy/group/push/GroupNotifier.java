@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -29,6 +30,7 @@ public class GroupNotifier {
     public static final String TYPE_MESSAGE_CANCEL = "group_message_cancel";
     public static final String TYPE_CALL = "group_call";
     public static final String TYPE_CALL_CANCEL = "group_call_cancel";
+    public static final String TYPE_BLOCKED = "group_blocked";
 
     private static final int PREVIEW_MAX = 120;
 
@@ -36,19 +38,25 @@ public class GroupNotifier {
     private final GroupMemberRepository members;
     private final StudyGroupRepository groups;
     private final PushSender sender;
+    private final MeetingKicker kicker;
     private final Executor executor;
+
+    /** Nhóm đang có người trong phòng họp (đã đẩy thông báo cho lần có người đầu tiên). */
+    private final Set<Long> activeRooms = ConcurrentHashMap.newKeySet();
 
     public GroupNotifier(
             DeviceTokenRepository tokens,
             GroupMemberRepository members,
             StudyGroupRepository groups,
             PushSender sender,
+            MeetingKicker kicker,
             @Value("${app.push.async:true}") boolean async
     ) {
         this.tokens = tokens;
         this.members = members;
         this.groups = groups;
         this.sender = sender;
+        this.kicker = kicker;
         this.executor = async
                 ? Executors.newFixedThreadPool(2, r -> {
                     Thread t = new Thread(r, "group-push");
@@ -81,8 +89,9 @@ public class GroupNotifier {
     }
 
     /**
-     * Người trong phòng họp của nhóm đã đổi. Có người: báo các thành viên chưa vào phòng, và gỡ
-     * thông báo ở máy những người đã vào. Hết người: gỡ thông báo ở mọi thành viên.
+     * Người trong phòng họp của nhóm đã đổi. Chỉ đẩy thông báo "có người trong phòng" MỘT LẦN, khi
+     * người đầu tiên vào (phòng từ trống thành có người); người vào sau không đẩy lại, chỉ gỡ
+     * thông báo ở máy của chính họ. Hết người: gỡ thông báo ở mọi thành viên.
      */
     public void roomChanged(long groupId, Set<Long> inRoom) {
         executor.execute(() -> deliverRoom(groupId, inRoom));
@@ -91,6 +100,7 @@ public class GroupNotifier {
     void deliverRoom(long groupId, Set<Long> inRoom) {
         var group = groups.findByIdAndDeletedAtIsNull(groupId).orElse(null);
         if (group == null) {
+            activeRooms.remove(groupId);
             return;
         }
         List<Long> outside = new ArrayList<>();
@@ -104,9 +114,14 @@ public class GroupNotifier {
         cancel.put("groupId", String.valueOf(groupId));
 
         if (inRoom.isEmpty()) {
+            activeRooms.remove(groupId);
             deliver(outside, cancel);
             deliver(inside, cancel);
             return;
+        }
+        deliver(inside, cancel);
+        if (!activeRooms.add(groupId)) {
+            return; // phòng đã có người từ trước: không đẩy lại cho những người còn lại
         }
         Map<String, String> call = new LinkedHashMap<>();
         call.put("type", TYPE_CALL);
@@ -114,7 +129,21 @@ public class GroupNotifier {
         call.put("groupName", group.getName());
         call.put("count", String.valueOf(inRoom.size()));
         deliver(outside, call);
-        deliver(inside, cancel);
+    }
+
+    /** Người bị chủ nhóm chặn: đá khỏi phòng họp và báo máy họ để hiện màn hình bị chặn. */
+    public void memberBlocked(long groupId, String groupName, long blockedUserId, boolean wasMember) {
+        executor.execute(() -> {
+            kicker.kick(groupId, blockedUserId);
+            if (!wasMember) {
+                return;
+            }
+            Map<String, String> data = new LinkedHashMap<>();
+            data.put("type", TYPE_BLOCKED);
+            data.put("groupId", String.valueOf(groupId));
+            data.put("groupName", groupName);
+            deliver(List.of(blockedUserId), data);
+        });
     }
 
     private void pushToMembers(long groupId, long excludeUserId, Map<String, String> data) {

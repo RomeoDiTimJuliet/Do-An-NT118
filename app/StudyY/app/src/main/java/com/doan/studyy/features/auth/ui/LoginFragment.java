@@ -95,6 +95,12 @@ public final class LoginFragment extends AuthFragment {
             } else if (resource.isError()) {
                 setLoginLoading(false);
 
+                if (resource.getError() != null && resource.getError().isAccountLocked()) {
+                    com.doan.studyy.features.ban.BanCoordinator.openAccountLocked(
+                            navController, resource.getError().getUserMessage());
+                    return;
+                }
+
                 if (isPhoneNotVerified(resource.getError())) {
                     // Tai khoan dung mat khau nhung chua kich hoat: dang ky xong
                     // roi bo qua man xac minh, hoac xac minh that bai truoc do.

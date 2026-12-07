@@ -53,7 +53,9 @@ public final class GroupDtos {
             boolean hasPassword,
             boolean joined,
             String role,
-            Instant createdAt
+            Instant createdAt,
+            /** Đang bị chủ nhóm chặn khỏi nhóm này (đúng ở màn chi tiết nhóm). */
+            boolean blocked
     ) {
     }
 

@@ -177,10 +177,21 @@ public class StudySessionController {
     public ResponseEntity<ApiResponse<StudyStatisticsResponse>> statistics(
             Authentication authentication,
             @RequestParam(required = false) String month,
-            @RequestParam(required = false) String tz
+            @RequestParam(required = false) String tz,
+            @RequestParam(required = false) String date
     ) {
 
         ZoneId zone = parseZone(tz);
+
+        java.time.LocalDate day;
+
+        try {
+            day = date == null || date.isBlank() ? null : java.time.LocalDate.parse(date);
+        } catch (DateTimeParseException ex) {
+            throw new IllegalArgumentException(
+                    "Ngày không hợp lệ, dùng dạng yyyy-MM-dd: " + date
+            );
+        }
 
         YearMonth target;
 
@@ -201,7 +212,8 @@ public class StudySessionController {
                         statisticsService.statistics(
                                 getCurrentUserId(authentication),
                                 target,
-                                zone
+                                zone,
+                                day
                         )
                 )
         );

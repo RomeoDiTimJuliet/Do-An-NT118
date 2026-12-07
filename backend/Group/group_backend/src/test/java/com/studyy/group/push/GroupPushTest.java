@@ -39,6 +39,7 @@ class GroupPushTest {
     }
 
     static final List<Sent> SENT = new ArrayList<>();
+    static final List<long[]> KICKED = new ArrayList<>();
 
     @TestConfiguration
     static class Config {
@@ -49,6 +50,12 @@ class GroupPushTest {
                 SENT.add(new Sent(new ArrayList<>(tokens), data));
                 return List.of();
             };
+        }
+
+        @Bean
+        @Primary
+        MeetingKicker recordingKicker() {
+            return (groupId, userId) -> KICKED.add(new long[]{groupId, userId});
         }
     }
 
@@ -71,6 +78,7 @@ class GroupPushTest {
     @BeforeEach
     void setUp() throws Exception {
         SENT.clear();
+        KICKED.clear();
         deviceTokens.deleteAll();
         mvc = MockMvcBuilders.standaloneSetup(controller, internal).setControllerAdvice(advice).build();
         String res = send(ALICE, "/api/v1/groups",
@@ -130,6 +138,71 @@ class GroupPushTest {
         assertEquals("1", call.data().get("count"));
         Sent cancel = SENT.stream().filter(s -> "group_call_cancel".equals(s.data().get("type"))).findFirst().orElseThrow();
         assertEquals(List.of("tok-alice"), cancel.tokens());
+    }
+
+    private void room(String ids) throws Exception {
+        mvc.perform(post("/internal/rooms/" + groupId)
+                        .header("X-Internal-Secret", "test-internal-secret")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"userIds\":" + ids + "}"))
+                .andExpect(status().isOk());
+    }
+
+    private long calls() {
+        return SENT.stream().filter(s -> "group_call".equals(s.data().get("type"))).count();
+    }
+
+    @Test
+    void callIsPushedOnlyOnceWhileTheRoomStaysOccupied() throws Exception {
+        room("[1]");
+        assertEquals(1, calls());
+
+        room("[1,2]");              // người thứ hai vào: không đẩy lại
+        room("[1,2,3]");
+        assertEquals(1, calls());
+
+        room("[]");                 // hết người rồi lại có người đầu tiên: đẩy lại
+        room("[2]");
+        assertEquals(2, calls());
+    }
+
+    @Test
+    void latecomerOnlyClearsTheirOwnNotification() throws Exception {
+        room("[1]");
+        SENT.clear();
+        room("[1,2]");
+
+        assertEquals(0, calls());
+        Sent cancel = SENT.stream().filter(s -> "group_call_cancel".equals(s.data().get("type")))
+                .findFirst().orElseThrow();
+        assertTrue(cancel.tokens().contains("tok-bob"));
+    }
+
+    @Test
+    void blockingAMemberKicksThemOutAndTellsTheirDevice() throws Exception {
+        mvc.perform(post("/api/v1/groups/" + groupId + "/blocks").principal(ALICE)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"userId\":2}"))
+                .andExpect(status().isOk());
+
+        assertEquals(1, KICKED.size());
+        assertEquals(groupId, KICKED.get(0)[0]);
+        assertEquals(2L, KICKED.get(0)[1]);
+        Sent blocked = SENT.stream().filter(s -> "group_blocked".equals(s.data().get("type")))
+                .findFirst().orElseThrow();
+        assertEquals(List.of("tok-bob"), blocked.tokens());
+        assertEquals("Nhom Push", blocked.data().get("groupName"));
+    }
+
+    @Test
+    void blockedUserSeesTheFlagOnGroupDetails() throws Exception {
+        mvc.perform(post("/api/v1/groups/" + groupId + "/blocks").principal(ALICE)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"userId\":2}"))
+                .andExpect(status().isOk());
+
+        String res = mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                        .get("/api/v1/groups/" + groupId).principal(BOB))
+                .andReturn().getResponse().getContentAsString();
+        assertEquals(Boolean.TRUE, JsonPath.read(res, "$.data.blocked"));
+        assertEquals(Boolean.FALSE, JsonPath.read(res, "$.data.joined"));
     }
 
     @Test

@@ -42,6 +42,10 @@ public final class GroupRemote {
     @Nullable
     private String role;
 
+    /** Đang bị chủ nhóm chặn khỏi nhóm này (server chỉ trả đúng ở màn chi tiết). */
+    @SerializedName("blocked")
+    private boolean blocked;
+
     public long getId() {
         return id;
     }
@@ -75,6 +79,10 @@ public final class GroupRemote {
 
     public boolean isJoined() {
         return joined;
+    }
+
+    public boolean isBlocked() {
+        return blocked;
     }
 
     public boolean isOwner() {

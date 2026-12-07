@@ -89,6 +89,16 @@ public class LiveKitRoomClient {
         return out;
     }
 
+    /** Đá một người ra khỏi phòng (cần quyền roomAdmin). Người không còn trong phòng thì LiveKit báo 404, bỏ qua. */
+    public void removeParticipant(String room, String identity) {
+        try {
+            call("RemoveParticipant", Map.of("roomAdmin", true, "room", room),
+                    Map.of("room", room, "identity", identity));
+        } catch (org.springframework.web.client.HttpClientErrorException.NotFound ignored) {
+            // đã rời phòng
+        }
+    }
+
     private Map<?, ?> call(String method, Map<String, Object> grant, Map<String, Object> request) {
         Instant now = Instant.now();
         String token = Jwts.builder()

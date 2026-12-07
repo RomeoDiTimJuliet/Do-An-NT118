@@ -10,66 +10,73 @@ import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.StudyStatistics;
 import com.doan.studyy.features.statistics.data.AverageRepository;
 
-import java.time.YearMonth;
+import java.time.LocalDate;
 
 /**
- * Màn "Trung bình": trung bình ngày và tuần của tháng đang chọn, cùng biểu
- * đồ 7 ngày gần nhất. Số liệu từ {@code GET /study-sessions/statistics}.
+ * Màn "Trung bình": tuần đang chọn (T2..CN): trung bình mỗi ngày, tổng cả tuần và biểu
+ * đồ 7 cột. Số liệu từ {@code GET /study-sessions/statistics?date=}.
  */
 public class AverageViewModel extends StatisticsViewModel {
 
     private final AverageRepository repository = new AverageRepository();
 
-    private final MutableLiveData<YearMonth> month = new MutableLiveData<>(YearMonth.now());
+    /** Thứ Hai của tuần đang chọn. */
+    private final MutableLiveData<LocalDate> week =
+            new MutableLiveData<>(StatisticsPeriod.weekStart(LocalDate.now()));
     private final MutableLiveData<Resource<StudyStatistics>> state = new MutableLiveData<>();
 
     private final LiveData<String> selectedDate =
-            Transformations.map(month, StatisticsFormat::monthLabel);
+            Transformations.map(week, w -> StatisticsPeriod.weekLabel(w, LocalDate.now()));
 
     private final LiveData<String> dailyAverage =
-            Transformations.map(state, r -> format(r, StudyStatistics::getDailyAverageSeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getWeekDailyAverageSeconds));
 
     private final LiveData<String> weeklyAverage =
-            Transformations.map(state, r -> format(r, StudyStatistics::getWeeklyAverageSeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getWeekTotalSeconds));
 
     private final LiveData<long[]> recentDays = Transformations.map(state, r ->
             r != null && r.isSuccess() && r.getData() != null
-                    ? r.getData().getLast7DaysSeconds()
+                    ? r.getData().getWeekDaySeconds()
                     : new long[7]);
 
     public AverageViewModel() {
     }
 
     public void load() {
-        execute(repository.statistics(currentMonth()), state);
+        execute(repository.week(currentWeek()), state);
     }
 
-    public void previousMonth() {
-        month.setValue(currentMonth().minusMonths(1));
+    public void previousWeek() {
+        week.setValue(StatisticsPeriod.shiftWeek(currentWeek(), -1, LocalDate.now()));
         load();
     }
 
-    public void nextMonth() {
-        YearMonth next = currentMonth().plusMonths(1);
-        if (next.isAfter(YearMonth.now())) {
+    /** Không đi quá tuần hiện tại vì chưa có dữ liệu. */
+    public void nextWeek() {
+        LocalDate next = StatisticsPeriod.shiftWeek(currentWeek(), 1, LocalDate.now());
+        if (next.equals(currentWeek())) {
             return;
         }
-        month.setValue(next);
+        week.setValue(next);
         load();
     }
 
-    public void resetToCurrentMonth() {
-        if (currentMonth().equals(YearMonth.now())) {
+    /** Chọn một ngày bất kỳ từ lịch: lấy tuần chứa ngày đó (không quá tuần hiện tại). */
+    public void selectDayInWeek(@NonNull LocalDate picked) {
+        LocalDate target = StatisticsPeriod.weekStart(
+                StatisticsPeriod.clampDay(picked, LocalDate.now()));
+        if (target.equals(currentWeek())) {
             return;
         }
-        month.setValue(YearMonth.now());
+        week.setValue(target);
         load();
     }
 
+    /** Thứ Hai của tuần đang chọn. */
     @NonNull
-    private YearMonth currentMonth() {
-        YearMonth value = month.getValue();
-        return value == null ? YearMonth.now() : value;
+    public LocalDate currentWeek() {
+        LocalDate value = week.getValue();
+        return value == null ? StatisticsPeriod.weekStart(LocalDate.now()) : value;
     }
 
     private interface SecondsSelector {
@@ -99,7 +106,7 @@ public class AverageViewModel extends StatisticsViewModel {
         return weeklyAverage;
     }
 
-    /** 7 phần tử: giây học mỗi ngày, từ 6 ngày trước đến hôm nay. */
+    /** 7 phần tử T2..CN: giây học mỗi ngày của tuần đang chọn. */
     public LiveData<long[]> getRecentDays() {
         return recentDays;
     }

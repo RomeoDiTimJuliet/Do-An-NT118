@@ -1,5 +1,6 @@
 package com.doan.studyy.features.statistics.ui;
 
+import android.app.DatePickerDialog;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -20,6 +21,7 @@ import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,9 +52,9 @@ public final class DistributionFragment extends StatisticsFragment {
             }
         });
 
-        binding.btnStatisticsPrevMonth.setOnClickListener(v -> distributionViewModel.previousMonth());
-        binding.btnStatisticsNextMonth.setOnClickListener(v -> distributionViewModel.nextMonth());
-        binding.btnStatisticsDatePicker.setOnClickListener(v -> distributionViewModel.resetToCurrentMonth());
+        binding.btnStatisticsPrevMonth.setOnClickListener(v -> distributionViewModel.previousDay());
+        binding.btnStatisticsNextMonth.setOnClickListener(v -> distributionViewModel.nextDay());
+        binding.btnStatisticsDatePicker.setOnClickListener(v -> pickDay());
 
         setupChart(binding.hbcStatisticsDistribution24h);
 
@@ -86,6 +88,18 @@ public final class DistributionFragment extends StatisticsFragment {
         distributionViewModel.load();
     }
 
+    /** Mở lịch để chọn ngày (tối đa hôm nay). */
+    private void pickDay() {
+        LocalDate current = distributionViewModel.currentDay();
+        DatePickerDialog dialog = new DatePickerDialog(
+                requireContext(),
+                (picker, year, month, dayOfMonth) ->
+                        distributionViewModel.selectDay(LocalDate.of(year, month + 1, dayOfMonth)),
+                current.getYear(), current.getMonthValue() - 1, current.getDayOfMonth());
+        dialog.getDatePicker().setMaxDate(System.currentTimeMillis());
+        dialog.show();
+    }
+
     private void setupChart(@NonNull BarChart chart) {
         chart.getDescription().setEnabled(false);
         chart.getLegend().setEnabled(false);
@@ -98,7 +112,7 @@ public final class DistributionFragment extends StatisticsFragment {
         chart.setMinOffset(0f);
     }
 
-    /** Vẽ 24 cột, mỗi cột là số phút học rơi vào giờ đó trong tháng. */
+    /** Vẽ 24 cột, mỗi cột là số phút học rơi vào giờ đó trong ngày đang chọn. */
     private void showHours(@Nullable long[] seconds) {
         if (binding == null || seconds == null) {
             return;

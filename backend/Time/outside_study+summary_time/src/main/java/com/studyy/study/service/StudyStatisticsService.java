@@ -54,8 +54,33 @@ public class StudyStatisticsService {
             ZoneId zone,
             Instant now
     ) {
+        return statistics(userId, month, zone, now, null);
+    }
+
+    @Transactional(readOnly = true)
+    public StudyStatisticsResponse statistics(
+            Long userId,
+            YearMonth month,
+            ZoneId zone,
+            LocalDate date
+    ) {
+        return statistics(userId, month, zone, Instant.now(), date);
+    }
+
+    /** {@code date == null} nghia la hom nay. */
+    @Transactional(readOnly = true)
+    public StudyStatisticsResponse statistics(
+            Long userId,
+            YearMonth month,
+            ZoneId zone,
+            Instant now,
+            LocalDate date
+    ) {
 
         LocalDate today = now.atZone(zone).toLocalDate();
+        LocalDate day = date == null ? today : date;
+        LocalDate weekStart = day.with(
+                java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
 
         Instant monthFrom = month.atDay(1).atStartOfDay(zone).toInstant();
         Instant monthTo = month.plusMonths(1).atDay(1).atStartOfDay(zone).toInstant();
@@ -64,8 +89,11 @@ public class StudyStatisticsService {
                 .atStartOfDay(zone).toInstant();
         Instant todayTo = today.plusDays(1).atStartOfDay(zone).toInstant();
 
-        Instant from = monthFrom.isBefore(recentFrom) ? monthFrom : recentFrom;
-        Instant to = monthTo.isAfter(todayTo) ? monthTo : todayTo;
+        Instant weekFrom = weekStart.atStartOfDay(zone).toInstant();
+        Instant weekTo = weekStart.plusDays(7).atStartOfDay(zone).toInstant();
+
+        Instant from = earliest(monthFrom, recentFrom, weekFrom);
+        Instant to = latest(monthTo, todayTo, weekTo);
 
         List<StudyStatisticsCalculator.Interval> intervals = new ArrayList<>();
 
@@ -91,6 +119,14 @@ public class StudyStatisticsService {
             }
         }
 
-        return StudyStatisticsCalculator.compute(intervals, month, now, zone);
+        return StudyStatisticsCalculator.compute(intervals, month, now, zone, date);
+    }
+
+    private static Instant earliest(Instant a, Instant b, Instant c) {
+        return a.isBefore(b) ? (a.isBefore(c) ? a : c) : (b.isBefore(c) ? b : c);
+    }
+
+    private static Instant latest(Instant a, Instant b, Instant c) {
+        return a.isAfter(b) ? (a.isAfter(c) ? a : c) : (b.isAfter(c) ? b : c);
     }
 }

@@ -583,6 +583,21 @@ public final class ApiService {
         );
     }
 
+    /** Như trên, kèm {@code date} (yyyy-MM-dd) để lấy số liệu ngày và tuần của ngày đó. */
+    @NonNull
+    public ApiCall<StudyStatistics> studyStatistics(
+            @NonNull String month,
+            @NonNull String timeZone,
+            @NonNull String date
+    ) {
+        return call(
+                "GET study-sessions/statistics?date",
+                true,
+                true,
+                () -> api.studyStatisticsOfDay(month, timeZone, date)
+        );
+    }
+
     // ============================================================== muc tieu
 
     /** {@code GET /study-goals} - muc tieu hieu luc cua {@code date} (yyyy-MM-dd). */

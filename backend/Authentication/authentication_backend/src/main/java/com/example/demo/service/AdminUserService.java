@@ -631,7 +631,7 @@ public class AdminUserService {
             case ACTION_REVOKE_SESSIONS -> "Thu hồi phiên đăng nhập";
             case ACTION_RESET_TOTP -> "Đặt lại TOTP";
             case ACTION_DELETE -> "Xóa tài khoản";
-            default -> action;
+            default -> AdminAuditor.label(action);
         };
     }
 }

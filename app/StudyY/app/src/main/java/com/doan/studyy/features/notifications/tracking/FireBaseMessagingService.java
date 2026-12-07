@@ -118,6 +118,7 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
         }
         try {
             manager.notify(notificationId, notification);
+            ScreenWake.wake(context);
         } catch (SecurityException e) {
             Log.w(TAG, "SecurityException posting notification", e);
         } catch (RuntimeException e) {

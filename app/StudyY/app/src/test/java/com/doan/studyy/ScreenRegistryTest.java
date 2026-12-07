@@ -76,7 +76,8 @@ public class ScreenRegistryTest {
         //
         // Con so nay co y la hang so: no la "chot" de phat hien mot spec bi
         // xoa nham khi sua registry. Moi lan them man hinh that thi tang len.
-        assertEquals(60, ids.size());
+        // Man hinh "Bi chan / bi khoa" (cl_banned_root): cong 1.
+        assertEquals(61, ids.size());
     }
 
     /**

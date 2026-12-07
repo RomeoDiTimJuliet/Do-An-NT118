@@ -10,76 +10,78 @@ import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.StudyStatistics;
 import com.doan.studyy.features.statistics.data.DistributionRepository;
 
-import java.time.YearMonth;
+import java.time.LocalDate;
 
 /**
- * Màn "Phân bổ thời gian": tổng thời gian của tháng đang chọn, 4 loại hoạt động
- * và 24 ô giờ. Số liệu từ {@code GET /study-sessions/statistics}.
+ * Màn "Phân bổ thời gian": tổng thời gian của NGÀY đang chọn, 4 loại hoạt động
+ * và 24 ô giờ. Số liệu từ {@code GET /study-sessions/statistics?date=}.
  */
 public class DistributionViewModel extends StatisticsViewModel {
 
     private final DistributionRepository repository = new DistributionRepository();
 
-    private final MutableLiveData<YearMonth> month = new MutableLiveData<>(YearMonth.now());
+    private final MutableLiveData<LocalDate> day = new MutableLiveData<>(LocalDate.now());
     private final MutableLiveData<Resource<StudyStatistics>> state = new MutableLiveData<>();
 
     private final LiveData<String> selectedDate =
-            Transformations.map(month, StatisticsFormat::monthLabel);
+            Transformations.map(day, d -> StatisticsPeriod.dayLabel(d, LocalDate.now()));
 
     private final LiveData<String> chartDuration =
-            Transformations.map(state, r -> format(r, StudyStatistics::getMonthTotalSeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getDayTotalSeconds));
 
     private final LiveData<String> flashcardDuration =
-            Transformations.map(state, r -> format(r, StudyStatistics::getMonthFlashcardSeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getDayFlashcardSeconds));
 
     private final LiveData<String> testDuration =
-            Transformations.map(state, r -> format(r, StudyStatistics::getMonthTestSeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getDayTestSeconds));
 
     private final LiveData<String> groupDuration =
-            Transformations.map(state, r -> format(r, StudyStatistics::getMonthGroupStudySeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getDayGroupStudySeconds));
 
     private final LiveData<String> outsideDuration =
-            Transformations.map(state, r -> format(r, StudyStatistics::getMonthOutsideStudySeconds));
+            Transformations.map(state, r -> format(r, StudyStatistics::getDayOutsideStudySeconds));
 
     private final LiveData<long[]> hourSeconds = Transformations.map(state, r ->
             r != null && r.isSuccess() && r.getData() != null
-                    ? r.getData().getMonthHourSeconds()
+                    ? r.getData().getDayHourSeconds()
                     : new long[24]);
 
     public DistributionViewModel() {
     }
 
     public void load() {
-        execute(repository.statistics(currentMonth()), state);
+        execute(repository.day(currentDay()), state);
     }
 
-    public void previousMonth() {
-        month.setValue(currentMonth().minusMonths(1));
+    public void previousDay() {
+        day.setValue(StatisticsPeriod.shiftDay(currentDay(), -1, LocalDate.now()));
         load();
     }
 
-    /** Không đi quá tháng hiện tại vì chưa có dữ liệu. */
-    public void nextMonth() {
-        YearMonth next = currentMonth().plusMonths(1);
-        if (next.isAfter(YearMonth.now())) {
+    /** Không đi quá hôm nay vì chưa có dữ liệu. */
+    public void nextDay() {
+        LocalDate next = StatisticsPeriod.shiftDay(currentDay(), 1, LocalDate.now());
+        if (next.equals(currentDay())) {
             return;
         }
-        month.setValue(next);
+        day.setValue(next);
         load();
     }
 
-    public void resetToCurrentMonth() {
-        if (currentMonth().equals(YearMonth.now())) {
+    /** Chọn một ngày từ lịch; ngày tương lai bị kẹp về hôm nay. */
+    public void selectDay(@NonNull LocalDate picked) {
+        LocalDate target = StatisticsPeriod.clampDay(picked, LocalDate.now());
+        if (target.equals(currentDay())) {
             return;
         }
-        month.setValue(YearMonth.now());
+        day.setValue(target);
         load();
     }
 
     @NonNull
-    private YearMonth currentMonth() {
-        YearMonth value = month.getValue();
-        return value == null ? YearMonth.now() : value;
+    public LocalDate currentDay() {
+        LocalDate value = day.getValue();
+        return value == null ? LocalDate.now() : value;
     }
 
     private interface SecondsSelector {
@@ -125,7 +127,7 @@ public class DistributionViewModel extends StatisticsViewModel {
         return outsideDuration;
     }
 
-    /** 24 phần tử: giây học trong từng giờ 0..23 của tháng đang chọn. */
+    /** 24 phần tử: giây học trong từng giờ 0..23 của ngày đang chọn. */
     public LiveData<long[]> getHourSeconds() {
         return hourSeconds;
     }

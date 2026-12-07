@@ -54,6 +54,12 @@ public final class ApiClient {
 
     private static volatile Runnable sessionExpiredListener;
 
+    /** Tài khoản bị quản trị viên khóa: nhận câu thông báo của server. */
+    private static volatile java.util.function.Consumer<String> accountLockedListener;
+
+    /** Lần làm mới token gần nhất bị từ chối vì khóa tài khoản (câu của server), ngược lại null. */
+    private volatile String accountLockedMessage;
+
     /**
      * Danh sách các đường dẫn API KHÔNG yêu cầu xác thực (Public Endpoint).
      * Danh sách này BẮT BUỘC phải khớp với cấu hình permitAll trong SecurityConfig ở phía Server.
@@ -398,6 +404,13 @@ public final class ApiClient {
      */
     private void expireSession() {
         tokenStore.clear();
+        String locked = accountLockedMessage;
+        accountLockedMessage = null;
+        java.util.function.Consumer<String> lockedListener = accountLockedListener;
+        if (locked != null && lockedListener != null) {
+            lockedListener.accept(locked);
+            return;
+        }
         Runnable listener = sessionExpiredListener;
         if (listener != null) {
             listener.run();
@@ -410,6 +423,11 @@ public final class ApiClient {
      */
     public static void setSessionExpiredListener(@Nullable Runnable listener) {
         sessionExpiredListener = listener;
+    }
+
+    /** Như {@link #setSessionExpiredListener} nhưng cho trường hợp tài khoản bị khóa. */
+    public static void setAccountLockedListener(@Nullable java.util.function.Consumer<String> listener) {
+        accountLockedListener = listener;
     }
 
     /**
@@ -649,10 +667,18 @@ public final class ApiClient {
         Call<ApiResponse<AuthSession>> call =
                 api.refresh(new RefreshTokenBody(refreshToken));
 
+        accountLockedMessage = null;
         try {
             Response<ApiResponse<AuthSession>> response = call.execute();
 
             if (!response.isSuccessful()) {
+                if (response.code() == 403) {
+                    // Làm mới token chỉ trả 403 khi tài khoản bị khóa.
+                    String message = messageOf(response);
+                    accountLockedMessage = message != null
+                            ? message
+                            : "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.";
+                }
                 closeQuietly(response);
                 // 401/403: Server đã từ chối thẳng thừng.
                 // >= 500: Máy chủ bị treo tạm thời, có thể thử lại sau.

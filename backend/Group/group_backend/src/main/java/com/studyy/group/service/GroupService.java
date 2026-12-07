@@ -16,6 +16,7 @@ import com.studyy.group.repository.GroupBlockRepository;
 import com.studyy.group.repository.GroupMemberRepository;
 import com.studyy.group.repository.GroupMessageRepository;
 import com.studyy.group.repository.StudyGroupRepository;
+import com.studyy.group.push.GroupNotifier;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -50,6 +51,7 @@ public class GroupService {
     private final GroupBlockRepository blocks;
     private final GroupMessageRepository messages;
     private final GroupMessageFileRepository files;
+    private final GroupNotifier notifier;
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     private final SecureRandom random = new SecureRandom();
@@ -59,13 +61,15 @@ public class GroupService {
             GroupMemberRepository members,
             GroupBlockRepository blocks,
             GroupMessageRepository messages,
-            GroupMessageFileRepository files
+            GroupMessageFileRepository files,
+            GroupNotifier notifier
     ) {
         this.groups = groups;
         this.members = members;
         this.blocks = blocks;
         this.messages = messages;
         this.files = files;
+        this.notifier = notifier;
     }
 
     // ------------------------------------------------------------ nhom
@@ -260,20 +264,21 @@ public class GroupService {
     }
 
     public MessageView send(long userId, long groupId, String content) {
-        find(groupId);
+        StudyGroup group = find(groupId);
         GroupMember me = requireMember(groupId, userId);
         String text = content.trim();
         if (text.isEmpty()) {
             throw ApiException.badRequest("Tin nhắn không được để trống");
         }
         GroupMessage saved = messages.save(new GroupMessage(groupId, userId, me.getDisplayName(), text));
+        notifyMessage(group, saved, text);
         return toView(saved, userId);
     }
 
     /** Gui file (anh, tai lieu...) vao chat nhom; {@code caption} co the rong. */
     public MessageView sendFile(long userId, long groupId, String fileName, String contentType,
                                 String caption, byte[] data) {
-        find(groupId);
+        StudyGroup group = find(groupId);
         GroupMember me = requireMember(groupId, userId);
         if (data.length == 0) {
             throw ApiException.badRequest("Tệp rỗng");
@@ -291,6 +296,7 @@ public class GroupService {
         msg.attach(name, type, data.length);
         GroupMessage saved = messages.save(msg);
         files.save(new GroupMessageFile(saved.getId(), data));
+        notifyMessage(group, saved, text.isEmpty() ? "Đã gửi một tệp: " + name : text);
         return toView(saved, userId);
     }
 
@@ -308,6 +314,7 @@ public class GroupService {
             m.recall();
             messages.save(m);
             files.deleteByMessageId(messageId);
+            notifier.messageRecalled(groupId, messageId, userId);
         }
         return toView(m, userId);
     }
@@ -371,6 +378,11 @@ public class GroupService {
     }
 
     // ------------------------------------------------------ noi bo
+
+    private void notifyMessage(StudyGroup group, GroupMessage saved, String preview) {
+        notifier.messageSent(group.getId(), group.getName(), saved.getId(),
+                saved.getSenderUserId(), saved.getSenderName(), preview);
+    }
 
     /** Dung cho service khac (vd Meeting) kiem tra quyen vao phong cua nhom. */
     @Transactional(readOnly = true)

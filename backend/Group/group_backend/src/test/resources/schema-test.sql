@@ -49,3 +49,10 @@ CREATE TABLE IF NOT EXISTS grp.group_message_files (
     message_id  BIGINT PRIMARY KEY,
     data        BYTEA NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS grp.device_tokens (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id     BIGINT        NOT NULL,
+    token       VARCHAR(512)  NOT NULL UNIQUE,
+    updated_at  TIMESTAMP WITH TIME ZONE   NOT NULL DEFAULT now()
+);

@@ -28,6 +28,9 @@ import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.features.auth.ui.LoginFragment;
 import com.doan.studyy.features.flashcard.ui.FlashcardBaseFragment;
 import com.doan.studyy.features.group.data.GroupState;
+import com.doan.studyy.features.group.ui.GroupDeepLink;
+import com.doan.studyy.features.notifications.tracking.DeviceRegistrar;
+import com.doan.studyy.features.notifications.tracking.GroupNotificationHandler;
 import com.doan.studyy.features.notifications.tracking.NotificationRouter;
 import com.doan.studyy.features.room.data.MeetingClient;
 import com.doan.studyy.features.room.ui.MeetingPip;
@@ -139,6 +142,7 @@ public class MainActivity extends AppCompatActivity {
 
             if (loggedIn) {
                 handleNotificationDeepLink(getIntent());
+                DeviceRegistrar.register();
             }
 
             // Phien het han o bat ky man nao: ve man dang nhap va bo sach back
@@ -218,6 +222,18 @@ public class MainActivity extends AppCompatActivity {
 
     private void handleNotificationDeepLink(@Nullable Intent intent) {
         if (intent == null || mainNavController == null) {
+            return;
+        }
+        long groupId = intent.getLongExtra(GroupNotificationHandler.EXTRA_GROUP_ID, 0L);
+        if (groupId > 0L) {
+            boolean chat = GroupNotificationHandler.TARGET_CHAT.equals(
+                    intent.getStringExtra(GroupNotificationHandler.EXTRA_GROUP_TARGET));
+            intent.removeExtra(GroupNotificationHandler.EXTRA_GROUP_ID);
+            intent.removeExtra(GroupNotificationHandler.EXTRA_GROUP_TARGET);
+            GroupDeepLink.open(this, mainNavController, groupId, chat);
+            if (splashScreenController != null) {
+                splashScreenController.dismiss(true);
+            }
             return;
         }
         Map<String, String> normalized = extractIntentExtras(intent);

@@ -382,6 +382,7 @@ public final class AuthRepository {
         return call.andThen(session -> {
             if (session != null && !session.isEmpty()) {
                 tokenStore.saveSession(session);
+                com.doan.studyy.features.notifications.tracking.DeviceRegistrar.register();
             }
         });
     }

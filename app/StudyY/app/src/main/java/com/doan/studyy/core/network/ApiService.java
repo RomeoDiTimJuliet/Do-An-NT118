@@ -1248,6 +1248,25 @@ public final class ApiService {
         return call("POST meetings/token", true, true, () -> api.meetingToken(body));
     }
 
+    @NonNull
+    public ApiCall<com.doan.studyy.data.model.MeetingRoomInfo> meetingRoom(long groupId) {
+        return call("GET meetings/rooms/" + groupId, true, true, () -> api.meetingRoom(groupId));
+    }
+
+    @NonNull
+    public ApiCall<Void> registerDevice(@NonNull String token) {
+        com.doan.studyy.core.network.body.DeviceTokenBody body =
+                new com.doan.studyy.core.network.body.DeviceTokenBody(token);
+        return call("POST groups/devices", true, false, () -> api.registerDevice(body));
+    }
+
+    @NonNull
+    public ApiCall<Void> unregisterDevice(@NonNull String token) {
+        com.doan.studyy.core.network.body.DeviceTokenBody body =
+                new com.doan.studyy.core.network.body.DeviceTokenBody(token);
+        return call("POST groups/devices/unregister", true, false, () -> api.unregisterDevice(body));
+    }
+
     // ================================================================= nhom
 
     @NonNull

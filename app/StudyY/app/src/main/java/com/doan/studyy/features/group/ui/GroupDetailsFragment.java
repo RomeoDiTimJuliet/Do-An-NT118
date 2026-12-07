@@ -35,8 +35,25 @@ import com.doan.studyy.features.room.data.MeetingClient;
  */
 public final class GroupDetailsFragment extends BaseScreenFragment {
 
+    private static final long ROOM_POLL_MS = 5000L;
+
     private GroupHubViewModel viewModel;
     private S05GroupDetailsFragmentBinding binding;
+    private final android.os.Handler roomHandler =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private boolean roomPolling;
+    private int roomCount;
+    private final Runnable roomPoll = new Runnable() {
+        @Override
+        public void run() {
+            GroupRemote g = GroupState.current();
+            if (!roomPolling || binding == null || g == null || !g.isJoined()) {
+                return;
+            }
+            viewModel.loadRoom(g.getId());
+            roomHandler.postDelayed(this, ROOM_POLL_MS);
+        }
+    };
 
     public GroupDetailsFragment() {
     }
@@ -97,7 +114,38 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
             }
         });
 
+        viewModel.room.observe(getViewLifecycleOwner(), r -> {
+            if (r != null && r.isSuccess() && r.getData() != null) {
+                roomCount = r.getData().getCount();
+                renderCallButton();
+            }
+        });
+
         viewModel.loadGroup(cached.getId());
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        roomPolling = true;
+        roomHandler.post(roomPoll);
+    }
+
+    @Override
+    public void onStop() {
+        roomPolling = false;
+        roomHandler.removeCallbacks(roomPoll);
+        super.onStop();
+    }
+
+    /** Nút vào phòng gọi kèm số người đang trong phòng (không hiện số khi chưa có ai). */
+    private void renderCallButton() {
+        if (binding == null) {
+            return;
+        }
+        binding.btnGroupCall.setText(roomCount > 0
+                ? getString(R.string.btn_group_call_with_count, roomCount)
+                : getString(R.string.btn_group_call));
     }
 
     @Override
@@ -125,6 +173,7 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
         // Danh sách chặn chỉ chủ nhóm mới có quyền xem.
         binding.btnGroupBlockedList.setVisibility(group.isOwner() ? View.VISIBLE : View.GONE);
 
+        renderCallButton();
         binding.btnGroupCall.setOnClickListener(v -> NavRoutes.navigate(
                 NavHostFragment.findNavController(this), R.id.cl_meeting_room_root));
         binding.btnGroupJoin.setOnClickListener(v -> {

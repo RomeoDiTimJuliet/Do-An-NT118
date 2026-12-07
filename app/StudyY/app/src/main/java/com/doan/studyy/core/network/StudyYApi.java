@@ -699,6 +699,24 @@ public interface StudyYApi {
             @NonNull @Body com.doan.studyy.core.network.body.MeetingTokenBody body
     );
 
+    /** {@code GET /meetings/rooms/{groupId}} - số người đang trong phòng họp của nhóm. */
+    @NonNull
+    @GET("meetings/rooms/{groupId}")
+    Call<ApiResponse<com.doan.studyy.data.model.MeetingRoomInfo>> meetingRoom(
+            @Path("groupId") long groupId);
+
+    /** {@code POST /groups/devices} - đăng ký token FCM của máy này. */
+    @NonNull
+    @POST("groups/devices")
+    Call<ApiResponse<Void>> registerDevice(
+            @NonNull @Body com.doan.studyy.core.network.body.DeviceTokenBody body);
+
+    /** {@code POST /groups/devices/unregister} - gỡ token khi đăng xuất. */
+    @NonNull
+    @POST("groups/devices/unregister")
+    Call<ApiResponse<Void>> unregisterDevice(
+            @NonNull @Body com.doan.studyy.core.network.body.DeviceTokenBody body);
+
     // ================================================================= nhom
 
     @NonNull

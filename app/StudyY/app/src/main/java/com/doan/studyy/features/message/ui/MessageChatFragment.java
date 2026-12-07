@@ -34,6 +34,7 @@ import com.doan.studyy.data.model.GroupRemote;
 import com.doan.studyy.databinding.S11MessageChatFragmentBinding;
 import com.doan.studyy.databinding.S11MessageChatItemBinding;
 import com.doan.studyy.features.group.data.GroupState;
+import com.doan.studyy.features.notifications.tracking.GroupNotificationHandler;
 import com.doan.studyy.features.group.viewmodel.GroupHubViewModel;
 
 import java.io.ByteArrayOutputStream;
@@ -201,12 +202,15 @@ public final class MessageChatFragment extends BaseScreenFragment {
     @Override
     public void onStart() {
         super.onStart();
+        // Đang xem chat nhóm này thì không hiện thông báo tin mới của chính nhóm đó.
+        GroupNotificationHandler.setActiveChat(groupId);
         polling = true;
         handler.postDelayed(poll, POLL_MS);
     }
 
     @Override
     public void onStop() {
+        GroupNotificationHandler.setActiveChat(0L);
         polling = false;
         handler.removeCallbacks(poll);
         super.onStop();

@@ -1252,6 +1252,11 @@
         <string name="notif_channel_event_desc">Thông báo nhắc lịch học và sự kiện sắp diễn ra</string>
         <string name="notif_flashcard_default_title">Nhắc ôn tập Flashcard</string>
         <string name="notif_flashcard_default_body">Mở ứng dụng để tiếp tục ôn tập bộ thẻ của bạn.</string>
+        <string name="notif_channel_group_name">Nhóm &amp; phòng họp</string>
+        <string name="notif_channel_group_desc">Tin nhắn nhóm và thông báo phòng họp đang có người</string>
+        <string name="notif_group_call_title">Phòng họp đang diễn ra</string>
+        <string name="btn_group_call">Vào phòng gọi</string>
+        <string name="btn_group_call_with_count">Vào phòng gọi (%d người đang họp)</string>
         <string name="notif_unfinished_title">Bạn đang học dở</string>
         <plurals name="notif_unfinished_body">
             <item quantity="other">Còn %d thẻ chưa học xong. Quay lại học tiếp nhé!</item>

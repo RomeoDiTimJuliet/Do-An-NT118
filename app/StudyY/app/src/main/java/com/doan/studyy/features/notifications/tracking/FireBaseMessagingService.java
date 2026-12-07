@@ -49,12 +49,16 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
     public void onNewToken(@NonNull String token) {
         super.onNewToken(token);
         Log.d(TAG, "FCM token refreshed");
+        DeviceRegistrar.register(token);
     }
 
     public static void handleRemoteMessage(
             @NonNull Context context,
             @NonNull RemoteMessage remoteMessage
     ) {
+        if (GroupNotificationHandler.handle(context, remoteMessage.getData())) {
+            return;
+        }
         RemoteMessage.Notification notification = remoteMessage.getNotification();
         String notifTitle = notification != null ? notification.getTitle() : null;
         String notifBody = notification != null ? notification.getBody() : null;

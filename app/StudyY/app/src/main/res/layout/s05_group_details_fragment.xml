@@ -436,7 +436,7 @@
             android:layout_marginBottom="@dimen/_10sdp"
             android:gravity="center"
             android:background="@drawable/bg_rectangle_14radius_blue_alpha"
-            android:text="Vào phòng gọi"
+            android:text="@string/btn_group_call"
             android:textColor="@color/white"
             android:textSize="@dimen/_13ssp"
             android:textStyle="bold"

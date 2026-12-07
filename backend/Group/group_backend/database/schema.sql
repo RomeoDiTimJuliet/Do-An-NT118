@@ -56,3 +56,12 @@ CREATE TABLE IF NOT EXISTS grp.group_message_files (
     message_id  BIGINT PRIMARY KEY REFERENCES grp.group_messages (id) ON DELETE CASCADE,
     data        BYTEA  NOT NULL
 );
+
+-- Token FCM (xem migrate_v3_device_tokens.sql)
+CREATE TABLE IF NOT EXISTS grp.device_tokens (
+    id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id     BIGINT        NOT NULL,
+    token       VARCHAR(512)  NOT NULL UNIQUE,
+    updated_at  TIMESTAMPTZ   NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_device_tokens_user ON grp.device_tokens (user_id);

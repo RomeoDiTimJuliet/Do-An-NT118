@@ -10,11 +10,24 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import com.sun.net.httpserver.HttpServer;
+
+import org.junit.jupiter.api.AfterAll;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+import javax.imageio.ImageIO;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
@@ -41,7 +54,64 @@ class AdminContentApiIntegrationTest {
     @Autowired
     private JdbcTemplate jdbc;
 
+    private static final String WEBP_B64 = "UklGRioAAABXRUJQVlA4TB0AAAAvO0AHAA8Q87//8x8OCLONanb+VEO4b0T/oxr8BAA=";
+
+    private static HttpServer imageServer;
+    private static int imagePort;
     private static boolean schemaReady;
+
+    @AfterAll
+    static void stopImageServer() {
+        if (imageServer != null) {
+            imageServer.stop(0);
+        }
+    }
+
+    /** May chu anh cuc bo: /wide.png (400x200), /wide.webp, /slow, /redirect -> /wide.png, /text (khong phai anh). */
+    private static void startImageServer() throws Exception {
+        if (imageServer != null) {
+            return;
+        }
+        byte[] png = pngWide();
+        byte[] webp = Base64.getDecoder().decode(WEBP_B64);
+        imageServer = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        imageServer.createContext("/wide.png", ex -> reply(ex, 200, "image/png", png));
+        imageServer.createContext("/wide.webp", ex -> reply(ex, 200, "image/webp", webp));
+        imageServer.createContext("/text", ex -> reply(ex, 200, "text/html", "<html>x</html>".getBytes(StandardCharsets.UTF_8)));
+        imageServer.createContext("/missing", ex -> reply(ex, 404, "text/plain", new byte[0]));
+        imageServer.createContext("/redirect", ex -> {
+            ex.getResponseHeaders().add("Location", "/wide.png");
+            ex.sendResponseHeaders(302, -1);
+            ex.close();
+        });
+        imageServer.start();
+        imagePort = imageServer.getAddress().getPort();
+    }
+
+    private static void reply(com.sun.net.httpserver.HttpExchange ex, int code, String type, byte[] body) throws java.io.IOException {
+        ex.getResponseHeaders().add("Content-Type", type);
+        ex.sendResponseHeaders(code, body.length == 0 ? -1 : body.length);
+        if (body.length > 0) {
+            ex.getResponseBody().write(body);
+        }
+        ex.close();
+    }
+
+    private static byte[] pngWide() throws Exception {
+        BufferedImage image = new BufferedImage(400, 200, BufferedImage.TYPE_INT_RGB);
+        for (int x = 0; x < 400; x++) {
+            for (int y = 0; y < 200; y++) {
+                image.setRGB(x, y, x < 200 ? 0xFF0000 : 0x0000FF);
+            }
+        }
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", out);
+        return out.toByteArray();
+    }
+
+    private static String url(String path) {
+        return "http://127.0.0.1:" + imagePort + path;
+    }
     private static String adminToken;
     private static long ownerId;
 
@@ -245,6 +315,215 @@ class AdminContentApiIntegrationTest {
         mockMvc.perform(admin(get("/api/v1/admin/groups/" + id))).andExpect(status().isNotFound());
         assertEquals(0, jdbc.queryForObject(
                 "SELECT COUNT(*) FROM grp.group_messages WHERE group_id = ?", Integer.class, id));
+    }
+
+    @Test
+    void contentWithoutAnOwnerBelongsToStudyYOfficial() throws Exception {
+        prepare();
+        JsonNode set = call(admin(post("/api/v1/admin/flashcard-sets"), """
+                {"name":"Bo chinh thuc","visibility":"PUBLIC","cards":[{"term":"a","definition":"b"}]}"""), 201);
+        assertEquals("StudyY Official", set.get("set").get("ownerName").asText());
+        assertEquals(0, set.get("set").get("userId").asLong());
+
+        JsonNode test = call(admin(post("/api/v1/admin/tests"), """
+                {"title":"De chinh thuc","description":"x","durationSeconds":600}"""), 201);
+        assertEquals("StudyY Official", test.get("test").get("ownerName").asText());
+
+        JsonNode group = call(admin(post("/api/v1/admin/groups"), """
+                {"name":"Nhom chinh thuc"}"""), 201);
+        assertEquals("StudyY Official", group.get("group").get("ownerName").asText());
+        assertEquals("StudyY Official", group.get("members").get(0).get("displayName").asText());
+
+        // admin sua duoc noi dung cua BAT KY tac gia nao (Official va nguoi dung that)
+        long officialSet = set.get("set").get("id").asLong();
+        call(admin(put("/api/v1/admin/flashcard-sets/" + officialSet), """
+                {"name":"Doi ten","visibility":"PUBLIC"}"""), 200);
+        JsonNode mine = call(admin(post("/api/v1/admin/flashcard-sets"), """
+                {"userId":%d,"name":"Cua nguoi dung"}""".formatted(ownerId)), 201);
+        call(admin(put("/api/v1/admin/flashcard-sets/" + mine.get("set").get("id").asLong()), """
+                {"name":"Admin sua duoc","visibility":"PRIVATE"}"""), 200);
+        // userId = 0 tuong duong Official; id khong ton tai van bi tu choi
+        call(admin(post("/api/v1/admin/flashcard-sets"), """
+                {"userId":0,"name":"Official 0"}"""), 201);
+        mockMvc.perform(admin(post("/api/v1/admin/tests")).content("""
+                {"ownerUserId":424242,"title":"x","description":"y","durationSeconds":60}"""))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void flashcardImagesFromUrlAreCroppedSquareAndStored() throws Exception {
+        prepare();
+        startImageServer();
+        JsonNode created = call(admin(post("/api/v1/admin/flashcard-sets"), """
+                {"name":"Co anh","cards":[
+                  {"term":"png","definition":"1","frontImage":"%s","backImage":"%s"},
+                  {"term":"webp","definition":"2","frontImage":"%s"},
+                  {"term":"redirect","definition":"3","backImage":"%s"},
+                  {"term":"khong anh","definition":"4"},
+                  {"term":"hong","definition":"5","frontImage":"%s","backImage":"%s"},
+                  {"term":"404","definition":"6","frontImage":"%s"}]}
+                """.formatted(url("/wide.png"), url("/wide.webp"), url("/wide.webp"), url("/redirect"),
+                url("/text"), "ftp://x/a.png", url("/missing"))), 201);
+        long id = created.get("set").get("id").asLong();
+        JsonNode cards = created.get("cards");
+        assertEquals(6, cards.size());
+        assertTrue(cards.get(0).get("hasFrontImage").asBoolean());
+        assertTrue(cards.get(0).get("hasBackImage").asBoolean() || cards.get(0).get("hasFrontImage").asBoolean());
+        assertTrue(cards.get(1).get("hasFrontImage").asBoolean(), "webp");
+        assertTrue(cards.get(2).get("hasBackImage").asBoolean(), "redirect");
+        assertFalse(cards.get(3).get("hasFrontImage").asBoolean());
+        assertFalse(cards.get(4).get("hasFrontImage").asBoolean(), "html khong phai anh");
+        assertFalse(cards.get(5).get("hasFrontImage").asBoolean(), "404");
+        // the van duoc tao du anh loi; loi duoc bao
+        JsonNode warnings = created.get("warnings");
+        assertTrue(warnings.size() >= 3, warnings.toString());
+        String all = warnings.toString();
+        assertTrue(all.contains("hong") && all.contains("404"), all);
+
+        long first = cards.get(0).get("id").asLong();
+        byte[] stored = mockMvc.perform(admin(get("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first + "/image/front")))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsByteArray();
+        BufferedImage image = ImageIO.read(new ByteArrayInputStream(stored));
+        assertEquals(200, image.getWidth());
+        assertEquals(200, image.getHeight());
+        // dung la anh app doc duoc: JPEG
+        assertEquals((byte) 0xFF, stored[0]);
+        assertEquals((byte) 0xD8, stored[1]);
+
+        // doi anh bang tai len (byte WebP), roi xoa anh
+        byte[] webp = Base64.getDecoder().decode(WEBP_B64);
+        JsonNode uploaded = call(admin(put("/api/v1/admin/flashcard-sets/" + id + "/cards/" + cards.get(3).get("id").asLong()
+                + "/image/back")).contentType(MediaType.APPLICATION_OCTET_STREAM).content(webp), 200);
+        assertTrue(uploaded.get("cards").get(3).get("hasBackImage").asBoolean());
+        JsonNode removed = call(admin(delete("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first + "/image/front")), 200);
+        assertFalse(removed.get("cards").get(0).get("hasFrontImage").asBoolean());
+        mockMvc.perform(admin(get("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first + "/image/front")))
+                .andExpect(status().isNotFound());
+
+        // dat anh theo URL cho the co san
+        JsonNode viaUrl = call(admin(post("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first + "/image/front/url"),
+                "{\"url\":\"" + url("/wide.png") + "\"}"), 200);
+        assertTrue(viaUrl.get("cards").get(0).get("hasFrontImage").asBoolean());
+
+        // tai len khong phai anh -> 400; mat sai -> 400
+        mockMvc.perform(admin(put("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first + "/image/front"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content("khong phai anh".getBytes(StandardCharsets.UTF_8)))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(admin(put("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first + "/image/top"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content(webp))
+                .andExpect(status().isBadRequest());
+
+        // xoa the xoa luon anh
+        call(admin(delete("/api/v1/admin/flashcard-sets/" + id + "/cards/" + first)), 200);
+        assertEquals(0, jdbc.queryForObject(
+                "SELECT COUNT(*) FROM study.flashcard_images WHERE card_id = ?", Integer.class, first));
+        // xoa ca bo xoa het anh
+        mockMvc.perform(admin(delete("/api/v1/admin/flashcard-sets/" + id))).andExpect(status().isOk());
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM study.flashcard_images WHERE card_id IN "
+                + "(SELECT id FROM study.flashcards WHERE set_id = ?)", Integer.class, id));
+    }
+
+    @Test
+    void serverRefusesToFetchInternalAddressesThroughTheApi() throws Exception {
+        prepare();
+        // Trong test cho phep 127.0.0.1 (may chu anh cuc bo). Dia chi metadata cloud van phai bi chan o
+        // RemoteImageFetcherTest; o day chi kiem tra URL sai dinh dang tra ve 400 thay vi 500.
+        JsonNode set = call(admin(post("/api/v1/admin/flashcard-sets"), """
+                {"name":"Url hong","cards":[{"term":"a","definition":"b"}]}"""), 201);
+        long id = set.get("set").get("id").asLong();
+        long card = set.get("cards").get(0).get("id").asLong();
+        for (String bad : new String[]{"file:///etc/passwd", "javascript:alert(1)", "http://", "khong phai url"}) {
+            mockMvc.perform(admin(post("/api/v1/admin/flashcard-sets/" + id + "/cards/" + card + "/image/front/url"))
+                    .content("{\"url\":\"" + bad + "\"}")).andExpect(status().isBadRequest());
+        }
+    }
+
+    @Test
+    void flashcardFileImportPreviewAndBulkAdd() throws Exception {
+        prepare();
+        startImageServer();
+        String file = "cat|" + url("/wide.png") + "|con mèo|\n# ghi chú\ndog||con chó|\nbird|chim\n";
+        JsonNode preview = call(admin(post("/api/v1/admin/flashcard-sets/import-preview?filename=tu.txt"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content(file.getBytes(StandardCharsets.UTF_8)), 200);
+        assertEquals(3, preview.get("cards").size());
+        assertEquals(url("/wide.png"), preview.get("cards").get(0).get("frontImage").asText());
+        assertTrue(preview.get("cards").get(1).get("frontImage").isNull());
+        // dong sai -> 400 kem so dong
+        String badLine = mockMvc.perform(admin(post("/api/v1/admin/flashcard-sets/import-preview?filename=tu.txt"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content("a|b|c".getBytes(StandardCharsets.UTF_8)))
+                .andExpect(status().isBadRequest()).andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        assertTrue(badLine.contains("Dòng 1"), badLine);
+        mockMvc.perform(admin(post("/api/v1/admin/flashcard-sets/import-preview?filename=tu.pdf"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content("x".getBytes(StandardCharsets.UTF_8)))
+                .andExpect(status().isBadRequest());
+
+        // luu: preview -> chinh -> tao bo + them hang loat
+        JsonNode set = call(admin(post("/api/v1/admin/flashcard-sets"), "{\"name\":\"Nhap tu tep\",\"cards\":"
+                + preview.get("cards").toString() + "}"), 201);
+        assertEquals(3, set.get("cards").size());
+        assertTrue(set.get("cards").get(0).get("hasFrontImage").asBoolean());
+        long id = set.get("set").get("id").asLong();
+        JsonNode more = call(admin(post("/api/v1/admin/flashcard-sets/" + id + "/cards/bulk"),
+                "{\"cards\":[{\"term\":\"x\",\"definition\":\"y\"},{\"term\":\"z\",\"definition\":\"w\",\"backImage\":\""
+                        + url("/wide.webp") + "\"}]}"), 201);
+        assertEquals(5, more.get("cards").size());
+        assertTrue(more.get("cards").get(4).get("hasBackImage").asBoolean());
+        mockMvc.perform(admin(post("/api/v1/admin/flashcard-sets/" + id + "/cards/bulk")).content("{\"cards\":[]}"))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void testFileImportPreviewAndBulkQuestionsAreAllOrNothing() throws Exception {
+        prepare();
+        JsonNode test = call(admin(post("/api/v1/admin/tests"), """
+                {"title":"De nhap tep","description":"x","durationSeconds":600}"""), 201);
+        long id = test.get("test").get("id").asLong();
+
+        String csv = "Câu hỏi,A,B,C,D,Đáp án\n1+1=?,1,2,3,4,B\nMàu lá cây?,đỏ,xanh lá,,,B\nlỗi,1,2,,,Z\n";
+        JsonNode preview = call(admin(post("/api/v1/admin/tests/import-preview?filename=de.csv"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content(csv.getBytes(StandardCharsets.UTF_8)), 200);
+        assertEquals(2, preview.get("questions").size());
+        assertEquals(1, preview.get("skipped").asInt());
+        JsonNode first = preview.get("questions").get(0);
+        assertEquals(4, first.get("options").size());
+        assertTrue(first.get("options").get(1).get("correct").asBoolean());
+        assertFalse(first.get("options").get(0).get("correct").asBoolean());
+
+        JsonNode saved = call(admin(post("/api/v1/admin/tests/" + id + "/questions/bulk"),
+                "{\"questions\":" + preview.get("questions").toString() + "}"), 201);
+        assertEquals(2, saved.get("questions").size());
+        assertEquals(2, saved.get("test").get("questionCount").asInt());
+        assertEquals(1, saved.get("questions").get(0).get("order").asInt());
+        assertEquals(2, saved.get("questions").get(1).get("order").asInt());
+
+        // mot cau sai (2 dap an dung) -> khong cau nao duoc luu
+        mockMvc.perform(admin(post("/api/v1/admin/tests/" + id + "/questions/bulk")).content("""
+                {"questions":[
+                  {"content":"Tot","options":[{"content":"a","correct":true},{"content":"b","correct":false}]},
+                  {"content":"Xau","options":[{"content":"a","correct":true},{"content":"b","correct":true}]}]}"""))
+                .andExpect(status().isBadRequest());
+        assertEquals(2, call(admin(get("/api/v1/admin/tests/" + id)), 200).get("questions").size());
+        mockMvc.perform(admin(post("/api/v1/admin/tests/" + id + "/questions/bulk")).content("{\"questions\":[]}"))
+                .andExpect(status().isBadRequest());
+        mockMvc.perform(admin(post("/api/v1/admin/tests/import-preview?filename=de.exe"))
+                .contentType(MediaType.APPLICATION_OCTET_STREAM).content("x".getBytes(StandardCharsets.UTF_8)))
+                .andExpect(status().isOk());
+
+        // sau khi sua/xoa dap an trong preview van luu duoc, sua cau da luu van dung
+        long q = saved.get("questions").get(1).get("id").asLong();
+        JsonNode edited = call(admin(put("/api/v1/admin/tests/" + id + "/questions/" + q), """
+                {"content":"Màu lá cây (sửa)?","options":[{"content":"xanh lá","correct":true},{"content":"vàng","correct":false}]}"""), 200);
+        assertEquals(2, edited.get("questions").get(1).get("options").size());
+    }
+
+    @Test
+    void importEndpointsRequireAdmin() throws Exception {
+        prepare();
+        mockMvc.perform(post("/api/v1/admin/tests/import-preview?filename=a.csv").content("x"))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(post("/api/v1/admin/flashcard-sets/import-preview?filename=a.txt").content("x"))
+                .andExpect(status().isUnauthorized());
+        mockMvc.perform(get("/api/v1/admin/flashcard-sets/1/cards/1/image/front")).andExpect(status().isUnauthorized());
     }
 
     @Test

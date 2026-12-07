@@ -25,7 +25,7 @@ import java.util.List;
 public class AdminGroupService {
 
     private static final String SELECT = "SELECT g.id, g.code, g.owner_user_id, "
-            + "(SELECT trim(concat(u.last_name, ' ', u.first_name)) FROM users u WHERE u.id = g.owner_user_id) AS owner_name, "
+            + AdminSql.ownerName("g.owner_user_id") + " AS owner_name, "
             + "g.name, g.description, g.max_members, g.password_hash, g.created_at, "
             + "(SELECT COUNT(*) FROM grp.group_members m WHERE m.group_id = g.id) AS member_count";
 
@@ -69,19 +69,21 @@ public class AdminGroupService {
 
     @Transactional
     public GroupDetail create(GroupCreate req, String admin) {
-        String ownerName = userName(req.ownerUserId());
+        long owner = AdminSql.resolveOwner(jdbc, req.ownerUserId());
+        String ownerName = owner == AdminSql.OFFICIAL_USER_ID ? AdminSql.OFFICIAL_NAME : userName(owner);
         String code = newCode();
         int max = req.maxMembers() == null ? 50 : req.maxMembers();
         String password = AdminSql.blankToNull(req.password());
         long id = AdminSql.insert(jdbc,
                 "INSERT INTO grp.study_groups (code, owner_user_id, name, description, max_members, password_hash) "
                         + "VALUES (?, ?, ?, ?, ?, ?)",
-                code, req.ownerUserId(), req.name().trim(),
+                code, owner, req.name().trim(),
                 req.description() == null ? "" : req.description().trim(), max,
                 password == null ? null : encoder.encode(password));
         jdbc.update("INSERT INTO grp.group_members (group_id, user_id, display_name, role) VALUES (?, ?, ?, 'OWNER')",
-                id, req.ownerUserId(), ownerName);
-        auditor.log(admin, "GROUP_CREATED", target(id, req.name()), "Mã " + code);
+                id, owner, ownerName);
+        auditor.log(admin, "GROUP_CREATED", target(id, req.name()),
+                "Mã " + code + (owner == AdminSql.OFFICIAL_USER_ID ? " · " + AdminSql.OFFICIAL_NAME : ""));
         return get(id);
     }
 

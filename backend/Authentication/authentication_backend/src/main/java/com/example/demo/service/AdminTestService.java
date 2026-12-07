@@ -28,9 +28,10 @@ import java.util.List;
 public class AdminTestService {
 
     private static final int SHIFT = 1_000_000;
+    private static final int MAX_QUESTIONS = 500;
 
     private static final String SELECT = "SELECT t.id, t.owner_user_id, "
-            + "(SELECT trim(concat(u.last_name, ' ', u.first_name)) FROM users u WHERE u.id = t.owner_user_id) AS owner_name, "
+            + AdminSql.ownerName("t.owner_user_id") + " AS owner_name, "
             + "t.code, t.title, t.description, t.duration_seconds, t.question_count, t.status, "
             + "t.shuffle_questions, t.shuffle_answers, t.show_results, t.published_at, t.created_at, t.updated_at";
 
@@ -64,16 +65,17 @@ public class AdminTestService {
 
     @Transactional
     public TestDetail create(TestCreate req, String admin) {
-        requireUser(req.ownerUserId());
+        long owner = AdminSql.resolveOwner(jdbc, req.ownerUserId());
         String code = newCode();
         long id = AdminSql.insert(jdbc,
                 "INSERT INTO test.tests (owner_user_id, code, title, description, duration_seconds, "
                         + "question_count, status, shuffle_questions, shuffle_answers, show_results) "
                         + "VALUES (?, ?, ?, ?, ?, 0, 'DRAFT', ?, ?, ?)",
-                req.ownerUserId(), code, req.title().trim(), req.description().trim(),
+                owner, code, req.title().trim(), req.description().trim(),
                 req.durationSeconds(), flag(req.shuffleQuestions(), false),
                 flag(req.shuffleAnswers(), false), flag(req.showResults(), true));
-        auditor.log(admin, "TEST_CREATED", target(id, req.title()), "Mã " + code);
+        auditor.log(admin, "TEST_CREATED", target(id, req.title()),
+                "Mã " + code + (owner == AdminSql.OFFICIAL_USER_ID ? " · " + AdminSql.OFFICIAL_NAME : ""));
         return get(id);
     }
 
@@ -112,18 +114,40 @@ public class AdminTestService {
 
     @Transactional
     public TestDetail addQuestion(long testId, QuestionCreate req, String admin) {
+        return addQuestions(testId, List.of(req), admin);
+    }
+
+    /** Them nhieu cau hoi mot lan: mot cau sai thi khong cau nao duoc luu. */
+    @Transactional
+    public TestDetail addQuestions(long testId, List<QuestionCreate> questions, String admin) {
         TestRow test = row(testId);
-        checkOptions(req.options());
+        Integer count = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM test.test_questions WHERE test_id = ?", Integer.class, testId);
+        if ((count == null ? 0 : count) + questions.size() > MAX_QUESTIONS) {
+            throw new IllegalArgumentException("Mỗi đề tối đa " + MAX_QUESTIONS + " câu hỏi");
+        }
         Integer max = jdbc.queryForObject(
                 "SELECT COALESCE(MAX(question_order), 0) FROM test.test_questions WHERE test_id = ?",
                 Integer.class, testId);
-        long questionId = AdminSql.insert(jdbc,
-                "INSERT INTO test.test_questions (test_id, question_order, content) VALUES (?, ?, ?)",
-                testId, (max == null ? 0 : max) + 1, req.content().trim());
-        insertOptions(questionId, req.options());
+        int order = max == null ? 0 : max;
+        long lastId = 0;
+        int n = 0;
+        for (QuestionCreate req : questions) {
+            n++;
+            try {
+                checkOptions(req.options());
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException("Câu " + n + ": " + e.getMessage());
+            }
+            lastId = AdminSql.insert(jdbc,
+                    "INSERT INTO test.test_questions (test_id, question_order, content) VALUES (?, ?, ?)",
+                    testId, ++order, req.content().trim());
+            insertOptions(lastId, req.options());
+        }
         refreshCount(testId);
         revalidateIfPublished(test);
-        auditor.log(admin, "TEST_QUESTION_ADDED", target(testId, test.title()), "Câu #" + questionId);
+        auditor.log(admin, "TEST_QUESTION_ADDED", target(testId, test.title()),
+                questions.size() == 1 ? "Câu #" + lastId : questions.size() + " câu");
         return get(testId);
     }
 
@@ -273,13 +297,6 @@ public class AdminTestService {
             }
         }
         throw new IllegalStateException("Không tạo được mã đề, thử lại");
-    }
-
-    private void requireUser(long userId) {
-        Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE id = ?", Integer.class, userId);
-        if (n == null || n == 0) {
-            throw new IllegalArgumentException("Không có người dùng #" + userId);
-        }
     }
 
     private static boolean flag(Boolean value, boolean fallback) {

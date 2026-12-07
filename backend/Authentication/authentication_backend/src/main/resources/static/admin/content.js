@@ -74,8 +74,32 @@
   };
 
   function owner(name, id) {
+    if (Number(id) === 0) {
+      return '<span class="badge badge--info">StudyY Official</span>';
+    }
     return esc((name || '').trim() || 'Người dùng') +
       ' <span class="muted small">#' + esc(id) + '</span>';
+  }
+
+  /** Doan form chon tac gia: de trong = StudyY Official. */
+  function authorField(id, label) {
+    return field(id, label, '', {
+      type: 'number',
+      placeholder: 'Để trống = StudyY Official',
+      hint: 'Để trống để đăng với tên "StudyY Official", hoặc nhập ID người dùng (xem ở màn Người dùng).'
+    });
+  }
+
+  /** Doc truong tac gia: rong -> null (Official). */
+  function optionalAuthor(id, label) {
+    var raw = val(id);
+    if (raw === '') return null;
+    var n = Number(raw);
+    if (!isFinite(n) || n < 0 || Math.floor(n) !== n) {
+      $('f-' + id).focus();
+      throw { message: label + ' phải là số nguyên không âm, hoặc để trống.' };
+    }
+    return n;
   }
 
   var lists = {};
@@ -254,6 +278,7 @@
     $('form-title').textContent = config.title;
     $('form-body').innerHTML = config.html;
     $('form-submit').textContent = config.submitLabel || 'Lưu';
+    $('form-modal').classList.toggle('modal--wide', !!config.wide);
     $('form-submit').disabled = false;
     $('form-error').hidden = true;
     $('form-scrim').hidden = false;
@@ -266,6 +291,7 @@
   function closeForm() {
     if (!formState) return;
     formState = null;
+    $('form-modal').classList.remove('modal--wide');
     $('form-modal').hidden = true;
     $('form-scrim').hidden = true;
     if ($('drawer').hidden && $('modal').hidden) {
@@ -316,71 +342,50 @@
 
   function openCreate(kind) {
     if (kind === 'flashcards') {
-      openForm({
-        title: 'Thêm bộ flashcard',
-        html: field('userId', 'ID chủ sở hữu', '', { type: 'number', hint: 'ID người dùng (xem ở màn Người dùng).' }) +
-          field('name', 'Tên bộ thẻ', '', { max: 200 }) +
-          field('description', 'Mô tả', '', { area: true, max: 2000 }) +
-          selectField('visibility', 'Hiển thị', 'PUBLIC', [['PUBLIC', 'Công khai'], ['PRIVATE', 'Riêng tư']]) +
-          field('cards', 'Các thẻ (tùy chọn)', '', {
-            area: true,
-            placeholder: 'Mỗi dòng một thẻ: thuật ngữ | định nghĩa',
-            hint: 'Có thể thêm thẻ sau trong màn chi tiết.'
-          }),
-        onSubmit: async function () {
-          var userId = number('userId', 'ID chủ sở hữu', 1);
-          required('name', 'tên bộ thẻ');
-          var cards = parseCards(val('cards'));
-          var detail = await A.api('/flashcard-sets', {
-            method: 'POST',
-            body: { userId: userId, name: val('name'), description: val('description'),
-              visibility: val('visibility'), cards: cards }
-          });
-          A.toast('Đã tạo bộ flashcard', 'ok');
-          load('flashcards');
-          return detail;
-        }
-      });
+      createFlashcardSet();
     } else if (kind === 'tests') {
       openForm({
         title: 'Thêm đề kiểm tra',
-        html: field('ownerUserId', 'ID chủ sở hữu', '', { type: 'number', hint: 'ID người dùng (xem ở màn Người dùng).' }) +
+        html: authorField('ownerUserId', 'Tác giả (ID người dùng)') +
           field('title', 'Tên đề', '', { max: 200 }) +
           field('description', 'Mô tả', '', { area: true, max: 2000 }) +
           field('minutes', 'Thời gian làm bài (phút)', '30', { type: 'number' }) +
           checkField('shuffleQuestions', 'Xáo trộn câu hỏi', false) +
           checkField('shuffleAnswers', 'Xáo trộn đáp án', false) +
-          checkField('showResults', 'Cho xem kết quả sau khi nộp', true),
+          checkField('showResults', 'Cho xem kết quả sau khi nộp', true) +
+          '<p class="author-note">Đề được tạo ở trạng thái nháp. Sau khi tạo, mở chi tiết đề để thêm câu hỏi ' +
+          'hoặc nhập câu hỏi từ tệp.</p>',
         onSubmit: async function () {
-          var owner = number('ownerUserId', 'ID chủ sở hữu', 1);
+          var ownerId = optionalAuthor('ownerUserId', 'Tác giả');
           required('title', 'tên đề');
           required('description', 'mô tả');
           var minutes = number('minutes', 'Thời gian', 1, 1440);
-          await A.api('/tests', {
+          var made = await A.api('/tests', {
             method: 'POST',
-            body: { ownerUserId: owner, title: val('title'), description: val('description'),
+            body: { ownerUserId: ownerId, title: val('title'), description: val('description'),
               durationSeconds: minutes * 60, shuffleQuestions: checked('shuffleQuestions'),
               shuffleAnswers: checked('shuffleAnswers'), showResults: checked('showResults') }
           });
           A.toast('Đã tạo đề (nháp). Thêm câu hỏi trong màn chi tiết.', 'ok');
           load('tests');
+          return made;
         }
       });
     } else {
       openForm({
         title: 'Thêm nhóm',
-        html: field('ownerUserId', 'ID chủ nhóm', '', { type: 'number', hint: 'ID người dùng, sẽ là thành viên đầu tiên (chủ nhóm).' }) +
+        html: authorField('ownerUserId', 'Chủ nhóm (ID người dùng)') +
           field('name', 'Tên nhóm', '', { max: 100 }) +
           field('description', 'Mô tả', '', { area: true, max: 500 }) +
           field('maxMembers', 'Số thành viên tối đa', '50', { type: 'number' }) +
           field('password', 'Mật khẩu nhóm (tùy chọn)', '', { max: 50, hint: 'Để trống nếu nhóm công khai.' }),
         onSubmit: async function () {
-          var owner = number('ownerUserId', 'ID chủ nhóm', 1);
+          var ownerId = optionalAuthor('ownerUserId', 'Chủ nhóm');
           required('name', 'tên nhóm');
           var max = number('maxMembers', 'Số thành viên tối đa', 2, 500);
           await A.api('/groups', {
             method: 'POST',
-            body: { ownerUserId: owner, name: val('name'), description: val('description'),
+            body: { ownerUserId: ownerId, name: val('name'), description: val('description'),
               maxMembers: max, password: val('password') }
           });
           A.toast('Đã tạo nhóm', 'ok');
@@ -390,16 +395,208 @@
     }
   }
 
+  // ------------------------------------------------------------------
+  // Nhap the flashcard: go tay hoac tu tep, co xem truoc va chinh sua
+  // ------------------------------------------------------------------
+
+  var FLASHCARD_HELP =
+    '<div class="format-help">Mỗi dòng một thẻ: <code>mặt trước|ảnh mặt trước|mặt sau|ảnh mặt sau</code>. ' +
+    'Ảnh là địa chỉ <code>http(s)://…</code>, <b>có thể để trống</b> (ví dụ <code>hello||xin chào|</code>). ' +
+    'Cũng chấp nhận <code>mặt trước|mặt sau</code> hoặc <code>mặt trước - mặt sau</code>. ' +
+    'Ảnh mọi định dạng (JPEG, PNG, GIF, WebP, BMP, TIFF…) được tải về và tự cắt vuông chính giữa.</div>';
+
+  /** Danh sach the co the sua: moi the 4 o (truoc, anh truoc, sau, anh sau) + nut xoa. */
+  function cardRows(cards) {
+    return cards.map(function (c, i) {
+      return '<li class="import-card" data-i="' + i + '">' +
+        '<div class="import-card__no">' + (i + 1) + '</div>' +
+        '<div><textarea data-f="term" maxlength="500" aria-label="Mặt trước thẻ ' + (i + 1) + '">' + esc(c.term) + '</textarea>' +
+        '<input class="img-url" data-f="frontImage" placeholder="Ảnh mặt trước (URL, tùy chọn)" value="' + esc(c.frontImage || '') + '"></div>' +
+        '<div><textarea data-f="definition" maxlength="2000" aria-label="Mặt sau thẻ ' + (i + 1) + '">' + esc(c.definition) + '</textarea>' +
+        '<input class="img-url" data-f="backImage" placeholder="Ảnh mặt sau (URL, tùy chọn)" value="' + esc(c.backImage || '') + '"></div>' +
+        '<button type="button" class="icon-btn" data-del="' + i + '" title="Bỏ thẻ này" aria-label="Bỏ thẻ ' + (i + 1) + '">' +
+        '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></li>';
+    }).join('');
+  }
+
+  function readCardRows(box) {
+    var out = [];
+    box.querySelectorAll('.import-card').forEach(function (row, i) {
+      function f(name) { return row.querySelector('[data-f="' + name + '"]').value.trim(); }
+      var term = f('term');
+      var definition = f('definition');
+      if (!term || !definition) {
+        throw { message: 'Thẻ ' + (i + 1) + ': mặt trước và mặt sau không được trống.' };
+      }
+      ['frontImage', 'backImage'].forEach(function (k) {
+        var v = f(k);
+        if (v && !/^https?:\/\//i.test(v)) {
+          throw { message: 'Thẻ ' + (i + 1) + ': ảnh phải bắt đầu bằng http:// hoặc https://.' };
+        }
+      });
+      out.push({ term: term, definition: definition, frontImage: f('frontImage') || null, backImage: f('backImage') || null });
+    });
+    return out;
+  }
+
+  /** Nhu readCardRows nhung khong bao loi: dung khi chi can giu lai noi dung dang go de ve lai. */
+  function readRowsLoose(box) {
+    var out = [];
+    box.querySelectorAll('.import-card').forEach(function (row) {
+      function f(name) { return row.querySelector('[data-f="' + name + '"]').value; }
+      out.push({ term: f('term'), definition: f('definition'), frontImage: f('frontImage'), backImage: f('backImage') });
+    });
+    return out;
+  }
+
+  /** Doc tep ve byte roi nho server dich thanh danh sach the (chua luu). */
+  async function previewFile(path, file) {
+    var buffer = await file.arrayBuffer();
+    return A.api(path + '?filename=' + encodeURIComponent(file.name), { method: 'POST', raw: buffer });
+  }
+
+  /** Giao dien "tep -> xem truoc -> sua" dung chung khi tao bo moi va khi them vao bo co san. */
+  function bindCardImport(preview) {
+    var box = $('import-list');
+    var summary = $('import-summary');
+    var cards = [];
+
+    function render() {
+      box.innerHTML = cardRows(cards);
+      summary.textContent = cards.length ? cards.length + ' thẻ sẽ được thêm. Có thể sửa trực tiếp hoặc bỏ từng thẻ.' : '';
+    }
+
+    $('import-file').addEventListener('change', async function (event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      summary.textContent = 'Đang đọc tệp…';
+      try {
+        var result = await previewFile('/flashcard-sets/import-preview', file);
+        cards = result.cards;
+        render();
+        A.toast('Đã đọc ' + cards.length + ' thẻ từ "' + file.name + '"', 'ok');
+      } catch (error) {
+        if (error.status === 401) return;
+        cards = [];
+        render();
+        summary.textContent = '';
+        formError(error.message || 'Không đọc được tệp.');
+      }
+      event.target.value = '';
+    });
+
+    $('import-text-apply').addEventListener('click', function () {
+      try {
+        cards = cards.concat(parseCards(val('cards')));
+        $('f-cards').value = '';
+        $('form-error').hidden = true;
+        render();
+      } catch (error) {
+        formError(error.message);
+      }
+    });
+
+    box.addEventListener('click', function (event) {
+      var del = event.target.closest('[data-del]');
+      if (!del) return;
+      // Giu cac sua doi dang go do: doc lai tung o (khong bao loi the trong) roi bo the duoc chon
+      cards = readRowsLoose(box);
+      cards.splice(Number(del.dataset.del), 1);
+      render();
+    });
+
+    preview.get = function () {
+      return box.querySelector('.import-card') ? readCardRows(box) : [];
+    };
+  }
+
+  var IMPORT_BLOCK = '<div class="field"><label for="f-cards">Nhập nhanh (dán văn bản)</label>' +
+    '<textarea id="f-cards" name="cards" rows="4" placeholder="cat|https://…/cat.jpg|con mèo|\nhello||xin chào|"></textarea>' +
+    '<div style="margin-top:6px"><button type="button" class="btn btn--outline btn--sm" id="import-text-apply">Thêm các dòng này vào danh sách</button></div></div>' +
+    '<div class="field"><label for="import-file">Hoặc nhập từ tệp (.txt, .md, .csv)</label>' +
+    '<div class="filedrop"><input type="file" id="import-file" accept=".txt,.md,.csv,text/plain,text/csv,text/markdown"></div></div>' +
+    '<p class="import-summary" id="import-summary" role="status"></p>' +
+    '<ul class="import-list" id="import-list"></ul>';
+
+  function createFlashcardSet() {
+    var preview = {};
+    openForm({
+      title: 'Thêm bộ flashcard',
+      wide: true,
+      html: authorField('userId', 'Tác giả (ID người dùng)') +
+        field('name', 'Tên bộ thẻ', '', { max: 200 }) +
+        field('description', 'Mô tả', '', { area: true, max: 2000 }) +
+        selectField('visibility', 'Hiển thị', 'PUBLIC', [['PUBLIC', 'Công khai'], ['PRIVATE', 'Riêng tư']]) +
+        FLASHCARD_HELP + IMPORT_BLOCK,
+      onSubmit: async function () {
+        var userId = optionalAuthor('userId', 'Tác giả');
+        required('name', 'tên bộ thẻ');
+        var cards = preview.get();
+        if (val('cards')) {
+          cards = cards.concat(parseCards(val('cards')));
+        }
+        var detail = await A.api('/flashcard-sets', {
+          method: 'POST',
+          body: { userId: userId, name: val('name'), description: val('description'),
+            visibility: val('visibility'), cards: cards }
+        });
+        A.toast('Đã tạo bộ flashcard' + (cards.length ? ' với ' + cards.length + ' thẻ' : ''), 'ok');
+        load('flashcards');
+        return detail;
+      }
+    });
+    bindCardImport(preview);
+  }
+
+  /** Them hang loat vao bo co san (tu o go hoac tep). */
+  function addCardsForm(setId) {
+    var preview = {};
+    openForm({
+      title: 'Thêm nhiều thẻ vào bộ #' + setId,
+      wide: true,
+      html: FLASHCARD_HELP + IMPORT_BLOCK,
+      submitLabel: 'Thêm thẻ',
+      onSubmit: async function () {
+        var cards = preview.get();
+        if (val('cards')) {
+          cards = cards.concat(parseCards(val('cards')));
+        }
+        if (!cards.length) throw { message: 'Chưa có thẻ nào để thêm.' };
+        await A.api('/flashcard-sets/' + setId + '/cards/bulk', { method: 'POST', body: { cards: cards } });
+        A.toast('Đã thêm ' + cards.length + ' thẻ', 'ok');
+        load('flashcards');
+        refreshDrawer('flashcards', setId);
+      }
+    });
+    bindCardImport(preview);
+  }
+
+  /** Cac dong "truoc|anh|sau|anh" -> danh sach the (cung quy tac voi server). */
   function parseCards(text) {
     var cards = [];
-    text.split('\n').forEach(function (line, i) {
-      line = line.trim();
-      if (!line) return;
-      var cut = line.indexOf('|');
-      if (cut < 1 || !line.slice(cut + 1).trim()) {
-        throw { message: 'Dòng ' + (i + 1) + ' sai dạng. Dùng: thuật ngữ | định nghĩa.' };
+    text.split('\n').forEach(function (raw, i) {
+      var line = raw.trim();
+      if (!line || line.charAt(0) === '#') return;
+      line = line.replace(/^(?:[-*+\u2022]\s+|\d+[).]\s+)/, '');
+      var parts;
+      if (line.indexOf('|') >= 0) {
+        parts = line.split('|').map(function (p) { return p.trim(); });
+        if (parts.length === 2) parts = [parts[0], '', parts[1], ''];
+        if (parts.length !== 4) {
+          throw { message: 'Dòng ' + (i + 1) + ': cần dạng "mặt trước|ảnh trước|mặt sau|ảnh sau" (ảnh có thể để trống).' };
+        }
+      } else {
+        var m = line.match(/^(.+?)\s[-\u2013\u2014]\s(.+)$/) || line.match(/^([^-]+)-(.+)$/);
+        if (!m) throw { message: 'Dòng ' + (i + 1) + ': cần "mặt trước|mặt sau" hoặc "mặt trước - mặt sau".' };
+        parts = [m[1].trim(), '', m[2].trim(), ''];
       }
-      cards.push({ term: line.slice(0, cut).trim(), definition: line.slice(cut + 1).trim() });
+      if (!parts[0] || !parts[2]) {
+        throw { message: 'Dòng ' + (i + 1) + ': mặt trước và mặt sau không được trống.' };
+      }
+      if ((parts[1] && !/^https?:\/\//i.test(parts[1])) || (parts[3] && !/^https?:\/\//i.test(parts[3]))) {
+        throw { message: 'Dòng ' + (i + 1) + ': ảnh phải bắt đầu bằng http:// hoặc https:// (hoặc để trống).' };
+      }
+      cards.push({ term: parts[0], definition: parts[2], frontImage: parts[1] || null, backImage: parts[3] || null });
     });
     return cards;
   }
@@ -557,12 +754,16 @@
         '<div class="detail-section"><h3>Thẻ (' + data.cards.length + ')</h3>' +
         '<ul class="mini-list">' + (data.cards.length ? data.cards.map(function (c) {
           return '<li class="mini-item"><div class="mini-item__body"><strong>' + esc(c.term) +
-            '</strong><small>' + esc(c.definition) + '</small></div><div class="row-actions">' +
+            '</strong><small>' + esc(c.definition) + '</small>' +
+            '<div class="card-images">' + imageSlot(s.id, c, 'front', 'Ảnh mặt trước') +
+            imageSlot(s.id, c, 'back', 'Ảnh mặt sau') + '</div></div><div class="row-actions">' +
             iconBtn('card-edit', 'data-card="' + c.id + '"', 'Sửa thẻ', 'i-edit') +
             iconBtn('card-del', 'data-card="' + c.id + '"', 'Xóa thẻ', 'i-trash') + '</div></li>';
         }).join('') : '<li class="muted small">Bộ này chưa có thẻ.</li>') + '</ul></div>';
+      loadThumbs(body);
       actions.innerHTML = '<button class="btn btn--primary" type="button" data-sub="card-add">' +
         '<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Thêm thẻ</button>' +
+        '<button class="btn btn--outline" type="button" data-sub="card-bulk">Thêm nhiều / từ tệp</button>' +
         '<button class="btn btn--outline" type="button" data-sub="edit">Sửa bộ thẻ</button>';
       body._cards = data.cards;
     } else if (kind === 'tests') {
@@ -587,6 +788,7 @@
         }).join('') : '<li class="muted small">Đề này chưa có câu hỏi.</li>') + '</ul></div>';
       actions.innerHTML = '<button class="btn btn--primary" type="button" data-sub="q-add">' +
         '<svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>Thêm câu hỏi</button>' +
+        '<button class="btn btn--outline" type="button" data-sub="q-import">Nhập từ tệp</button>' +
         '<button class="btn btn--outline" type="button" data-sub="edit">Sửa đề</button>';
       body._questions = data.questions;
     } else {
@@ -636,6 +838,12 @@
       openEdit(kind, id);
     } else if (act === 'card-add') {
       cardForm(id, null);
+    } else if (act === 'card-bulk') {
+      addCardsForm(id);
+    } else if (act === 'img-set' || act === 'img-url' || act === 'img-del') {
+      imageAction(act, id, Number(button.dataset.card), button.dataset.side);
+    } else if (act === 'q-import') {
+      importQuestionsForm(id);
     } else if (act === 'card-edit') {
       cardForm(id, (body._cards || []).filter(function (c) { return c.id === Number(button.dataset.card); })[0]);
     } else if (act === 'card-del') {
@@ -672,19 +880,103 @@
     openForm({
       title: card ? 'Sửa thẻ' : 'Thêm thẻ',
       html: field('term', 'Thuật ngữ (mặt trước)', card ? card.term : '', { max: 500 }) +
-        field('definition', 'Định nghĩa (mặt sau)', card ? card.definition : '', { area: true, max: 2000 }),
+        field('frontImage', 'Ảnh mặt trước (URL, tùy chọn)', '', {
+          placeholder: 'https://…', hint: card ? 'Để trống để giữ ảnh hiện tại.' : 'Server tải ảnh về và cắt vuông chính giữa.' }) +
+        field('definition', 'Định nghĩa (mặt sau)', card ? card.definition : '', { area: true, max: 2000 }) +
+        field('backImage', 'Ảnh mặt sau (URL, tùy chọn)', '', {
+          placeholder: 'https://…', hint: card ? 'Để trống để giữ ảnh hiện tại.' : '' }),
       onSubmit: async function () {
         required('term', 'thuật ngữ');
         required('definition', 'định nghĩa');
+        [['frontImage', 'ảnh mặt trước'], ['backImage', 'ảnh mặt sau']].forEach(function (k) {
+          if (val(k[0]) && !/^https?:\/\//i.test(val(k[0]))) {
+            $('f-' + k[0]).focus();
+            throw { message: 'Địa chỉ ' + k[1] + ' phải bắt đầu bằng http:// hoặc https://.' };
+          }
+        });
         await A.api('/flashcard-sets/' + setId + '/cards' + (card ? '/' + card.id : ''), {
           method: card ? 'PUT' : 'POST',
-          body: { term: val('term'), definition: val('definition') }
+          body: { term: val('term'), definition: val('definition'),
+            frontImage: val('frontImage') || null, backImage: val('backImage') || null }
         });
         A.toast('Đã lưu thẻ', 'ok');
         load('flashcards');
         refreshDrawer('flashcards', setId);
       }
     });
+  }
+
+  // ------------------------------------------------------------------
+  // Anh cua the: xem, tai len, lay tu URL, xoa
+  // ------------------------------------------------------------------
+
+  function imageSlot(setId, card, side, label) {
+    var has = side === 'front' ? card.hasFrontImage : card.hasBackImage;
+    var attrs = 'data-card="' + card.id + '" data-side="' + side + '"';
+    return '<div><small>' + esc(label) + '</small>' +
+      (has
+        ? '<div class="card-thumb__box"><img alt="' + esc(label) + '" data-thumb="/flashcard-sets/' + setId +
+          '/cards/' + card.id + '/image/' + side + '"></div>'
+        : '<div class="card-thumb__empty">Chưa có</div>') +
+      '<div class="image-actions">' +
+      '<button type="button" class="btn btn--outline btn--sm" data-sub="img-set" ' + attrs + '>' + (has ? 'Đổi' : 'Tải lên') + '</button>' +
+      '<button type="button" class="btn btn--outline btn--sm" data-sub="img-url" ' + attrs + '>Từ URL</button>' +
+      (has ? '<button type="button" class="btn btn--ghost btn--sm" data-sub="img-del" ' + attrs + '>Xóa</button>' : '') +
+      '</div></div>';
+  }
+
+  /** Anh can header Authorization nen tai bang fetch roi gan blob vao <img>. */
+  function loadThumbs(root) {
+    root.querySelectorAll('img[data-thumb]').forEach(function (img) {
+      A.api(img.dataset.thumb, { blob: true }).then(function (blob) {
+        if (blob) img.src = URL.createObjectURL(blob);
+      }).catch(function () { img.alt = 'Không tải được ảnh'; });
+    });
+  }
+
+  function pickFile(accept) {
+    return new Promise(function (resolve) {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = accept;
+      input.addEventListener('change', function () { resolve(input.files[0] || null); });
+      input.click();
+    });
+  }
+
+  async function imageAction(act, setId, cardId, side) {
+    var base = '/flashcard-sets/' + setId + '/cards/' + cardId + '/image/' + side;
+    try {
+      if (act === 'img-set') {
+        var file = await pickFile('image/*');
+        if (!file) return;
+        await A.api(base, { method: 'PUT', raw: await file.arrayBuffer() });
+        A.toast('Đã cập nhật ảnh (cắt vuông chính giữa)', 'ok');
+      } else if (act === 'img-url') {
+        var url = await A.openModal({
+          title: 'Lấy ảnh từ địa chỉ',
+          desc: 'Ảnh được tải về, cắt vuông chính giữa và lưu cùng thẻ.',
+          confirmLabel: 'Lấy ảnh',
+          input: { label: 'Địa chỉ ảnh (http/https)', placeholder: 'https://…', maxlength: 2000 }
+        });
+        if (url === null) return;
+        if (!/^https?:\/\//i.test(url.trim())) {
+          A.toast('Địa chỉ ảnh phải bắt đầu bằng http:// hoặc https://', 'error');
+          return;
+        }
+        await A.api(base + '/url', { method: 'POST', body: { url: url.trim() } });
+        A.toast('Đã cập nhật ảnh', 'ok');
+      } else {
+        var ok = await A.openModal({ title: 'Xóa ảnh này?', desc: '', confirmLabel: 'Xóa', danger: true });
+        if (ok === null) return;
+        await A.api(base, { method: 'DELETE' });
+        A.toast('Đã xóa ảnh', 'ok');
+      }
+      load('flashcards');
+      refreshDrawer('flashcards', setId);
+    } catch (error) {
+      if (error.status !== 401) A.toast(error.message, 'error');
+    }
   }
 
   function optionRow(index, text, correct, group) {
@@ -729,6 +1021,165 @@
         A.toast('Đã lưu câu hỏi', 'ok');
         load('tests');
         refreshDrawer('tests', testId);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Nhap cau hoi tu tep: xem truoc, sua noi dung, doi/xoa dap an roi moi luu
+  // ------------------------------------------------------------------
+
+  var QUESTION_HELP =
+    '<div class="format-help">Hỗ trợ <b>.csv, .tsv, .txt, .xlsx, .docx, .pdf</b> (cùng bộ đọc với app). ' +
+    'Bảng: cột <code>Câu hỏi, A, B, C, D, Đáp án</code> (đáp án là chữ A–D hoặc nội dung đáp án). ' +
+    'Văn bản: <code>Câu 1: …</code>, các dòng <code>A. …</code>, và <code>Đáp án: B</code> hoặc đánh dấu <code>*</code> / <code>(đúng)</code>. ' +
+    'Sau khi đọc, bạn có thể sửa câu hỏi, đổi đáp án đúng, xóa đáp án hoặc bỏ cả câu trước khi lưu.</div>';
+
+  function questionCard(q, n) {
+    var group = 'iq' + n + '-' + Date.now();
+    return '<li class="import-question" data-q>' +
+      '<div class="import-question__head"><strong>' + n + '.</strong>' +
+      '<textarea data-qc aria-label="Nội dung câu ' + n + '">' + esc(q.content) + '</textarea>' +
+      '<button type="button" class="icon-btn" data-qdel title="Bỏ câu này" aria-label="Bỏ câu ' + n + '">' +
+      '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></div>' +
+      '<div class="options-editor">' + q.options.map(function (o, i) {
+        return '<div class="option-row" data-o>' +
+          '<input type="radio" name="' + group + '"' + (o.correct ? ' checked' : '') + ' aria-label="Đáp án đúng">' +
+          '<input type="text" class="opt-text" value="' + esc(o.content) + '" aria-label="Đáp án ' + (i + 1) + '">' +
+          '<button type="button" class="icon-btn" data-odel title="Xóa đáp án" aria-label="Xóa đáp án ' + (i + 1) + '">' +
+          '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button></div>';
+      }).join('') +
+      '</div><div><button type="button" class="btn btn--ghost btn--sm" data-oadd>+ Thêm đáp án</button></div>' +
+      '<div class="problem" data-problem hidden></div></li>';
+  }
+
+  /** Doc lai tu giao dien (khong bao loi). */
+  function readQuestions(box) {
+    var out = [];
+    box.querySelectorAll('[data-q]').forEach(function (li) {
+      var options = [];
+      li.querySelectorAll('[data-o]').forEach(function (row) {
+        options.push({ content: row.querySelector('.opt-text').value.trim(),
+          correct: row.querySelector('input[type="radio"]').checked });
+      });
+      out.push({ content: li.querySelector('[data-qc]').value.trim(), options: options });
+    });
+    return out;
+  }
+
+  /** Loc bo dap an trong, kiem tra tung cau; tra ve {ok, questions, firstBad}. */
+  function validateQuestions(box) {
+    var raw = readQuestions(box);
+    var questions = [];
+    var firstBad = null;
+    box.querySelectorAll('[data-q]').forEach(function (li, i) {
+      var q = raw[i];
+      var opts = q.options.filter(function (o) { return o.content; });
+      var problem = '';
+      if (!q.content) problem = 'Câu hỏi đang trống.';
+      else if (opts.length < 2) problem = 'Cần ít nhất 2 đáp án.';
+      else if (opts.filter(function (o) { return o.correct; }).length !== 1) problem = 'Cần chọn đúng 1 đáp án đúng (đáp án đó phải có nội dung).';
+      var node = li.querySelector('[data-problem]');
+      node.hidden = !problem;
+      node.textContent = problem ? 'Câu ' + (i + 1) + ': ' + problem : '';
+      li.classList.toggle('import-question--bad', !!problem);
+      if (problem && !firstBad) firstBad = li;
+      questions.push({ content: q.content, options: opts });
+    });
+    return { ok: !firstBad, questions: questions, firstBad: firstBad };
+  }
+
+  function importQuestionsForm(testId) {
+    var questions = [];
+    openForm({
+      title: 'Nhập câu hỏi vào đề #' + testId,
+      wide: true,
+      submitLabel: 'Lưu các câu hỏi',
+      html: QUESTION_HELP +
+        '<div class="field"><label for="import-file">Chọn tệp câu hỏi</label>' +
+        '<div class="filedrop"><input type="file" id="import-file" ' +
+        'accept=".csv,.tsv,.txt,.xlsx,.docx,.pdf"></div></div>' +
+        '<p class="import-summary" id="import-summary" role="status"></p>' +
+        '<ul class="import-list" id="import-list"></ul>' +
+        '<div class="muted small">Hoặc <button type="button" class="btn btn--ghost btn--sm" id="q-blank">thêm một câu trống</button></div>',
+      onSubmit: async function () {
+        var box = $('import-list');
+        var check = validateQuestions(box);
+        if (!box.querySelector('[data-q]')) throw { message: 'Chưa có câu hỏi nào. Chọn tệp để đọc câu hỏi.' };
+        if (!check.ok) {
+          check.firstBad.scrollIntoView({ block: 'center' });
+          throw { message: 'Còn câu chưa hợp lệ (viền đỏ). Sửa hoặc bỏ các câu đó rồi lưu lại.' };
+        }
+        await A.api('/tests/' + testId + '/questions/bulk', { method: 'POST', body: { questions: check.questions } });
+        A.toast('Đã thêm ' + check.questions.length + ' câu hỏi', 'ok');
+        load('tests');
+        refreshDrawer('tests', testId);
+      }
+    });
+
+    var box = $('import-list');
+    var summary = $('import-summary');
+
+    function render(skipped, format) {
+      box.innerHTML = questions.map(function (q, i) { return questionCard(q, i + 1); }).join('');
+      summary.textContent = questions.length
+        ? questions.length + ' câu hỏi' + (format ? ' (đọc từ ' + format + ')' : '') +
+          (skipped ? ' · bỏ qua ' + skipped + ' dòng không hợp lệ' : '') + '. Có thể sửa trực tiếp trước khi lưu.'
+        : '';
+    }
+
+    $('import-file').addEventListener('change', async function (event) {
+      var file = event.target.files[0];
+      if (!file) return;
+      summary.textContent = 'Đang đọc tệp…';
+      try {
+        var result = await previewFile('/tests/import-preview', file);
+        if (!result.questions.length) {
+          questions = [];
+          render();
+          formError('Không tìm thấy câu hỏi nào trong tệp. Kiểm tra lại định dạng (xem hướng dẫn ở trên).');
+          return;
+        }
+        questions = result.questions;
+        $('form-error').hidden = true;
+        render(result.skipped, result.format);
+      } catch (error) {
+        if (error.status === 401) return;
+        questions = [];
+        render();
+        formError(error.message || 'Không đọc được tệp.');
+      }
+      event.target.value = '';
+    });
+
+    $('q-blank').addEventListener('click', function () {
+      questions = readQuestions(box);
+      questions.push({ content: '', options: [{ content: '', correct: true }, { content: '', correct: false }] });
+      render();
+    });
+
+    box.addEventListener('click', function (event) {
+      var t = event.target;
+      if (t.closest('[data-qdel]')) {
+        var li = t.closest('[data-q]');
+        questions = readQuestions(box);
+        questions.splice(Array.prototype.indexOf.call(box.children, li), 1);
+        render();
+      } else if (t.closest('[data-odel]')) {
+        var row = t.closest('[data-o]');
+        var wasCorrect = row.querySelector('input[type="radio"]').checked;
+        var qi = Array.prototype.indexOf.call(box.children, t.closest('[data-q]'));
+        var oi = Array.prototype.indexOf.call(row.parentNode.children, row);
+        questions = readQuestions(box);
+        questions[qi].options.splice(oi, 1);
+        // Xoa dung dap an dang la dap an dung: phai chon lai, khong tu doan thay
+        if (wasCorrect) questions[qi].options.forEach(function (o) { o.correct = false; });
+        render();
+      } else if (t.closest('[data-oadd]')) {
+        var qj = Array.prototype.indexOf.call(box.children, t.closest('[data-q]'));
+        questions = readQuestions(box);
+        questions[qj].options.push({ content: '', correct: false });
+        render();
       }
     });
   }

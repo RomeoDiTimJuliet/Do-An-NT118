@@ -157,8 +157,14 @@
     options = options || {};
 
     var headers = {};
-    if (options.body) {
+    var body;
+    if (options.raw) {
+      // Gui nguyen byte tep (anh, tep nhap): khong boc JSON
+      headers['Content-Type'] = 'application/octet-stream';
+      body = options.raw;
+    } else if (options.body) {
       headers['Content-Type'] = 'application/json';
+      body = JSON.stringify(options.body);
     }
     if (state.token) {
       headers['Authorization'] = 'Bearer ' + state.token;
@@ -170,10 +176,15 @@
       response = await fetch(API + path, {
         method: options.method || 'GET',
         headers: headers,
-        body: options.body ? JSON.stringify(options.body) : undefined
+        body: body
       });
     } catch (networkError) {
       throw new ApiError(0, 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
+    }
+
+    // Tai anh (can header Authorization nen khong dung duoc <img src> truc tiep)
+    if (options.blob && response.ok) {
+      return response.blob();
     }
 
     var payload = null;
@@ -191,6 +202,11 @@
         response.status,
         (payload && payload.message) || 'Máy chủ trả về lỗi ' + response.status
       );
+    }
+
+    // Tra ve kem canh bao (vd. anh khong tai duoc) de man hinh noi dung hien cho nguoi dung
+    if (payload && payload.data && payload.data.warnings && payload.data.warnings.length) {
+      payload.data.warnings.forEach(function (w) { toast(w, 'error'); });
     }
 
     return payload ? payload.data : null;

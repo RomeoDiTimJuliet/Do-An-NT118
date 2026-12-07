@@ -37,6 +37,8 @@
 		<jjwt.version>0.12.6</jjwt.version>
 		<yubico-webauthn.version>2.10.1</yubico-webauthn.version>
 		<upokecenter-cbor.version>4.5.6</upokecenter-cbor.version>
+		<twelvemonkeys.version>3.12.0</twelvemonkeys.version>
+		<pdfbox.version>3.0.5</pdfbox.version>
 	</properties>
 
 	<dependencies>
@@ -133,6 +135,23 @@
 			<groupId>com.upokecenter</groupId>
 			<artifactId>cbor</artifactId>
 			<version>${upokecenter-cbor.version}</version>
+		</dependency>
+
+		<!-- Webadmin nhap noi dung: doc anh WebP / JPEG CMYK (ImageIO khong co san) va tep PDF. -->
+		<dependency>
+			<groupId>com.twelvemonkeys.imageio</groupId>
+			<artifactId>imageio-webp</artifactId>
+			<version>${twelvemonkeys.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.twelvemonkeys.imageio</groupId>
+			<artifactId>imageio-jpeg</artifactId>
+			<version>${twelvemonkeys.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.pdfbox</groupId>
+			<artifactId>pdfbox</artifactId>
+			<version>${pdfbox.version}</version>
 		</dependency>
 
 	</dependencies>

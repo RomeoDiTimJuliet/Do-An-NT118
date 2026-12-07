@@ -1,7 +1,14 @@
 package com.example.demo.controller;
 
 import com.example.demo.dto.ApiResponse;
+import com.example.demo.dto.admin.ContentDtos.CardBulk;
+import com.example.demo.dto.admin.ContentDtos.CardImportPreview;
 import com.example.demo.dto.admin.ContentDtos.CardInput;
+import com.example.demo.dto.admin.ContentDtos.ImageUrlRequest;
+import com.example.demo.dto.admin.ContentDtos.OptionInput;
+import com.example.demo.dto.admin.ContentDtos.ParsedQuestion;
+import com.example.demo.dto.admin.ContentDtos.QuestionBulk;
+import com.example.demo.dto.admin.ContentDtos.TestImportPreview;
 import com.example.demo.dto.admin.ContentDtos.FlashcardSetCreate;
 import com.example.demo.dto.admin.ContentDtos.FlashcardSetDetail;
 import com.example.demo.dto.admin.ContentDtos.FlashcardSetRow;
@@ -17,11 +24,18 @@ import com.example.demo.dto.admin.ContentDtos.TestDetail;
 import com.example.demo.dto.admin.ContentDtos.TestRow;
 import com.example.demo.dto.admin.ContentDtos.TestUpdate;
 import com.example.demo.dto.admin.PageResponse;
+import com.example.demo.service.AdminFlashcardImportParser;
 import com.example.demo.service.AdminFlashcardService;
+import com.example.demo.service.AdminTestImportParser;
 import com.example.demo.service.AdminGroupService;
 import com.example.demo.service.AdminTestService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -70,10 +84,29 @@ public class AdminContentController {
         return ok("Chi tiết bộ flashcard", flashcards.get(id));
     }
 
+    /** {@code userId} bo trong = "StudyY Official". Cac the co the kem URL anh (tai ve, cat vuong). */
     @PostMapping("/flashcard-sets")
     public ResponseEntity<ApiResponse<FlashcardSetDetail>> createFlashcardSet(
             @Valid @RequestBody FlashcardSetCreate request, Authentication auth) {
-        return created("Đã tạo bộ flashcard", flashcards.create(request, auth.getName()));
+        var made = flashcards.create(request, auth.getName());
+        List<String> warnings = request.cards() == null ? List.of()
+                : flashcards.attachImages(made.cardIds(), request.cards());
+        return created("Đã tạo bộ flashcard", flashcards.get(made.setId()).withWarnings(warnings));
+    }
+
+    /** Doc tep .txt/.md/.csv (body la byte tep) thanh danh sach the de xem lai truoc khi luu. */
+    @PostMapping("/flashcard-sets/import-preview")
+    public ResponseEntity<ApiResponse<CardImportPreview>> previewFlashcardImport(
+            @RequestParam String filename, HttpServletRequest request) throws IOException {
+        byte[] body;
+        List<CardInput> cards;
+        try {
+            body = readBody(request, AdminFlashcardImportParser.MAX_BYTES);
+            cards = AdminFlashcardImportParser.parse(filename, body);
+        } catch (IOException e) {
+            throw new IllegalArgumentException(e.getMessage() == null ? "Không đọc được tệp" : e.getMessage());
+        }
+        return ok("Đã đọc " + cards.size() + " thẻ", new CardImportPreview(cards, extension(filename)));
     }
 
     @PutMapping("/flashcard-sets/{id}")
@@ -91,14 +124,61 @@ public class AdminContentController {
     @PostMapping("/flashcard-sets/{id}/cards")
     public ResponseEntity<ApiResponse<FlashcardSetDetail>> addCard(
             @PathVariable long id, @Valid @RequestBody CardInput request, Authentication auth) {
-        return created("Đã thêm thẻ", flashcards.addCard(id, request, auth.getName()));
+        return addCards(id, new CardBulk(List.of(request)), auth);
+    }
+
+    /** Them nhieu the mot lan (nhap tu tep), kem anh theo URL. */
+    @PostMapping("/flashcard-sets/{id}/cards/bulk")
+    public ResponseEntity<ApiResponse<FlashcardSetDetail>> addCards(
+            @PathVariable long id, @Valid @RequestBody CardBulk request, Authentication auth) {
+        var made = flashcards.addCards(id, request.cards(), auth.getName());
+        List<String> warnings = flashcards.attachImages(made.cardIds(), request.cards());
+        return created("Đã thêm " + request.cards().size() + " thẻ", flashcards.get(id).withWarnings(warnings));
     }
 
     @PutMapping("/flashcard-sets/{id}/cards/{cardId}")
     public ResponseEntity<ApiResponse<FlashcardSetDetail>> updateCard(
             @PathVariable long id, @PathVariable long cardId,
             @Valid @RequestBody CardInput request, Authentication auth) {
-        return ok("Đã cập nhật thẻ", flashcards.updateCard(id, cardId, request, auth.getName()));
+        FlashcardSetDetail detail = flashcards.updateCard(id, cardId, request, auth.getName());
+        List<String> warnings = flashcards.attachImages(List.of(cardId, cardId),
+                List.of(new CardInput(request.term(), request.definition(), request.frontImage(), null),
+                        new CardInput(request.term(), request.definition(), null, request.backImage())));
+        return ok("Đã cập nhật thẻ", warnings.isEmpty() ? flashcards.get(id) : flashcards.get(id).withWarnings(warnings));
+    }
+
+    /** Xem anh da luu cua the (JPEG vuong). */
+    @GetMapping("/flashcard-sets/{id}/cards/{cardId}/image/{side}")
+    public ResponseEntity<byte[]> cardImage(
+            @PathVariable long id, @PathVariable long cardId, @PathVariable String side) {
+        return ResponseEntity.ok()
+                .contentType(org.springframework.http.MediaType.IMAGE_JPEG)
+                .header("Cache-Control", "no-store")
+                .body(flashcards.image(id, cardId, side));
+    }
+
+    /** Tai anh len: body la byte anh (JPEG, PNG, GIF, BMP, WebP, TIFF...). Server cat vuong chinh giua. */
+    @PutMapping("/flashcard-sets/{id}/cards/{cardId}/image/{side}")
+    public ResponseEntity<ApiResponse<FlashcardSetDetail>> uploadCardImage(
+            @PathVariable long id, @PathVariable long cardId, @PathVariable String side,
+            HttpServletRequest request, Authentication auth) throws IOException {
+        byte[] body = readBody(request, 15 * 1024 * 1024);
+        return ok("Đã cập nhật ảnh", flashcards.setImage(id, cardId, side, body, auth.getName()));
+    }
+
+    /** Lay anh tu URL (http/https). */
+    @PostMapping("/flashcard-sets/{id}/cards/{cardId}/image/{side}/url")
+    public ResponseEntity<ApiResponse<FlashcardSetDetail>> cardImageFromUrl(
+            @PathVariable long id, @PathVariable long cardId, @PathVariable String side,
+            @Valid @RequestBody ImageUrlRequest request, Authentication auth) {
+        return ok("Đã cập nhật ảnh",
+                flashcards.setImageFromUrl(id, cardId, side, request.url(), auth.getName()));
+    }
+
+    @DeleteMapping("/flashcard-sets/{id}/cards/{cardId}/image/{side}")
+    public ResponseEntity<ApiResponse<FlashcardSetDetail>> deleteCardImage(
+            @PathVariable long id, @PathVariable long cardId, @PathVariable String side, Authentication auth) {
+        return ok("Đã xóa ảnh", flashcards.removeImage(id, cardId, side, auth.getName()));
     }
 
     @DeleteMapping("/flashcard-sets/{id}/cards/{cardId}")
@@ -138,6 +218,33 @@ public class AdminContentController {
     public ResponseEntity<ApiResponse<Void>> deleteTest(@PathVariable long id, Authentication auth) {
         tests.delete(id, auth.getName());
         return ok("Đã xóa đề", null);
+    }
+
+    /** Doc tep .csv/.tsv/.txt/.xlsx/.docx/.pdf thanh danh sach cau hoi de xem lai truoc khi luu. */
+    @PostMapping("/tests/import-preview")
+    public ResponseEntity<ApiResponse<TestImportPreview>> previewTestImport(
+            @RequestParam String filename, HttpServletRequest request) throws IOException {
+        AdminTestImportParser.ParseResult parsed;
+        try {
+            byte[] body = readBody(request, AdminTestImportParser.MAX_FILE_BYTES);
+            parsed = AdminTestImportParser.parse(body, filename);
+        } catch (IOException e) {
+            throw new IllegalArgumentException(e.getMessage() == null ? "Không đọc được tệp" : e.getMessage());
+        }
+        List<ParsedQuestion> questions = new ArrayList<>();
+        for (AdminTestImportParser.Item item : parsed.getQuestions()) {
+            questions.add(toParsed(item));
+        }
+        return ok("Đã đọc " + questions.size() + " câu hỏi",
+                new TestImportPreview(questions, parsed.getSkippedRows(), parsed.getFormat()));
+    }
+
+    /** Them nhieu cau hoi mot lan (tat ca hoac khong). */
+    @PostMapping("/tests/{id}/questions/bulk")
+    public ResponseEntity<ApiResponse<TestDetail>> addQuestions(
+            @PathVariable long id, @Valid @RequestBody QuestionBulk request, Authentication auth) {
+        return created("Đã thêm " + request.questions().size() + " câu hỏi",
+                tests.addQuestions(id, request.questions(), auth.getName()));
     }
 
     @PostMapping("/tests/{id}/questions")
@@ -202,5 +309,36 @@ public class AdminContentController {
     public ResponseEntity<ApiResponse<GroupDetail>> unblock(
             @PathVariable long id, @PathVariable long userId, Authentication auth) {
         return ok("Đã bỏ chặn", groups.unblock(id, userId, auth.getName()));
+    }
+
+    // ------------------------------------------------------------ tien ich
+
+    private static byte[] readBody(HttpServletRequest request, int maxBytes) throws IOException {
+        if (request.getContentLengthLong() > maxBytes) {
+            throw new IllegalArgumentException("Tệp tối đa " + (maxBytes / (1024 * 1024)) + " MB");
+        }
+        // Doc toi da MAX+1 byte: du de phat hien tep qua lon ma khong nap het vao RAM.
+        byte[] body = request.getInputStream().readNBytes(maxBytes + 1);
+        if (body.length > maxBytes) {
+            throw new IllegalArgumentException("Tệp tối đa " + (maxBytes / (1024 * 1024)) + " MB");
+        }
+        return body;
+    }
+
+    private static String extension(String filename) {
+        int dot = filename == null ? -1 : filename.lastIndexOf('.');
+        return dot < 0 ? "" : filename.substring(dot + 1).toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private static ParsedQuestion toParsed(AdminTestImportParser.Item item) {
+        String[] texts = {item.getChoiceA(), item.getChoiceB(), item.getChoiceC(), item.getChoiceD()};
+        int correct = AdminTestImportParser.letterToIndex(item.getCorrectAnswer());
+        List<OptionInput> options = new ArrayList<>();
+        for (int i = 0; i < texts.length; i++) {
+            if (texts[i] != null && !texts[i].isBlank()) {
+                options.add(new OptionInput(texts[i].trim(), i == correct));
+            }
+        }
+        return new ParsedQuestion(item.getQuestionTitle(), options);
     }
 }

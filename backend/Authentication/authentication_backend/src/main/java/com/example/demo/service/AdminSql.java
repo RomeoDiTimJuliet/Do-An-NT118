@@ -21,7 +21,42 @@ final class AdminSql {
 
     private static final String ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
+    /**
+     * Tac gia "StudyY Official": id 0. Khong tai khoan that nao co id 0 (identity bat dau tu 1,
+     * JWT tu choi id <= 0) nen noi dung nay chi quan tri vien sua duoc. Cac bang noi dung khong co
+     * khoa ngoai toi {@code users} nen luu thang 0.
+     */
+    static final long OFFICIAL_USER_ID = 0L;
+    static final String OFFICIAL_NAME = "StudyY Official";
+
     private AdminSql() {
+    }
+
+    /** Bieu thuc SQL ten tac gia: Official cho id 0, con lai la ho ten trong bang users. */
+    static String ownerName(String idColumn) {
+        return "(CASE WHEN " + idColumn + " = " + OFFICIAL_USER_ID + " THEN '" + OFFICIAL_NAME + "' ELSE "
+                + "(SELECT trim(concat(u.last_name, ' ', u.first_name)) FROM users u WHERE u.id = "
+                + idColumn + ") END)";
+    }
+
+    /** Id tac gia: null = Official; con lai phai la nguoi dung co that. */
+    static long resolveOwner(JdbcTemplate jdbc, Long userId) {
+        if (userId == null || userId == OFFICIAL_USER_ID) {
+            return OFFICIAL_USER_ID;
+        }
+        Integer n = jdbc.queryForObject("SELECT COUNT(*) FROM users WHERE id = ?", Integer.class, userId);
+        if (n == null || n == 0) {
+            throw new IllegalArgumentException("Không có người dùng #" + userId);
+        }
+        return userId;
+    }
+
+    static boolean isWebUrl(String value) {
+        if (value == null) {
+            return false;
+        }
+        String v = value.trim().toLowerCase(Locale.ROOT);
+        return v.startsWith("http://") || v.startsWith("https://");
     }
 
     /** Dieu kien WHERE kem tham so. */

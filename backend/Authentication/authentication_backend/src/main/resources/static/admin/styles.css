@@ -1516,3 +1516,243 @@ svg {
 .mini-item .row-actions {
   flex: none;
 }
+
+
+/* ---------------- Nhap noi dung: tep, anh, xem truoc ---------------- */
+
+.modal--wide {
+  width: min(860px, calc(100vw - 32px));
+}
+
+.field select {
+  width: 100%;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--s1);
+  margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.tab {
+  padding: 8px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-weight: 500;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.author-note {
+  margin: 0 0 var(--s3);
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.filedrop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.filedrop input[type="file"] {
+  max-width: 100%;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.format-help {
+  margin: 0 0 var(--s3);
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.format-help code {
+  color: var(--text);
+  font-size: 12.5px;
+}
+
+.import-summary {
+  margin: 0 0 var(--s3);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.import-list {
+  display: grid;
+  gap: var(--s2);
+  max-height: 46vh;
+  margin: 0 0 var(--s3);
+  padding: 0 2px 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.import-card {
+  display: grid;
+  grid-template-columns: 28px 1fr 1fr auto;
+  gap: var(--s2);
+  align-items: start;
+  padding: 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.import-card__no {
+  padding-top: 9px;
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.import-card input,
+.import-card textarea {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.import-card textarea {
+  min-height: 54px;
+  resize: vertical;
+}
+
+.import-card .img-url {
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.import-question {
+  display: grid;
+  gap: var(--s2);
+  padding: 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.import-question__head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+}
+
+.import-question__head textarea {
+  flex: 1 1 auto;
+  min-height: 54px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.import-question .option-row input[type="text"] {
+  min-height: 34px;
+}
+
+.import-question--bad {
+  border-color: #F87171;
+}
+
+.import-question .problem {
+  color: #FCA5A5;
+  font-size: 12.5px;
+}
+
+.card-thumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: 6px;
+}
+
+.card-thumb__box {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  background: var(--bg-deep);
+}
+
+.card-thumb__box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-thumb__empty {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-sm);
+  color: var(--text-3);
+  font-size: 11px;
+  text-align: center;
+}
+
+.card-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  margin-top: 6px;
+}
+
+.card-images small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.btn--sm {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .import-card {
+    grid-template-columns: 1fr;
+  }
+}

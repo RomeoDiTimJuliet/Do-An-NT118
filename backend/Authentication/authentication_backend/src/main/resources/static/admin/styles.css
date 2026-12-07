@@ -1795,6 +1795,29 @@ svg {
   height: auto;
 }
 
+/* svg { stroke: currentColor } la luat cua bieu tuong: o day no vien trang quanh chu va mieng bieu do */
+.chart text,
+.pie text,
+.chart rect,
+.chart circle,
+.chart path,
+.pie path,
+.pie circle {
+  stroke: none;
+}
+
+.chart text,
+.pie text {
+  font-family: var(--sans);
+  font-weight: 400;
+  paint-order: normal;
+}
+
+.pie path {
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
+
 .chart .axis,
 .chart .grid {
   stroke: var(--border-soft);
@@ -1804,11 +1827,13 @@ svg {
 .chart-lab {
   fill: var(--text-3);
   font-size: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .chart-val {
   fill: var(--text-2);
   font-size: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .pie-wrap {
@@ -1831,6 +1856,7 @@ svg {
   fill: var(--text);
   font-family: var(--mono);
   font-size: 20px;
+  font-weight: 500;
 }
 
 .donut-sub {

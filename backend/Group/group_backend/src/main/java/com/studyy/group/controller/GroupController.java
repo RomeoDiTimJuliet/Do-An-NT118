@@ -11,6 +11,7 @@ import com.studyy.group.dto.GroupDtos.MemberView;
 import com.studyy.group.dto.GroupDtos.MessageView;
 import com.studyy.group.dto.GroupDtos.SendMessageRequest;
 import com.studyy.group.service.GroupService;
+import com.studyy.group.service.DeviceService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -37,9 +38,29 @@ import java.util.List;
 public class GroupController {
 
     private final GroupService service;
+    private final DeviceService devices;
 
-    public GroupController(GroupService service) {
+    public GroupController(GroupService service, DeviceService devices) {
         this.service = service;
+        this.devices = devices;
+    }
+
+    public record DeviceRequest(@jakarta.validation.constraints.NotBlank
+                                @jakarta.validation.constraints.Size(max = 512) String token) {
+    }
+
+    /** Đăng ký token FCM của thiết bị này cho tài khoản đang đăng nhập. */
+    @PostMapping("/devices")
+    public ApiResponse<Void> registerDevice(Authentication auth, @Valid @RequestBody DeviceRequest req) {
+        devices.register(uid(auth), req.token());
+        return ok("OK", null);
+    }
+
+    /** Gỡ token (đăng xuất) để máy này không nhận thông báo của tài khoản cũ. */
+    @PostMapping("/devices/unregister")
+    public ApiResponse<Void> unregisterDevice(Authentication auth, @Valid @RequestBody DeviceRequest req) {
+        devices.unregister(uid(auth), req.token());
+        return ok("OK", null);
     }
 
     @PostMapping

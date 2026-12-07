@@ -32,6 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -139,5 +140,20 @@ class MeetingControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"room\":\" \"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Autowired
+    private com.studyy.meeting.service.RoomPresence presence;
+
+    @Test
+    void roomEndpointShowsHeadcountToMembersOnly() throws Exception {
+        when(groups.isMember(anyString(), eq(9L))).thenReturn(false);
+
+        mockMvc.perform(get("/api/v1/meetings/rooms/7").principal(USER).header("Authorization", "Bearer tok"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.count").value(0));
+
+        mockMvc.perform(get("/api/v1/meetings/rooms/9").principal(USER).header("Authorization", "Bearer tok"))
+                .andExpect(status().isForbidden());
     }
 }

@@ -32,6 +32,7 @@ public final class StudyYApplication extends Application {
     public static final String CHANNEL_ID_FLASHCARD = "flashcard";
     public static final String CHANNEL_ID_TEST = "test";
     public static final String CHANNEL_ID_EVENT = "event";
+    public static final String CHANNEL_ID_GROUP = "group";
 
     @Nullable
     private static volatile StudyYApplication instance;
@@ -59,6 +60,14 @@ public final class StudyYApplication extends Application {
                     R.string.notif_channel_event_desc,
                     "Lịch học & sự kiện",
                     "Thông báo nhắc lịch học và sự kiện sắp diễn ra",
+                    NotificationManager.IMPORTANCE_HIGH
+            ),
+            new ChannelSpec(
+                    CHANNEL_ID_GROUP,
+                    R.string.notif_channel_group_name,
+                    R.string.notif_channel_group_desc,
+                    "Nhóm & phòng họp",
+                    "Tin nhắn nhóm và thông báo phòng họp đang có người",
                     NotificationManager.IMPORTANCE_HIGH
             )
     ));
@@ -92,7 +101,7 @@ public final class StudyYApplication extends Application {
     }
 
     /**
-     * Tạo 3 {@link NotificationChannel} ({@code flashcard}, {@code test}, {@code event})
+     * Tạo 4 {@link NotificationChannel} ({@code flashcard}, {@code test}, {@code event}, {@code group})
      * an toàn và idempotent trên Android O+.
      */
     public static void createNotificationChannels(@Nullable Context context) {

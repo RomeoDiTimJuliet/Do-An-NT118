@@ -67,7 +67,11 @@ public class ProfileViewModel extends AuthViewModel {
 
     // Đăng xuất tài khoản
     public void logout() {
-        execute(profileRepository.logout(), logoutState);
+        // Gỡ token FCM trước khi xoá phiên: sau đó máy này không còn nhận thông báo của tài khoản.
+        new Thread(() -> {
+            com.doan.studyy.features.notifications.tracking.DeviceRegistrar.unregisterBlocking();
+            main.post(() -> execute(profileRepository.logout(), logoutState));
+        }, "logout").start();
     }
 
     // Đổi mật khẩu khi đang đăng nhập

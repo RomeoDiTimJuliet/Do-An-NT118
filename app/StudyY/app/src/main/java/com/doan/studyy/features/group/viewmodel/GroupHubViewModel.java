@@ -25,6 +25,7 @@ public final class GroupHubViewModel extends GroupViewModel {
     public final MutableLiveData<Resource<List<GroupRemote>>> mine = new MutableLiveData<>();
     public final MutableLiveData<Resource<List<GroupRemote>>> explore = new MutableLiveData<>();
     public final MutableLiveData<Resource<GroupRemote>> group = new MutableLiveData<>();
+    public final MutableLiveData<Resource<com.doan.studyy.data.model.MeetingRoomInfo>> room = new MutableLiveData<>();
     public final MutableLiveData<Resource<GroupRemote>> saved = new MutableLiveData<>();
     public final MutableLiveData<Resource<Void>> left = new MutableLiveData<>();
     public final MutableLiveData<Resource<List<GroupMemberRemote>>> members = new MutableLiveData<>();
@@ -50,6 +51,11 @@ public final class GroupHubViewModel extends GroupViewModel {
     public void loadLists() {
         execute(api().groups(true, null), mine);
         execute(api().groups(false, null), explore);
+    }
+
+    /** Số người đang trong phòng họp của nhóm. */
+    public void loadRoom(long groupId) {
+        execute(api().meetingRoom(groupId), room);
     }
 
     public void loadGroup(long id) {

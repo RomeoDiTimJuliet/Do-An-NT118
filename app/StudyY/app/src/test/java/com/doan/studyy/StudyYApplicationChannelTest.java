@@ -27,13 +27,14 @@ public class StudyYApplicationChannelTest {
         assertEquals("flashcard", StudyYApplication.CHANNEL_ID_FLASHCARD);
         assertEquals("test", StudyYApplication.CHANNEL_ID_TEST);
         assertEquals("event", StudyYApplication.CHANNEL_ID_EVENT);
+        assertEquals("group", StudyYApplication.CHANNEL_ID_GROUP);
     }
 
     @Test
     public void channelSpecsDefineThreeHighImportanceChannelsWithNonEmptyMetadata() {
         List<StudyYApplication.ChannelSpec> specs = StudyYApplication.getChannelSpecs();
         assertNotNull(specs);
-        assertEquals(3, specs.size());
+        assertEquals(4, specs.size());
 
         Map<String, StudyYApplication.ChannelSpec> byId = new LinkedHashMap<>();
         for (StudyYApplication.ChannelSpec spec : specs) {
@@ -57,10 +58,11 @@ public class StudyYApplicationChannelTest {
             byId.put(spec.id, spec);
         }
 
-        assertEquals(3, byId.size());
+        assertEquals(4, byId.size());
         assertTrue(byId.containsKey(StudyYApplication.CHANNEL_ID_FLASHCARD));
         assertTrue(byId.containsKey(StudyYApplication.CHANNEL_ID_TEST));
         assertTrue(byId.containsKey(StudyYApplication.CHANNEL_ID_EVENT));
+        assertTrue(byId.containsKey(StudyYApplication.CHANNEL_ID_GROUP));
 
         assertEquals(
                 R.string.notif_channel_flashcard_name,

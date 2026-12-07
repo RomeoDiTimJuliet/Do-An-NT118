@@ -17,7 +17,7 @@ The helper uses `JAVA_HOME` when supplied, otherwise discovers Android Studio's 
 
 ## Windows selector failure
 
-On this host, JBR 25.0.2, JBR 21.0.11, and Temurin 25.0.3 all fail before project configuration with `java.io.IOException: Unable to establish loopback connection`, caused by `UnixDomainSockets.connect0: Invalid argument`. Ordinary TCP loopback works. Both Windows selector implementations prefer a Unix-domain socket for their wakeup pipe. Selecting `sun.nio.ch.WindowsSelectorProvider` does not avoid it.
+On some Windows hosts, JBR 25.0.2, JBR 21.0.11, and Temurin 25.0.3 all fail before project configuration with `java.io.IOException: Unable to establish loopback connection`, caused by `UnixDomainSockets.connect0: Invalid argument`. Ordinary TCP loopback works. Both Windows selector implementations prefer a Unix-domain socket for their wakeup pipe. Selecting `sun.nio.ch.WindowsSelectorProvider` does not avoid it.
 
 `javap -p -c sun.nio.ch.UnixDomainSocketsUtil` confirms that Windows reads `jdk.net.unixdomain.tmpdir`, then `TEMP`, then `java.io.tmpdir`. This host's default `TEMP` uses the short path `C:\Users\ADMINI~1\AppData\Local\Temp`. Setting `jdk.net.unixdomain.tmpdir` to the project's `.gradle` directory makes Gradle start successfully. The helper supplies an absolute normal path through process-local `JAVA_TOOL_OPTIONS` so the wrapper client, daemon, and workers inherit it. `gradle.properties` also supplies the relative `.gradle` path to the daemon. The helper restores the caller's environment before exiting; it does not change OS or user settings.
 
@@ -25,7 +25,7 @@ To reproduce the working route manually from the project directory:
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
-$env:JAVA_TOOL_OPTIONS = '-Djdk.net.unixdomain.tmpdir=C:/Users/Administrator/AndroidStudioProjects/StudyY/.gradle'
+$env:JAVA_TOOL_OPTIONS = '-Djdk.net.unixdomain.tmpdir=C:/temp/afunix'
 .\gradlew.bat --no-daemon --console=plain assembleDebug testDebugUnitTest lintDebug
 ```
 

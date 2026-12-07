@@ -4,26 +4,28 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 ## Quy ước trạng thái
 
-- `[x]` Chưa bắt đầu
-- `[~]` Đang thực hiện hoặc mới có đặc tả
-- `[ ]` Hoàn thành và đã được kiểm thử
+- `[x]` Hoàn thành và đã được kiểm thử
+- `[~]` Đang thực hiện hoặc làm một phần
+- `[ ]` Chưa làm
 
 ## Tổng quan tiến độ
 
 | Phase | Nội dung | Trạng thái |
 | --- | --- | :---: |
-| 0 | Chốt phạm vi, kiến trúc và tài liệu | `[~]` |
-| 0.5 | Web prototype cho UX và luồng MVP | `[~]` |
-| 1 | Nền tảng hệ thống, tài khoản và hồ sơ | `[~]` |
-| 2 | Phiên học và trạng thái hoạt động | `[ ]` |
-| 3 | Flashcard và bài kiểm tra từ flashcard | `[ ]` |
-| 4 | Bộ kiểm tra do người dùng tự tạo | `[ ]` |
-| 5 | Nhóm học tập và tin nhắn realtime | `[ ]` |
-| 6 | Lịch, sự kiện và thông báo | `[ ]` |
-| 7 | Cuộc gọi trực tiếp | `[ ]` |
-| 8 | Bản đồ, địa điểm và đánh giá | `[ ]` |
-| 9 | Thống kê và bảng tổng hợp | `[ ]` |
-| 10 | Tích hợp, kiểm thử và phát hành | `[ ]` |
+| 0 | Chốt phạm vi, kiến trúc và tài liệu | `[x]` |
+| 1 | Nền tảng hệ thống, tài khoản và hồ sơ | `[x]` |
+| 2 | Phiên học và trạng thái hoạt động | `[x]` |
+| 3 | Flashcard | `[x]` |
+| 4 | Bộ kiểm tra (luyện đề) | `[x]` |
+| 5 | Nhóm học tập và tin nhắn | `[x]` (tin nhắn dùng polling 3 giây, không WebSocket) |
+| 6 | Lịch, sự kiện và thông báo | `[x]` (lịch `.ics`, đẩy thông báo bằng FCM) |
+| 7 | Phòng họp trực tuyến | `[x]` (LiveKit) |
+| 8 | Bản đồ, địa điểm và đánh giá | `[ ]` Chưa làm, ngoài phạm vi bản nộp |
+| 9 | Thống kê và bảng tổng hợp | `[x]` (ngày/tuần trong app; biểu đồ tổng quan trong webadmin) |
+| 10 | Tích hợp, kiểm thử và phát hành | `[~]` |
+| Webadmin | Quản trị người dùng, nội dung và thống kê | `[x]` |
+
+Chi tiết từng phase bên dưới là kế hoạch ban đầu; phần "Tiến độ hiện tại" của mỗi phase ghi thực tế.
 
 ## Phase 0 — Chốt phạm vi, kiến trúc và tài liệu
 
@@ -45,25 +47,6 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 - Tiêu chí demo cuối cùng của đồ án.
 
 **Tiêu chí hoàn thành:** nhóm duyệt một tài liệu API/data model tối thiểu và chốt được danh sách chức năng bắt buộc của MVP.
-
-## Phase 0.5 — Web prototype cho UX và luồng MVP
-
-**Mục tiêu:** thử nghiệm giao diện và luồng học tập trước khi đầu tư vào Android app và backend.
-
-**Đã có:**
-
-- Web prototype React + TypeScript + Vite + Tailwind CSS trong thư mục `web/`.
-- Dashboard minh họa phiên học, tiến độ flashcard, study circle và kế hoạch trong ngày.
-- Timer có thể start/pause/reset; flashcard có thể xem đáp án và chuyển thẻ; navigation responsive cho desktop/mobile.
-- Dữ liệu mock, không lưu dữ liệu thật và không gọi API.
-
-**Chưa thuộc scope prototype:**
-
-- Đăng nhập, phân quyền, database và access/refresh token.
-- Đồng bộ realtime, chat, gọi WebRTC, push notification, bản đồ và import file.
-- Triển khai production hoặc thay thế Android app.
-
-**Tiêu chí hoàn thành:** nhóm review UI, chốt luồng MVP và chuyển các component/flow đã duyệt thành yêu cầu cho Android/frontend thật.
 
 ## Phase 1 — Nền tảng hệ thống, tài khoản và hồ sơ
 
@@ -91,8 +74,8 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 **Tiến độ hiện tại:**
 
 - Đã xong (backend): đăng ký bằng số điện thoại + Google Authenticator (TOTP), kích hoạt tài khoản, đăng nhập, refresh token, đăng xuất, quên mật khẩu bằng TOTP hoặc mã khôi phục, đổi mật khẩu, xem hồ sơ hiện tại, xóa tài khoản, đăng nhập bằng Google (Flow A — ID token) và trang quản trị web.
-- Đã triển khai thật: `https://studxy-api.finnvnoi.top` (Spring Boot + PostgreSQL trên VPS, qua Cloudflare Tunnel), tài liệu API tiếng Việt tại [`docs/API.md`](docs/API.md).
-- Còn lại: giao diện Android cho chỉnh sửa hồ sơ, tải ảnh đại diện, xóa tài khoản, xem hồ sơ người dùng khác; phần đăng nhập Google trên app đang được hoàn thiện song song.
+- Đã triển khai thật: `https://studxy-api.finnvnoi.top` (Spring Boot + PostgreSQL trên VPS, HTTPS qua Caddy), tài liệu API tiếng Việt tại [`docs/API.md`](docs/API.md).
+- App Android đã có đăng ký, đăng nhập (mật khẩu, Google, passkey), hồ sơ, ảnh đại diện, xóa tài khoản, màn hình bị khóa/chặn.
 
 ## Phase 2 — Phiên học và trạng thái hoạt động
 
@@ -194,7 +177,7 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Tiêu chí hoàn thành:** hai thiết bị có thể tham gia cùng một nhóm, nhìn thấy trạng thái cập nhật, gửi tin nhắn và nhận các thay đổi mà không cần tải lại thủ công.
 
-**Phụ thuộc:** Phase 1 và hạ tầng WebSocket/realtime được chốt ở Phase 0.
+**Phụ thuộc:** Phase 1. Tin nhắn dùng polling 3 giây khi màn hình hiển thị thay cho WebSocket.
 
 ## Phase 6 — Lịch, sự kiện và thông báo
 
@@ -224,8 +207,7 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 **Backend/realtime:**
 
-- Signaling qua WebSocket.
-- Kết nối WebRTC/LiveKit cho media thực tế.
+- Meeting service cấp token; LiveKit (WebRTC) lo media. Không tự viết signaling WebSocket.
 - Đồng bộ trạng thái camera, micro, loa và chia sẻ màn hình.
 - Phát `networkQuality`, `connectionState` và trạng thái người tham gia.
 
@@ -242,20 +224,8 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 
 ## Phase 8 — Bản đồ, địa điểm và đánh giá
 
-**Phạm vi:** `MapAPI`, `PlaceReviewAPI`.
-
-**Backend/Android:**
-
-- Hiển thị bản đồ, marker và khu vực bằng MapBox.
-- Kiểm tra quyền GPS, lấy vị trí và tìm địa điểm trong bán kính/khu vực.
-- Lưu, thích và xóa địa điểm.
-- Mở Google Maps để xem chi tiết hoặc chỉ đường.
-- Xem đánh giá nội bộ và deep link sang Google Maps để viết đánh giá.
-- Tính điểm trung bình và phân loại địa điểm từ đánh giá nội bộ.
-
-**Tiêu chí hoàn thành:** người dùng tìm được địa điểm gần vị trí hợp lệ, lưu/xóa được địa điểm và xem được đánh giá mà không làm lộ dữ liệu vị trí ngoài phạm vi cho phép.
-
-**Phụ thuộc:** Phase 1 và API key/quyền truy cập MapBox, Google Map.
+**Trạng thái:** chưa làm, nằm ngoài phạm vi bản nộp. App không có thư viện bản đồ và backend không có module địa điểm.
+Kế hoạch ban đầu (hiển thị bản đồ, tìm địa điểm, đánh giá) được giữ trong file đặc tả `Dac-ta-do-an.xlsx`.
 
 ## Phase 9 — Thống kê và bảng tổng hợp
 
@@ -285,11 +255,11 @@ Tài liệu này chuyển đặc tả chức năng hiện có thành các phase 
 **Kiểm thử cần có:**
 
 - Unit test cho xử lý phiên học, tiến độ flashcard, chấm bộ kiểm tra độc lập, quyền nhóm và tính thống kê.
-- API/integration test cho xác thực, refresh token, WebSocket và notification event.
+- API/integration test cho xác thực, refresh token và notification event (MockMvc, Postman/newman).
 - UI test riêng cho luồng flashcard và luồng tạo/làm bộ kiểm tra độc lập trên Android.
 - Kiểm thử import `.txt`, `.md`, `.csv` và `.xlsx` theo định dạng đã đặc tả.
 - Kiểm thử mất mạng, khôi phục phiên, duplicate event và đăng nhập trên nhiều thiết bị.
-- Kiểm tra quyền camera, micro, GPS, notification và file/media.
+- Kiểm tra quyền camera, micro, notification và file/media.
 - Kiểm tra không commit API key, token, mật khẩu hoặc private URL.
 
 **Đóng gói:**
@@ -315,7 +285,7 @@ Nếu thời gian có hạn, nên ưu tiên một luồng có thể demo hoàn c
 6. Phase 5: nhóm và chat cơ bản.
 7. Phase 10: kiểm thử và đóng gói demo.
 
-`ScheduleAPI`, `NotifyAPI`, `RoomCallingAPI`, `MapAPI`, `PlaceReviewAPI` và `StatisticAPI` có thể làm tiếp sau MVP, trừ khi đề bài bắt buộc phải trình diễn các chức năng này.
+`MapAPI` và `PlaceReviewAPI` chưa làm. Các phần còn lại đã có trong bản nộp.
 
 ## Checklist cập nhật phase
 

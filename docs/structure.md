@@ -77,7 +77,7 @@ Không cần tạo tất cả service ngay từ đầu. Kiến trúc này là đ
 
 ## 3. Giai đoạn hiện tại
 
-Hiện tại có bốn Spring Boot application chạy riêng, cùng dùng một PostgreSQL (`studyy_dtb`, mỗi service một schema) và một base URL qua Authentication:
+Hiện tại có sáu Spring Boot application chạy riêng, cùng dùng một PostgreSQL (`studyy_dtb`, mỗi service một schema) và một base URL qua Authentication:
 
 ```text
 backend/
@@ -94,7 +94,11 @@ backend/
 ├── Flashcard/
 │   └── flashcard_backend/           :8084  (schema study, tách từ Time)
 │
-└── Meeting/                         (chưa có code, xem mục 4.5)
+├── Meeting/
+│   └── meeting_backend/             :8085  (token phòng họp LiveKit)
+│
+└── Group/
+    └── group_backend/               :8086  (schema grp: nhóm, tin nhắn, thiết bị FCM)
 ```
 
 Thư mục `backend/Study/` không còn. Phần tính giờ học nằm ở `Time/`, phần flashcard nằm ở `Flashcard/`.
@@ -137,7 +141,7 @@ ScheduleEvent
 
 ### `test_backend`
 
-Đã có (PR #27). Cổng 8083, schema `test`. Chưa nối proxy và chưa có `deploy/` (xem issue #30).
+Cổng 8083, schema `test`. Authentication chuyển tiếp `/api/v1/tests/**`, `/attempts/**`; có `deploy/` và đang chạy trên VPS.
 
 Mở rộng thêm service khác khi các service trên chạy ổn định.
 
@@ -261,9 +265,9 @@ Lý do tách: hai nhóm làm việc độc lập, deploy riêng, và Test không
 
 ---
 
-### 4.3.1. Meeting Service (đề xuất, chưa có code)
+### 4.3.1. Meeting Service (đã có, cổng 8085)
 
-Thư mục `backend/Meeting/` đã tạo nhưng còn trống. Quy mô nhỏ (khoảng 2 đến 6 người mỗi phòng):
+Thư mục `backend/Meeting/meeting_backend` đã có code và `deploy/`. Quy mô nhỏ (khoảng 2 đến 6 người mỗi phòng):
 
 ```text
 Android (livekit-android SDK)
@@ -278,7 +282,7 @@ Android ══ WebRTC (wss + UDP) ══▶ LiveKit server trên VPS
 - **Media:** LiveKit self-host (một binary hoặc Docker) trên VPS. SFU lo audio, video, chia sẻ màn hình, chất lượng mạng.
 - **Meeting Service:** Spring Boot nhỏ. Tạo phòng (`code`), kiểm tra quyền vào phòng, ký token LiveKit (JWT bằng API key/secret). Không xử lý media.
 - **Cổng cần mở trên VPS:** `443` (wss, qua Caddy), `7881/tcp`, và một dải UDP hẹp (ví dụ `50000-50100`). UDP phải trỏ thẳng vào IP VPS, không đi qua proxy Cloudflare.
-- **Bảng dự kiến (schema `meeting`):** `meetings(id, code, owner_id, title, created_at, ended_at)`. Danh sách người tham gia lấy từ LiveKit, không cần bảng riêng ở v1.
+- **Dữ liệu:** phòng học do Group quản lý (schema `grp`); Meeting chỉ ký token LiveKit. Danh sách người tham gia lấy từ LiveKit.
 
 Phương án đã loại: mesh P2P tự viết signaling (tốn băng thông thiết bị, cần TURN, khó ổn định quá 3 người) và nhúng Jitsi (không khớp giao diện app).
 
@@ -796,19 +800,16 @@ Business rule của nguồn vẫn thuộc service tạo event.
 
 ## 14. Local development ports
 
-Đề xuất:
+Đang dùng:
 
 ```text
-8080  API Gateway
+8080  (dự phòng, chưa dùng)
 8081  Authentication Service
 8082  Time Service (backend/Time)
 8083  Test Service
 8084  Flashcard Service
-8085  Meeting Service (đề xuất)
-8084  Collaboration Service
-8085  Planning Service
-8086  Group Service (backend/Group); Notification dời sang 8088
-8087  Statistics Service
+8085  Meeting Service
+8086  Group Service
 ```
 
 Các port này chỉ là convention development và có thể thay đổi.

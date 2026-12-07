@@ -67,6 +67,17 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
             @Nullable String notifBody,
             @Nullable Map<String, String> data
     ) {
+        dispatchNotification(context, notifTitle, notifBody, data, 0);
+    }
+
+    /** {@code fixedId > 0}: dùng id cố định để lần sau thay thế / huỷ được đúng thông báo này. */
+    public static void dispatchNotification(
+            @NonNull Context context,
+            @Nullable String notifTitle,
+            @Nullable String notifBody,
+            @Nullable Map<String, String> data,
+            int fixedId
+    ) {
         NotificationRouter.RouteSpec spec = NotificationRouter.resolve(
                 notifTitle,
                 notifBody,
@@ -87,7 +98,7 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
             return;
         }
 
-        int notificationId = nextNotificationId();
+        int notificationId = fixedId > 0 ? fixedId : nextNotificationId();
         Intent launchIntent = buildLaunchIntent(context, spec);
         PendingIntent pendingIntent = PendingIntent.getActivity(
                 context,

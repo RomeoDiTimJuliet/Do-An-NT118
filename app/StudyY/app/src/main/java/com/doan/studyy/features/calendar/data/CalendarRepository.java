@@ -427,6 +427,7 @@ public final class CalendarRepository {
     public void clear() {
         synchronized (LOCK) {
             prefs.edit().remove(KEY_EVENTS).apply();
+            CalendarReminderScheduler.reschedule(appContext);
         }
     }
 
@@ -468,6 +469,7 @@ public final class CalendarRepository {
 
     private void writeAll(@NonNull List<CalendarEvent> events) {
         prefs.edit().putString(KEY_EVENTS, gson.toJson(events)).apply();
+        CalendarReminderScheduler.reschedule(appContext);
     }
 
     @NonNull

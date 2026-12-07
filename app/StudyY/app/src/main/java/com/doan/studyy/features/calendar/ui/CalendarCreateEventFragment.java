@@ -74,6 +74,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         restoreTextFields();
         renderTimes();
         renderRecurrence();
+        renderReminder();
 
         // Man hinh bi huy view khi mo man chon gio / lap lai, nen chu da nhap
         // phai duoc cat vao savedState truoc khi roi di — neu khong nguoi dung
@@ -104,7 +105,10 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             openRecurrence(navController);
         });
         binding.flCalendarReminderCard.setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.toast_calendar_reminder_soon, Toast.LENGTH_SHORT).show());
+                CalendarReminderDialog.show(requireContext(), currentReminder(), minutes -> {
+                    handle.set(DRAFT_REMINDER, minutes == null ? NO_REMINDER : minutes);
+                    renderReminder();
+                }));
         binding.btnBack.setOnClickListener(v -> navController.popBackStack());
         binding.btnCalendarSave.setOnClickListener(v -> saveEvent(navController));
     }
@@ -389,6 +393,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         event.setCustomDates(customDates);
         event.setRepeatUntil(repeatEnd);
         event.setColorKey(0);
+        event.setReminderMinutes(currentReminder());
 
         repository.save(event);
 
@@ -425,6 +430,24 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     }
 
     // ------------------------------------------------------------------ draft
+
+    @Nullable
+    private Integer currentReminder() {
+        Integer value = handle.get(DRAFT_REMINDER);
+        return value == null || value < 0 ? null : value;
+    }
+
+    private void renderReminder() {
+        if (binding == null) {
+            return;
+        }
+        binding.tvCalendarReminderValue.setText(
+                CalendarReminderDialog.describe(requireContext(), currentReminder()));
+    }
+
+    private static final String DRAFT_REMINDER = "draftReminderMinutes";
+    private static final int NO_REMINDER = -1;
+
 
     private int startMinutes() {
         Integer value = handle.get(DRAFT_START);

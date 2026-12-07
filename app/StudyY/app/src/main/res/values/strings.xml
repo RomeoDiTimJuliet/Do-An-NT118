@@ -1130,7 +1130,12 @@
         <string name="tv_mission_repeat_label">Cho phép lặp lại trong ngày</string>
         <string name="dlg_mission_repeat_help_title">Lặp lại trong ngày</string>
         <string name="dlg_mission_repeat_help_message">Bật để đánh dấu mục tiêu này có thể hoàn thành nhiều lần trong cùng một ngày. Hiện tại tuỳ chọn chỉ được lưu cùng mục tiêu, chưa thay đổi cách tính tiến độ.</string>
-        <string name="toast_calendar_reminder_soon">Tính năng nhắc trước sẽ sớm có</string>
+        <string name="calendar_reminder_none">Không nhắc</string>
+        <string name="calendar_reminder_at_start">Khi bắt đầu</string>
+        <string name="calendar_reminder_minutes">Trước %d phút</string>
+        <string name="calendar_reminder_hour">Trước 1 giờ</string>
+        <string name="calendar_reminder_day">Trước 1 ngày</string>
+        <string name="notif_calendar_reminder_time">Bắt đầu lúc %s</string>
         <string name="toast_flashcard_saved">Đã lưu bộ thẻ</string>
         <string name="toast_flashcard_image_selected">Đã chọn ảnh. Chạm để cắt hoặc đổi ảnh, nhấn giữ để bỏ</string>
         <string name="flashcard_image_close">Bỏ</string>
@@ -1247,6 +1252,10 @@
         <string name="notif_channel_event_desc">Thông báo nhắc lịch học và sự kiện sắp diễn ra</string>
         <string name="notif_flashcard_default_title">Nhắc ôn tập Flashcard</string>
         <string name="notif_flashcard_default_body">Mở ứng dụng để tiếp tục ôn tập bộ thẻ của bạn.</string>
+        <string name="notif_unfinished_title">Bạn đang học dở</string>
+        <plurals name="notif_unfinished_body">
+            <item quantity="other">Còn %d thẻ chưa học xong. Quay lại học tiếp nhé!</item>
+        </plurals>
         <string name="notif_test_default_title">Nhắc luyện đề StudyY</string>
         <string name="notif_test_default_body">Mở ứng dụng để xem và làm bài kiểm tra.</string>
         <string name="notif_event_default_title">Sự kiện lịch học</string>

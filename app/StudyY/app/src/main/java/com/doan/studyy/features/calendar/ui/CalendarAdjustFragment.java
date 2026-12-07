@@ -102,6 +102,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
 
         bindForm();
         renderRecurrence();
+        renderReminder();
 
         // Giu chu da sua khi mo man chon gio / lap lai roi quay ve: view bi huy
         // nen khong the dua vao noi dung EditText con nguyen.
@@ -164,6 +165,8 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
                 until == null ? CalendarNavArgs.NO_DATE : until.toEpochDay());
         handle.set(DRAFT_TITLE, event.getTitle());
         handle.set(DRAFT_NOTE, event.getNote() == null ? "" : event.getNote());
+        handle.set(DRAFT_REMINDER,
+                event.getReminderMinutes() == null ? NO_REMINDER : event.getReminderMinutes());
     }
 
     /** Doc ket qua tu man lap lai, roi xoa key. */
@@ -237,6 +240,24 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         return field.getText() == null ? "" : field.getText().toString();
     }
 
+
+    @Nullable
+    private Integer currentReminder() {
+        Integer value = handle.get(DRAFT_REMINDER);
+        return value == null || value < 0 ? null : value;
+    }
+
+    private void renderReminder() {
+        if (binding == null) {
+            return;
+        }
+        binding.tvCalendarReminderValue.setText(
+                CalendarReminderDialog.describe(requireContext(), currentReminder()));
+    }
+
+    private static final String DRAFT_REMINDER = "draftReminderMinutes";
+    private static final int NO_REMINDER = -1;
+
     private void renderRecurrence() {
         if (binding == null) {
             return;
@@ -267,7 +288,10 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
     private void setupActions(@NonNull NavController navController) {
         binding.btnCalendarRecurrence.setOnClickListener(v -> openRecurrence(navController));
         binding.flCalendarReminderCard.setOnClickListener(v ->
-                Toast.makeText(requireContext(), R.string.toast_calendar_reminder_soon, Toast.LENGTH_SHORT).show());
+                CalendarReminderDialog.show(requireContext(), currentReminder(), minutes -> {
+                    handle.set(DRAFT_REMINDER, minutes == null ? NO_REMINDER : minutes);
+                    renderReminder();
+                }));
         binding.btnBack.setOnClickListener(v -> navController.popBackStack());
         binding.btnCalendarSave.setOnClickListener(v -> saveEvent(navController));
         binding.btnCalendarDelete.setOnClickListener(v -> confirmDelete(navController));
@@ -411,6 +435,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         event.setWeekdays(weekdays);
         event.setCustomDates(customDates);
         event.setRepeatUntil(repeatEnd);
+        event.setReminderMinutes(currentReminder());
 
         repository.save(event);
 

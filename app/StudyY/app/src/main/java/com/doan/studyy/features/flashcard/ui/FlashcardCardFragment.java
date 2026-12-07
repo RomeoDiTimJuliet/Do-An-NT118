@@ -21,6 +21,7 @@ import com.doan.studyy.features.study.ui.StudySessionTracker;
 import com.doan.studyy.databinding.S03FlashcardCardBaseFragmentBinding;
 import com.doan.studyy.features.flashcard.data.FlashcardImageLoader;
 import com.doan.studyy.features.flashcard.viewmodel.FlashcardCardViewModel;
+import com.doan.studyy.features.flashcard.tracking.UnfinishedStudyNotifier;
 import com.doan.studyy.features.flashcard.viewmodel.FlashcardViewModel;
 
 /**
@@ -92,6 +93,7 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
             viewModel.resumeTimerIfNeeded();
             sessionTracker.start();
         }
+        UnfinishedStudyNotifier.cancel(requireContext());
     }
 
     @Override
@@ -100,6 +102,9 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
             viewModel.pauseTimerAndSaveProgress();
         }
         sessionTracker.stop();
+        if (viewModel != null && !navigatedToResults && !requireActivity().isChangingConfigurations()) {
+            UnfinishedStudyNotifier.show(requireContext(), setId, viewModel.getRemainingCount());
+        }
         super.onPause();
     }
 

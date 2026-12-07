@@ -89,6 +89,14 @@ public class FlashcardCardViewModel extends FlashcardViewModel {
         return deck.isEmpty();
     }
 
+    /** Số thẻ chưa học xong (tính cả thẻ đang hiện); 0 nếu chưa có bộ thẻ hoặc đã kết thúc. */
+    public int getRemainingCount() {
+        if (deck.isEmpty() || finishing) {
+            return 0;
+        }
+        return Math.max(0, deck.size() - currentIndex);
+    }
+
     public boolean isFinishing() {
         return finishing;
     }

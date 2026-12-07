@@ -69,6 +69,7 @@ public final class StudyYApplication extends Application {
         instance = this;
         initialize(this);
         createNotificationChannels(this);
+        com.doan.studyy.features.calendar.data.CalendarReminderScheduler.reschedule(this);
     }
 
     /**

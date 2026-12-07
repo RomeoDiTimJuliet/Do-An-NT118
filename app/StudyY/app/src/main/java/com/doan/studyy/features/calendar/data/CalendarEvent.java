@@ -74,6 +74,10 @@ public final class CalendarEvent {
     /** True khi la su kien rieng tu/bao mat tren may: hien trong app nhung khong len server. */
     private boolean localOnly;
 
+    /** Nhắc trước giờ bắt đầu bao nhiêu phút; null = không nhắc. Chỉ lưu trong app. */
+    @Nullable
+    private Integer reminderMinutes;
+
     public CalendarEvent() {
         this.id = UUID.randomUUID().toString();
         this.recurrence = Recurrence.NONE;
@@ -120,7 +124,17 @@ public final class CalendarEvent {
         copy.deviceEventId = deviceEventId;
         copy.fromDevice = fromDevice;
         copy.localOnly = localOnly;
+        copy.reminderMinutes = reminderMinutes;
         return copy;
+    }
+
+    @Nullable
+    public Integer getReminderMinutes() {
+        return reminderMinutes;
+    }
+
+    public void setReminderMinutes(@Nullable Integer reminderMinutes) {
+        this.reminderMinutes = reminderMinutes == null || reminderMinutes < 0 ? null : reminderMinutes;
     }
 
     public boolean isLocalOnly() {

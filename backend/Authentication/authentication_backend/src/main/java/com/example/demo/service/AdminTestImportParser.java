@@ -31,7 +31,8 @@ import javax.xml.parsers.DocumentBuilderFactory;
 
 /**
  * Bộ đọc tệp nhập câu hỏi trắc nghiệm (.csv, .tsv, .txt, .xlsx, .docx, .pdf) cho webadmin.
- * Cùng quy tắc với bộ đọc trong app Android để một tệp cho kết quả giống nhau ở cả hai nơi.
+ * Dựa trên bộ đọc trong app Android, mở rộng thêm: đáp án viết tắt (ĐA:, Ans:), dấu ✓/✔ cuối đáp án,
+ * dấu phân cách "A/" và dòng nối tiếp bắt đầu bằng "đáp án…".
  */
 public final class AdminTestImportParser {
 
@@ -54,9 +55,9 @@ public final class AdminTestImportParser {
             Pattern.compile("^(?:(?:câu|cau|question|q)\\s*\\d+\\s*[:.)\\-]?|\\d+\\s*[.)\\-])\\s*(.+)$",
                     Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern OPTION_LINE_PATTERN =
-            Pattern.compile("^([*✓✔]?\\s*)?([A-Da-d])\\s*[.):\\-]\\s*(.+)$");
+            Pattern.compile("^([*✓✔]?\\s*)?([A-Da-d])\\s*(?:[.):\\-]|/(?=\\s))\\s*(.+)$");
     private static final Pattern ANSWER_LINE_PATTERN =
-            Pattern.compile("^(?:đáp án(?:\\s*đúng)?|dap an(?:\\s*dung)?|answer|key|correct)\\s*[:.\\-]?\\s*(.+)$",
+            Pattern.compile("^(?:đáp án(?:\\s*đúng)?|dap an(?:\\s*dung)?|answer|key|correct|(?:đa|da|ans)(?=\\s*[:.\\-]))\\s*[:.\\-]?\\s*(.+)$",
                     Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern CELL_REF_PATTERN = Pattern.compile("^([A-Za-z]+)(\\d+)$");
 
@@ -199,9 +200,13 @@ public final class AdminTestImportParser {
 
             Matcher answerMatcher = ANSWER_LINE_PATTERN.matcher(line);
             if (answerMatcher.matches() && currentQuestion != null) {
-                currentAnswer = normalizeAnswerToken(answerMatcher.group(1), currentOptions);
-                lastOptionIndex = -1;
-                continue;
+                String token = normalizeAnswerToken(answerMatcher.group(1), currentOptions);
+                // "Đáp án dài…" không phải dòng đáp án: chỉ nhận khi đọc ra được A-D, còn lại là dòng nối tiếp
+                if (!token.isEmpty()) {
+                    currentAnswer = token;
+                    lastOptionIndex = -1;
+                    continue;
+                }
             }
 
             Matcher optionMatcher = OPTION_LINE_PATTERN.matcher(line);
@@ -211,9 +216,10 @@ public final class AdminTestImportParser {
                 String optText = optionMatcher.group(3).trim();
                 int idx = letter.charAt(0) - 'A';
                 if (idx >= 0 && idx < 4) {
-                    if (optText.endsWith("(đúng)") || optText.endsWith("(Đúng)") || optText.endsWith("*")) {
+                    if (optText.toLowerCase(Locale.ROOT).endsWith("(đúng)") || optText.endsWith("*")
+                            || optText.endsWith("✓") || optText.endsWith("✔")) {
                         currentAnswer = letter;
-                        optText = optText.replaceAll("(?i)\\(đúng\\)$|\\*$", "").trim();
+                        optText = optText.replaceAll("(?i)\\(đúng\\)$|[*✓✔]$", "").trim();
                     } else if (marker != null && !marker.trim().isEmpty()) {
                         currentAnswer = letter;
                     }

@@ -373,6 +373,9 @@
       });
 
       renderAttention(stats);
+      if (window.StudyYAdmin && window.StudyYAdmin.loadCharts) {
+        window.StudyYAdmin.loadCharts();
+      }
       markUpdated();
     } catch (error) {
       if (error.status === 401) return;

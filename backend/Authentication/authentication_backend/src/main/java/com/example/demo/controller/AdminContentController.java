@@ -28,6 +28,7 @@ import com.example.demo.service.AdminFlashcardImportParser;
 import com.example.demo.service.AdminFlashcardService;
 import com.example.demo.service.AdminTestImportParser;
 import com.example.demo.service.AdminGroupService;
+import com.example.demo.service.AdminOverviewService;
 import com.example.demo.service.AdminTestService;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -53,12 +54,21 @@ public class AdminContentController {
     private final AdminFlashcardService flashcards;
     private final AdminTestService tests;
     private final AdminGroupService groups;
+    private final AdminOverviewService overview;
 
     public AdminContentController(
-            AdminFlashcardService flashcards, AdminTestService tests, AdminGroupService groups) {
+            AdminFlashcardService flashcards, AdminTestService tests, AdminGroupService groups,
+            AdminOverviewService overview) {
         this.flashcards = flashcards;
         this.tests = tests;
         this.groups = groups;
+        this.overview = overview;
+    }
+
+    /** Số liệu cho các biểu đồ ở màn Tổng quan. */
+    @GetMapping("/overview")
+    public ResponseEntity<ApiResponse<com.example.demo.dto.admin.OverviewStats>> overview() {
+        return ok("OK", overview.overview());
     }
 
     private static <T> ResponseEntity<ApiResponse<T>> ok(String message, T data) {

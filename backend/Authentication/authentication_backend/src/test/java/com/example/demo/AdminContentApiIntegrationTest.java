@@ -157,6 +157,31 @@ class AdminContentApiIntegrationTest {
     }
 
     @Test
+    void overviewNeedsAdminAndSurvivesMissingTables() throws Exception {
+        prepare();
+        mockMvc.perform(get("/api/v1/admin/overview")).andExpect(status().isUnauthorized());
+
+        // Bang test_attempts / study_sessions khong co trong H2 cua test: phan do phai rong, khong loi
+        JsonNode data = call(admin(get("/api/v1/admin/overview")), 200);
+        assertEquals(14, data.get("daily").get("labels").size());
+        assertEquals(14, data.get("daily").get("newUsers").size());
+        assertEquals(0, data.get("totals").get("attempts").asLong());
+        assertTrue(data.get("scoreBuckets").size() == 5, data.toString());
+        assertTrue(data.get("totals").get("flashcardSets").asLong() >= 0);
+
+        long before = data.get("totals").get("flashcards").asLong();
+        call(admin(post("/api/v1/admin/flashcard-sets"), """
+                {"name":"Thong ke","description":"","visibility":"PUBLIC",
+                 "cards":[{"term":"a","definition":"b"},{"term":"c","definition":"d"}]}
+                """), 201);
+        JsonNode after = call(admin(get("/api/v1/admin/overview")), 200);
+        assertEquals(before + 2, after.get("totals").get("flashcards").asLong());
+        assertTrue(after.get("setsByVisibility").get("PUBLIC").asLong() >= 1);
+        // Nguoi dung vua dang ky hom nay phai nam trong ngay cuoi cua chuoi
+        assertTrue(after.get("daily").get("newUsers").get(13).asLong() >= 1, after.toString());
+    }
+
+    @Test
     void flashcardSetCrud() throws Exception {
         prepare();
         JsonNode created = call(admin(post("/api/v1/admin/flashcard-sets"), """

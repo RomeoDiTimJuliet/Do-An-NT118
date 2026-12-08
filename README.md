@@ -43,22 +43,22 @@ Một luồng sử dụng tiêu biểu:
 
 ## Trạng thái repository
 
-Ứng dụng Android và backend xác thực đã có source code trong repository và đang chạy thật trên VPS:
+Toàn bộ hệ thống đã có source code và đang chạy thật trên VPS (`https://studxy-api.finnvnoi.top`):
 
-| Hạng mục | Trạng thái |
-| --- | --- |
-| Đặc tả chức năng | Đã có trong file XLSX |
-| Web prototype | Có tại [`web/`](web) |
-| Source code Android | Có tại [`app/StudyY`](app/StudyY) |
-| Source code backend | Có tại [`backend/Authentication/authentication_backend`](backend/Authentication/authentication_backend) |
-| Cấu hình Android/backend | `app/StudyY/app/build.gradle.kts`, `application-prod.properties` |
-| Roadmap triển khai | Xem [PHASE.md](PHASE.md) |
+| Hạng mục | Vị trí | Trạng thái |
+| --- | --- | --- |
+| Ứng dụng Android (Java + XML, View Binding) | [`app/StudyY`](app/StudyY) | Chạy được, gọi backend thật |
+| Authentication + cổng vào + webadmin | [`backend/Authentication`](backend/Authentication/authentication_backend) | Đang chạy (cổng 8081) |
+| Time (phiên học, lịch, mục tiêu, thống kê) | [`backend/Time`](backend/Time) | Đang chạy (8082) |
+| Test (luyện đề) | [`backend/Test`](backend/Test/test_backend) | Đang chạy (8083) |
+| Flashcard | [`backend/Flashcard`](backend/Flashcard/flashcard_backend) | Đang chạy (8084) |
+| Meeting (phòng học trực tuyến, LiveKit) | [`backend/Meeting`](backend/Meeting/meeting_backend) | Đang chạy (8085) |
+| Group (nhóm, tin nhắn, đẩy thông báo FCM) | [`backend/Group`](backend/Group/group_backend) | Đang chạy (8086) |
+| Cấu trúc database | `backend/*/database/*.sql` | Chạy lại được trên PostgreSQL trống |
+| Tài liệu API | [`docs/API.md`](docs/API.md) | Có |
+| Roadmap | [PHASE.md](PHASE.md) | Có |
 
-Web prototype chạy bằng dữ liệu mock để kiểm tra UI/UX.
-
-**Backend xác thực** đã hoàn chỉnh và chạy thật: đăng ký, đăng nhập, Google Authenticator (TOTP), quên/đổi mật khẩu, đăng nhập bằng Google, xóa tài khoản và trang quản trị web. Tài liệu từng endpoint ở [`docs/API.md`](docs/API.md).
-
-**Ứng dụng Android** đang được nhóm hoàn thiện song song. Hiện app đã có bộ khung giao diện theo thiết kế Figma và đang được nối dần vào backend thật; các module ngoài phần xác thực vẫn dùng dữ liệu mẫu.
+Các module Bản đồ, Đánh giá địa điểm **chưa được làm** (ngoài phạm vi bản nộp).
 
 ### Xác thực: đăng ký và quên mật khẩu dùng Google Authenticator (TOTP)
 
@@ -109,11 +109,11 @@ qua luồng 3 bước trước khi có phiên thật:
 
 ## Chạy backend
 
-Yêu cầu: JDK 21 và PostgreSQL (khi chạy profile `prod`). Chạy test không cần database vì profile `test` dùng H2 in-memory.
+Yêu cầu: JDK 21 và PostgreSQL 16 (khi chạy profile `prod`). Chạy test không cần database vì profile `test` dùng H2 in-memory.
 
 ```bash
 cd backend/Authentication/authentication_backend
-./mvnw test                 # 75 test, không cần PostgreSQL
+./mvnw test                 # không cần PostgreSQL (xem số test ở báo cáo CI)
 ./mvnw spring-boot:run      # chạy local, profile dev
 ```
 
@@ -152,14 +152,18 @@ và ví dụ nằm ở [`docs/API.md`](docs/API.md).
 ## Trang quản trị (`/admin/`)
 
 Backend phục vụ luôn giao diện quản trị tĩnh tại `https://studxy-api.finnvnoi.top/admin/`
-(không cần build frontend, không cần server riêng). Giao diện cho phép:
+(HTML/CSS/JavaScript thuần, không cần build frontend, không cần server riêng). Giao diện cho phép:
 
-- Xem số liệu tổng quan: tổng tài khoản, đã/chưa xác minh, đang bị khóa, số phiên.
-- Tìm kiếm, lọc, sắp xếp và phân trang danh sách người dùng.
-- Khóa / mở khóa tài khoản kèm lý do (tự động đăng xuất mọi thiết bị).
-- Thu hồi phiên đăng nhập, đặt lại TOTP khi người dùng mất thiết bị.
-- Xóa vĩnh viễn tài khoản (bắt buộc nhập lại số điện thoại để xác nhận).
-- Xem nhật ký thao tác quản trị (ai làm gì, lúc nào).
+- **Tổng quan:** số liệu tài khoản, nội dung và học tập; biểu đồ đường (hoạt động 14 ngày), vành/tròn
+  (thời gian học theo hoạt động, đề theo trạng thái, flashcard công khai/riêng tư, tiến độ học thẻ),
+  cột (phân bố điểm) và bảng xếp hạng (đề, nhóm).
+- **Người dùng:** tìm kiếm, lọc, sắp xếp, phân trang; khóa/mở khóa kèm lý do (tự đăng xuất mọi thiết bị);
+  thu hồi phiên, đặt lại TOTP; xóa vĩnh viễn (nhập lại số điện thoại để xác nhận).
+- **Flashcard / Đề kiểm tra / Nhóm:** thêm, sửa, xóa nội dung của **mọi** tác giả. Tác giả để trống thì hiển thị
+  "StudyY Official". Nhập flashcard theo dòng `mặt trước|ảnh mặt trước|mặt sau|ảnh mặt sau` hoặc từ tệp
+  `.txt/.md/.csv` (ảnh lấy từ URL, mọi định dạng, tự cắt vuông chính giữa); nhập câu hỏi từ
+  `.csv/.tsv/.txt/.xlsx/.docx/.pdf`, xem trước và sửa/xóa đáp án trước khi lưu.
+- **Nhật ký:** ai làm gì, lúc nào.
 
 Tài khoản quản trị **không** nằm trong database mà đọc từ biến môi trường:
 
@@ -174,7 +178,7 @@ Admin token sống 8 giờ và tách hoàn toàn với token người dùng.
 
 ## Ứng dụng Android
 
-Phần app đang được nhóm phát triển song song; tài liệu dưới đây mô tả cấu hình cần thiết để nối app vào backend ở trên.
+Tài liệu dưới đây mô tả cách build app và nối vào backend. Cần JDK 21 (hoặc JBR của Android Studio) và Android SDK.
 
 Mở thư mục `app/StudyY` bằng Android Studio, hoặc build bằng command line:
 
@@ -205,7 +209,10 @@ Phía Google Cloud Console cần:
    APK (debug hoặc release). Thiếu SHA-1 đúng thì bảng chọn tài khoản sẽ báo lỗi
    `DEVELOPER_ERROR`.
 
-Bản debug cho phép HTTP thường để test qua SSH tunnel; bản release chỉ dùng HTTPS.
+Bản debug cho phép HTTP thường để trỏ vào backend chạy trên máy cục bộ; bản release chỉ dùng HTTPS.
+
+Trên Windows, nếu Gradle báo `Unable to establish loopback connection`, đặt
+`JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/temp/afunix` (thư mục có sẵn, đường dẫn ngắn) rồi chạy lại.
 
 ### CI/CD và release APK
 
@@ -213,17 +220,17 @@ GitHub Actions chạy kiểm tra Android trên push/pull request và phát hành
 
 ## Triển khai backend lên VPS
 
-Backend xác thực đang chạy tại `https://studxy-api.finnvnoi.top`, phục vụ bởi Cloudflare Tunnel nên không cần mở port ra Internet và không cần chứng chỉ riêng trên máy chủ.
+Hệ thống đang chạy tại `https://studxy-api.finnvnoi.top`. Caddy làm HTTPS (tự xin chứng chỉ Let's Encrypt) và chuyển tiếp vào Authentication ở `127.0.0.1:8081`; các service còn lại chỉ nghe nội bộ.
 
 | Hạng mục | Giá trị |
 | --- | --- |
 | Thư mục cài đặt | `/opt/studyy` |
-| Tiến trình | systemd unit `studyy-auth.service` |
-| Cổng lắng nghe | `127.0.0.1:8081` (chỉ nội bộ) |
+| Tiến trình | systemd: `studyy-auth`, `studyy-study`, `studyy-test`, `studyy-flashcard`, `studyy-meeting`, `studyy-group` |
+| Cổng lắng nghe | Auth `8081`, Time `8082`, Test `8083`, Flashcard `8084`, Meeting `8085`, Group `8086` (chỉ nội bộ) |
 | Cấu hình | `/opt/studyy/.env`, `/opt/studyy/config/application.properties` |
 | JAR đang chạy | `/opt/studyy/app/current.jar` (symlink, giữ 3 bản gần nhất) |
 | Sao lưu database | cron `/etc/cron.d/studyy-auth` |
-| Định tuyến HTTPS | Cloudflare Tunnel `chatgpt2api-vps10` → `http://127.0.0.1:8081` |
+| Định tuyến HTTPS | Caddy → `http://127.0.0.1:8081` (mẫu cấu hình: `backend/Authentication/authentication_backend/deploy/Caddyfile.studxy-api.conf`) |
 
 Nâng cấp phiên bản mới (script tự kiểm tra health check và rollback nếu lỗi):
 
@@ -265,13 +272,17 @@ Kho challenge nằm trong bộ nhớ, chỉ đúng khi chạy một instance. Ch
 
 ### Khởi tạo database
 
-Chỉ có một file `backend/Authentication/authentication_backend/database/schema.sql`
-(5 bảng). Chạy **bằng role `studyy_app`, không phải `postgres`**, nếu không bảng sẽ
-thuộc `postgres` và ứng dụng nhận `permission denied for table ...`:
+Các script nằm trong `backend/*/database/`. Thứ tự và cách chạy trên PostgreSQL trống
+được gói sẵn trong thư mục `Others/database` của bản nộp (`run_all.sh`). Chạy **bằng role
+`studyy_app`, không phải `postgres`**, nếu không bảng sẽ thuộc `postgres` và ứng dụng nhận
+`permission denied for table ...`:
 
 ```bash
-psql -U studyy_app -d studyy_dtb -f schema.sql
+psql -U studyy_app -d studyy_dtb -f backend/Authentication/authentication_backend/database/schema.sql
 ```
+
+Mỗi service dùng một schema riêng trong cùng database `studyy_dtb`: `public` (Authentication),
+`study` (Time, Flashcard), `test`, `grp` (Group).
 
 Xem log và trạng thái:
 
@@ -280,42 +291,9 @@ systemctl status studyy-auth.service
 journalctl -u studyy-auth.service -f
 ```
 
-## Chạy web prototype
-
-Yêu cầu: + Node.js 20 trở lên.
-	 + pnpm package manager.
-
-Nếu chưa có pnpm package manager:
-
-Window ( Run as Administrator )
-```bash
-corepack enable
-```
-
-Linux 
-```bash 
-sudo corepack enable
-```
-
-Nếu đã có pnpm package manager:
-
-```bash
-cd web
- pnpm install
- pnpm dev
-```
-
-Mở địa chỉ Vite in ra trên terminal, thường là `http://localhost:5173`.
-
-Để kiểm tra production build:
-
-```bash
- pnpm build
-```
-
-Prototype hiện minh họa dashboard, timer phiên học, flashcard và study circle bằng mock data. Nó được đặt trong `web/` để tách biệt với Android app và backend sẽ triển khai sau này.
-
 ## Phạm vi chức năng
+
+Bảng dưới là phạm vi đặc tả ban đầu. Mục "Trạng thái repository" ở trên cho biết phần nào đã làm.
 
 | API / module | Mục đích | Chức năng chính |
 | --- | --- | --- |
@@ -333,85 +311,71 @@ Prototype hiện minh họa dashboard, timer phiên học, flashcard và study c
 | `StatisticAPI` | Thống kê | Thống kê thời gian phiên học; so sánh theo ngày và người dùng; thống kê thời gian, số lần ôn tập, tiến trình flashcard; thống kê thời gian, số câu đúng/sai và tỉ lệ đúng/sai của từng bộ kiểm tra |
 | `NotifyAPI` | Thông báo và nhắc việc | Nhắc sự kiện từ lịch, thông báo tin nhắn, cuộc gọi và thay đổi hoạt động nhóm |
 
-## Kiến trúc dự kiến
-
-Đặc tả mô tả kiến trúc ở mức chức năng. Phần **xác thực** đã có source code và đang chạy thật; các module còn lại mới ở mức đặc tả:
+## Kiến trúc
 
 ```text
-Android app (Java + XML, MVVM)
-        |
-        | REST API (Spring Boot) + OkHttp
+Android app (Java + XML, View Binding, MVVM)
+        |  HTTPS / REST (OkHttp + Retrofit)
         v
-Backend services (Spring Boot)
-  |-- [đã có] Xác thực: tài khoản, TOTP, Google Sign-In, quản trị
-  |-- [đặc tả] Study Session, Flashcard, Test, Group, Schedule, Statistic
-  |-- [đặc tả] Message, Notification, Map, Place Review
-  `-- [đặc tả] WebRTC / LiveKit cho cuộc gọi
-        |
-  `-- Dịch vụ bên ngoài: Google Identity (JWKS), MapBox, Google Map,
-      Google Calendar ICS, Firebase Cloud Messaging, LiveKit
+Caddy (TLS) ---> Authentication :8081  (cổng vào duy nhất, kiểm tra JWT rồi chuyển tiếp)
+                     |-- Time       :8082   phiên học, lịch, mục tiêu, thống kê
+                     |-- Test       :8083   luyện đề
+                     |-- Flashcard  :8084   flashcard
+                     |-- Meeting    :8085   cấp token phòng họp
+                     `-- Group      :8086   nhóm, tin nhắn, thiết bị nhận thông báo
+                              |
+PostgreSQL 16 (database studyy_dtb, mỗi service một schema)
+
+Dịch vụ ngoài: Google Identity (đăng nhập), Firebase Cloud Messaging (đẩy thông báo),
+               LiveKit (SFU cho phòng họp, WebRTC)
 ```
+
+Tin nhắn nhóm dùng polling 3 giây khi màn hình hiển thị (không dùng WebSocket).
 
 ## Phần mềm và dịch vụ sử dụng
 
-Các phần mềm và dịch vụ được ghi trong file đặc tả:
-
 | Thành phần | Công nghệ / dịch vụ |
 | --- | --- |
-| Ứng dụng Android | Android Studio, Java, XML, MVVM |
-| Xác thực | Google Sign-In (Credential Manager, ID token) và TOTP (RFC 6238) |
-| Giao diện | Material Design Components, Figma, Lottie |
-| API và kiểm thử API | REST API, Spring Boot, Retrofit 2, Postman |
-| Cơ sở dữ liệu | PostgreSQL, SQLite |
-| Cuộc gọi và truyền media | WebRTC, LiveKit |
-| Vị trí và bản đồ | GPS, MapBox, Google Map |
-| Lịch | Google Calendar ICS |
-| Thông báo | Firebase Cloud Messaging, Notification Compact |
+| Ứng dụng Android | Android Studio, Java 11 + XML, View Binding, Navigation Component, Material Components, Room (SQLite cục bộ) |
+| Gọi API | OkHttp, Retrofit 2, Gson |
+| Xác thực | Mật khẩu + TOTP (RFC 6238), Google Sign-In (Credential Manager), passkey (WebAuthn) |
+| Backend | Java 21, Spring Boot, Spring Security, JWT (JJWT), Spring Data JPA / JdbcTemplate |
+| Cơ sở dữ liệu | PostgreSQL 16 (backend); H2 chỉ dùng cho test |
+| Phòng họp trực tuyến | LiveKit (WebRTC SFU, tự host trên VPS) + `livekit-android` |
+| Thông báo | Firebase Cloud Messaging |
+| Biểu đồ trong app | MPAndroidChart |
+| Nhập tệp trong app/webadmin | Apache POI (xlsx), PDFBox (pdf), đọc CSV/TXT |
+| Triển khai | VPS Ubuntu, systemd, Caddy (HTTPS), script `deploy.sh` có health-check và rollback |
+| Kiểm thử | JUnit, MockMvc, MockWebServer, Postman/newman |
+| CI | GitHub Actions (Maven, Android) |
 
 ## Định dạng dữ liệu flashcard
 
 Theo đặc tả:
 
 - Người dùng có thể tự nhập flashcard.
-- Với `.txt` hoặc `.md`, mặt trước và mặt sau được tách bằng dấu `-`.
+- Với `.txt` hoặc `.md`, mặt trước và mặt sau được tách bằng dấu `-` hoặc `|`.
 - Với `.csv` hoặc `.xlsx`, dữ liệu được đọc theo cột.
 
 ### File đặc tả
 
-File [Dac-ta-do-an.csv](Dac-ta-do-an.csv) là nguồn đặc tả chức năng và phần mềm được sử dụng.
+File `Dac-ta-do-an.xlsx` là nguồn đặc tả chức năng. Trong webadmin có thể nhập flashcard theo dạng `mặt trước|ảnh|mặt sau|ảnh`.
 
-## Cấu trúc repository hiện tại
+## Cấu trúc repository
 
 ```text
 .
 ├── app/StudyY/                # Ứng dụng Android (Android Studio / Gradle)
-├── backend/                   # Backend xác thực (Spring Boot + PostgreSQL)
-│   └── Authentication/authentication_backend/
-├── docs/
-│   └── API.md                 # Tài liệu API tiếng Việt cho lập trình viên
-├── web/                       # Web prototype cho UX/UI
+├── backend/
+│   ├── Authentication/        # Auth + cổng vào + webadmin (:8081)
+│   ├── Time/                  # Phiên học, lịch, thống kê (:8082)
+│   ├── Test/                  # Luyện đề (:8083)
+│   ├── Flashcard/             # Flashcard (:8084)
+│   ├── Meeting/               # Phòng họp LiveKit (:8085)
+│   └── Group/                 # Nhóm, tin nhắn, FCM (:8086)
+├── docs/                      # API.md, đặc tả chức năng, báo cáo
+├── .github/workflows/         # CI Maven + Android, release APK
 ├── Dac-ta-do-an.xlsx          # File đặc tả chức năng
-├── Dac-ta-do-an.csv           # Bản sao nhị phân của file XLSX, cần chuẩn hóa
-├── PHASE.md                   # Roadmap triển khai
+├── PHASE.md                   # Roadmap
 └── README.md                  # Tổng quan dự án
 ```
-
-
-
-
-
-> Thông tin môn học ở trên được giữ theo nội dung nhóm cung cấp. Phạm vi kỹ thuật trong file đặc tả hiện tại lại là một ứng dụng Android với Java/XML và backend realtime; nhóm nên thống nhất lại cách trình bày nếu cần thể hiện đúng yêu cầu môn học.
-
-## Tài liệu liên quan
-
-- [PHASE.md](PHASE.md): các phase đề xuất, thứ tự phụ thuộc và tiêu chí hoàn thành.
-- [Dac-ta-do-an.csv](Dac-ta-do-an.csv): file đặc tả chức năng và phần mềm gốc.
-
-## Đóng góp và cập nhật
-
-Khi bắt đầu triển khai, nên cập nhật README theo các mốc sau:
-
-1. Thêm source code và cấu trúc thư mục thực tế.
-2. Bổ sung yêu cầu môi trường, biến môi trường và lệnh build/run.
-3. Ghi rõ backend framework, database và cách cấu hình các dịch vụ bên ngoài.
-4. Đổi trạng thái từng module trong [PHASE.md](PHASE.md) sau khi có code, test và bản demo tương ứng.

@@ -40,8 +40,24 @@ public final class StudyStatisticsCalculator {
             Instant now,
             ZoneId zone
     ) {
+        return compute(intervals, month, now, zone, null);
+    }
+
+    /** {@code selected == null} nghia la hom nay. */
+    public static StudyStatisticsResponse compute(
+            List<Interval> intervals,
+            YearMonth month,
+            Instant now,
+            ZoneId zone,
+            LocalDate selected
+    ) {
 
         LocalDate today = now.atZone(zone).toLocalDate();
+        LocalDate picked = selected == null ? today : selected;
+        LocalDate weekStart = picked.with(
+                java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
+        long[] dayByType = new long[StudyActivityType.values().length];
+        long[] dayByHour = new long[HOURS];
 
         Instant monthFrom = month.atDay(1).atStartOfDay(zone).toInstant();
         Instant monthTo = month.plusMonths(1).atDay(1).atStartOfDay(zone).toInstant();
@@ -74,6 +90,11 @@ public final class StudyStatisticsCalculator {
                     todayByType[type] += millis;
                 }
 
+                if (date.equals(picked)) {
+                    dayByType[type] += millis;
+                    dayByHour[at.getHour()] += millis;
+                }
+
                 if (!cursor.isBefore(monthFrom) && cursor.isBefore(monthTo)) {
                     monthByType[type] += millis;
                     monthByHour[at.getHour()] += millis;
@@ -103,6 +124,19 @@ public final class StudyStatisticsCalculator {
             recent.add(toSeconds(perDay.getOrDefault(today.minusDays(back), 0L)));
         }
 
+        List<Long> dayHours = new ArrayList<>(HOURS);
+        for (long millis : dayByHour) {
+            dayHours.add(toSeconds(millis));
+        }
+
+        List<Long> week = new ArrayList<>(DAYS);
+        long weekTotal = 0L;
+        for (int i = 0; i < DAYS; i++) {
+            long seconds = toSeconds(perDay.getOrDefault(weekStart.plusDays(i), 0L));
+            week.add(seconds);
+            weekTotal += seconds;
+        }
+
         return new StudyStatisticsResponse(
                 month.toString(),
                 today,
@@ -121,8 +155,25 @@ public final class StudyStatisticsCalculator {
                 hours,
                 recent,
                 zone.getId(),
-                now
+                now,
+                picked,
+                toSeconds(sum(dayByType)),
+                toSeconds(dayByType[StudyActivityType.FLASHCARD.ordinal()]),
+                toSeconds(dayByType[StudyActivityType.TEST.ordinal()]),
+                toSeconds(dayByType[StudyActivityType.GROUP_STUDY.ordinal()]),
+                toSeconds(dayByType[StudyActivityType.OUTSIDE_STUDY.ordinal()]),
+                dayHours,
+                weekStart,
+                week,
+                weekTotal,
+                weekElapsedDays(weekStart, today)
         );
+    }
+
+    /** Tuan cu: 7; tuan hien tai: den het hom nay; tuan tuong lai: 0. */
+    static int weekElapsedDays(LocalDate weekStart, LocalDate today) {
+        long passed = ChronoUnit.DAYS.between(weekStart, today) + 1;
+        return (int) Math.max(0, Math.min(DAYS, passed));
     }
 
     /** Thang hien tai: den het hom nay; thang cu: ca thang; thang tuong lai: 0. */

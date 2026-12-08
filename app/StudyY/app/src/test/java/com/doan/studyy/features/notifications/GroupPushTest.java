@@ -74,4 +74,18 @@ public class GroupPushTest {
         assertEquals("Thành viên: hi", GroupPush.messageBody(null, "hi"));
         assertEquals("An", GroupPush.messageBody("An", "  "));
     }
+
+    @Test
+    public void blockedIsAGroupTypeButNotACancel() {
+        assertTrue(GroupPush.isGroupType("group_blocked"));
+        assertFalse(GroupPush.isCancel("group_blocked"));
+    }
+
+    @Test
+    public void parsesGroupIdFromRoomName() {
+        assertEquals(12L, GroupPush.groupIdOfRoom("group-12"));
+        assertEquals(0L, GroupPush.groupIdOfRoom("group-x"));
+        assertEquals(0L, GroupPush.groupIdOfRoom("other-5"));
+        assertEquals(0L, GroupPush.groupIdOfRoom(null));
+    }
 }

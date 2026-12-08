@@ -138,6 +138,10 @@ object MeetingClient {
                     r.events.events.collect {
                         if (it is io.livekit.android.events.RoomEvent.Disconnected) {
                             GroupStudyTracker.setInCall(false)
+                            // Bị chủ nhóm đá ra (chặn): hiện màn hình bị chặn thay vì để phòng treo.
+                            if (it.reason == io.livekit.android.events.DisconnectReason.PARTICIPANT_REMOVED) {
+                                com.doan.studyy.features.ban.BanCoordinator.roomRemoved(roomName)
+                            }
                         }
                         if (deafened) applyDeafen()
                         fire()

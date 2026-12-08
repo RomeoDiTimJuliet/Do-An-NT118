@@ -34,6 +34,13 @@ public class HomeFragment extends BaseScreenFragment {
      */
     private HomeViewModel homeViewModel;
 
+    /** Xin quyền thông báo (Android 13+); xong thì kiểm tra lại và hướng dẫn bật nếu vẫn tắt. */
+    private final androidx.activity.result.ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(
+                    new androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+                    granted -> com.doan.studyy.features.notifications.tracking.NotificationAccess
+                            .afterPermissionResult(this));
+
     public HomeFragment() {
     }
 
@@ -101,6 +108,8 @@ public class HomeFragment extends BaseScreenFragment {
     @Override
     public void onResume() {
         super.onResume();
+        com.doan.studyy.features.notifications.tracking.NotificationAccess
+                .check(this, notificationPermission);
         if (homeViewModel != null) {
             homeViewModel.loadStatistics();
             homeViewModel.loadGoals();

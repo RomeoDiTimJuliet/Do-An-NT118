@@ -223,8 +223,10 @@ public class GroupService {
         String name = members.findByGroupIdAndUserId(groupId, targetUserId)
                 .map(GroupMember::getDisplayName)
                 .orElse("Thành viên " + targetUserId);
+        boolean wasMember = members.findByGroupIdAndUserId(groupId, targetUserId).isPresent();
         members.findByGroupIdAndUserId(groupId, targetUserId).ifPresent(members::delete);
         blocks.save(new GroupBlock(groupId, targetUserId, name));
+        notifier.memberBlocked(groupId, group.getName(), targetUserId, wasMember);
     }
 
     public void unblock(long userId, long groupId, long targetUserId) {
@@ -425,11 +427,17 @@ public class GroupService {
 
     private GroupView view(StudyGroup group, long userId) {
         GroupMember me = members.findByGroupIdAndUserId(group.getId(), userId).orElse(null);
+        boolean blocked = me == null && blocks.existsByGroupIdAndUserId(group.getId(), userId);
         return toView(group, members.countByGroupId(group.getId()), me != null,
-                me == null ? null : me.getRole());
+                me == null ? null : me.getRole(), blocked);
     }
 
     private static GroupView toView(StudyGroup g, long memberCount, boolean joined, String role) {
+        return toView(g, memberCount, joined, role, false);
+    }
+
+    private static GroupView toView(StudyGroup g, long memberCount, boolean joined, String role,
+                                    boolean blocked) {
         return new GroupView(
                 g.getId(),
                 joined ? g.getCode() : null,
@@ -440,7 +448,8 @@ public class GroupService {
                 g.hasPassword(),
                 joined,
                 role,
-                g.getCreatedAt());
+                g.getCreatedAt(),
+                blocked);
     }
 
     private static MessageView toView(GroupMessage m, long userId) {

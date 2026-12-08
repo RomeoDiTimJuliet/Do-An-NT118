@@ -35,6 +35,8 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
     /** Tùy chọn: true khi học lại các thẻ được đánh dấu isReview trong RoomDB. */
     public static final String ARG_REVIEW_ONLY = "flashcard_review_only";
     private static final long FLIP_HALF_MILLIS = 150L;
+    /** Số thẻ phía sau được tải trước ảnh. */
+    private static final int PREFETCH_AHEAD = 3;
 
     private S03FlashcardCardBaseFragmentBinding binding;
     private FlashcardCardViewModel viewModel;
@@ -183,6 +185,10 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
                 card.backImage
         );
         showSide(false);
+        for (StudyYDb.FlashcardItem next : viewModel.getUpcomingCards(PREFETCH_AHEAD)) {
+            FlashcardImageLoader.prefetch(requireContext(), next.cardId, "front", next.frontImage);
+            FlashcardImageLoader.prefetch(requireContext(), next.cardId, "back", next.backImage);
+        }
     }
 
     /** Hiện ảnh của một mặt thẻ từ đường dẫn cục bộ hoặc server; không có ảnh thì ẩn khung ảnh. */
@@ -201,6 +207,7 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
         }
 
         target.setVisibility(View.VISIBLE);
+        target.setBackgroundColor(0xFFF1F3F5);
         FlashcardImageLoader.load(
                 requireContext(),
                 cardId,
@@ -211,6 +218,7 @@ public final class FlashcardCardFragment extends BaseScreenFragment {
                     if (binding == null || !(cardId + "/" + side).equals(target.getTag())) {
                         return;
                     }
+                    target.setBackgroundColor(0);
                     if (bitmap == null) {
                         target.setVisibility(View.GONE);
                     } else {

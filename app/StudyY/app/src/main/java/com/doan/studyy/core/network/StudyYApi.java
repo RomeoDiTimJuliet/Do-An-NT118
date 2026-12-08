@@ -348,6 +348,14 @@ public interface StudyYApi {
             @NonNull @Query("tz") String timeZone
     );
 
+    /** Như trên nhưng thêm {@code date} (yyyy-MM-dd): máy chủ trả số liệu ngày và tuần của ngày đó. */
+    @GET("study-sessions/statistics")
+    Call<ApiResponse<StudyStatistics>> studyStatisticsOfDay(
+            @NonNull @Query("month") String month,
+            @NonNull @Query("tz") String timeZone,
+            @NonNull @Query("date") String date
+    );
+
     // ============================================================== mục tiêu
 
     /** GET /study-goals?date=&tz= — Mục tiêu hiệu lực của một ngày kèm tiến độ. */

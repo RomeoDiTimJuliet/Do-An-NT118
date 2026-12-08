@@ -17,7 +17,7 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.databinding.S10StatisticsFlashcardFragmentBinding;
 import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.StudyStatistics;
-import com.doan.studyy.features.statistics.viewmodel.DistributionViewModel;
+import com.doan.studyy.features.statistics.viewmodel.MonthlyStatisticsViewModel;
 import com.doan.studyy.features.statistics.viewmodel.TotalTimeViewModel;
 import com.github.mikephil.charting.charts.PieChart;
 import com.github.mikephil.charting.data.PieData;
@@ -38,7 +38,7 @@ public final class FlashcardFragment extends StatisticsFragment {
     };
 
     private S10StatisticsFlashcardFragmentBinding binding;
-    private DistributionViewModel viewModel;
+    private MonthlyStatisticsViewModel viewModel;
 
     public FlashcardFragment() {
     }
@@ -48,7 +48,7 @@ public final class FlashcardFragment extends StatisticsFragment {
         super.onViewCreated(view, savedInstanceState);
 
         binding = S10StatisticsFlashcardFragmentBinding.bind(view);
-        viewModel = new ViewModelProvider(this).get(DistributionViewModel.class);
+        viewModel = new ViewModelProvider(this).get(MonthlyStatisticsViewModel.class);
 
         binding.btnBack.setOnClickListener(v ->
                 NavHostFragment.findNavController(this).popBackStack());

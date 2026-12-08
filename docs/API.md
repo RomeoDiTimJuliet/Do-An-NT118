@@ -1540,6 +1540,37 @@ Các giá trị `action`:
 
 ---
 
+### 4.1. API quản trị nội dung và thống kê
+
+Cùng token quản trị như trên. Tác giả (`userId` / `ownerUserId`) để `null` hoặc bỏ trống nghĩa là
+**"StudyY Official"** (lưu `id = 0`). Admin sửa/xóa được nội dung của mọi tác giả.
+
+| Method | Đường dẫn | Mục đích |
+|---|---|---|
+| GET | `/admin/overview` | Số liệu và dữ liệu biểu đồ cho màn Tổng quan |
+| GET | `/admin/flashcard-sets?q=&page=&size=` | Danh sách bộ flashcard |
+| GET | `/admin/flashcard-sets/{id}` | Chi tiết bộ và các thẻ |
+| POST | `/admin/flashcard-sets` | Tạo bộ (có thể kèm `cards` với `frontImage`/`backImage` là URL) |
+| POST | `/admin/flashcard-sets/import-preview?filename=` | Đọc tệp `.txt/.md/.csv` (body là byte tệp), chưa lưu |
+| PUT / DELETE | `/admin/flashcard-sets/{id}` | Sửa / xóa bộ |
+| POST | `/admin/flashcard-sets/{id}/cards` | Thêm một thẻ |
+| POST | `/admin/flashcard-sets/{id}/cards/bulk` | Thêm nhiều thẻ một lần (tất cả hoặc không) |
+| PUT / DELETE | `/admin/flashcard-sets/{id}/cards/{cardId}` | Sửa / xóa thẻ |
+| GET / PUT / DELETE | `/admin/flashcard-sets/{id}/cards/{cardId}/image/{side}` | Xem / thay (body là byte ảnh) / xóa ảnh, `side` = `front`\|`back` |
+| POST | `/admin/flashcard-sets/{id}/cards/{cardId}/image/{side}/url` | Lấy ảnh từ URL `{ "url": "https://..." }` |
+| GET / POST | `/admin/tests` | Danh sách / tạo đề |
+| GET / PUT / DELETE | `/admin/tests/{id}` | Chi tiết / sửa / xóa đề |
+| POST | `/admin/tests/import-preview?filename=` | Đọc tệp `.csv/.tsv/.txt/.xlsx/.docx/.pdf`, trả câu hỏi để xem trước |
+| POST | `/admin/tests/{id}/questions/bulk` | Thêm nhiều câu hỏi một lần |
+| POST / PUT / DELETE | `/admin/tests/{id}/questions[/{questionId}]` | Thêm / sửa / xóa một câu hỏi |
+| GET / POST | `/admin/groups` | Danh sách / tạo nhóm |
+| GET / PUT / DELETE | `/admin/groups/{id}` | Chi tiết / sửa / xóa nhóm |
+| DELETE | `/admin/groups/{id}/members/{userId}` | Xóa thành viên |
+| DELETE | `/admin/groups/{id}/blocks/{userId}` | Bỏ chặn |
+
+Ảnh được server tải về, tự cắt vuông chính giữa, giới hạn cạnh 1024 px và nén JPEG ≤ 900 KB; chỉ nhận
+`http/https`, từ chối địa chỉ nội bộ (chống SSRF), tối đa 10 MB và 20 giây. Giới hạn kích thước tệp nhập: flashcard 5 MB, đề 10 MB.
+
 ## 5. Ví dụ gọi API bằng curl
 
 ```bash

@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat;
 import com.doan.studyy.MainActivity;
 import com.doan.studyy.R;
 import com.doan.studyy.StudyYApplication;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
@@ -93,6 +94,12 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
             return;
         }
 
+        // Công tắc trong "Cài đặt thông báo" và "Không làm phiền khi tự học".
+        if (!NotificationPrefs.allowed(context, NotificationPrefs.keyForType(spec.type))) {
+            Log.i(TAG, "Notification suppressed by user settings: " + spec.type);
+            return;
+        }
+
         StudyYApplication.createNotificationChannels(context);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
@@ -118,6 +125,7 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
         }
         try {
             manager.notify(notificationId, notification);
+            ScreenWake.wake(context);
         } catch (SecurityException e) {
             Log.w(TAG, "SecurityException posting notification", e);
         } catch (RuntimeException e) {

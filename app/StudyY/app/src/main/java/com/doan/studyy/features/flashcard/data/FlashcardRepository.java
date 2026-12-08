@@ -8,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.doan.studyy.core.base.BaseRepository;
-import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.data.local.db.StudyYDb;
 import com.doan.studyy.data.model.FlashcardRemote;
 import com.doan.studyy.data.model.FlashcardSetRemote;
@@ -108,11 +107,13 @@ public abstract class FlashcardRepository extends BaseRepository {
             StudyYDb.FlashcardItem old = existingMap.get(card.getId());
             String frontPath = (card.hasFrontImage() && old != null) ? old.frontImage : null;
             String backPath = (card.hasBackImage() && old != null) ? old.backImage : null;
-            if (card.hasFrontImage() && (frontPath == null || !new File(frontPath).exists())) {
-                frontPath = downloadAndSaveImage(card.getId(), "front");
+            // Không tải ảnh ở đây (bộ 100 thẻ sẽ treo màn hình học). Chỉ ghi đường dẫn dự kiến
+            // làm dấu "ảnh có trên server"; FlashcardImageLoader tải lười khi thẻ được hiển thị.
+            if (card.hasFrontImage() && frontPath == null) {
+                frontPath = expectedImagePath(card.getId(), "front");
             }
-            if (card.hasBackImage() && (backPath == null || !new File(backPath).exists())) {
-                backPath = downloadAndSaveImage(card.getId(), "back");
+            if (card.hasBackImage() && backPath == null) {
+                backPath = expectedImagePath(card.getId(), "back");
             }
             if (!card.hasFrontImage() && old != null) {
                 deleteLocalImageFile(old.frontImage);
@@ -142,17 +143,10 @@ public abstract class FlashcardRepository extends BaseRepository {
         flashcardDao.upsertCards(updated);
     }
 
-    // Tải ảnh từ server về và lưu xuống thư mục cục bộ khi cache lần đầu
-    @Nullable
-    private String downloadAndSaveImage(long cardId, @NonNull String side) {
-        try {
-            byte[] data = ApiClient.get().api().flashcardImageBytes(cardId, side);
-            if (data != null && data.length > 0) {
-                return saveLocalImageFile(cardId, side, data);
-            }
-        } catch (RuntimeException ignored) {
-            // Bỏ qua lỗi tải ảnh nền; giao diện vẫn hiển thị chữ bình thường.
-        }
-        return null;
+    // Đường dẫn tệp ảnh sẽ được lưu khi tải xong (tệp có thể chưa tồn tại)
+    @NonNull
+    private String expectedImagePath(long cardId, @NonNull String side) {
+        return new File(new File(application.getFilesDir(), "flashcard_images"),
+                cardId + "_" + side + ".jpg").getAbsolutePath();
     }
 }

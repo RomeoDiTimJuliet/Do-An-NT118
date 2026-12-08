@@ -423,6 +423,33 @@ public class ApiClientTest {
     }
 
     @Test
+    public void lockedAccountOnRefreshShowsLockNotPlainExpiry() {
+        tokenStore.accessToken = "old";
+        tokenStore.refreshToken = "refresh-1";
+        String[] locked = {null};
+        int[] expired = {0};
+        ApiClient.setAccountLockedListener(m -> locked[0] = m);
+        ApiClient.setSessionExpiredListener(() -> expired[0]++);
+
+        server.enqueue(unauthorized("access hết hạn"));
+        server.enqueue(new MockResponse().setResponseCode(403)
+                .setBody("{\"success\":false,\"message\":\"Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.\"}"));
+
+        try {
+            client.execute(callMe());
+            fail();
+        } catch (ApiException e) {
+            assertEquals(ApiException.Kind.UNAUTHORIZED, e.getKind());
+        } finally {
+            ApiClient.setAccountLockedListener(null);
+        }
+
+        assertEquals("Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.", locked[0]);
+        assertEquals("Khóa thì không báo hết phiên", 0, expired[0]);
+        assertTrue(tokenStore.cleared);
+    }
+
+    @Test
     public void deadSessionNotifiesListenerOnce() {
         tokenStore.accessToken = "old";
         tokenStore.refreshToken = "refresh-1";

@@ -16,4 +16,9 @@ public class AverageRepository extends StatisticsRepository {
     public ApiCall<StudyStatistics> statistics(@NonNull YearMonth month) {
         return statisticsOf(month);
     }
+
+    @NonNull
+    public ApiCall<StudyStatistics> week(@NonNull java.time.LocalDate dayInWeek) {
+        return statisticsOfDay(dayInWeek);
+    }
 }

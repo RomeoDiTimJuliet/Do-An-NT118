@@ -45,6 +45,29 @@ public record StudyStatisticsResponse(
 
         String zone,
 
-        Instant serverTime
+        Instant serverTime,
+
+        /** Ngay duoc hoi ({@code date}); mac dinh hom nay theo {@code zone}. */
+        LocalDate date,
+
+        long dayTotalSeconds,
+        long dayFlashcardSeconds,
+        long dayTestSeconds,
+        long dayGroupStudySeconds,
+        long dayOutsideStudySeconds,
+
+        /** 24 phan tu: giay hoc cua {@code date} roi vao tung gio 0..23. */
+        List<Long> dayHourSeconds,
+
+        /** Thu Hai cua tuan chua {@code date}. */
+        LocalDate weekStart,
+
+        /** 7 phan tu T2..CN: giay hoc moi ngay cua tuan chua {@code date}. */
+        List<Long> weekDaySeconds,
+
+        long weekTotalSeconds,
+
+        /** So ngay cua tuan da troi qua den het hom nay: tuan cu 7, tuan tuong lai 0. */
+        int weekElapsedDays
 ) {
 }

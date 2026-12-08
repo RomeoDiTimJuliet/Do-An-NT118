@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0F172A">
 <meta name="robots" content="noindex, nofollow">
-<title>StudyY · Quản trị người dùng</title>
+<title>StudyY · Quản trị</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,6 +98,27 @@
     <rect x="3" y="5" width="13" height="9" rx="1.5"></rect>
     <path d="M19 8h2v11H7v-2"></path>
   </symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24">
+    <rect x="3" y="7" width="13" height="12" rx="2"></rect>
+    <path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"></path>
+  </symbol>
+  <symbol id="i-test" viewBox="0 0 24 24">
+    <path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+    <path d="m9 9 1.5 1.5L13 8M9 15l1.5 1.5L13 14M15 9.5h1M15 15.5h1"></path>
+  </symbol>
+  <symbol id="i-group" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="3"></circle>
+    <circle cx="5.5" cy="10" r="2.2"></circle>
+    <circle cx="18.5" cy="10" r="2.2"></circle>
+    <path d="M7 19v-1a5 5 0 0 1 10 0v1M2.5 17.5v-.5a3.2 3.2 0 0 1 3.2-3.2M21.5 17.5v-.5a3.2 3.2 0 0 0-3.2-3.2"></path>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"></path>
+  </symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24">
+    <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"></path>
+    <path d="m13.5 7.5 3 3"></path>
+  </symbol>
   <symbol id="i-clock" viewBox="0 0 24 24">
     <circle cx="12" cy="12" r="8.5"></circle>
     <path d="M12 7.5V12l3 2"></path>
@@ -176,6 +197,18 @@
       <button class="nav__item" data-view="users" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
         <span>Người dùng</span>
+      </button>
+      <button class="nav__item" data-view="flashcards" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-cards"></use></svg>
+        <span>Flashcard</span>
+      </button>
+      <button class="nav__item" data-view="tests" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-test"></use></svg>
+        <span>Đề kiểm tra</span>
+      </button>
+      <button class="nav__item" data-view="groups" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-group"></use></svg>
+        <span>Nhóm</span>
       </button>
       <button class="nav__item" data-view="audit" type="button">
         <svg class="icon" aria-hidden="true"><use href="#i-audit"></use></svg>
@@ -279,6 +312,84 @@
           </article>
         </div>
 
+        <h2 class="section-title">Nội dung &amp; học tập</h2>
+        <div class="stat-grid stat-grid--4" id="ov-grid">
+          <article class="card stat">
+            <p class="stat__label">Bộ flashcard</p>
+            <p class="stat__value stat__value--sm" data-ov="flashcardSets">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Thẻ flashcard</p>
+            <p class="stat__value stat__value--sm" data-ov="flashcards">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Đề kiểm tra</p>
+            <p class="stat__value stat__value--sm" data-ov="tests">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Câu hỏi</p>
+            <p class="stat__value stat__value--sm" data-ov="questions">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Lượt làm đề</p>
+            <p class="stat__value stat__value--sm" data-ov="attempts">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Nhóm học</p>
+            <p class="stat__value stat__value--sm" data-ov="groups">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Thành viên nhóm</p>
+            <p class="stat__value stat__value--sm" data-ov="groupMembers">–</p>
+          </article>
+          <article class="card stat">
+            <p class="stat__label">Giờ học (tổng)</p>
+            <p class="stat__value stat__value--sm" data-ov="studyHours">–</p>
+          </article>
+        </div>
+
+        <div class="chart-grid chart-grid--wide">
+          <article class="card">
+            <h2 class="card__title">Hoạt động 14 ngày gần nhất</h2>
+            <div class="chart-box" id="chart-daily"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Số phút học mỗi ngày</h2>
+            <div class="chart-box" id="chart-minutes"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <article class="card">
+            <h2 class="card__title">Thời gian học theo hoạt động</h2>
+            <div class="chart-box" id="chart-activity"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Đề theo trạng thái</h2>
+            <div class="chart-box" id="chart-tests-status"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Flashcard công khai / riêng tư</h2>
+            <div class="chart-box" id="chart-visibility"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Tiến độ học thẻ</h2>
+            <div class="chart-box" id="chart-progress"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Phân bố điểm làm đề</h2>
+            <div class="chart-box" id="chart-scores"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Đề được làm nhiều nhất</h2>
+            <div class="chart-box" id="chart-top-tests"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+          <article class="card">
+            <h2 class="card__title">Nhóm đông thành viên nhất</h2>
+            <div class="chart-box" id="chart-top-groups"><p class="chart-empty">Đang tải…</p></div>
+          </article>
+        </div>
+
         <div class="quick">
           <h2 class="card__title">Thao tác nhanh</h2>
           <div class="quick__row">
@@ -373,6 +484,11 @@
         </div>
       </section>
 
+      <!-- ---------- Flashcard / Đề / Nhóm: content.js dựng nội dung ---------- -->
+      <section id="view-flashcards" class="view" hidden aria-labelledby="page-title"></section>
+      <section id="view-tests" class="view" hidden aria-labelledby="page-title"></section>
+      <section id="view-groups" class="view" hidden aria-labelledby="page-title"></section>
+
       <!-- ---------- Nhật ký ---------- -->
       <section id="view-audit" class="view" hidden aria-labelledby="page-title">
 
@@ -464,9 +580,24 @@
   </div>
 </div>
 
+<!-- ==================== BIỂU MẪU THÊM / SỬA ==================== -->
+<div class="scrim scrim--form" id="form-scrim" hidden></div>
+<div class="modal modal--form" id="form-modal" hidden role="dialog" aria-modal="true"
+     aria-labelledby="form-title">
+  <h2 id="form-title">Biểu mẫu</h2>
+  <form id="form-body" novalidate></form>
+  <p class="form-error" id="form-error" role="alert" hidden></p>
+  <div class="modal__actions">
+    <button class="btn btn--ghost" id="form-cancel" type="button">Hủy</button>
+    <button class="btn btn--primary" id="form-submit" type="button">Lưu</button>
+  </div>
+</div>
+
 <!-- ==================== THÔNG BÁO ==================== -->
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
+<script src="content.js"></script>
+<script src="charts.js"></script>
 </body>
 </html>

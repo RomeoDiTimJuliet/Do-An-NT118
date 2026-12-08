@@ -75,6 +75,101 @@ public final class StudyStatistics {
     @Nullable
     private String zone;
 
+    @SerializedName("date")
+    @Nullable
+    private String date;
+
+    @SerializedName("dayTotalSeconds")
+    private long dayTotalSeconds;
+
+    @SerializedName("dayFlashcardSeconds")
+    private long dayFlashcardSeconds;
+
+    @SerializedName("dayTestSeconds")
+    private long dayTestSeconds;
+
+    @SerializedName("dayGroupStudySeconds")
+    private long dayGroupStudySeconds;
+
+    @SerializedName("dayOutsideStudySeconds")
+    private long dayOutsideStudySeconds;
+
+    @SerializedName("dayHourSeconds")
+    @Nullable
+    private List<Long> dayHourSeconds;
+
+    @SerializedName("weekStart")
+    @Nullable
+    private String weekStart;
+
+    @SerializedName("weekDaySeconds")
+    @Nullable
+    private List<Long> weekDaySeconds;
+
+    @SerializedName("weekTotalSeconds")
+    private long weekTotalSeconds;
+
+    @SerializedName("weekElapsedDays")
+    private int weekElapsedDays;
+
+    /** Ngày được thống kê (yyyy-MM-dd). */
+    @Nullable
+    public String getDate() {
+        return date;
+    }
+
+    public long getDayTotalSeconds() {
+        return dayTotalSeconds;
+    }
+
+    public long getDayFlashcardSeconds() {
+        return dayFlashcardSeconds;
+    }
+
+    public long getDayTestSeconds() {
+        return dayTestSeconds;
+    }
+
+    public long getDayGroupStudySeconds() {
+        return dayGroupStudySeconds;
+    }
+
+    public long getDayOutsideStudySeconds() {
+        return dayOutsideStudySeconds;
+    }
+
+    /** 24 phần tử: giây học của ngày được chọn rơi vào từng giờ 0..23. */
+    @NonNull
+    public long[] getDayHourSeconds() {
+        return toArray(dayHourSeconds, 24);
+    }
+
+    /** Thứ Hai của tuần chứa ngày được chọn (yyyy-MM-dd). */
+    @Nullable
+    public String getWeekStart() {
+        return weekStart;
+    }
+
+    /** 7 phần tử T2..CN: giây học mỗi ngày của tuần được chọn. */
+    @NonNull
+    public long[] getWeekDaySeconds() {
+        return toArray(weekDaySeconds, 7);
+    }
+
+    public long getWeekTotalSeconds() {
+        return weekTotalSeconds;
+    }
+
+    /** Số ngày của tuần đã trôi qua tính đến hết hôm nay: tuần cũ 7, tuần tương lai 0. */
+    public int getWeekElapsedDays() {
+        return weekElapsedDays;
+    }
+
+    /** Trung bình giây mỗi ngày của tuần, chia cho số ngày đã trôi qua (0 khi tuần chưa bắt đầu). */
+    public long getWeekDailyAverageSeconds() {
+        return weekElapsedDays <= 0 ? 0L : Math.round((double) weekTotalSeconds / weekElapsedDays);
+    }
+
     @SerializedName("serverTime")
     @Nullable
     private String serverTimeRaw;

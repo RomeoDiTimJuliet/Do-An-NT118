@@ -890,22 +890,22 @@
     <!--s10_statistics-->
         <!--s10_statistics_average_fragment.xml-->
             <string name="desc_statistics_back">Quay lại</string>
-            <string name="tv_statistics_average_day_month_title">TB theo ngày / tháng</string>
+            <string name="tv_statistics_average_day_month_title">TB theo ngày / tuần</string>
             <string name="tv_statistics_total_time_tab">Tổng thời gian</string>
             <string name="tv_statistics_distribution_tab">Phân bổ</string>
             <string name="tv_statistics_average_tab">Trung bình</string>
             <string name="tv_statistics_prev_arrow">‹</string>
             <string name="tv_statistics_next_arrow">›</string>
             <string name="tv_statistics_daily_average_label">TRUNG BÌNH MỖI NGÀY</string>
-            <string name="tv_statistics_weekly_average_label">TRUNG BÌNH TUẦN</string>
-            <string name="tv_statistics_last_7_days_title">7 ngày gần nhất</string>
+            <string name="tv_statistics_weekly_average_label">TỔNG CẢ TUẦN</string>
+            <string name="tv_statistics_last_7_days_title">Các ngày trong tuần</string>
             <string name="btn_statistics_date_picker"></string>
             <string name="tv_statistics_daily_average"></string>
             <string name="tv_statistics_weekly_average"></string>
 
         <!--s10_statistics_distribution_fragment.xml-->
             <string name="tv_statistics_time_distribution_title">Phân bổ thời gian</string>
-            <string name="tv_statistics_time_distribution_24h_title">Phân bổ thời gian trong 24 giờ</string>
+            <string name="tv_statistics_time_distribution_24h_title">Phân bổ thời gian trong 24 giờ của ngày</string>
             <string name="tv_statistics_distribution_chart_title">Biểu đồ phân bổ</string>
             <string name="tv_statistics_scale_0h">0h</string>
             <string name="tv_statistics_scale_6h">6h</string>
@@ -1238,6 +1238,8 @@
         <string name="tv_notifications_settings_link">Cài đặt</string>
         <string name="tv_notifications_status_on">Đang bật</string>
         <string name="tv_notifications_status_off">Đang tắt</string>
+        <string name="tv_notifications_dnd_on_no_access">Đang bật, nhưng chưa cấp quyền Không làm phiền của hệ thống: chỉ chặn thông báo của StudyY. Tắt rồi bật lại để mở trang cấp quyền.</string>
+        <string name="tv_notifications_dnd_on_full">Đang bật: khi tự học ngoài app, chặn thông báo của StudyY và đặt điện thoại ở chế độ Không làm phiền, hết phiên tự trả lại.</string>
         <string name="tv_notifications_flashcard_icon_sample">Abc...</string>
         <string name="desc_notifications_back">Quay lại</string>
         <string name="desc_notifications_next">Chi tiết</string>
@@ -1277,4 +1279,22 @@
     <string name="hint_test_dap_an_b">Đáp án B</string>
     <string name="hint_test_dap_an_c">Đáp án C</string>
     <string name="hint_test_dap_an_d">Đáp án D</string>
+
+    <!-- Bị chặn / khóa -->
+    <string name="ban_group_title">Bạn đã bị chặn khỏi nhóm</string>
+    <string name="ban_group_message">Chủ nhóm đã chặn bạn khỏi nhóm “%1$s”. Bạn không thể xem nhóm, nhắn tin hay vào phòng họp của nhóm này.</string>
+    <string name="ban_group_message_no_name">Chủ nhóm đã chặn bạn khỏi nhóm này. Bạn không thể xem nhóm, nhắn tin hay vào phòng họp của nhóm.</string>
+    <string name="ban_group_button">Về danh sách nhóm</string>
+    <string name="ban_account_title">Tài khoản đã bị khóa</string>
+    <string name="ban_account_message_default">Tài khoản của bạn đã bị quản trị viên khóa. Vui lòng liên hệ quản trị viên để được hỗ trợ.</string>
+    <string name="ban_account_hint">Vui lòng liên hệ quản trị viên để được hỗ trợ.</string>
+    <string name="ban_account_button">Về màn hình đăng nhập</string>
+    <string name="notif_group_blocked_title">Bạn đã bị chặn khỏi nhóm</string>
+    <string name="notif_group_blocked_body">Chủ nhóm đã chặn bạn khỏi nhóm %1$s.</string>
+
+    <!-- Hướng dẫn bật thông báo -->
+    <string name="notif_permission_title">Bật thông báo</string>
+    <string name="notif_permission_message">StudyY cần quyền thông báo để nhắc lịch học, báo tin nhắn nhóm và phòng họp đang có người. Bạn bật trong cài đặt nhé?</string>
+    <string name="notif_permission_open">Mở cài đặt</string>
+    <string name="notif_permission_later">Để sau</string>
 </resources>

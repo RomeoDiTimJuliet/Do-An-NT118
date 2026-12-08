@@ -53,6 +53,7 @@ class AdminApiIntegrationTest {
 
     private static String adminToken;
     private static String userToken;
+    private static String userRefreshToken;
     private static Long userId;
 
     // ==================================================================
@@ -241,6 +242,16 @@ class AdminApiIntegrationTest {
         mockMvc.perform(get("/api/v1/auth/me")
                         .header("Authorization", "Bearer " + userToken))
                 .andExpect(status().isUnauthorized());
+
+        // Lam moi token cua nguoi bi khoa phai bao "bi khoa" (403), khong phai "het han" (401),
+        // de app hien man hinh bi khoa thay vi chi dua ve man dang nhap.
+        postJson(
+                "/api/v1/auth/refresh",
+                """
+                {"refreshToken": "%s"}
+                """.formatted(userRefreshToken),
+                403
+        );
 
         JsonNode detail = getData("/api/v1/admin/users/" + userId, 200);
 
@@ -454,6 +465,7 @@ class AdminApiIntegrationTest {
                 200
         );
 
+        userRefreshToken = data.get("refreshToken").asText();
         return data.get("accessToken").asText();
     }
 

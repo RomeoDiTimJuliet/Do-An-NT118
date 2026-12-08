@@ -26,6 +26,7 @@ import com.doan.studyy.core.navigation.ScreenRegistry;
 import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.features.auth.ui.LoginFragment;
+import com.doan.studyy.features.ban.BanCoordinator;
 import com.doan.studyy.features.flashcard.ui.FlashcardBaseFragment;
 import com.doan.studyy.features.group.data.GroupState;
 import com.doan.studyy.features.group.ui.GroupDeepLink;
@@ -145,12 +146,39 @@ public class MainActivity extends AppCompatActivity {
                 DeviceRegistrar.register();
             }
 
+            // Tài khoản bị quản trị viên khóa: rời cuộc họp rồi hiện màn hình khóa.
+            ApiClient.setAccountLockedListener(message -> runOnUiThread(() -> {
+                if (isDestroyed()) {
+                    return;
+                }
+                if (MeetingClient.isActive()) {
+                    MeetingClient.leave();
+                }
+                GroupState.set(null);
+                BanCoordinator.openAccountLocked(mainNav, message);
+            }));
+
+            // Bị chủ nhóm chặn: nếu đang trong cuộc họp hoặc ở màn hình của nhóm đó thì ra màn hình chặn.
+            BanCoordinator.setListener((groupId, groupName, inCall, viewing) -> runOnUiThread(() -> {
+                if (isDestroyed() || !SessionManager.get().isLoggedIn()) {
+                    return;
+                }
+                NavDestination here = mainNav.getCurrentDestination();
+                boolean onGroupScreen = here != null && isGroupScreen(here.getId());
+                if (inCall || (viewing && onGroupScreen)) {
+                    BanCoordinator.openGroupBanned(mainNav, groupName);
+                }
+            }));
+
             // Phien het han o bat ky man nao: ve man dang nhap va bo sach back
             // stack, de Back khong quay lai giao dien da dang nhap.
             ApiClient.setSessionExpiredListener(() -> runOnUiThread(() -> {
                 NavDestination current = mainNav.getCurrentDestination();
+                // Đang ở màn hình bị khóa/chặn thì giữ nguyên: nhiều request cùng 401 sau khi bị
+                // khóa sẽ báo hết phiên lần nữa và đẩy người dùng khỏi màn hình đó.
                 if (isDestroyed() || current == null
-                        || current.getId() == R.id.sv_auth_login_root) {
+                        || current.getId() == R.id.sv_auth_login_root
+                        || current.getId() == R.id.cl_banned_root) {
                     return;
                 }
                 Bundle args = new Bundle();
@@ -164,6 +192,17 @@ public class MainActivity extends AppCompatActivity {
                     "NavHostFragment not found"
             );
         }
+    }
+
+    /** Các màn hình thuộc về một nhóm (chi tiết, thành viên, chặn, chat, phòng họp). */
+    private static boolean isGroupScreen(@IdRes int id) {
+        return id == R.id.cl_group_details_root
+                || id == R.id.cl_group_members_root
+                || id == R.id.cl_group_blocks_root
+                || id == R.id.cl_group_join_pass_root
+                || id == R.id.cl_message_chat_root
+                || id == R.id.cl_meeting_room_root
+                || id == R.id.cl_meeting_devices_root;
     }
 
     /** Hiện/ẩn dải "Đang trong cuộc gọi" khi người dùng ở màn khác trong lúc cuộc gọi còn chạy. */
@@ -328,6 +367,8 @@ public class MainActivity extends AppCompatActivity {
             MeetingClient.removeStateListener(meetingStateListener);
         }
         ApiClient.setSessionExpiredListener(null);
+        ApiClient.setAccountLockedListener(null);
+        BanCoordinator.setListener(null);
         if (splashScreenController != null) {
             splashScreenController.destroy();
         }

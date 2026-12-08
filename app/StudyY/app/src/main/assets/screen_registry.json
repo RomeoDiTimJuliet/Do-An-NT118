@@ -924,6 +924,19 @@
     "parent": ""
   },
   {
+    "id": "cl_banned_root",
+    "name": "SCREEN cl_banned_root | Bị chặn / bị khóa",
+    "module": 5,
+    "layout": "s05_banned_fragment",
+    "background": "#fff6f8fd",
+    "kind": "page",
+    "routes": [],
+    "primary": false,
+    "designWidth": 393,
+    "designHeight": 852,
+    "parent": ""
+  },
+  {
     "id": "cl_group_join_pass_root",
     "name": "SCREEN cl_group_join_pass_root | Nhập mật khẩu nhóm",
     "module": 5,

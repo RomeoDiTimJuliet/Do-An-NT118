@@ -71,6 +71,14 @@ public final class ApiException extends Exception {
         return kind == Kind.UNAUTHORIZED;
     }
 
+    /**
+     * 403 do quản trị viên khóa tài khoản (khác 403 "chưa xác minh số điện thoại"). Backend dùng
+     * chung mã 403, nên phân biệt bằng câu thông báo "đã bị khóa" mà chính backend viết.
+     */
+    public boolean isAccountLocked() {
+        return kind == Kind.FORBIDDEN && userMessage.toLowerCase(java.util.Locale.ROOT).contains("bị khóa");
+    }
+
     /** Loi tam thoi: co the thu lai duoc ma khong can doi thao tac nguoi dung. */
     public boolean isRetryable() {
         return kind == Kind.NETWORK || kind == Kind.TIMEOUT || kind == Kind.SERVER;

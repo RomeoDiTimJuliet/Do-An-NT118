@@ -18,7 +18,11 @@ import androidx.navigation.fragment.NavHostFragment;
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.navigation.NavRoutes;
+import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.data.model.GroupRemote;
+import com.doan.studyy.data.model.MeetingRoomInfo;
+import com.doan.studyy.core.network.ApiException;
+import com.doan.studyy.features.ban.BanCoordinator;
 import com.doan.studyy.databinding.S05GroupDetailsFragmentBinding;
 import com.doan.studyy.features.group.data.GroupState;
 import com.doan.studyy.features.group.viewmodel.GroupHubViewModel;
@@ -42,7 +46,10 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
     private final android.os.Handler roomHandler =
             new android.os.Handler(android.os.Looper.getMainLooper());
     private boolean roomPolling;
-    private int roomCount;
+    @Nullable
+    private MeetingRoomInfo room;
+    @Nullable
+    private GroupRemote shown;
     private final Runnable roomPoll = new Runnable() {
         @Override
         public void run() {
@@ -73,6 +80,10 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
 
         viewModel.group.observe(getViewLifecycleOwner(), r -> {
             if (r != null && r.isSuccess() && r.getData() != null) {
+                if (r.getData().isBlocked()) {
+                    BanCoordinator.groupBanned(r.getData().getId(), r.getData().getName());
+                    return;
+                }
                 GroupState.set(r.getData());
                 bind(r.getData());
             } else if (r != null && r.isError()) {
@@ -116,8 +127,12 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
 
         viewModel.room.observe(getViewLifecycleOwner(), r -> {
             if (r != null && r.isSuccess() && r.getData() != null) {
-                roomCount = r.getData().getCount();
-                renderCallButton();
+                room = r.getData();
+                renderRoom();
+            } else if (r != null && r.isError() && r.getError() != null
+                    && r.getError().getKind() == ApiException.Kind.FORBIDDEN && shown != null) {
+                // Đang là thành viên mà server bảo "không phải thành viên": có thể đã bị chặn.
+                BanCoordinator.verify(shown.getId());
             }
         });
 
@@ -127,6 +142,7 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
     @Override
     public void onStart() {
         super.onStart();
+        renderRoom();
         roomPolling = true;
         roomHandler.post(roomPoll);
     }
@@ -138,13 +154,27 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
         super.onStop();
     }
 
-    /** Nút vào phòng gọi kèm số người đang trong phòng (không hiện số khi chưa có ai). */
-    private void renderCallButton() {
-        if (binding == null) {
+    /** Số người đang họp, đã hiệu chỉnh theo việc máy này có đang ở trong phòng hay không. */
+    private int roomCount() {
+        GroupRemote g = shown;
+        if (g == null || room == null) {
+            return 0;
+        }
+        boolean inCallHere = ("group-" + g.getId()).equals(MeetingClient.currentRoom());
+        return room.effectiveCount(SessionManager.get().getUserId(), inCallHere);
+    }
+
+    /** Dòng mô tả (kèm số người đang họp) và nút vào phòng gọi. */
+    private void renderRoom() {
+        GroupRemote g = shown;
+        if (binding == null || g == null) {
             return;
         }
-        binding.btnGroupCall.setText(roomCount > 0
-                ? getString(R.string.btn_group_call_with_count, roomCount)
+        int count = roomCount();
+        binding.tvGroupDescription.setText(GroupText.members(
+                g.getDescription(), g.getMemberCount(), g.getMaxMembers(), g.isJoined(), count));
+        binding.btnGroupCall.setText(count > 0
+                ? getString(R.string.btn_group_call_with_count, count)
                 : getString(R.string.btn_group_call));
     }
 
@@ -159,9 +189,7 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
             return;
         }
         binding.tvGroupName.setText(group.getName());
-        String desc = group.getDescription().isEmpty() ? "" : group.getDescription() + " ";
-        binding.tvGroupDescription.setText(
-                desc + "(" + group.getMemberCount() + "/" + group.getMaxMembers() + " thành viên)");
+        shown = group;
 
         boolean joined = group.isJoined();
         binding.btnGroupJoin.setVisibility(joined ? View.GONE : View.VISIBLE);
@@ -173,7 +201,7 @@ public final class GroupDetailsFragment extends BaseScreenFragment {
         // Danh sách chặn chỉ chủ nhóm mới có quyền xem.
         binding.btnGroupBlockedList.setVisibility(group.isOwner() ? View.VISIBLE : View.GONE);
 
-        renderCallButton();
+        renderRoom();
         binding.btnGroupCall.setOnClickListener(v -> NavRoutes.navigate(
                 NavHostFragment.findNavController(this), R.id.cl_meeting_room_root));
         binding.btnGroupJoin.setOnClickListener(v -> {

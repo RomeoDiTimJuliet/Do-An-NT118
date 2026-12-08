@@ -44,6 +44,9 @@
     }
   };
 
+  // Cac man bo sung (content.js) dang ky o day: { meta: {title, subtitle}, load: fn }
+  var extraViews = {};
+
   // ------------------------------------------------------------------
   // Tien ich chung
   // ------------------------------------------------------------------
@@ -154,8 +157,14 @@
     options = options || {};
 
     var headers = {};
-    if (options.body) {
+    var body;
+    if (options.raw) {
+      // Gui nguyen byte tep (anh, tep nhap): khong boc JSON
+      headers['Content-Type'] = 'application/octet-stream';
+      body = options.raw;
+    } else if (options.body) {
       headers['Content-Type'] = 'application/json';
+      body = JSON.stringify(options.body);
     }
     if (state.token) {
       headers['Authorization'] = 'Bearer ' + state.token;
@@ -167,10 +176,15 @@
       response = await fetch(API + path, {
         method: options.method || 'GET',
         headers: headers,
-        body: options.body ? JSON.stringify(options.body) : undefined
+        body: body
       });
     } catch (networkError) {
       throw new ApiError(0, 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
+    }
+
+    // Tai anh (can header Authorization nen khong dung duoc <img src> truc tiep)
+    if (options.blob && response.ok) {
+      return response.blob();
     }
 
     var payload = null;
@@ -188,6 +202,11 @@
         response.status,
         (payload && payload.message) || 'Máy chủ trả về lỗi ' + response.status
       );
+    }
+
+    // Tra ve kem canh bao (vd. anh khong tai duoc) de man hinh noi dung hien cho nguoi dung
+    if (payload && payload.data && payload.data.warnings && payload.data.warnings.length) {
+      payload.data.warnings.forEach(function (w) { toast(w, 'error'); });
     }
 
     return payload ? payload.data : null;
@@ -313,11 +332,11 @@
   function setView(view) {
     state.view = view;
 
-    var meta = VIEW_META[view];
+    var meta = VIEW_META[view] || extraViews[view].meta;
     $('page-title').textContent = meta.title;
     $('page-subtitle').textContent = meta.subtitle;
 
-    ['dashboard', 'users', 'audit'].forEach(function (name) {
+    ['dashboard', 'users', 'audit'].concat(Object.keys(extraViews)).forEach(function (name) {
       $('view-' + name).hidden = name !== view;
     });
 
@@ -333,6 +352,8 @@
       loadStats();
     } else if (view === 'users') {
       loadUsers();
+    } else if (extraViews[view]) {
+      extraViews[view].load();
     } else {
       loadAudit();
     }
@@ -352,6 +373,9 @@
       });
 
       renderAttention(stats);
+      if (window.StudyYAdmin && window.StudyYAdmin.loadCharts) {
+        window.StudyYAdmin.loadCharts();
+      }
       markUpdated();
     } catch (error) {
       if (error.status === 401) return;
@@ -833,7 +857,13 @@
   function auditRow(entry) {
     var tone = 'badge--neutral';
 
-    if (entry.action === 'USER_LOCKED' || entry.action === 'USER_DELETED') {
+    if (/_(DELETED|REMOVED)$/.test(entry.action) && entry.action !== 'USER_DELETED') {
+      tone = 'badge--danger';
+    } else if (/_(CREATED|ADDED|UNBLOCKED)$/.test(entry.action)) {
+      tone = 'badge--ok';
+    } else if (/_UPDATED$/.test(entry.action)) {
+      tone = 'badge--info';
+    } else if (entry.action === 'USER_LOCKED' || entry.action === 'USER_DELETED') {
       tone = 'badge--danger';
     } else if (entry.action === 'USER_UNLOCKED') {
       tone = 'badge--ok';
@@ -990,6 +1020,10 @@
     $('modal').hidden = true;
     $('modal-scrim').hidden = true;
 
+    if (window.StudyYAdmin && window.StudyYAdmin.closeForm) {
+      window.StudyYAdmin.closeForm();
+    }
+
     if ($('drawer').hidden) {
       document.body.style.overflow = '';
     }
@@ -1034,6 +1068,8 @@
         loadStats();
       } else if (state.view === 'users') {
         loadUsers();
+      } else if (extraViews[state.view]) {
+        extraViews[state.view].load();
       } else {
         loadAudit();
       }
@@ -1172,6 +1208,25 @@
       }
     });
   }
+
+  // Giao dien cho content.js (flashcard / de / nhom)
+  window.StudyYAdmin = {
+    api: api,
+    $: $,
+    esc: esc,
+    toast: toast,
+    fmtDate: fmtDate,
+    fmtNumber: fmtNumber,
+    emptyRow: emptyRow,
+    openModal: openModal,
+    openDrawer: openDrawer,
+    closeDrawer: closeDrawer,
+    markUpdated: markUpdated,
+    state: state,
+    registerView: function (name, view) {
+      extraViews[name] = view;
+    }
+  };
 
   // ------------------------------------------------------------------
   // Khoi dong

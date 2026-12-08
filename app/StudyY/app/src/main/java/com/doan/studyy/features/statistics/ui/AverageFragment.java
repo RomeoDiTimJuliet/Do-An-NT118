@@ -1,5 +1,6 @@
 package com.doan.studyy.features.statistics.ui;
 
+import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -15,6 +16,7 @@ import com.doan.studyy.R;
 import com.doan.studyy.databinding.S10StatisticsAverageFragmentBinding;
 import com.doan.studyy.features.statistics.viewmodel.AverageViewModel;
 import com.doan.studyy.features.statistics.viewmodel.StatisticsFormat;
+import com.doan.studyy.features.statistics.viewmodel.StatisticsPeriod;
 import com.github.mikephil.charting.charts.BarChart;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.data.BarData;
@@ -53,9 +55,9 @@ public final class AverageFragment extends StatisticsFragment {
             }
         });
 
-        binding.btnStatisticsPrevMonth.setOnClickListener(v -> averageViewModel.previousMonth());
-        binding.btnStatisticsNextMonth.setOnClickListener(v -> averageViewModel.nextMonth());
-        binding.btnStatisticsDatePicker.setOnClickListener(v -> averageViewModel.resetToCurrentMonth());
+        binding.btnStatisticsPrevMonth.setOnClickListener(v -> averageViewModel.previousWeek());
+        binding.btnStatisticsNextMonth.setOnClickListener(v -> averageViewModel.nextWeek());
+        binding.btnStatisticsDatePicker.setOnClickListener(v -> pickWeek());
 
         setupChart(binding.bcStatisticsRecentDays);
 
@@ -80,6 +82,18 @@ public final class AverageFragment extends StatisticsFragment {
         averageViewModel.load();
     }
 
+    /** Mở lịch: chọn ngày bất kỳ, màn hiện tuần (T2..CN) chứa ngày đó. */
+    private void pickWeek() {
+        LocalDate current = averageViewModel.currentWeek();
+        DatePickerDialog dialog = new DatePickerDialog(
+                requireContext(),
+                (picker, year, month, dayOfMonth) ->
+                        averageViewModel.selectDayInWeek(LocalDate.of(year, month + 1, dayOfMonth)),
+                current.getYear(), current.getMonthValue() - 1, current.getDayOfMonth());
+        dialog.getDatePicker().setMaxDate(System.currentTimeMillis());
+        dialog.show();
+    }
+
     private void setupChart(@NonNull BarChart chart) {
         chart.getDescription().setEnabled(false);
         chart.getLegend().setEnabled(false);
@@ -98,14 +112,12 @@ public final class AverageFragment extends StatisticsFragment {
         x.setValueFormatter(new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
-                int index = Math.round(value);
-                LocalDate day = LocalDate.now().minusDays(6L - index);
-                return StatisticsFormat.weekdayLabel(day.getDayOfWeek());
+                return StatisticsPeriod.weekdayAxisLabel(Math.round(value));
             }
         });
     }
 
-    /** Vẽ 7 cột, mỗi cột là một ngày; nhãn trên cột là thời gian học của ngày đó. */
+    /** Vẽ 7 cột T2..CN của tuần đang chọn; nhãn trên cột là thời gian học của ngày đó. */
     private void showDays(@Nullable long[] seconds) {
         if (binding == null || seconds == null) {
             return;

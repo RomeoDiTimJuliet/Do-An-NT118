@@ -20,6 +20,7 @@ import com.doan.studyy.R;
 import com.doan.studyy.StudyYApplication;
 import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.features.notifications.data.NotificationHistory;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
 
 import java.util.Map;
 
@@ -36,6 +37,7 @@ public final class GroupNotificationHandler {
 
     public static final String KIND_CALL = "call";
     public static final String KIND_MESSAGE = "message";
+    public static final String KIND_BAN = "ban";
 
     private static final String TAG = "GroupNotification";
 
@@ -88,6 +90,9 @@ public final class GroupNotificationHandler {
             case GroupPush.TYPE_MESSAGE:
                 showMessage(app, groupId, data);
                 break;
+            case GroupPush.TYPE_BLOCKED:
+                showBlocked(app, groupId, data);
+                break;
             default:
                 break;
         }
@@ -99,7 +104,21 @@ public final class GroupNotificationHandler {
         String title = app.getString(R.string.notif_group_call_title);
         String body = GroupPush.callBody(groupName, GroupPush.count(data));
         remember(app, callKey(groupId), KIND_CALL, groupId, title, body);
+        if (!NotificationPrefs.allowed(app, NotificationPrefs.KEY_CALLS)) {
+            return;
+        }
         post(app, GroupPush.callNotificationId(groupId), groupId, TARGET_DETAILS, title, body, true);
+    }
+
+    private static void showBlocked(Context app, long groupId, Map<String, String> data) {
+        String groupName = data.get("groupName");
+        String name = groupName == null ? "" : groupName.trim();
+        String title = app.getString(R.string.notif_group_blocked_title);
+        String body = app.getString(R.string.notif_group_blocked_body, name);
+        remember(app, "ban:" + groupId, KIND_BAN, groupId, title, body);
+        post(app, GroupPush.callNotificationId(groupId), groupId, TARGET_DETAILS, title, body, false);
+        // Đang ở trong nhóm / cuộc họp đó thì đưa ra màn hình bị chặn ngay.
+        com.doan.studyy.features.ban.BanCoordinator.groupBanned(groupId, name);
     }
 
     private static void showMessage(Context app, long groupId, Map<String, String> data) {
@@ -114,6 +133,9 @@ public final class GroupNotificationHandler {
             return;
         }
         remember(app, messageKey(groupId, messageId), KIND_MESSAGE, groupId, title, body);
+        if (!NotificationPrefs.allowed(app, NotificationPrefs.KEY_GROUP_MESSAGES)) {
+            return;
+        }
         post(app, GroupPush.messageNotificationId(groupId, messageId), groupId, TARGET_CHAT,
                 title, body, false);
     }
@@ -167,7 +189,7 @@ public final class GroupNotificationHandler {
                 .setOnlyAlertOnce(alertOnce)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setCategory(alertOnce ? NotificationCompat.CATEGORY_CALL : NotificationCompat.CATEGORY_MESSAGE)
-                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setContentIntent(pending)
                 .build();
         NotificationManager manager = app.getSystemService(NotificationManager.class);
@@ -176,6 +198,7 @@ public final class GroupNotificationHandler {
         }
         try {
             manager.notify(id, notification);
+            ScreenWake.wake(app);
         } catch (RuntimeException e) {
             Log.w(TAG, "Không đăng được thông báo", e);
         }

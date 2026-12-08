@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat;
 import com.doan.studyy.MainActivity;
 import com.doan.studyy.R;
 import com.doan.studyy.StudyYApplication;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
@@ -90,6 +91,12 @@ public class FireBaseMessagingService extends FirebaseMessagingService {
         );
         if (spec == null) {
             Log.w(TAG, "Ignored FCM message with missing or unknown type");
+            return;
+        }
+
+        // Công tắc trong "Cài đặt thông báo" và "Không làm phiền khi tự học".
+        if (!NotificationPrefs.allowed(context, NotificationPrefs.keyForType(spec.type))) {
+            Log.i(TAG, "Notification suppressed by user settings: " + spec.type);
             return;
         }
 

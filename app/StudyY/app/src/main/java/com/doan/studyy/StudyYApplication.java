@@ -79,6 +79,9 @@ public final class StudyYApplication extends Application {
         initialize(this);
         createNotificationChannels(this);
         com.doan.studyy.features.calendar.data.CalendarReminderScheduler.reschedule(this);
+        if (!com.doan.studyy.features.study.tracking.StudyTrackingService.isRunning()) {
+            com.doan.studyy.features.notifications.tracking.StudyDnd.exit(this);
+        }
     }
 
     /**

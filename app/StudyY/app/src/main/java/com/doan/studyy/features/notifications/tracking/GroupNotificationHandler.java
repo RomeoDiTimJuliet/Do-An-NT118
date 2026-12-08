@@ -20,6 +20,7 @@ import com.doan.studyy.R;
 import com.doan.studyy.StudyYApplication;
 import com.doan.studyy.data.local.pref.SessionManager;
 import com.doan.studyy.features.notifications.data.NotificationHistory;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
 
 import java.util.Map;
 
@@ -103,6 +104,9 @@ public final class GroupNotificationHandler {
         String title = app.getString(R.string.notif_group_call_title);
         String body = GroupPush.callBody(groupName, GroupPush.count(data));
         remember(app, callKey(groupId), KIND_CALL, groupId, title, body);
+        if (!NotificationPrefs.allowed(app, NotificationPrefs.KEY_CALLS)) {
+            return;
+        }
         post(app, GroupPush.callNotificationId(groupId), groupId, TARGET_DETAILS, title, body, true);
     }
 
@@ -129,6 +133,9 @@ public final class GroupNotificationHandler {
             return;
         }
         remember(app, messageKey(groupId, messageId), KIND_MESSAGE, groupId, title, body);
+        if (!NotificationPrefs.allowed(app, NotificationPrefs.KEY_GROUP_MESSAGES)) {
+            return;
+        }
         post(app, GroupPush.messageNotificationId(groupId, messageId), groupId, TARGET_CHAT,
                 title, body, false);
     }

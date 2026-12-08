@@ -13,15 +13,17 @@ import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.core.utils.Constants;
 import com.doan.studyy.databinding.S13NotificationsSettingsFragmentBinding;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
+import com.doan.studyy.features.notifications.tracking.StudyDnd;
 
 /** Màn "Cài đặt thông báo": bấm từng thẻ để bật/tắt, lưu trên máy. */
 public final class NotificationsSettingsFragment extends BaseScreenFragment {
 
-    /** Khóa lưu của từng loại; nơi phát thông báo đọc cùng khóa này. */
-    public static final String KEY_GROUP_MESSAGES = "notify_group_messages";
-    public static final String KEY_CALLS = "notify_calls";
-    public static final String KEY_SCHEDULE = "notify_schedule";
-    public static final String KEY_FLASHCARD = "notify_flashcard";
+    /** Khóa lưu của từng loại; nơi phát thông báo đọc cùng khóa này (xem {@link NotificationPrefs}). */
+    public static final String KEY_GROUP_MESSAGES = NotificationPrefs.KEY_GROUP_MESSAGES;
+    public static final String KEY_CALLS = NotificationPrefs.KEY_CALLS;
+    public static final String KEY_SCHEDULE = NotificationPrefs.KEY_SCHEDULE;
+    public static final String KEY_FLASHCARD = NotificationPrefs.KEY_FLASHCARD;
 
     private S13NotificationsSettingsFragmentBinding binding;
 
@@ -43,6 +45,42 @@ public final class NotificationsSettingsFragment extends BaseScreenFragment {
                 binding.tvNotificationsScheduleStatus, KEY_SCHEDULE);
         bind(prefs, binding.btnNotificationsFlashcard,
                 binding.tvNotificationsFlashcardStatus, KEY_FLASHCARD);
+
+        binding.llNotificationsDndBanner.setOnClickListener(v -> {
+            Context context = requireContext();
+            boolean next = !NotificationPrefs.isDndWhenStudying(context);
+            NotificationPrefs.setDndWhenStudying(context, next);
+            // Bật mà chưa có quyền hệ thống thì dẫn tới màn cấp quyền; vẫn chặn được thông báo của app.
+            if (next && !StudyDnd.hasPolicyAccess(context)) {
+                StudyDnd.openPolicyAccessSettings(context);
+            }
+            showDnd();
+        });
+        showDnd();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Quay lại từ màn cấp quyền của hệ thống.
+        if (binding != null) {
+            showDnd();
+        }
+    }
+
+    private void showDnd() {
+        Context context = requireContext();
+        TextView status = binding.tvNotificationsDndStatus;
+        if (!NotificationPrefs.isDndWhenStudying(context)) {
+            status.setText(R.string.tv_notifications_status_off);
+            status.setTextColor(0xFF5F6B84);
+        } else if (StudyDnd.hasPolicyAccess(context)) {
+            status.setText(R.string.tv_notifications_dnd_on_full);
+            status.setTextColor(0xFF0A8569);
+        } else {
+            status.setText(R.string.tv_notifications_dnd_on_no_access);
+            status.setTextColor(0xFF986016);
+        }
     }
 
     private void bind(@NonNull SharedPreferences prefs, @NonNull View card,

@@ -1238,6 +1238,8 @@
         <string name="tv_notifications_settings_link">Cài đặt</string>
         <string name="tv_notifications_status_on">Đang bật</string>
         <string name="tv_notifications_status_off">Đang tắt</string>
+        <string name="tv_notifications_dnd_on_no_access">Đang bật, nhưng chưa cấp quyền Không làm phiền của hệ thống: chỉ chặn thông báo của StudyY. Tắt rồi bật lại để mở trang cấp quyền.</string>
+        <string name="tv_notifications_dnd_on_full">Đang bật: khi tự học ngoài app, chặn thông báo của StudyY và đặt điện thoại ở chế độ Không làm phiền, hết phiên tự trả lại.</string>
         <string name="tv_notifications_flashcard_icon_sample">Abc...</string>
         <string name="desc_notifications_back">Quay lại</string>
         <string name="desc_notifications_next">Chi tiết</string>

@@ -23,6 +23,7 @@ import androidx.lifecycle.Observer;
 import com.doan.studyy.MainActivity;
 import com.doan.studyy.R;
 import com.doan.studyy.data.model.StudySession;
+import com.doan.studyy.features.notifications.tracking.StudyDnd;
 import com.doan.studyy.features.study.data.StudySessionController;
 import com.doan.studyy.features.study.sensor.StudySensorCoordinator;
 
@@ -140,6 +141,11 @@ public final class StudyTrackingService extends Service {
         }
     }
 
+    /** Đang có phiên tự học ngoài app (dùng để chặn thông báo khi bật "Không làm phiền khi tự học"). */
+    public static boolean isRunning() {
+        return running;
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -163,6 +169,7 @@ public final class StudyTrackingService extends Service {
         acquireCpuLock();
         StudySensorCoordinator.get().start(this);
         observeSession();
+        StudyDnd.enter(this);
 
         // Khong START_STICKY: neu he thong kill service thi phien da bi server
         // dong sau 2 phut khong heartbeat, khoi dong lai chi tao trang thai mo ho.
@@ -207,6 +214,7 @@ public final class StudyTrackingService extends Service {
         stopObservingSession();
         StudySensorCoordinator.get().stop();
         releaseLocks();
+        StudyDnd.exit(this);
 
         if (foregroundStarted) {
             foregroundStarted = false;

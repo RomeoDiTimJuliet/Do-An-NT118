@@ -407,6 +407,8 @@
     <!-- Notice Banner: Không làm phiền khi tự học -->
     <LinearLayout
         android:id="@+id/ll_notifications_dnd_banner"
+        android:clickable="true"
+        android:focusable="true"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/_16sdp"
@@ -431,6 +433,17 @@
             android:text="@string/tv_notifications_dnd_title"
             android:textSize="@dimen/_13ssp"
             android:textColor="#ff986016"
+            android:textStyle="bold"
+            android:fontFamily="@font/roboto"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tv_notifications_dnd_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:textSize="@dimen/_10ssp"
+            android:textColor="#ff5f6b84"
             android:textStyle="bold"
             android:fontFamily="@font/roboto"
             android:includeFontPadding="false" />

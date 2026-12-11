@@ -26,6 +26,7 @@ import com.doan.studyy.features.calendar.data.CalendarEvent;
 import com.doan.studyy.features.calendar.data.CalendarRepository;
 import com.doan.studyy.features.calendar.data.DeviceCalendar;
 import com.doan.studyy.features.calendar.data.DeviceCalendarSync;
+import com.doan.studyy.features.calendar.data.CalendarSync;
 import com.doan.studyy.features.calendar.viewmodel.CalendarViewModel;
 
 import com.doan.studyy.features.calendar.data.IcsCodec;
@@ -60,11 +61,24 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
 
     /** Chi hoi quyen mot lan moi lan chay app, de khong lam phien khi quay lai man hinh. */
     private static boolean permissionAsked;
+    private boolean enableDeviceSyncAfterPermission;
 
     private final ActivityResultLauncher<String[]> permissionLauncher =
             registerForActivityResult(
                     new ActivityResultContracts.RequestMultiplePermissions(),
-                    result -> syncDeviceCalendar());
+                    result -> {
+                        if (enableDeviceSyncAfterPermission) {
+                            enableDeviceSyncAfterPermission = false;
+                            if (Boolean.TRUE.equals(result.get(Manifest.permission.READ_CALENDAR))) {
+                                enableDeviceSync();
+                            } else if (isAdded()) {
+                                Toast.makeText(requireContext(),
+                                        "Cần quyền đọc lịch để lưu lịch máy lên tài khoản.",
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        }
+                        syncDeviceCalendar();
+                    });
 
     /** Gioi han file .ics doc vao; lich ca nhan khong can lon hon. */
     private static final int MAX_ICS_BYTES = 2 * 1024 * 1024;
@@ -206,6 +220,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
         setupBackAndCreate(navController);
         setupSyncSwitch();
         setupExportImport();
+        binding.srlCalendarEventsContent.setOnRefreshListener(this::refreshSources);
 
         observeViewModel();
     }
@@ -216,14 +231,10 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
 
         // Quay lai tu man tao/sua/xoa: doc lai su kien. Du lieu nam tren may nen
         // doc lai rat re, khong can co che thong bao phuc tap.
-        if (viewModel != null) {
-            viewModel.refresh();
-        }
+        refreshSources();
         consumeReloadFlag();
 
-        if (DeviceCalendar.canRead(requireContext())) {
-            syncDeviceCalendar();
-        } else if (!permissionAsked) {
+        if (!DeviceCalendar.canRead(requireContext()) && !permissionAsked) {
             permissionAsked = true;
             explainThenRequestPermission();
         }
@@ -268,6 +279,13 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             return;
         }
 
+        if (!DeviceCalendar.canRead(requireContext())) {
+            setSyncSwitch(false);
+            enableDeviceSyncAfterPermission = true;
+            explainThenRequestPermission();
+            return;
+        }
+
         // Chua dong y thi tra cong tat ve vi tri cu, khong gui gi len server.
         setSyncSwitch(false);
 
@@ -275,12 +293,25 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
                 .setTitle(R.string.dlg_calendar_sync_on_title)
                 .setMessage(R.string.dlg_calendar_sync_on_message)
                 .setPositiveButton(R.string.dlg_calendar_sync_on_confirm, (d, w) -> {
-                    repository.setDeviceSyncEnabled(true);
-                    setSyncSwitch(true);
+                    if (DeviceCalendar.canRead(requireContext())) {
+                        enableDeviceSync();
+                    } else {
+                        enableDeviceSyncAfterPermission = true;
+                        permissionLauncher.launch(new String[]{Manifest.permission.READ_CALENDAR});
+                    }
                 })
                 .setNegativeButton(R.string.dlg_calendar_cancel, null)
                 .show();
     };
+
+    private void enableDeviceSync() {
+        if (!isAdded()) {
+            return;
+        }
+        CalendarRepository.get(requireContext()).setDeviceSyncEnabled(true);
+        setSyncSwitch(true);
+        refreshSources();
+    }
 
     /** Doc lich thiet bi, gop vao kho cuc bo roi ve lai man hinh. */
     private void syncDeviceCalendar() {
@@ -292,6 +323,21 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
                 viewModel.refresh();
             }
         });
+    }
+
+    private void refreshSources() {
+        if (!isAdded() || viewModel == null) {
+            return;
+        }
+        final android.content.Context app = requireContext().getApplicationContext();
+        binding.srlCalendarEventsContent.setRefreshing(true);
+        DeviceCalendarSync.refresh(app, () -> CalendarSync.pull(
+                CalendarRepository.get(app), () -> {
+                    if (viewModel != null && isAdded() && binding != null) {
+                        viewModel.refresh();
+                        binding.srlCalendarEventsContent.setRefreshing(false);
+                    }
+                }));
     }
 
     @Override

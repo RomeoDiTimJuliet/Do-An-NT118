@@ -1232,6 +1232,7 @@
         <string name="tv_notifications_calls_title">Cuộc gọi &amp; mời họp</string>
         <string name="tv_notifications_schedule_title">Nhắc lịch học</string>
         <string name="tv_notifications_flashcard_title">Nhắc flashcard học dở</string>
+        <string name="tv_notifications_study_checkpoint_title">Nhắc học ngoài app</string>
         <string name="tv_notifications_dnd_title">Không làm phiền khi tự học</string>
         <string name="tv_notifications_dnd_subtitle">Vui lòng cấp đủ quyền để sử dụng được tính năng.</string>
         <string name="tv_notifications_empty">Chưa có thông báo nào</string>

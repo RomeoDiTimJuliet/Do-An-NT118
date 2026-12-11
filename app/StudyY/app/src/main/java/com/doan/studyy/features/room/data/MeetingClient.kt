@@ -1,6 +1,11 @@
 package com.doan.studyy.features.room.data
 
 import android.content.Context
+import android.content.Intent
+import android.app.NotificationManager
+import android.app.PendingIntent
+import androidx.core.app.NotificationCompat
+import com.doan.studyy.StudyYApplication
 import android.os.Build
 import com.doan.studyy.R
 import com.doan.studyy.features.study.ui.GroupStudyTracker
@@ -126,6 +131,7 @@ object MeetingClient {
         }
         leave()
         val app = context.applicationContext
+        currentApplicationContext = app
         val s = CoroutineScope(SupervisorJob() + Dispatchers.Main)
         scope = s
         roomName = name
@@ -137,7 +143,7 @@ object MeetingClient {
                 launch {
                     r.events.events.collect {
                         if (it is io.livekit.android.events.RoomEvent.Disconnected) {
-                            GroupStudyTracker.setInCall(false)
+                            finishAfterDisconnect()
                             // Bị chủ nhóm đá ra (chặn): hiện màn hình bị chặn thay vì để phòng treo.
                             if (it.reason == io.livekit.android.events.DisconnectReason.PARTICIPANT_REMOVED) {
                                 com.doan.studyy.features.ban.BanCoordinator.roomRemoved(roomName)
@@ -150,6 +156,7 @@ object MeetingClient {
                 r.connect(url, token)
                 // Đã vào phòng: tính giờ học nhóm (nhường cho Flashcard / Luyện đề khi chúng mở).
                 GroupStudyTracker.setInCall(true)
+                postMeetingNotification(app, name)
                 runCatching { r.localParticipant.setMicrophoneEnabled(true) }
                 fire()
             } catch (e: kotlinx.coroutines.CancellationException) {
@@ -441,6 +448,49 @@ object MeetingClient {
         scope?.cancel()
         scope = null
         deafened = false
+        for (s in stateListeners) s.run()
+        val app = currentApplicationContext
+        app?.getSystemService(NotificationManager::class.java)?.cancel(0x4D31)
+    }
+
+    private var currentApplicationContext: Context? = null
+
+    private fun postMeetingNotification(context: Context, name: String) {
+        StudyYApplication.createNotificationChannels(context)
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        try {
+            val open = PendingIntent.getActivity(
+                context,
+                0x4D31,
+                Intent(context, com.doan.studyy.MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+            manager.notify(0x4D31, NotificationCompat.Builder(context, StudyYApplication.CHANNEL_ID_GROUP)
+                .setSmallIcon(R.drawable.ic_studyy_logo)
+                .setContentTitle("Đang trong cuộc họp")
+                .setContentText("Phòng: $name · Chạm để quay lại")
+                .setContentIntent(open)
+                .setOngoing(true)
+                .setSilent(true)
+                .setCategory(NotificationCompat.CATEGORY_CALL)
+                .setOnlyAlertOnce(true)
+                .build())
+        } catch (_: SecurityException) {
+            // Android 13+: notification permission may be denied.
+        }
+    }
+
+    private fun finishAfterDisconnect() {
+        GroupStudyTracker.setInCall(false)
+        releaseScreenAudio()
+        room?.release()
+        room = null
+        roomName = null
+        scope?.cancel()
+        scope = null
+        deafened = false
+        currentApplicationContext?.getSystemService(NotificationManager::class.java)?.cancel(0x4D31)
         for (s in stateListeners) s.run()
     }
 }

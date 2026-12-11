@@ -75,9 +75,21 @@ public final class TestBaseFragment extends BaseScreenFragment {
         setupTabs();
         setupNavigation();
 
+        binding.srlTestBaseContent.setOnRefreshListener(() -> viewModel.loadActiveTab());
+        viewModel.getLoading().observe(getViewLifecycleOwner(), loading ->
+                binding.srlTestBaseContent.setRefreshing(Boolean.TRUE.equals(loading)));
+
         viewModel.loadExploreTests();
         viewModel.loadMyTests();
         viewModel.loadCompletedTests();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.loadActiveTab();
+        }
     }
 
     @Override

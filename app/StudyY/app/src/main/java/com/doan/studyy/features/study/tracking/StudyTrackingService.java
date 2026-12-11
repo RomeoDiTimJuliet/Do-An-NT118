@@ -26,6 +26,7 @@ import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.features.notifications.tracking.StudyDnd;
 import com.doan.studyy.features.study.data.StudySessionController;
 import com.doan.studyy.features.study.sensor.StudySensorCoordinator;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
 
 /**
  * Giu phien hoc ngoai app song khi man hinh tat.
@@ -46,6 +47,7 @@ public final class StudyTrackingService extends Service {
     private static final String TAG = "StudyTracking";
 
     private static final String CHANNEL_ID = "studyy_study_tracking";
+    private static final String CHECKPOINT_CHANNEL_ID = "studyy_study_checkpoints";
     private static final int NOTIFICATION_ID = 0x5701;
 
     public static final String ACTION_START = "com.doan.studyy.action.STUDY_TRACKING_START";
@@ -69,6 +71,9 @@ public final class StudyTrackingService extends Service {
     @Nullable private PowerManager.WakeLock proximityLock;
     private boolean foregroundStarted;
     private boolean observingSession;
+    private long nextCheckpointSeconds;
+    private long checkpointSessionId = Long.MIN_VALUE;
+    private boolean observingCheckpoints;
 
     /**
      * Doi khoa man hinh theo trang thai phien.
@@ -87,6 +92,11 @@ public final class StudyTrackingService extends Service {
         // con giu cam bien + wake lock se lam man hinh tiep tuc tat bat thuong.
         if (session != null && session.isFinished()) {
             teardown();
+        } else if (session != null && session.isCounting()) {
+            if (checkpointSessionId != session.getSessionId()) {
+                checkpointSessionId = session.getSessionId();
+                nextCheckpointSeconds = 0L;
+            }
         }
     };
 
@@ -169,6 +179,9 @@ public final class StudyTrackingService extends Service {
         acquireCpuLock();
         StudySensorCoordinator.get().start(this);
         observeSession();
+        nextCheckpointSeconds = 0L;
+        checkpointSessionId = Long.MIN_VALUE;
+        observeCheckpoints();
         StudyDnd.enter(this);
 
         // Khong START_STICKY: neu he thong kill service thi phien da bi server
@@ -299,6 +312,10 @@ public final class StudyTrackingService extends Service {
         }
         observingSession = false;
         StudySessionController.get().getSession().removeObserver(sessionObserver);
+        if (observingCheckpoints) {
+            observingCheckpoints = false;
+            StudySessionController.get().getDisplaySeconds().removeObserver(checkpointObserver);
+        }
         updateProximityLock(false);
     }
 
@@ -325,6 +342,62 @@ public final class StudyTrackingService extends Service {
                 .build();
     }
 
+    private final Observer<Long> checkpointObserver = seconds -> {
+        StudySession session = StudySessionController.get().currentSession();
+        if (session != null && session.isCounting() && seconds != null) {
+            maybeCheckpoint(session, seconds);
+        }
+    };
+
+    private void observeCheckpoints() {
+        if (observingCheckpoints) {
+            return;
+        }
+        observingCheckpoints = true;
+        StudySessionController.get().getDisplaySeconds().observeForever(checkpointObserver);
+    }
+
+    private void maybeCheckpoint(@NonNull StudySession session, long seconds) {
+        int minutes = NotificationPrefs.studyCheckpointMinutes(this);
+        if (minutes <= 0) {
+            return;
+        }
+        long interval = minutes * 60L;
+        if (nextCheckpointSeconds == 0L) {
+            nextCheckpointSeconds = interval;
+        }
+        if (seconds < nextCheckpointSeconds) {
+            return;
+        }
+        nextCheckpointSeconds = ((seconds / interval) + 1L) * interval;
+        NotificationManager manager = getSystemService(NotificationManager.class);
+        if (manager != null) {
+            try {
+                PendingIntent open = PendingIntent.getActivity(
+                        this, 1, new Intent(this, MainActivity.class)
+                                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                // Each checkpoint gets its own notification ID so every interval
+                // can alert again; reusing one ID with ONLY_ALERT_ONCE would mute
+                // all reminders after the first notification.
+                int notificationId = NOTIFICATION_ID + 1
+                        + (int) Math.min(Integer.MAX_VALUE - NOTIFICATION_ID - 1,
+                        seconds / interval);
+                manager.notify(notificationId, new NotificationCompat.Builder(
+                                this, CHECKPOINT_CHANNEL_ID)
+                        .setSmallIcon(R.drawable.ic_studyy_timer)
+                        .setContentTitle("Đang học ngoài app")
+                        .setContentText("Bạn đã học được " + (seconds / 60L) + " phút.")
+                        .setContentIntent(open)
+                        .setSilent(!NotificationPrefs.studyCheckpointSound(this))
+                        .setAutoCancel(true)
+                        .build());
+            } catch (SecurityException ignored) {
+                // Android 13+: notification permission may be denied.
+            }
+        }
+    }
+
     static void createChannel(@NonNull Context context) {
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
@@ -348,6 +421,20 @@ public final class StudyTrackingService extends Service {
         channel.setShowBadge(false);
 
         manager.createNotificationChannel(channel);
+
+        NotificationChannel checkpoint = new NotificationChannel(
+                CHECKPOINT_CHANNEL_ID,
+                "Nhắc thời gian học",
+                NotificationManager.IMPORTANCE_DEFAULT
+        );
+        checkpoint.setDescription("Thông báo kèm âm thanh theo chu kỳ khi học ngoài app.");
+        checkpoint.setSound(
+                android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION),
+                new android.media.AudioAttributes.Builder()
+                        .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+                        .build()
+        );
+        manager.createNotificationChannel(checkpoint);
     }
 
     // --------------------------------------------------------------- locks

@@ -19,6 +19,7 @@ import com.doan.studyy.databinding.S06CalendarCreateEventFragmentBinding;
 import com.doan.studyy.features.calendar.data.CalendarEvent;
 import com.doan.studyy.features.calendar.data.CalendarRecurrence;
 import com.doan.studyy.features.calendar.data.CalendarRepository;
+import com.doan.studyy.features.calendar.data.CalendarEventDefaults;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -40,10 +41,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     private static final DateTimeFormatter TIME_FORMAT =
             DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault());
 
-    /** Phut trong ngay cua gio mac dinh khi mo man hinh. */
-    private static final int DEFAULT_START_MINUTES = 9 * 60;
-    private static final int DEFAULT_END_MINUTES = 10 * 60;
-
+    /** Giờ mặc định: giờ kế tiếp kể từ lúc mở màn hình, kéo dài một giờ. */
     private S06CalendarCreateEventFragmentBinding binding;
     private CalendarRepository repository;
     private SavedStateHandle handle;
@@ -133,10 +131,13 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     /** Dat gia tri mac dinh cho lan mo dau tien. */
     private void initializeDraft() {
         if (handle.get(DRAFT_START) == null) {
-            handle.set(DRAFT_START, DEFAULT_START_MINUTES);
+            int start = CalendarEventDefaults.startMinutes(LocalTime.now());
+            handle.set(DRAFT_START, start);
+            handle.set(DRAFT_END, CalendarEventDefaults.endMinutes(start));
         }
         if (handle.get(DRAFT_END) == null) {
-            handle.set(DRAFT_END, DEFAULT_END_MINUTES);
+            int start = startMinutes();
+            handle.set(DRAFT_END, CalendarEventDefaults.endMinutes(start));
         }
         if (handle.get(DRAFT_RECURRENCE) == null) {
             handle.set(DRAFT_RECURRENCE, CalendarEvent.Recurrence.NONE.name());
@@ -451,12 +452,12 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
 
     private int startMinutes() {
         Integer value = handle.get(DRAFT_START);
-        return value == null ? DEFAULT_START_MINUTES : value;
+        return value == null ? CalendarEventDefaults.startMinutes(LocalTime.now()) : value;
     }
 
     private int endMinutes() {
         Integer value = handle.get(DRAFT_END);
-        return value == null ? DEFAULT_END_MINUTES : value;
+        return value == null ? CalendarEventDefaults.endMinutes(startMinutes()) : value;
     }
 
     @NonNull

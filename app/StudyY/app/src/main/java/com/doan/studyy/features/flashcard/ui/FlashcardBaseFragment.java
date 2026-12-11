@@ -79,7 +79,19 @@ public final class FlashcardBaseFragment extends BaseScreenFragment {
         setupTabs();
         setupSortMenu();
 
+        binding.srlFlashcardBaseContent.setOnRefreshListener(() -> viewModel.load());
+        viewModel.getLoading().observe(getViewLifecycleOwner(), loading ->
+                binding.srlFlashcardBaseContent.setRefreshing(Boolean.TRUE.equals(loading)));
+
         viewModel.load();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.load();
+        }
     }
 
     @Override

@@ -132,7 +132,6 @@ public class HomeViewModel extends BaseViewModel {
 
     public HomeViewModel() {
         super();
-        fetchUser();
         // Khong tai so lieu o day: HomeFragment goi loadStatistics() trong
         // onResume, nho vay moi lan quay lai Trang chu (ke ca sau khi ket thuc
         // mot phien hoc ngoai app) dong ho deu duoc cap nhat.
@@ -145,11 +144,34 @@ public class HomeViewModel extends BaseViewModel {
                 super.setValue(value);
                 if (value != null && value.isSuccess() && value.getData() != null) {
                     User user = value.getData();
-                    subtitle.setValue("Chào buổi sáng, " + user.getFirstName() + "!");
+                    subtitle.setValue(greeting() + ", " + user.getFirstName() + "!");
                     avatar.setValue(user.getInitials());
                 }
             }
         });
+    }
+
+    @NonNull
+    private static String greeting() {
+        return greetingForHour(LocalTime.now().getHour());
+    }
+
+    /** Quy tắc chào theo giờ địa phương, tách riêng để kiểm thử ranh giới. */
+    @NonNull
+    public static String greetingForHour(int hour) {
+        if (hour < 0 || hour > 23) {
+            throw new IllegalArgumentException("hour must be 0..23");
+        }
+        if (hour < 3) {
+            return "Cú đêm nhỉ!";
+        }
+        if (hour < 12) {
+            return "Chào buổi sáng";
+        }
+        if (hour < 18) {
+            return "Chào buổi chiều";
+        }
+        return "Chào buổi tối";
     }
 
     /**

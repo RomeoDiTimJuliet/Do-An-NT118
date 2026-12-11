@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import com.doan.studyy.data.model.ScheduleEventRemote;
 
 /**
  * Kho su kien lich luu offline trong {@code SharedPreferences}.
@@ -242,6 +243,10 @@ public final class CalendarRepository {
                     events.add(incoming);
                     changed.add(incoming);
                     dirty = true;
+                } else if (!local.isFromDevice()) {
+                    // App-created event may also be mirrored into CalendarContract.
+                    // Its provider copy is not the source of truth for this record.
+                    continue;
                 } else if (differs(local, incoming)) {
                     if (incoming.isLocalOnly() && !local.isLocalOnly()) {
                         // Vua doi sang rieng tu: go ban da gui len server.
@@ -268,6 +273,7 @@ public final class CalendarRepository {
                     CalendarEvent local = events.get(i);
                     String deviceId = local.getDeviceEventId();
                     if (deviceId != null
+                            && local.isFromDevice()
                             && !seen.contains(deviceId)
                             && (local.isRecurring() || local.getStartMillis() >= cutoff)) {
                         events.remove(i);
@@ -298,12 +304,92 @@ public final class CalendarRepository {
                 CalendarSync.remove(event.getId());
             }
         }
+        // Always retry the complete current device snapshot. A failed upload must
+        // not disappear just because the event itself did not change locally.
+        if (isDeviceSyncEnabled()) {
+            deviceBatch.clear();
+            for (CalendarEvent current : getAll()) {
+                if (current.isFromDevice() && current.getDeviceEventId() != null) {
+                    deviceBatch.add(current);
+                }
+            }
+        }
         pushDevice(deviceBatch, deletedExternalIds);
     }
 
     /** Dong bo lich thiet bi len server dang bat (mac dinh tat). */
     public boolean isDeviceSyncEnabled() {
         return prefs.getBoolean(KEY_SYNC_DEVICE, false);
+    }
+
+    /** Gộp lịch server vào bản sao cục bộ, không đẩy ngược lại server. */
+    public void mergeRemoteEvents(@Nullable List<ScheduleEventRemote> remote) {
+        if (remote == null || remote.isEmpty()) {
+            return;
+        }
+        synchronized (LOCK) {
+            List<CalendarEvent> events = readAll();
+            for (ScheduleEventRemote item : remote) {
+                if (item == null || item.getStartAt() == null || item.getEndAt() == null) {
+                    continue;
+                }
+                // Device events belong to another device's calendar provider.
+                if ("DEVICE".equals(item.getSource()) || item.getExternalId() != null) {
+                    continue;
+                }
+                long start;
+                long end;
+                try {
+                    start = java.time.Instant.parse(item.getStartAt()).toEpochMilli();
+                    end = java.time.Instant.parse(item.getEndAt()).toEpochMilli();
+                } catch (RuntimeException ignored) {
+                    continue;
+                }
+                CalendarEvent incoming = CalendarEvent.create(
+                        item.getTitle() == null ? "(Không tiêu đề)" : item.getTitle(),
+                        item.getNote(), start, end);
+                incoming.setColorKey(item.getColorKey());
+                incoming.setReminderMinutes(item.getReminderMinutes());
+                try {
+                    incoming.setRecurrence(item.getRecurrence() == null
+                            ? CalendarEvent.Recurrence.NONE
+                            : CalendarEvent.Recurrence.valueOf(item.getRecurrence()));
+                } catch (IllegalArgumentException ignored) {
+                    incoming.setRecurrence(CalendarEvent.Recurrence.NONE);
+                }
+                java.util.List<java.time.LocalDate> dates = new java.util.ArrayList<>();
+                for (String value : item.getCustomDates()) {
+                    try { dates.add(java.time.LocalDate.parse(value)); } catch (RuntimeException ignored) { }
+                }
+                incoming.setCustomDates(dates);
+                incoming.setWeekdays(item.getWeekdays());
+                int index = -1;
+                for (int i = 0; i < events.size(); i++) {
+                    CalendarEvent current = events.get(i);
+                    if (item.getId() != null && item.getId().equals(current.getId())) {
+                        index = i;
+                        break;
+                    }
+                }
+                if (item.getId() != null) {
+                    incoming.setId(item.getId());
+                }
+                if (index >= 0) {
+                    CalendarEvent existing = events.get(index);
+                    incoming.setId(existing.getId());
+                    // Keep local provider linkage and local-only metadata. The
+                    // server APP payload does not know these fields.
+                    incoming.setDeviceEventId(existing.getDeviceEventId());
+                    incoming.setFromDevice(existing.isFromDevice());
+                    incoming.setLocalOnly(existing.isLocalOnly());
+                    incoming.setRepeatUntil(existing.getRepeatUntil());
+                    events.set(index, incoming);
+                } else {
+                    events.add(incoming);
+                }
+            }
+            writeAll(events);
+        }
     }
 
     /**

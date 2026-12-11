@@ -1,13 +1,24 @@
 package com.doan.studyy.features.notifications.ui;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.View;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 
 import com.doan.studyy.R;
 import com.doan.studyy.core.base.BaseScreenFragment;
@@ -27,6 +38,9 @@ public final class NotificationsSettingsFragment extends BaseScreenFragment {
 
     private S13NotificationsSettingsFragmentBinding binding;
 
+    @Nullable
+    private ActivityResultLauncher<String> notificationPermissionLauncher;
+
     public NotificationsSettingsFragment() {
     }
 
@@ -34,6 +48,11 @@ public final class NotificationsSettingsFragment extends BaseScreenFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = S13NotificationsSettingsFragmentBinding.bind(view);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            notificationPermissionLauncher = registerForActivityResult(
+                    new ActivityResultContracts.RequestPermission(),
+                    granted -> showStudyCheckpoint());
+        }
         SharedPreferences prefs = requireContext()
                 .getSharedPreferences(Constants.PREF_NAME, Context.MODE_PRIVATE);
 
@@ -45,6 +64,8 @@ public final class NotificationsSettingsFragment extends BaseScreenFragment {
                 binding.tvNotificationsScheduleStatus, KEY_SCHEDULE);
         bind(prefs, binding.btnNotificationsFlashcard,
                 binding.tvNotificationsFlashcardStatus, KEY_FLASHCARD);
+        binding.btnNotificationsStudyCheckpoint.setOnClickListener(v -> editStudyCheckpoint());
+        showStudyCheckpoint();
 
         binding.llNotificationsDndBanner.setOnClickListener(v -> {
             Context context = requireContext();
@@ -80,6 +101,92 @@ public final class NotificationsSettingsFragment extends BaseScreenFragment {
         } else {
             status.setText(R.string.tv_notifications_dnd_on_no_access);
             status.setTextColor(0xFF986016);
+        }
+    }
+
+    private void showStudyCheckpoint() {
+        if (binding == null || !isAdded()) {
+            return;
+        }
+        Context context = requireContext();
+        int minutes = NotificationPrefs.studyCheckpointMinutes(context);
+        if (minutes <= 0) {
+            binding.tvNotificationsStudyCheckpointStatus.setText("Đang tắt");
+            binding.tvNotificationsStudyCheckpointStatus.setTextColor(0xFF5F6B84);
+            return;
+        }
+        String sound = NotificationPrefs.studyCheckpointSound(context) ? " · Có âm thanh" : " · Im lặng";
+        String permission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED ? " · Chưa cấp quyền" : "";
+        binding.tvNotificationsStudyCheckpointStatus.setText(
+                "Mỗi " + minutes + " phút" + sound + permission);
+        binding.tvNotificationsStudyCheckpointStatus.setTextColor(
+                permission.isEmpty() ? 0xFF0A8569 : 0xFF986016);
+    }
+
+    private void editStudyCheckpoint() {
+        if (!isAdded()) {
+            return;
+        }
+        Context context = requireContext();
+        EditText minutesInput = new EditText(context);
+        minutesInput.setInputType(InputType.TYPE_CLASS_NUMBER);
+        minutesInput.setHint("0 = tắt");
+        int current = NotificationPrefs.studyCheckpointMinutes(context);
+        minutesInput.setText(current <= 0 ? "" : String.valueOf(current));
+
+        CheckBox sound = new CheckBox(context);
+        sound.setText("Phát âm thanh thông báo");
+        sound.setChecked(NotificationPrefs.studyCheckpointSound(context));
+
+        LinearLayout form = new LinearLayout(context);
+        form.setOrientation(LinearLayout.VERTICAL);
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        form.setPadding(padding, 0, padding, 0);
+        form.addView(minutesInput);
+        form.addView(sound);
+
+        AlertDialog dialog = new AlertDialog.Builder(context)
+                .setTitle("Nhắc học ngoài app")
+                .setMessage("Nhập số phút giữa mỗi lần nhắc. Nhập 0 để tắt.")
+                .setView(form)
+                .setNegativeButton("Hủy", null)
+                .setPositiveButton("Lưu", null)
+                .create();
+        dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
+                    int minutes;
+                    try {
+                        minutes = Integer.parseInt(minutesInput.getText().toString().trim());
+                    } catch (NumberFormatException e) {
+                        minutes = -1;
+                    }
+                    if (minutes < 0 || minutes > 1440) {
+                        minutesInput.setError("Nhập số phút từ 0 đến 1440");
+                        return;
+                    }
+                    NotificationPrefs.setStudyCheckpointMinutes(context, minutes);
+                    NotificationPrefs.setStudyCheckpointSound(context, sound.isChecked());
+                    showStudyCheckpoint();
+                    if (minutes > 0) {
+                        requestNotificationPermission();
+                    }
+                    dialog.dismiss();
+                }));
+        dialog.show();
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+                || notificationPermissionLauncher == null
+                || !isAdded()) {
+            return;
+        }
+        Context context = requireContext();
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
         }
     }
 

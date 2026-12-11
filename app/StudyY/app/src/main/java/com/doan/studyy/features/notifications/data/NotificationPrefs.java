@@ -21,6 +21,8 @@ public final class NotificationPrefs {
     public static final String KEY_FLASHCARD = "notify_flashcard";
     /** Mặc định tắt: chỉ chặn thông báo khi người dùng chủ động bật. */
     public static final String KEY_DND_WHEN_STUDYING = "notify_dnd_when_studying";
+    public static final String KEY_STUDY_CHECKPOINT_MINUTES = "study_checkpoint_minutes";
+    public static final String KEY_STUDY_CHECKPOINT_SOUND = "study_checkpoint_sound";
 
     private NotificationPrefs() {
     }
@@ -41,6 +43,22 @@ public final class NotificationPrefs {
 
     public static void setDndWhenStudying(@NonNull Context context, boolean on) {
         prefs(context).edit().putBoolean(KEY_DND_WHEN_STUDYING, on).apply();
+    }
+
+    public static int studyCheckpointMinutes(@NonNull Context context) {
+        return Math.max(0, prefs(context).getInt(KEY_STUDY_CHECKPOINT_MINUTES, 0));
+    }
+
+    public static void setStudyCheckpointMinutes(@NonNull Context context, int minutes) {
+        prefs(context).edit().putInt(KEY_STUDY_CHECKPOINT_MINUTES, Math.max(0, Math.min(1440, minutes))).apply();
+    }
+
+    public static boolean studyCheckpointSound(@NonNull Context context) {
+        return prefs(context).getBoolean(KEY_STUDY_CHECKPOINT_SOUND, true);
+    }
+
+    public static void setStudyCheckpointSound(@NonNull Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_STUDY_CHECKPOINT_SOUND, enabled).apply();
     }
 
     /** Khóa cài đặt ứng với loại thông báo đẩy; {@code null} nếu loại đó không có công tắc riêng. */

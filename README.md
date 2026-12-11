@@ -235,6 +235,8 @@ Hệ thống đang chạy tại `https://studxy-api.finnvnoi.top`. Caddy làm HT
 Dựng từ một VPS trống chỉ với repo (cài Java/PostgreSQL/Caddy, import schema, build trên chính
 VPS, tạo `.env`, cài systemd): xem [`docs/DEPLOY_VPS.md`](docs/DEPLOY_VPS.md).
 
+Chạy thay systemd bằng tmux, dùng lại `.env` đang có: xem [`scripts/vps/README.md`](scripts/vps/README.md).
+
 Nâng cấp phiên bản mới (script tự kiểm tra health check và rollback nếu lỗi):
 
 ```bash

@@ -232,6 +232,9 @@ Hệ thống đang chạy tại `https://studxy-api.finnvnoi.top`. Caddy làm HT
 | Sao lưu database | cron `/etc/cron.d/studyy-auth` |
 | Định tuyến HTTPS | Caddy → `http://127.0.0.1:8081` (mẫu cấu hình: `backend/Authentication/authentication_backend/deploy/Caddyfile.studxy-api.conf`) |
 
+Dựng từ một VPS trống chỉ với repo (cài Java/PostgreSQL/Caddy, import schema, build trên chính
+VPS, tạo `.env`, cài systemd): xem [`docs/DEPLOY_VPS.md`](docs/DEPLOY_VPS.md).
+
 Nâng cấp phiên bản mới (script tự kiểm tra health check và rollback nếu lỗi):
 
 ```bash

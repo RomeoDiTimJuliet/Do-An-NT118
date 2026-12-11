@@ -77,6 +77,9 @@ public class HomeFragment extends BaseScreenFragment {
         homeViewModel.getAverageTimer().observe(getViewLifecycleOwner(), averageTimer ->
                 binding.tvHomeAverageTimeValue.setText(averageTimer));
 
+        homeViewModel.getLoading().observe(getViewLifecycleOwner(), loading ->
+                binding.srlHomeContent.setRefreshing(Boolean.TRUE.equals(loading)));
+
         // Observe greeting subtitle
         homeViewModel.getSubtitle().observe(getViewLifecycleOwner(), subtitle ->
                 binding.tvHomeSubtitle.setText(subtitle));
@@ -90,6 +93,7 @@ public class HomeFragment extends BaseScreenFragment {
         });
 
         observeUpcomingEvent(homeViewModel);
+        binding.srlHomeContent.setOnRefreshListener(this::refreshHome);
     }
 
     /**
@@ -111,9 +115,15 @@ public class HomeFragment extends BaseScreenFragment {
         com.doan.studyy.features.notifications.tracking.NotificationAccess
                 .check(this, notificationPermission);
         if (homeViewModel != null) {
-            homeViewModel.loadStatistics();
-            homeViewModel.loadGoals();
+            refreshHome();
         }
+    }
+
+    private void refreshHome() {
+        homeViewModel.fetchUser();
+        homeViewModel.loadStatistics();
+        homeViewModel.loadGoals();
+        homeViewModel.loadUpcoming(requireContext().getApplicationContext());
     }
 
     /** Mỗi mục tiêu khác (flashcard, luyện đề, ...) là một dòng + thanh tiến độ; chạm để mở ngăn kéo Mục tiêu. */

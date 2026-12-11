@@ -19,6 +19,7 @@ import com.doan.studyy.databinding.S06CalendarAdjustFragmentBinding;
 import com.doan.studyy.features.calendar.data.CalendarEvent;
 import com.doan.studyy.features.calendar.data.CalendarRecurrence;
 import com.doan.studyy.features.calendar.data.CalendarRepository;
+import com.doan.studyy.features.calendar.data.CalendarEventDefaults;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -482,12 +483,12 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
 
     private int startMinutes() {
         Integer value = handle.get(DRAFT_START);
-        return value == null ? 9 * 60 : value;
+        return value == null ? CalendarEventDefaults.startMinutes(LocalTime.now()) : value;
     }
 
     private int endMinutes() {
         Integer value = handle.get(DRAFT_END);
-        return value == null ? 10 * 60 : value;
+        return value == null ? CalendarEventDefaults.endMinutes(startMinutes()) : value;
     }
 
     @NonNull

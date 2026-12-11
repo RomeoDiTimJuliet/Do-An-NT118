@@ -174,8 +174,8 @@
             android:focusable="true" />
     </RelativeLayout>
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsv_group_rooms_content"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/srl_group_rooms_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
@@ -186,6 +186,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nsv_group_rooms_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:clipToPadding="false">
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -205,7 +211,8 @@
                 android:visibility="gone" />
 
         </FrameLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <!-- Nút "Tạo phòng học mới" -->
     <androidx.appcompat.widget.AppCompatButton

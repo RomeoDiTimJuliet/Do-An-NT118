@@ -58,12 +58,11 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Scrollable Content between Header and Bottom Navigation -->
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/nsv_home_content"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/srl_home_content"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_10sdp"
-        android:fillViewport="true"
         android:clipToPadding="false"
         android:paddingBottom="@dimen/_16sdp"
         app:layout_constraintStart_toStartOf="parent"
@@ -71,6 +70,12 @@
         app:layout_constraintTop_toBottomOf="@id/tv_home_subtitle"
         app:layout_constraintBottom_toTopOf="@id/v_home_bottom_divider">
 
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nsv_home_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:clipToPadding="false">
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -442,7 +447,8 @@
                 android:layout_marginTop="@dimen/_8sdp"
                 android:layout_marginBottom="@dimen/_8sdp" />
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <!-- Bottom Navigation Divider -->
     <View

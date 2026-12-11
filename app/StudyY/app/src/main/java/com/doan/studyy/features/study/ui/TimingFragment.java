@@ -8,6 +8,8 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
+import android.widget.EditText;
+import android.text.InputType;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -21,6 +23,7 @@ import com.doan.studyy.R;
 import com.doan.studyy.core.utils.Constants;
 import com.doan.studyy.databinding.S08StudyoutTimingFragmentBinding;
 import com.doan.studyy.features.study.viewmodel.TimingViewModel;
+import com.doan.studyy.features.notifications.data.NotificationPrefs;
 
 /**
  * Man hinh 1/5: giai thich cach ghi nhan thoi gian.
@@ -82,8 +85,7 @@ public final class TimingFragment extends StudyFragment {
         // Ghi de listener cua ScreenRegistry: van phai dieu huong sang man
         // hinh cho up may, nhung dong thoi tao phien o server.
         binding.btnStudyoutStart.setOnClickListener(v -> {
-            viewModel.startOutsideStudy();
-            goTo(R.id.cl_studyout_root);
+            askCheckpointMinutes();
         });
 
         onClick(binding.btnBack, this::exitToHome);
@@ -94,6 +96,36 @@ public final class TimingFragment extends StudyFragment {
                 viewModel.clearError();
             }
         });
+    }
+
+    private void askCheckpointMinutes() {
+        EditText input = new EditText(requireContext());
+        input.setInputType(InputType.TYPE_CLASS_NUMBER);
+        input.setHint("0 = tắt");
+        input.setText(String.valueOf(NotificationPrefs.studyCheckpointMinutes(requireContext())));
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Nhắc học ngoài app")
+                .setMessage("Phát thông báo kèm âm thanh sau mỗi bao nhiêu phút? Nhập 0 để tắt.")
+                .setView(input)
+                .setPositiveButton("Bắt đầu", (dialog, which) -> {
+                    String raw = input.getText().toString().trim();
+                    int minutes;
+                    try {
+                        minutes = Integer.parseInt(raw);
+                    } catch (NumberFormatException e) {
+                        input.setError("Nhập số phút từ 0 đến 1440");
+                        return;
+                    }
+                    if (minutes < 0 || minutes > 1440) {
+                        input.setError("Nhập số phút từ 0 đến 1440");
+                        return;
+                    }
+                    NotificationPrefs.setStudyCheckpointMinutes(requireContext(), minutes);
+                    viewModel.startOutsideStudy();
+                    goTo(R.id.cl_studyout_root);
+                })
+                .setNegativeButton("Huỷ", null)
+                .show();
     }
 
     private void requestNotificationPermissionIfNeeded() {

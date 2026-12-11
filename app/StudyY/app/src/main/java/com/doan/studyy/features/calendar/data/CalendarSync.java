@@ -13,6 +13,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import android.os.Handler;
+import android.os.Looper;
+import com.doan.studyy.data.model.ScheduleEventRemote;
 
 /**
  * Day ban sao su kien len server ({@code /schedule-events}) o luong nen.
@@ -25,7 +28,7 @@ import java.util.concurrent.Executors;
  * bi di theo {@code POST /sync} (theo lo, dinh danh bang {@code externalId}) va
  * khong kem ghi chu.
  */
-final class CalendarSync {
+public final class CalendarSync {
 
     /** Khop {@code ScheduleEventService.MAX_SYNC_EVENTS}. */
     static final int BATCH_SIZE = 500;
@@ -45,6 +48,20 @@ final class CalendarSync {
 
     static void remove(@NonNull String id) {
         run(() -> ApiClient.get().api().deleteScheduleEvent(id).execute(), null);
+    }
+
+    /** Tải bản sao lịch tài khoản khi mở màn hình lịch. */
+    public static void pull(@NonNull CalendarRepository repository, @Nullable Runnable onDone) {
+        run(() -> {
+            java.time.LocalDate today = java.time.LocalDate.now();
+            String from = today.minusDays(31).atStartOfDay(java.time.ZoneId.systemDefault())
+                    .toInstant().toString();
+            String to = today.plusDays(60).plusDays(1).atStartOfDay(java.time.ZoneId.systemDefault())
+                    .toInstant().toString();
+            java.util.List<ScheduleEventRemote> remote =
+                    ApiClient.get().api().scheduleEvents(from, to).execute();
+            repository.mergeRemoteEvents(remote);
+        }, onDone == null ? null : () -> new Handler(Looper.getMainLooper()).post(onDone));
     }
 
     /**
@@ -92,7 +109,8 @@ final class CalendarSync {
                 event.getColorKey(),
                 event.getRecurrence().name(),
                 event.getWeekdays(),
-                customDateTexts(event)
+                customDateTexts(event),
+                event.getReminderMinutes()
         );
     }
 
@@ -117,13 +135,19 @@ final class CalendarSync {
         void run() throws ApiException;
     }
 
-    private static void run(@NonNull Call call, @Nullable Runnable onSuccess) {
+    private static void run(@NonNull Call call, @Nullable Runnable onComplete) {
         try {
             if (!SessionManager.get().isLoggedIn()) {
+                if (onComplete != null) {
+                    onComplete.run();
+                }
                 return;
             }
         } catch (RuntimeException notInstalled) {
             // Chua khoi tao (test JVM): khong co gi de dong bo.
+            if (onComplete != null) {
+                onComplete.run();
+            }
             return;
         }
 
@@ -133,10 +157,9 @@ final class CalendarSync {
             } catch (ApiException | RuntimeException ignored) {
                 // Offline hoac bi tu choi: ban cuc bo van dung. Su kien nhap tu may
                 // duoc gui lai o lan lam moi sau; su kien do app tao o lan luu sau.
-                return;
             }
-            if (onSuccess != null) {
-                onSuccess.run();
+            if (onComplete != null) {
+                onComplete.run();
             }
         });
     }

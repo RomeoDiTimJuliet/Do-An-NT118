@@ -35,11 +35,14 @@ public final class DeviceCalendarSync {
 
     /**
      * Doc lich thiet bi va gop vao kho cuc bo, roi goi {@code onDone} tren luong chinh.
-     * Khong lam gi (khong goi {@code onDone}) khi chua co quyen doc.
+     * Gọi {@code onDone} cả khi chưa có quyền hoặc nhà cung cấp lịch lỗi.
      */
     public static void refresh(@NonNull Context context, @Nullable Runnable onDone) {
         final Context app = context.getApplicationContext();
         if (!DeviceCalendar.canRead(app)) {
+            if (onDone != null) {
+                mainHandler().post(onDone);
+            }
             return;
         }
 
@@ -57,10 +60,10 @@ public final class DeviceCalendarSync {
             } catch (RuntimeException ignored) {
                 // Lich may loi: giu nguyen ban cuc bo.
                 return;
-            }
-
-            if (onDone != null) {
-                mainHandler().post(onDone);
+            } finally {
+                if (onDone != null) {
+                    mainHandler().post(onDone);
+                }
             }
         });
     }

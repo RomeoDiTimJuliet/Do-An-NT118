@@ -121,6 +121,10 @@ public final class GroupRoomsFragment extends BaseScreenFragment {
             }
         });
 
+        binding.srlGroupRoomsContent.setOnRefreshListener(vm::loadLists);
+        vm.getLoading().observe(getViewLifecycleOwner(), loading ->
+                binding.srlGroupRoomsContent.setRefreshing(Boolean.TRUE.equals(loading)));
+
         render();
     }
 

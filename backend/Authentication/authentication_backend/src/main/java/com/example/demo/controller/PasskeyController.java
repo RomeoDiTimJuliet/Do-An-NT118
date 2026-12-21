@@ -1,11 +1,8 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.LoginResponse;
-import com.example.demo.dto.PasskeyInfo;
-import com.example.demo.dto.PasskeyLoginFinishRequest;
-import com.example.demo.dto.PasskeyOptionsResponse;
-import com.example.demo.dto.PasskeyRegisterFinishRequest;
+import com.example.demo.common.ApiResponse;
+import com.example.demo.dto.AuthDTO;
+import com.example.demo.dto.PasskeyDTO;
 import com.example.demo.security.PasskeyRateLimiter;
 import com.example.demo.service.PasskeyService;
 
@@ -47,7 +44,7 @@ public class PasskeyController {
     // ---------------- Dang nhap (cong khai) ----------------
 
     @PostMapping("/login/options")
-    public ResponseEntity<ApiResponse<PasskeyOptionsResponse>> loginOptions(
+    public ResponseEntity<ApiResponse<PasskeyDTO.PasskeyOptionsResponse>> loginOptions(
             HttpServletRequest httpRequest
     ) {
 
@@ -63,14 +60,14 @@ public class PasskeyController {
     }
 
     @PostMapping("/login/finish")
-    public ResponseEntity<ApiResponse<LoginResponse>> loginFinish(
-            @Valid @RequestBody PasskeyLoginFinishRequest request,
+    public ResponseEntity<ApiResponse<AuthDTO.LoginResponse>> loginFinish(
+            @Valid @RequestBody PasskeyDTO.PasskeyLoginFinishRequest request,
             HttpServletRequest httpRequest
     ) {
 
         rateLimiter.checkLogin(clientIp(httpRequest));
 
-        LoginResponse data = passkeyService.finishLogin(
+        AuthDTO.LoginResponse data = passkeyService.finishLogin(
                 request.requestId(),
                 request.credential()
         );
@@ -83,7 +80,7 @@ public class PasskeyController {
     // ---------------- Quan ly ma khoa (can dang nhap) ----------------
 
     @PostMapping("/register/options")
-    public ResponseEntity<ApiResponse<PasskeyOptionsResponse>> registerOptions(
+    public ResponseEntity<ApiResponse<PasskeyDTO.PasskeyOptionsResponse>> registerOptions(
             Authentication authentication
     ) {
 
@@ -101,8 +98,8 @@ public class PasskeyController {
     }
 
     @PostMapping("/register/finish")
-    public ResponseEntity<ApiResponse<PasskeyInfo>> registerFinish(
-            @Valid @RequestBody PasskeyRegisterFinishRequest request,
+    public ResponseEntity<ApiResponse<PasskeyDTO.PasskeyInfo>> registerFinish(
+            @Valid @RequestBody PasskeyDTO.PasskeyRegisterFinishRequest request,
             Authentication authentication
     ) {
 
@@ -110,7 +107,7 @@ public class PasskeyController {
 
         rateLimiter.checkRegister(userId);
 
-        PasskeyInfo data = passkeyService.finishRegistration(
+        PasskeyDTO.PasskeyInfo data = passkeyService.finishRegistration(
                 userId,
                 request.requestId(),
                 request.credential(),
@@ -123,7 +120,7 @@ public class PasskeyController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<PasskeyInfo>>> list(
+    public ResponseEntity<ApiResponse<List<PasskeyDTO.PasskeyInfo>>> list(
             Authentication authentication
     ) {
 

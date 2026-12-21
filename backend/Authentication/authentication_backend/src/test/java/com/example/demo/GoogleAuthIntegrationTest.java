@@ -1,5 +1,7 @@
 package com.example.demo;
 
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.service.GoogleTokenVerifier;
 import com.example.demo.service.TotpService;
 
@@ -384,8 +386,7 @@ class GoogleAuthIntegrationTest {
     void invalidGoogleTokenIsRejected() throws Exception {
 
         when(googleTokenVerifier.verify(anyString()))
-                .thenThrow(new com.example.demo.exception
-                        .InvalidGoogleTokenException(
+                .thenThrow(new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                         "Mã đăng nhập Google không hợp lệ hoặc đã hết hạn"
                 ));
 

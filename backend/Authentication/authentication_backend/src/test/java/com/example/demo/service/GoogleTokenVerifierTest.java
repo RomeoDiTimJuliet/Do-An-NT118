@@ -1,8 +1,7 @@
 package com.example.demo.service;
 
-import com.example.demo.exception.GoogleNotConfiguredException;
-import com.example.demo.exception.InvalidGoogleTokenException;
-
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Jwks;
 
@@ -116,10 +115,10 @@ class GoogleTokenVerifierTest {
                 new Date(System.currentTimeMillis() + 600_000)
         );
 
-        assertThrows(
-                InvalidGoogleTokenException.class,
+        assertEquals(ErrorCode.INVALID_GOOGLE_TOKEN, assertThrows(
+                AppException.class,
                 () -> verifier.verify(token)
-        );
+        ).getErrorCode());
     }
 
     @Test
@@ -132,10 +131,11 @@ class GoogleTokenVerifierTest {
                 new Date(System.currentTimeMillis() + 600_000)
         );
 
-        InvalidGoogleTokenException error = assertThrows(
-                InvalidGoogleTokenException.class,
+        AppException error = assertThrows(
+                AppException.class,
                 () -> verifier.verify(token)
         );
+        assertEquals(ErrorCode.INVALID_GOOGLE_TOKEN, error.getErrorCode());
 
         assertTrue(error.getMessage().contains("ứng dụng"));
     }
@@ -150,10 +150,10 @@ class GoogleTokenVerifierTest {
                 new Date(System.currentTimeMillis() - 120_000)
         );
 
-        assertThrows(
-                InvalidGoogleTokenException.class,
+        assertEquals(ErrorCode.INVALID_GOOGLE_TOKEN, assertThrows(
+                AppException.class,
                 () -> verifier.verify(token)
-        );
+        ).getErrorCode());
     }
 
     @Test
@@ -172,28 +172,28 @@ class GoogleTokenVerifierTest {
                 .signWith(attacker.getPrivate(), Jwts.SIG.RS256)
                 .compact();
 
-        assertThrows(
-                InvalidGoogleTokenException.class,
+        assertEquals(ErrorCode.INVALID_GOOGLE_TOKEN, assertThrows(
+                AppException.class,
                 () -> verifier.verify(token)
-        );
+        ).getErrorCode());
     }
 
     @Test
     void rejectsMalformedToken() {
 
-        assertThrows(
-                InvalidGoogleTokenException.class,
+        assertEquals(ErrorCode.INVALID_GOOGLE_TOKEN, assertThrows(
+                AppException.class,
                 () -> verifier.verify("khong-phai-jwt")
-        );
+        ).getErrorCode());
     }
 
     @Test
     void rejectsBlankToken() {
 
-        assertThrows(
-                InvalidGoogleTokenException.class,
+        assertEquals(ErrorCode.INVALID_GOOGLE_TOKEN, assertThrows(
+                AppException.class,
                 () -> verifier.verify("  ")
-        );
+        ).getErrorCode());
     }
 
     @Test
@@ -211,10 +211,10 @@ class GoogleTokenVerifierTest {
                 new Date(System.currentTimeMillis() + 600_000)
         );
 
-        assertThrows(
-                GoogleNotConfiguredException.class,
+        assertEquals(ErrorCode.GOOGLE_NOT_CONFIGURED, assertThrows(
+                AppException.class,
                 () -> unconfigured.verify(token)
-        );
+        ).getErrorCode());
     }
 
     @Test

@@ -1,7 +1,8 @@
 package com.example.demo.service;
 
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.entity.UserAvatar;
-import com.example.demo.exception.NotFoundException;
 import com.example.demo.repository.UserAvatarRepository;
 
 import org.springframework.stereotype.Service;
@@ -64,6 +65,6 @@ public class AvatarService {
     @Transactional(readOnly = true)
     public UserAvatar get(Long userId) {
         return repository.findById(userId)
-                .orElseThrow(() -> new NotFoundException("Người dùng chưa có ảnh đại diện"));
+                .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND, "Người dùng chưa có ảnh đại diện"));
     }
 }

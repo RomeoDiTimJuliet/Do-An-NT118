@@ -1,10 +1,7 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.TotpConfirmRequest;
-import com.example.demo.dto.TotpConfirmResponse;
-import com.example.demo.dto.TotpSetupRequest;
-import com.example.demo.dto.TotpSetupResponse;
+import com.example.demo.common.ApiResponse;
+import com.example.demo.dto.TotpDTO;
 import com.example.demo.service.TotpEnrollmentService;
 
 import jakarta.validation.Valid;
@@ -30,11 +27,11 @@ public class TotpController {
     }
 
     @PostMapping("/setup")
-    public ResponseEntity<ApiResponse<TotpSetupResponse>> setup(
-            @Valid @RequestBody TotpSetupRequest request
+    public ResponseEntity<ApiResponse<TotpDTO.TotpSetupResponse>> setup(
+            @Valid @RequestBody TotpDTO.TotpSetupRequest request
     ) {
 
-        TotpSetupResponse data = enrollmentService.startSetup(
+        TotpDTO.TotpSetupResponse data = enrollmentService.startSetup(
                 request.phoneNumber(),
                 request.password()
         );
@@ -49,8 +46,8 @@ public class TotpController {
     }
 
     @PostMapping("/confirm")
-    public ResponseEntity<ApiResponse<TotpConfirmResponse>> confirm(
-            @Valid @RequestBody TotpConfirmRequest request
+    public ResponseEntity<ApiResponse<TotpDTO.TotpConfirmResponse>> confirm(
+            @Valid @RequestBody TotpDTO.TotpConfirmRequest request
     ) {
 
         var result = enrollmentService.confirm(
@@ -86,7 +83,7 @@ public class TotpController {
         };
     }
 
-    private ResponseEntity<ApiResponse<TotpConfirmResponse>> error(
+    private ResponseEntity<ApiResponse<TotpDTO.TotpConfirmResponse>> error(
             HttpStatus status,
             String message
     ) {

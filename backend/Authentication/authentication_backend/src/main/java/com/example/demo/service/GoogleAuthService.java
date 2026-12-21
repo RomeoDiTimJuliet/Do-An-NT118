@@ -1,18 +1,17 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.GoogleAccount;
-import com.example.demo.dto.GoogleLoginResponse;
-import com.example.demo.dto.GooglePhoneLinkResponse;
-import com.example.demo.dto.GoogleRegisterResponse;
-import com.example.demo.dto.LoginResponse;
-import com.example.demo.dto.TotpSetupResponse;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
+import com.example.demo.dto.GoogleAuthDTO.GoogleAccount;
+import com.example.demo.dto.GoogleAuthDTO.GoogleLoginResponse;
+import com.example.demo.dto.GoogleAuthDTO.GooglePhoneLinkResponse;
+import com.example.demo.dto.GoogleAuthDTO.GoogleRegisterResponse;
+import com.example.demo.dto.AuthDTO.LoginResponse;
+import com.example.demo.dto.TotpDTO.TotpSetupResponse;
 import com.example.demo.entity.User;
-import com.example.demo.exception.AccountLockedException;
-import com.example.demo.exception.EmailAlreadyUsedException;
-import com.example.demo.exception.InvalidGoogleTokenException;
-import com.example.demo.exception.NotFoundException;
+import com.example.demo.exception.AppException.EmailAlreadyUsedException;
 import com.example.demo.repository.UserRepository;
-import com.example.demo.util.Emails;
+import com.example.demo.common.Emails;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
@@ -96,7 +95,7 @@ public class GoogleAuthService {
                 tokenVerifier.verify(idToken);
 
         if (!identity.emailVerified()) {
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Email Google chưa được xác minh"
             );
         }
@@ -138,7 +137,7 @@ public class GoogleAuthService {
         }
 
         if (user.isLocked()) {
-            throw new AccountLockedException(
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED,
                     "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
@@ -419,7 +418,7 @@ public class GoogleAuthService {
     private User requireLinkUser(String linkToken) {
 
         if (linkToken == null || linkToken.isBlank()) {
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Phiên liên kết không hợp lệ hoặc đã hết hạn"
             );
         }
@@ -430,26 +429,26 @@ public class GoogleAuthService {
             Claims claims = jwtService.validatePhoneLinkToken(linkToken);
             userId = Long.parseLong(claims.getSubject());
         } catch (JwtException | IllegalArgumentException ex) {
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Phiên liên kết không hợp lệ hoặc đã hết hạn"
             );
         }
 
         User user = userRepository
                 .findByIdForUpdate(userId)
-                .orElseThrow(() -> new NotFoundException(
+                .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND,
                         "Không tìm thấy người dùng"
                 ));
 
         if (user.isLocked()) {
-            throw new AccountLockedException(
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED,
                     "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
 
         if (user.getGoogleSub() == null) {
             // Token dung cho tai khoan khong phai Google: tu choi.
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Phiên liên kết không hợp lệ hoặc đã hết hạn"
             );
         }

@@ -24,6 +24,7 @@ import org.springframework.test.web.servlet.MvcResult;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -71,7 +72,7 @@ class LinkedAccountIntegrationTest {
     private static String currentPhone = PHONE;
 
     @Test
-    @Order(1)
+    @Order(0)
     void setUpAccounts() throws Exception {
 
         secret = registerAndConfirm(PHONE, "linked.a@example.com");
@@ -89,7 +90,7 @@ class LinkedAccountIntegrationTest {
     }
 
     @Test
-    @Order(2)
+    @Order(1)
     void changePhoneWithoutTokenIsUnauthorized() throws Exception {
 
         mockMvc.perform(
@@ -103,12 +104,32 @@ class LinkedAccountIntegrationTest {
     }
 
     @Test
-    @Order(3)
+    @Order(2)
     void changePhoneWithWrongCodeIsRejectedAndPhoneUnchanged() throws Exception {
 
-        changePhone(NEW_PHONE, "000000", 400);
+        String wrong = invalidCode();
+        changePhone(NEW_PHONE, wrong, 400);
+        assertEquals(1, userRepository.findByPhoneNumber(PHONE).orElseThrow().getTotpFailedAttempts());
 
         assertEquals(PHONE, me().get("phoneNumber").asText());
+    }
+
+    @Test
+    @Order(3)
+    void failedAttemptsPersistWhenPhoneChangeIsRateLimited() throws Exception {
+        freshStep();
+        try {
+            String wrong = invalidCode();
+            for (int i = 1; i < TotpService.MAX_ATTEMPTS; i++) {
+                changePhone(NEW_PHONE, wrong, 400);
+            }
+            changePhone(NEW_PHONE, wrong, 429);
+            User locked = userRepository.findByPhoneNumber(PHONE).orElseThrow();
+            assertEquals(TotpService.MAX_ATTEMPTS, locked.getTotpFailedAttempts());
+            assertTrue(totpService.isLocked(locked));
+        } finally {
+            freshStep();
+        }
     }
 
     @Test
@@ -127,6 +148,7 @@ class LinkedAccountIntegrationTest {
 
         freshStep();
         changePhone(OTHER_PHONE, validCode(), 409);
+        assertNotNull(userRepository.findByPhoneNumber(PHONE).orElseThrow().getTotpLastUsedStep());
 
         assertEquals(PHONE, me().get("phoneNumber").asText());
     }
@@ -293,6 +315,15 @@ class LinkedAccountIntegrationTest {
         user.setTotpFailedAttempts(0);
         user.setTotpLockedUntil(null);
         userRepository.saveAndFlush(user);
+    }
+
+    private String invalidCode() {
+        for (String code : new String[]{"000000", "000001", "000002", "000003"}) {
+            if (totpService.verifyCode(secret, code) == null) {
+                return code;
+            }
+        }
+        throw new AssertionError("No invalid TOTP fixture");
     }
 
     private String validCode() {

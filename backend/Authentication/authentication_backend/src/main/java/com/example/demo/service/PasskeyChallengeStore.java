@@ -1,6 +1,6 @@
 package com.example.demo.service;
 
-import com.example.demo.exception.TooManyAttemptsException;
+import com.example.demo.exception.AppException.TooManyAttemptsException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;

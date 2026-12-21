@@ -1,12 +1,8 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.RegisterRequest;
-import com.example.demo.dto.RegisterResponse;
-import com.example.demo.dto.LoginRequest;
-import com.example.demo.dto.LoginResponse;
-import com.example.demo.dto.RefreshRequest;
-import com.example.demo.dto.UserProfileResponse;
+import com.example.demo.common.ApiResponse;
+import com.example.demo.dto.AuthDTO;
+import com.example.demo.dto.UserDTO;
 
 import com.example.demo.service.AuthService;
 
@@ -28,12 +24,12 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<ApiResponse<RegisterResponse>> register(
-            @Valid @RequestBody RegisterRequest request
+    public ResponseEntity<ApiResponse<AuthDTO.RegisterResponse>> register(
+            @Valid @RequestBody AuthDTO.RegisterRequest request
     ) {
-        RegisterResponse result = authService.register(request);
+        AuthDTO.RegisterResponse result = authService.register(request);
 
-        ApiResponse<RegisterResponse> response =
+        ApiResponse<AuthDTO.RegisterResponse> response =
                 new ApiResponse<>(
                         true,
                         "Đăng ký thành công. Vui lòng xác minh bằng Google Authenticator.",
@@ -46,13 +42,13 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<LoginResponse>> login(
-            @Valid @RequestBody LoginRequest request
+    public ResponseEntity<ApiResponse<AuthDTO.LoginResponse>> login(
+            @Valid @RequestBody AuthDTO.LoginRequest request
     ) {
 
-        LoginResponse result = authService.login(request);
+        AuthDTO.LoginResponse result = authService.login(request);
 
-        ApiResponse<LoginResponse> response =
+        ApiResponse<AuthDTO.LoginResponse> response =
                 new ApiResponse<>(
                         true,
                         "Login successful",
@@ -63,12 +59,12 @@ public class AuthController {
     }
 
     @PostMapping("/refresh")
-    public ResponseEntity<ApiResponse<LoginResponse>> refresh(
-            @Valid @RequestBody RefreshRequest request
+    public ResponseEntity<ApiResponse<AuthDTO.LoginResponse>> refresh(
+            @Valid @RequestBody AuthDTO.RefreshRequest request
     ) {
-        LoginResponse result = authService.refresh(request);
+        AuthDTO.LoginResponse result = authService.refresh(request);
 
-        ApiResponse<LoginResponse> response =
+        ApiResponse<AuthDTO.LoginResponse> response =
                 new ApiResponse<>(
                         true,
                         "Token refreshed successfully",
@@ -80,7 +76,7 @@ public class AuthController {
 
     @PostMapping("/logout")
     public ResponseEntity<ApiResponse<Void>> logout(
-            @Valid @RequestBody RefreshRequest request
+            @Valid @RequestBody AuthDTO.RefreshRequest request
     ) {
         authService.logout(request);
 
@@ -95,7 +91,7 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> me(
+    public ResponseEntity<ApiResponse<UserDTO.UserProfileResponse>> me(
             Authentication authentication
     ) {
 

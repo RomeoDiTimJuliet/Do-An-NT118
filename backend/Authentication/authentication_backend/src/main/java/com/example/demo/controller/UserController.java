@@ -1,11 +1,7 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.ChangePhoneRequest;
-import com.example.demo.dto.DeleteAccountRequest;
-import com.example.demo.dto.LinkGoogleRequest;
-import com.example.demo.dto.UpdateProfileRequest;
-import com.example.demo.dto.UserProfileResponse;
+import com.example.demo.common.ApiResponse;
+import com.example.demo.dto.UserDTO;
 import com.example.demo.entity.UserAvatar;
 import com.example.demo.service.AuthService;
 import com.example.demo.service.AvatarService;
@@ -55,8 +51,8 @@ public class UserController {
 
     /** Doi so dien thoai, can ma TOTP. */
     @PutMapping("/me/phone")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> changePhone(
-            @Valid @RequestBody ChangePhoneRequest request,
+    public ResponseEntity<ApiResponse<UserDTO.UserProfileResponse>> changePhone(
+            @Valid @RequestBody UserDTO.ChangePhoneRequest request,
             Authentication authentication
     ) {
         Long userId = Long.parseLong(authentication.getName());
@@ -73,8 +69,8 @@ public class UserController {
 
     /** Lien ket Google, chi lam duoc mot lan. */
     @PostMapping("/me/google")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> linkGoogle(
-            @Valid @RequestBody LinkGoogleRequest request,
+    public ResponseEntity<ApiResponse<UserDTO.UserProfileResponse>> linkGoogle(
+            @Valid @RequestBody UserDTO.LinkGoogleRequest request,
             Authentication authentication
     ) {
         Long userId = Long.parseLong(authentication.getName());
@@ -96,8 +92,8 @@ public class UserController {
      * hinh Profile ma khong phai goi them mot request.
      */
     @PutMapping("/me")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> updateProfile(
-            @Valid @RequestBody UpdateProfileRequest request,
+    public ResponseEntity<ApiResponse<UserDTO.UserProfileResponse>> updateProfile(
+            @Valid @RequestBody UserDTO.UpdateProfileRequest request,
             Authentication authentication
     ) {
 
@@ -117,7 +113,7 @@ public class UserController {
      * Tra ve ho so moi (co avatarVersion) de app cap nhat ngay.
      */
     @PutMapping("/me/avatar")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> setAvatar(
+    public ResponseEntity<ApiResponse<UserDTO.UserProfileResponse>> setAvatar(
             HttpServletRequest request,
             Authentication authentication
     ) throws IOException {
@@ -139,7 +135,7 @@ public class UserController {
 
     /** Xoa anh tu tai len (quay ve anh Google hoac chu cai dau). */
     @DeleteMapping("/me/avatar")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> clearAvatar(
+    public ResponseEntity<ApiResponse<UserDTO.UserProfileResponse>> clearAvatar(
             Authentication authentication
     ) {
         Long userId = Long.parseLong(authentication.getName());
@@ -173,7 +169,7 @@ public class UserController {
 
     @DeleteMapping("/me")
     public ResponseEntity<ApiResponse<Void>> deleteAccount(
-            @Valid @RequestBody DeleteAccountRequest request,
+            @Valid @RequestBody UserDTO.DeleteAccountRequest request,
             Authentication authentication
     ) {
 

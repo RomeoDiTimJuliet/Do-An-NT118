@@ -1,7 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.entity.User;
-import com.example.demo.util.Base32;
+import com.example.demo.common.Base32;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

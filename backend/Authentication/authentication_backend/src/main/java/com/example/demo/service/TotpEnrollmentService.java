@@ -1,10 +1,10 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.TotpConfirmResponse;
-import com.example.demo.dto.TotpSetupResponse;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
+import com.example.demo.dto.TotpDTO.TotpConfirmResponse;
+import com.example.demo.dto.TotpDTO.TotpSetupResponse;
 import com.example.demo.entity.User;
-import com.example.demo.exception.TotpAlreadyEnabledException;
-import com.example.demo.exception.InvalidCredentialsException;
 import com.example.demo.repository.UserRepository;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -58,7 +58,7 @@ public class TotpEnrollmentService {
 
         User user = userRepository
                 .findByPhoneNumberForUpdate(phoneNumber)
-                .orElseThrow(() -> new InvalidCredentialsException(
+                .orElseThrow(() -> new AppException(ErrorCode.INVALID_CREDENTIALS,
                         "Số điện thoại hoặc mật khẩu không chính xác"
                 ));
 
@@ -68,13 +68,13 @@ public class TotpEnrollmentService {
                         password,
                         user.getPasswordHash()
                 )) {
-            throw new InvalidCredentialsException(
+            throw new AppException(ErrorCode.INVALID_CREDENTIALS,
                     "Số điện thoại hoặc mật khẩu không chính xác"
             );
         }
 
         if (user.isTotpEnabled()) {
-            throw new TotpAlreadyEnabledException(
+            throw new AppException(ErrorCode.TOTP_ALREADY_ENABLED,
                     "Tài khoản đã bật xác thực hai lớp"
             );
         }
@@ -99,7 +99,7 @@ public class TotpEnrollmentService {
     public TotpSetupResponse issueSecret(User user) {
 
         if (user.isTotpEnabled()) {
-            throw new TotpAlreadyEnabledException(
+            throw new AppException(ErrorCode.TOTP_ALREADY_ENABLED,
                     "Tài khoản đã bật xác thực hai lớp"
             );
         }

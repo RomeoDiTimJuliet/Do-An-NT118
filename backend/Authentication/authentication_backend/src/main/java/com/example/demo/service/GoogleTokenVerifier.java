@@ -1,8 +1,7 @@
 package com.example.demo.service;
 
-import com.example.demo.exception.GoogleNotConfiguredException;
-import com.example.demo.exception.InvalidGoogleTokenException;
-
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwsHeader;
 import io.jsonwebtoken.JwtException;
@@ -61,19 +60,18 @@ public class GoogleTokenVerifier {
     /**
      * Xac minh ID token va tra ve thong tin nguoi dung.
      *
-     * @throws GoogleNotConfiguredException khi may chu chua dat client id
-     * @throws InvalidGoogleTokenException  khi token khong hop le
+     * @throws AppException if the Google client ID is missing or the token is invalid
      */
     public GoogleIdentity verify(String idToken) {
 
         if (clientId.isEmpty()) {
-            throw new GoogleNotConfiguredException(
+            throw new AppException(ErrorCode.GOOGLE_NOT_CONFIGURED,
                     "Máy chủ chưa cấu hình đăng nhập bằng Google"
             );
         }
 
         if (idToken == null || idToken.isBlank()) {
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Thiếu mã đăng nhập Google"
             );
         }
@@ -88,7 +86,7 @@ public class GoogleTokenVerifier {
             String issuer = claims.getIssuer();
 
             if (issuer == null || !VALID_ISSUERS.contains(issuer)) {
-                throw new InvalidGoogleTokenException(
+                throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                         "Mã đăng nhập Google không hợp lệ"
                 );
             }
@@ -96,7 +94,7 @@ public class GoogleTokenVerifier {
             Set<String> audience = claims.getAudience();
 
             if (audience == null || !audience.contains(clientId)) {
-                throw new InvalidGoogleTokenException(
+                throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                         "Mã đăng nhập Google không dành cho ứng dụng này"
                 );
             }
@@ -104,7 +102,7 @@ public class GoogleTokenVerifier {
             String subject = claims.getSubject();
 
             if (subject == null || subject.isBlank()) {
-                throw new InvalidGoogleTokenException(
+                throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                         "Mã đăng nhập Google thiếu định danh người dùng"
                 );
             }
@@ -119,7 +117,7 @@ public class GoogleTokenVerifier {
             );
 
         } catch (JwtException | IllegalArgumentException ex) {
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Mã đăng nhập Google không hợp lệ hoặc đã hết hạn"
             );
         }
@@ -144,7 +142,7 @@ public class GoogleTokenVerifier {
         }
 
         if (key == null) {
-            throw new InvalidGoogleTokenException(
+            throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                     "Không tìm thấy khoá công khai của Google cho mã này"
             );
         }
@@ -176,7 +174,7 @@ public class GoogleTokenVerifier {
             );
 
             if (parsed.isEmpty()) {
-                throw new InvalidGoogleTokenException(
+                throw new AppException(ErrorCode.INVALID_GOOGLE_TOKEN,
                         "Bộ khoá công khai của Google rỗng"
                 );
             }

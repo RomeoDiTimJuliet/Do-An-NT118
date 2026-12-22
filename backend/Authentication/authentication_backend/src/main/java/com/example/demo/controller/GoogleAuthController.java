@@ -1,13 +1,7 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.GoogleLoginRequest;
-import com.example.demo.dto.GoogleLoginResponse;
-import com.example.demo.dto.GooglePhoneConfirmRequest;
-import com.example.demo.dto.GooglePhoneLinkRequest;
-import com.example.demo.dto.GooglePhoneLinkResponse;
-import com.example.demo.dto.GoogleRegisterResponse;
-import com.example.demo.dto.GoogleTotpResumeRequest;
+import com.example.demo.common.ApiResponse;
+import com.example.demo.dto.GoogleAuthDTO;
 import com.example.demo.service.GoogleAuthService;
 
 import jakarta.validation.Valid;
@@ -35,11 +29,11 @@ public class GoogleAuthController {
 
     /** Buoc 1: doi ID token cua Google lay phien StudyY (hoac linkToken). */
     @PostMapping
-    public ResponseEntity<ApiResponse<GoogleLoginResponse>> login(
-            @Valid @RequestBody GoogleLoginRequest request
+    public ResponseEntity<ApiResponse<GoogleAuthDTO.GoogleLoginResponse>> login(
+            @Valid @RequestBody GoogleAuthDTO.GoogleLoginRequest request
     ) {
 
-        GoogleLoginResponse data =
+        GoogleAuthDTO.GoogleLoginResponse data =
                 googleAuthService.login(request.idToken());
 
         String message = data.onboardingRequired()
@@ -55,11 +49,11 @@ public class GoogleAuthController {
 
     /** Buoc 2: gan so dien thoai va lay QR TOTP. */
     @PostMapping("/phone")
-    public ResponseEntity<ApiResponse<GooglePhoneLinkResponse>> linkPhone(
-            @Valid @RequestBody GooglePhoneLinkRequest request
+    public ResponseEntity<ApiResponse<GoogleAuthDTO.GooglePhoneLinkResponse>> linkPhone(
+            @Valid @RequestBody GoogleAuthDTO.GooglePhoneLinkRequest request
     ) {
 
-        GooglePhoneLinkResponse data = googleAuthService.linkPhone(
+        GoogleAuthDTO.GooglePhoneLinkResponse data = googleAuthService.linkPhone(
                 request.linkToken(),
                 request.phoneNumber(),
                 request.lastName(),
@@ -77,11 +71,11 @@ public class GoogleAuthController {
 
     /** Buoc 2b: lay lai ma QR khi nguoi dung thoat giua luc quet. */
     @PostMapping("/phone/resume")
-    public ResponseEntity<ApiResponse<GooglePhoneLinkResponse>> resumeTotp(
-            @Valid @RequestBody GoogleTotpResumeRequest request
+    public ResponseEntity<ApiResponse<GoogleAuthDTO.GooglePhoneLinkResponse>> resumeTotp(
+            @Valid @RequestBody GoogleAuthDTO.GoogleTotpResumeRequest request
     ) {
 
-        GooglePhoneLinkResponse data =
+        GoogleAuthDTO.GooglePhoneLinkResponse data =
                 googleAuthService.resumeTotp(request.linkToken());
 
         return ResponseEntity.ok(new ApiResponse<>(
@@ -93,11 +87,11 @@ public class GoogleAuthController {
 
     /** Buoc 3: xac nhan ma TOTP, kich hoat tai khoan va cap phien. */
     @PostMapping("/phone/confirm")
-    public ResponseEntity<ApiResponse<GoogleRegisterResponse>> confirmPhone(
-            @Valid @RequestBody GooglePhoneConfirmRequest request
+    public ResponseEntity<ApiResponse<GoogleAuthDTO.GoogleRegisterResponse>> confirmPhone(
+            @Valid @RequestBody GoogleAuthDTO.GooglePhoneConfirmRequest request
     ) {
 
-        GoogleRegisterResponse data = googleAuthService.confirmPhone(
+        GoogleAuthDTO.GoogleRegisterResponse data = googleAuthService.confirmPhone(
                 request.linkToken(),
                 request.code()
         );

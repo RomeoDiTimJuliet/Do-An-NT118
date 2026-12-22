@@ -1,9 +1,7 @@
 package com.example.demo.controller;
 
-import com.example.demo.dto.ApiResponse;
-import com.example.demo.dto.ForgotPasswordRequest;
-import com.example.demo.dto.ResetPasswordRequest;
-import com.example.demo.dto.ChangePasswordRequest;
+import com.example.demo.common.ApiResponse;
+import com.example.demo.dto.PasswordDTO;
 
 import com.example.demo.service.PasswordService;
 import com.example.demo.security.RecoveryRateLimiter;
@@ -34,7 +32,7 @@ public class PasswordController {
 
     @PostMapping("/forgot")
     public ResponseEntity<ApiResponse<Void>> forgotPassword(
-            @Valid @RequestBody ForgotPasswordRequest request
+            @Valid @RequestBody PasswordDTO.ForgotPasswordRequest request
             , HttpServletRequest httpRequest
     ) {
 
@@ -53,7 +51,7 @@ public class PasswordController {
 
     @PostMapping("/reset")
     public ResponseEntity<ApiResponse<Void>> resetPassword(
-            @Valid @RequestBody ResetPasswordRequest request
+            @Valid @RequestBody PasswordDTO.ResetPasswordRequest request
             , HttpServletRequest httpRequest
     ) {
 
@@ -91,7 +89,7 @@ public class PasswordController {
 
     @PostMapping("/change")
     public ResponseEntity<ApiResponse<Void>> changePassword(
-            @Valid @RequestBody ChangePasswordRequest request,
+            @Valid @RequestBody PasswordDTO.ChangePasswordRequest request,
             Authentication authentication
     ) {
 

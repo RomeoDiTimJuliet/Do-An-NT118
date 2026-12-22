@@ -1,12 +1,14 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.RegisterRequest;
-import com.example.demo.dto.RegisterResponse;
-import com.example.demo.dto.LoginRequest;
-import com.example.demo.dto.LoginResponse;
-import com.example.demo.dto.RefreshRequest;
-import com.example.demo.dto.UpdateProfileRequest;
-import com.example.demo.dto.UserProfileResponse;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
+import com.example.demo.dto.AuthDTO.RegisterRequest;
+import com.example.demo.dto.AuthDTO.RegisterResponse;
+import com.example.demo.dto.AuthDTO.LoginRequest;
+import com.example.demo.dto.AuthDTO.LoginResponse;
+import com.example.demo.dto.AuthDTO.RefreshRequest;
+import com.example.demo.dto.UserDTO.UpdateProfileRequest;
+import com.example.demo.dto.UserDTO.UserProfileResponse;
 
 import com.example.demo.entity.AuthSession;
 import com.example.demo.entity.User;
@@ -14,11 +16,7 @@ import com.example.demo.entity.User;
 import com.example.demo.repository.UserRepository;
 import com.example.demo.repository.AuthSessionRepository;
 
-import com.example.demo.exception.AccountLockedException;
-import com.example.demo.exception.InvalidCredentialsException;
-import com.example.demo.exception.PhoneNotVerifiedException;
-import com.example.demo.exception.InvalidRefreshTokenException;
-import com.example.demo.util.Emails;
+import com.example.demo.common.Emails;
 
 import org.springframework.dao.DataIntegrityViolationException;
 
@@ -228,14 +226,14 @@ public class AuthService {
         }
 
         User user = found.orElseThrow(() ->
-                new InvalidCredentialsException(
+                new AppException(ErrorCode.INVALID_CREDENTIALS,
                         "Số điện thoại/email hoặc mật khẩu không chính xác"
                 )
         );
 
         if (request.password()
                 .getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new InvalidCredentialsException(
+            throw new AppException(ErrorCode.INVALID_CREDENTIALS,
                     "Số điện thoại/email hoặc mật khẩu không chính xác"
             );
         }
@@ -248,19 +246,19 @@ public class AuthService {
                         request.password(),
                         user.getPasswordHash()
                 )) {
-            throw new InvalidCredentialsException(
+            throw new AppException(ErrorCode.INVALID_CREDENTIALS,
                     "Số điện thoại/email hoặc mật khẩu không chính xác"
             );
         }
 
         if (user.isLocked()) {
-            throw new AccountLockedException(
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED,
                     "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
 
         if (!user.isPhoneVerified()) {
-            throw new PhoneNotVerifiedException(
+            throw new AppException(ErrorCode.PHONE_NOT_VERIFIED,
                     "Số điện thoại chưa được xác minh"
             );
         }
@@ -277,7 +275,7 @@ public class AuthService {
 
         AuthSession session = authSessionRepository
                 .findByRefreshTokenHash(tokenHash)
-                .orElseThrow(() -> new InvalidRefreshTokenException(
+                .orElseThrow(() -> new AppException(ErrorCode.INVALID_REFRESH_TOKEN,
                         "Refresh Token không hợp lệ hoặc đã hết hạn"
                 ));
 
@@ -287,7 +285,7 @@ public class AuthService {
         // Kiểm tra khóa TRƯỚC: khóa tài khoản thu hồi mọi phiên, nên nếu kiểm sau thì
         // người bị khóa chỉ nhận "phiên hết hạn" và app không biết để hiện màn hình bị khóa.
         if (session.getUser().isLocked()) {
-            throw new AccountLockedException(
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED,
                     "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
@@ -295,7 +293,7 @@ public class AuthService {
         if (session.getRevokedAt() != null
                 || !now.isBefore(session.getExpiresAt())) {
 
-            throw new InvalidRefreshTokenException(
+            throw new AppException(ErrorCode.INVALID_REFRESH_TOKEN,
                     "Refresh Token không hợp lệ hoặc đã hết hạn"
             );
         }
@@ -334,7 +332,7 @@ public class AuthService {
 
         AuthSession session = authSessionRepository
                 .findByRefreshTokenHash(tokenHash)
-                .orElseThrow(() -> new InvalidRefreshTokenException(
+                .orElseThrow(() -> new AppException(ErrorCode.INVALID_REFRESH_TOKEN,
                         "Refresh Token không hợp lệ hoặc đã hết hạn"
                 ));
 
@@ -344,7 +342,7 @@ public class AuthService {
         if (session.getRevokedAt() != null
                 || !now.isBefore(session.getExpiresAt())) {
 
-            throw new InvalidRefreshTokenException(
+            throw new AppException(ErrorCode.INVALID_REFRESH_TOKEN,
                     "Refresh Token không hợp lệ hoặc đã hết hạn"
             );
         }

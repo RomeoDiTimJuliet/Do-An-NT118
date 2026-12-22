@@ -1,15 +1,12 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.LoginResponse;
-import com.example.demo.dto.PasskeyInfo;
-import com.example.demo.dto.PasskeyOptionsResponse;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
+import com.example.demo.dto.AuthDTO.LoginResponse;
+import com.example.demo.dto.PasskeyDTO.PasskeyInfo;
+import com.example.demo.dto.PasskeyDTO.PasskeyOptionsResponse;
 import com.example.demo.entity.PasskeyCredential;
 import com.example.demo.entity.User;
-import com.example.demo.exception.AccountLockedException;
-import com.example.demo.exception.InvalidCredentialsException;
-import com.example.demo.exception.NotFoundException;
-import com.example.demo.exception.PasskeyNotConfiguredException;
-import com.example.demo.exception.PhoneNotVerifiedException;
 import com.example.demo.repository.PasskeyCredentialRepository;
 import com.example.demo.repository.UserRepository;
 
@@ -332,27 +329,27 @@ public class PasskeyService {
             );
         } catch (IOException | AssertionFailedException | RuntimeException e) {
             log.info("Passkey assertion rejected: {}", e.toString());
-            throw new InvalidCredentialsException("Mã khóa không hợp lệ");
+            throw new AppException(ErrorCode.INVALID_CREDENTIALS, "Mã khóa không hợp lệ");
         }
 
         if (!result.isSuccess()) {
-            throw new InvalidCredentialsException("Mã khóa không hợp lệ");
+            throw new AppException(ErrorCode.INVALID_CREDENTIALS, "Mã khóa không hợp lệ");
         }
 
         PasskeyCredential row = passkeyRepository
                 .findByCredentialId(result.getCredentialId().getBase64Url())
-                .orElseThrow(() -> new InvalidCredentialsException("Mã khóa không hợp lệ"));
+                .orElseThrow(() -> new AppException(ErrorCode.INVALID_CREDENTIALS, "Mã khóa không hợp lệ"));
 
         User user = row.getUser();
 
         if (user.isLocked()) {
-            throw new AccountLockedException(
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED,
                     "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }
 
         if (!user.isPhoneVerified()) {
-            throw new PhoneNotVerifiedException("Số điện thoại chưa được xác minh");
+            throw new AppException(ErrorCode.PHONE_NOT_VERIFIED, "Số điện thoại chưa được xác minh");
         }
 
         row.setSignCount(result.getSignatureCount());
@@ -379,7 +376,7 @@ public class PasskeyService {
 
         PasskeyCredential row = passkeyRepository
                 .findByIdAndUser_Id(passkeyId, userId)
-                .orElseThrow(() -> new NotFoundException("Không tìm thấy mã khóa"));
+                .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND, "Không tìm thấy mã khóa"));
 
         passkeyRepository.delete(row);
     }
@@ -390,7 +387,7 @@ public class PasskeyService {
 
     private RelyingParty requireRelyingParty() {
         if (relyingParty == null) {
-            throw new PasskeyNotConfiguredException(
+            throw new AppException(ErrorCode.PASSKEY_NOT_CONFIGURED,
                     "Máy chủ chưa cấu hình đăng nhập bằng mã khóa"
             );
         }
@@ -403,7 +400,7 @@ public class PasskeyService {
                 .orElseThrow(() -> new IllegalArgumentException("Tài khoản không hợp lệ"));
 
         if (user.isLocked()) {
-            throw new AccountLockedException(
+            throw new AppException(ErrorCode.ACCOUNT_LOCKED,
                     "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên."
             );
         }

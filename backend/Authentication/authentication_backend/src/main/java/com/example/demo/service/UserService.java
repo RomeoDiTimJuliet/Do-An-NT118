@@ -1,6 +1,6 @@
 package com.example.demo.service;
 
-import com.example.demo.dto.DeleteAccountRequest;
+import com.example.demo.dto.UserDTO.DeleteAccountRequest;
 import com.example.demo.entity.User;
 import com.example.demo.repository.AuthSessionRepository;
 import com.example.demo.repository.PasskeyCredentialRepository;

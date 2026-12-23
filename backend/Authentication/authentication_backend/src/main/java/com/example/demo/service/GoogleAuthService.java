@@ -60,7 +60,7 @@ public class GoogleAuthService {
     private final UserRepository userRepository;
     private final GoogleTokenVerifier tokenVerifier;
     private final JwtService jwtService;
-    private final AuthService authService;
+    private final AuthSessionService sessionService;
     private final TotpService totpService;
     private final TotpEnrollmentService totpEnrollmentService;
     private final RecoveryCodeService recoveryCodeService;
@@ -69,7 +69,7 @@ public class GoogleAuthService {
             UserRepository userRepository,
             GoogleTokenVerifier tokenVerifier,
             JwtService jwtService,
-            AuthService authService,
+            AuthSessionService sessionService,
             TotpService totpService,
             TotpEnrollmentService totpEnrollmentService,
             RecoveryCodeService recoveryCodeService
@@ -77,7 +77,7 @@ public class GoogleAuthService {
         this.userRepository = userRepository;
         this.tokenVerifier = tokenVerifier;
         this.jwtService = jwtService;
-        this.authService = authService;
+        this.sessionService = sessionService;
         this.totpService = totpService;
         this.totpEnrollmentService = totpEnrollmentService;
         this.recoveryCodeService = recoveryCodeService;
@@ -162,7 +162,7 @@ public class GoogleAuthService {
                     null,
                     0,
                     toAccount(user),
-                    authService.createSession(user)
+                    sessionService.createSession(user)
             );
         }
 
@@ -174,7 +174,7 @@ public class GoogleAuthService {
                     null,
                     0,
                     toAccount(user),
-                    authService.createSession(user)
+                    sessionService.createSession(user)
             );
         }
 
@@ -308,7 +308,7 @@ public class GoogleAuthService {
         if (user.isTotpEnabled()) {
             // Da kich hoat truoc do (vd bam gui 2 lan): cap lai phien.
             return new GoogleRegisterResponse(
-                    authService.createSession(user),
+                    sessionService.createSession(user),
                     true,
                     user.isPhoneVerified(),
                     List.of()
@@ -350,7 +350,7 @@ public class GoogleAuthService {
         userRepository.save(user);
 
         return new GoogleRegisterResponse(
-                authService.createSession(user),
+                sessionService.createSession(user),
                 true,
                 true,
                 recoveryCodes

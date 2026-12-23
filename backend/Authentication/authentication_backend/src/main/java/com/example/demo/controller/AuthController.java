@@ -5,6 +5,7 @@ import com.example.demo.dto.AuthDTO;
 import com.example.demo.dto.UserDTO;
 
 import com.example.demo.service.AuthService;
+import com.example.demo.service.AuthSessionService;
 import com.example.demo.service.UserService;
 
 import jakarta.validation.Valid;
@@ -20,8 +21,10 @@ public class AuthController {
 
     private final AuthService authService;
     private final UserService userService;
+    private final AuthSessionService sessionService;
 
-    public AuthController(AuthService authService, UserService userService) {
+    public AuthController(AuthService authService, UserService userService, AuthSessionService sessionService) {
+        this.sessionService = sessionService;
         this.userService = userService;
         this.authService = authService;
     }
@@ -65,7 +68,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<AuthDTO.LoginResponse>> refresh(
             @Valid @RequestBody AuthDTO.RefreshRequest request
     ) {
-        AuthDTO.LoginResponse result = authService.refresh(request);
+        AuthDTO.LoginResponse result = sessionService.refresh(request);
 
         ApiResponse<AuthDTO.LoginResponse> response =
                 new ApiResponse<>(
@@ -81,7 +84,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<Void>> logout(
             @Valid @RequestBody AuthDTO.RefreshRequest request
     ) {
-        authService.logout(request);
+        sessionService.logout(request);
 
         ApiResponse<Void> response =
                 new ApiResponse<>(

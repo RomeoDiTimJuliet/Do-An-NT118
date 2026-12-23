@@ -1,6 +1,6 @@
 package com.example.demo.security;
 
-import com.example.demo.repository.AuthSessionRepository;
+import com.example.demo.service.AuthSessionService;
 import com.example.demo.service.JwtService;
 
 import io.jsonwebtoken.Claims;
@@ -17,22 +17,20 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
 import java.util.Collections;
 import java.util.Set;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
-    private final AuthSessionRepository authSessionRepository;
+    private final AuthSessionService sessionService;
 
     public JwtAuthenticationFilter(
             JwtService jwtService,
-            AuthSessionRepository authSessionRepository
+            AuthSessionService sessionService
     ) {
         this.jwtService = jwtService;
-        this.authSessionRepository = authSessionRepository;
+        this.sessionService = sessionService;
     }
 
     // Bỏ qua các endpoint xác thực công khai
@@ -100,14 +98,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         // Kiểm tra session trong PostgreSQL
-        OffsetDateTime now = OffsetDateTime.now(ZoneOffset.UTC);
-
-        boolean sessionValid = authSessionRepository
-                .existsByIdAndUser_IdAndRevokedAtIsNullAndExpiresAtAfter(
-                        sessionId,
-                        userId,
-                        now
-                );
+        boolean sessionValid = sessionService.isValid(sessionId, userId);
 
         if (!sessionValid) {
             SecurityContextHolder.clearContext();

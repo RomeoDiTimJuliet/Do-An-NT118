@@ -87,7 +87,7 @@ public class PasskeyService {
 
     private final PasskeyCredentialRepository passkeyRepository;
     private final UserRepository userRepository;
-    private final AuthService authService;
+    private final AuthSessionService sessionService;
     private final PasskeyChallengeStore challengeStore;
 
     /** null khi chua cau hinh rp-id. */
@@ -96,7 +96,7 @@ public class PasskeyService {
     public PasskeyService(
             PasskeyCredentialRepository passkeyRepository,
             UserRepository userRepository,
-            AuthService authService,
+            AuthSessionService sessionService,
             PasskeyChallengeStore challengeStore,
             @Value("${app.passkey.rp-id:}") String rpId,
             @Value("${app.passkey.rp-name:StudyY}") String rpName,
@@ -104,7 +104,7 @@ public class PasskeyService {
     ) {
         this.passkeyRepository = passkeyRepository;
         this.userRepository = userRepository;
-        this.authService = authService;
+        this.sessionService = sessionService;
         this.challengeStore = challengeStore;
         this.relyingParty = buildRelyingParty(rpId, rpName, origins);
     }
@@ -356,7 +356,7 @@ public class PasskeyService {
         row.setLastUsedAt(OffsetDateTime.now(ZoneOffset.UTC));
         passkeyRepository.save(row);
 
-        return authService.createSession(user);
+        return sessionService.createSession(user);
     }
 
     // ------------------------------------------------------------------

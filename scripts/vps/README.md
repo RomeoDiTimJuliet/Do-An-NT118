@@ -17,7 +17,7 @@ không đổi gì. Chưa làm: tunnel, HTTPS, tên miền (xem mục cuối).
 | --- | --- | --- |
 | Công cụ | JDK ≥ 21, `curl`, `openssl`, `tar`, PostgreSQL | `apt install` (`openjdk-21-jdk-headless`, `postgresql`...) |
 | PostgreSQL | server chạy, role `studyy_app`, database `studyy_dtb`, đăng nhập được | bật server, tạo role và database, đặt mật khẩu theo `.env` |
-| Bảng | đủ 27 bảng ở 4 schema (`public`, `study`, `test`, `grp`) | nạp đúng tệp SQL của nhóm còn thiếu (các tệp đều idempotent) |
+| Bảng | đủ 27 bảng ở 4 schema (`public`, `study`, `test`, `grp`) | nạp `database/schema.sql` của module thiếu bảng. Bước này không nâng cấp các bảng đã tồn tại |
 | `env/*.env` | đủ khoá bắt buộc cho từng service | sinh khoá còn thiếu: JWT, mật khẩu DB, secret nội bộ, tài khoản admin |
 | Secret dùng chung | JWT, mật khẩu DB, `STUDYY_INTERNAL_SECRET`, `INTERNAL_SECRET` giống nhau giữa các service | đồng bộ theo giá trị ở `auth.env` / `group.env` |
 | `auth.extra.properties` | có tệp | tạo từ `application.example.properties` + access log trong RAM |

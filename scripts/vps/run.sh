@@ -578,22 +578,7 @@ step_database() {
         if [ -z "$missing" ]; then say "bang $u day du"; continue; fi
         if ! can_fix; then bad "thieu bang ($u): $missing"; continue; fi
         d=$(unit_dir "$u")
-        case "$u" in
-        auth)  apply_sql "$d/schema.sql" ;;
-        study) apply_sql "$d/scheme.sql" ;;
-        test)  apply_sql "$d/schema.sql" ;;
-        group) apply_sql "$d/schema.sql" ;;
-        flashcard)
-            case " $missing " in
-            *" study.flashcards "*)
-                apply_sql "$d/migrate_v9_flashcards.sql"
-                apply_sql "$d/migrate_v10_flashcard_images.sql"
-                apply_sql "$d/migrate_v11_flashcards_public.sql"
-                ;;
-            *) apply_sql "$d/migrate_v10_flashcard_images.sql" ;;
-            esac
-            ;;
-        esac
+        apply_sql "$d/schema.sql"
         have=$(existing_tables)
         missing=$(unit_missing "$u" "$have")
         [ -z "$missing" ] || die "nap schema $u xong nhung van thieu: $missing"

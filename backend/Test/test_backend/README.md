@@ -16,8 +16,7 @@ Spring Boot skeleton for the StudyY `TestAPI`.
 ```text
 backend/Test/test_backend/
 ├── database/
-│   ├── schema.sql
-│   └── migrate_v1_test.sql
+│   └── schema.sql
 ├── src/main/java/com/studyy/test/
 │   ├── TestBackendApplication.java
 │   ├── controller/
@@ -37,10 +36,10 @@ left for the next phases.
 The service listens on `127.0.0.1:8083` by default and uses the shared PostgreSQL
 database `studyy_dtb`, isolated under schema `test`.
 
-Apply the first migration:
+Initialize the Test schema in a new database:
 
 ```powershell
-psql -U studyy_app -d studyy_dtb -f database/migrate_v1_test.sql
+psql -U studyy_app -d studyy_dtb -f database/schema.sql
 ```
 
 Run tests:

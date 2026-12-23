@@ -1,25 +1,9 @@
--- ==============================================================
--- StudyY Authentication Backend - Database schema (v8, TOTP + Google + passkeys)
--- Target: PostgreSQL 16
---
--- v2 thay the OTP qua SMS bang TOTP (RFC 6238) de tuong thich
--- Google Authenticator / Microsoft Authenticator / Authy.
--- Bang otp_challenges va password_reset_tokens cua v1 da bi loai bo.
---
--- v3 them trang quan tri: is_locked / locked_at / locked_reason va
--- bang admin_audit_log.
---
--- v4 them dang nhap Google: phone_number duoc phep NULL (tai khoan
--- Google phai lien ket so dien thoai sau khi dang nhap lan dau),
--- them google_sub / email / avatar_url.
---
--- v5 email tro thanh dinh danh dang nhap: dang nhap duoc bang email
--- hoac so dien thoai, nen email phai duy nhat (khong phan biet
--- hoa/thuong). Cot van cho phep NULL vi tai khoan cu va tai khoan
--- Google chua lien ket co the chua co email.
---
--- Chay: psql -U studyy_app -d studyy_dtb -f schema.sql
--- ==============================================================
+-- StudyY Authentication | PostgreSQL 16
+-- Khoi tao tren database moi, khong dung de nang cap database cu.
+
+BEGIN;
+
+SET LOCAL search_path TO public;
 
 CREATE TABLE IF NOT EXISTS users (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -87,7 +71,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_users_google_sub
     ON users (google_sub)
     WHERE google_sub IS NOT NULL;
 
--- Email la dinh danh dang nhap (tu v5): phai duy nhat, khong phan biet
+-- Email la dinh danh dang nhap: phai duy nhat, khong phan biet
 -- hoa/thuong. Van cho phep NULL cho tai khoan cu / tai khoan Google chua
 -- co email.
 CREATE UNIQUE INDEX IF NOT EXISTS uq_users_email_lower
@@ -193,7 +177,7 @@ CREATE INDEX IF NOT EXISTS idx_admin_audit_target
 
 
 -- ==============================================================
--- Ma khoa (passkey / WebAuthn credential), v7.
+-- Ma khoa (passkey / WebAuthn credential).
 --
 -- Server chi giu khoa cong khai (COSE). Khoa rieng nam tren thiet
 -- bi cua nguoi dung. Moi nguoi dung co the co nhieu ma khoa.
@@ -237,10 +221,12 @@ CREATE INDEX IF NOT EXISTS idx_passkey_credentials_user
 CREATE INDEX IF NOT EXISTS idx_passkey_credentials_handle
     ON passkey_credentials (user_handle);
 
--- Anh dai dien tu tai len (v9, xem migrate_v9_avatar.sql)
+-- Anh dai dien tu tai len
 CREATE TABLE IF NOT EXISTS user_avatars (
     user_id      BIGINT PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
     content_type VARCHAR(50)  NOT NULL,
     data         BYTEA        NOT NULL,
     updated_at   TIMESTAMPTZ  NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+COMMIT;

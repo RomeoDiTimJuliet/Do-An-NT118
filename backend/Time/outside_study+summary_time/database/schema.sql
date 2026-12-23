@@ -1,12 +1,7 @@
--- ==============================================================
--- Schema day du cho Study Service (DB: studyy_dtb, schema: study)
---
--- Day la ban chuan (trang thai sau migration v6). Tren production
--- DUNG chay file nay khi DB da co du lieu — chay migrate_v6_study.sql
--- (idempotent) de nang cap. File nay dung cho DB moi hoan toan.
---
---   sudo -u postgres psql -d studyy_dtb -f scheme.sql
--- ==============================================================
+-- StudyY Time | PostgreSQL 16
+-- Khoi tao tren database moi, khong dung de nang cap database cu.
+
+BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS study;
 
@@ -192,7 +187,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS uq_study_segments_one_open_per_session
     WHERE ended_at IS NULL;
 
 -- --------------------------------------------------------------
--- Muc tieu hoc tap (migration v7)
+-- Muc tieu hoc tap
 -- --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS study.study_goals (
 
@@ -257,7 +252,7 @@ CREATE INDEX IF NOT EXISTS idx_study_goals_user_date
     ON study.study_goals(user_id, goal_date);
 
 -- --------------------------------------------------------------
--- Su kien lich (migration v8)
+-- Su kien lich
 -- --------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS study.schedule_events (
 
@@ -282,7 +277,7 @@ CREATE TABLE IF NOT EXISTS study.schedule_events (
     -- "1,3,5" (1 = thu 2 ... 7 = chu nhat); rong khi khong CUSTOM
     weekdays VARCHAR(20) NOT NULL DEFAULT '',
 
-    -- "2026-11-20,2026-12-03" (migration v11); rong khi khong chon ngay cu the
+    -- "2026-11-20,2026-12-03"; rong khi khong chon ngay cu the
     custom_dates TEXT NOT NULL DEFAULT '',
 
     reminder_minutes INTEGER,
@@ -330,3 +325,5 @@ BEGIN
     END IF;
 END
 $$;
+
+COMMIT;

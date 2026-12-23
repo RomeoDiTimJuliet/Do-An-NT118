@@ -1,7 +1,8 @@
--- =====================================================================
--- StudyY Test Backend
--- Initial schema / migration v1
---
+-- StudyY Test | PostgreSQL 16
+-- Khoi tao tren database moi, khong dung de nang cap database cu.
+
+BEGIN;
+
 -- Scope:
 --   * Multiple-choice tests only.
 --   * Exactly one correct option per question.
@@ -330,3 +331,5 @@ CREATE INDEX IF NOT EXISTS idx_attempt_answers_review
 -- correct_rate = correct_count * 100.0 / total_questions
 -- wrong_rate   = wrong_count   * 100.0 / total_questions
 -- =====================================================================
+
+COMMIT;

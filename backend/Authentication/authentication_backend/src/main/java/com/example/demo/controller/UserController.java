@@ -3,7 +3,6 @@ package com.example.demo.controller;
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.UserDTO;
 import com.example.demo.entity.UserAvatar;
-import com.example.demo.service.AuthService;
 import com.example.demo.service.AvatarService;
 import com.example.demo.service.LinkedAccountService;
 import com.example.demo.service.UserService;
@@ -32,20 +31,17 @@ import java.io.IOException;
 public class UserController {
 
     private final UserService userService;
-    private final AuthService authService;
 
     private final LinkedAccountService linkedAccountService;
     private final AvatarService avatarService;
 
     public UserController(
             UserService userService,
-            AuthService authService,
             LinkedAccountService linkedAccountService,
             AvatarService avatarService
     ) {
         this.avatarService = avatarService;
         this.userService = userService;
-        this.authService = authService;
         this.linkedAccountService = linkedAccountService;
     }
 
@@ -103,7 +99,7 @@ public class UserController {
                 new ApiResponse<>(
                         true,
                         "Cập nhật hồ sơ thành công",
-                        authService.updateProfile(userId, request)
+                        userService.updateProfile(userId, request)
                 )
         );
     }
@@ -130,7 +126,7 @@ public class UserController {
             avatarService.save(userId, body);
         }
         return ResponseEntity.ok(new ApiResponse<>(
-                true, "Đã cập nhật ảnh đại diện", authService.getProfile(userId)));
+                true, "Đã cập nhật ảnh đại diện", userService.getProfile(userId)));
     }
 
     /** Xoa anh tu tai len (quay ve anh Google hoac chu cai dau). */
@@ -141,7 +137,7 @@ public class UserController {
         Long userId = Long.parseLong(authentication.getName());
         avatarService.delete(userId);
         return ResponseEntity.ok(new ApiResponse<>(
-                true, "Đã xóa ảnh đại diện", authService.getProfile(userId)));
+                true, "Đã xóa ảnh đại diện", userService.getProfile(userId)));
     }
 
     /** Anh dai dien cua mot nguoi (nguoi dang nhap nao cung xem duoc, vd. thanh vien nhom). */

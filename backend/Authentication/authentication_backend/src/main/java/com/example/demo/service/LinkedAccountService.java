@@ -30,7 +30,7 @@ public class LinkedAccountService {
     private final UserRepository userRepository;
     private final TotpService totpService;
     private final GoogleTokenVerifier tokenVerifier;
-    private final AuthService authService;
+    private final UserService userService;
     private final AuthSessionRepository authSessionRepository;
 
     public LinkedAccountService(
@@ -38,12 +38,12 @@ public class LinkedAccountService {
             TotpService totpService,
             GoogleTokenVerifier tokenVerifier,
             AuthSessionRepository authSessionRepository,
-            AuthService authService
+            UserService userService
     ) {
         this.userRepository = userRepository;
         this.totpService = totpService;
         this.tokenVerifier = tokenVerifier;
-        this.authService = authService;
+        this.userService = userService;
         this.authSessionRepository = authSessionRepository;
     }
 
@@ -119,7 +119,7 @@ public class LinkedAccountService {
                 userId, OffsetDateTime.now(ZoneOffset.UTC));
         userRepository.saveAndFlush(user);
 
-        return authService.getProfile(userId);
+        return userService.getProfile(userId);
     }
 
     /**
@@ -179,6 +179,6 @@ public class LinkedAccountService {
 
         userRepository.saveAndFlush(user);
 
-        return authService.getProfile(userId);
+        return userService.getProfile(userId);
     }
 }

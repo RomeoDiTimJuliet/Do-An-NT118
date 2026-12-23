@@ -7,8 +7,6 @@ import com.example.demo.dto.AuthDTO.RegisterResponse;
 import com.example.demo.dto.AuthDTO.LoginRequest;
 import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.AuthDTO.RefreshRequest;
-import com.example.demo.dto.UserDTO.UpdateProfileRequest;
-import com.example.demo.dto.UserDTO.UserProfileResponse;
 
 import com.example.demo.entity.AuthSession;
 import com.example.demo.entity.User;
@@ -40,7 +38,6 @@ public class AuthService {
     private final RefreshTokenService refreshTokenService;
     private final TotpService totpService;
     private final TotpEnrollmentService totpEnrollmentService;
-    private final com.example.demo.repository.UserAvatarRepository userAvatarRepository;
 
     public AuthService(
             UserRepository userRepository,
@@ -48,10 +45,8 @@ public class AuthService {
             AuthSessionRepository authSessionRepository,
             RefreshTokenService refreshTokenService,
             TotpService totpService,
-            TotpEnrollmentService totpEnrollmentService,
-            com.example.demo.repository.UserAvatarRepository userAvatarRepository
+            TotpEnrollmentService totpEnrollmentService
     ) {
-        this.userAvatarRepository = userAvatarRepository;
         this.userRepository = userRepository;
         this.jwtService = jwtService;
 
@@ -349,80 +344,4 @@ public class AuthService {
 
         session.setRevokedAt(now);
     }
-
-    /**
-     * Thong tin ho so cho man hinh Profile cua app.
-     */
-    @Transactional(readOnly = true)
-    public UserProfileResponse getProfile(Long userId) {
-
-        User user = userRepository
-                .findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Tài khoản không hợp lệ"
-                ));
-
-        return new UserProfileResponse(
-                user.getId(),
-                user.getPhoneNumber(),
-                user.getEmail(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.isPhoneVerified(),
-                user.isTotpEnabled(),
-                user.getPasswordHash() != null,
-                user.getGoogleSub() != null,
-                userAvatarRepository.findUpdatedAtByUserId(userId)
-                        .map(t -> t.toInstant().toEpochMilli()).orElse(null),
-                user.getAvatarUrl()
-        );
-    }
-
-    /**
-     * Sua ho va ten ({@code PUT /api/v1/users/me}).
-     *
-     * <p>Chi hai truong nay: so dien thoai va email la dinh danh dang nhap
-     * (doi phai xac minh lai), mat khau co endpoint rieng.
-     *
-     * <p>Trim truoc khi luu de ten nhap tu ban phim khong mang khoang trang
-     * thua vao DB. Backend cho phep chuoi rong vi tai khoan Google co the
-     * chua co ten.
-     *
-     * @return ho so sau khi sua, cung hinh dang voi {@code GET /auth/me}
-     */
-    @Transactional
-    public UserProfileResponse updateProfile(
-            Long userId,
-            UpdateProfileRequest request
-    ) {
-
-        User user = userRepository
-                .findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Tài khoản không hợp lệ"
-                ));
-
-        user.setLastName(normalizeName(request.lastName()));
-        user.setFirstName(normalizeName(request.firstName()));
-
-        userRepository.save(user);
-
-        return getProfile(userId);
-    }
-
-    /**
-     * Chuan hoa ten: trim va gop khoang trang lien tiep.
-     *
-     * <p>{@code null} thanh chuoi rong — entity khai bao {@code NOT NULL}.
-     */
-    private static String normalizeName(String value) {
-
-        if (value == null) {
-            return "";
-        }
-
-        return value.trim().replaceAll("\\s+", " ");
-    }
-
-
 }

@@ -5,6 +5,7 @@ import com.example.demo.dto.AuthDTO;
 import com.example.demo.dto.UserDTO;
 
 import com.example.demo.service.AuthService;
+import com.example.demo.service.UserService;
 
 import jakarta.validation.Valid;
 
@@ -18,8 +19,10 @@ import org.springframework.security.core.Authentication;
 public class AuthController {
 
     private final AuthService authService;
+    private final UserService userService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, UserService userService) {
+        this.userService = userService;
         this.authService = authService;
     }
 
@@ -101,7 +104,7 @@ public class AuthController {
                 new ApiResponse<>(
                         true,
                         "Xác thực thành công",
-                        authService.getProfile(userId)
+                        userService.getProfile(userId)
                 )
         );
     }

@@ -1,6 +1,6 @@
 package com.example.demo.config;
 
-import com.example.demo.service.AuthSessionService;
+import com.example.demo.service.session.AuthSessionService;
 import com.example.demo.service.JwtService;
 import com.example.demo.security.AdminJwtAuthenticationFilter;
 import com.example.demo.security.JwtAuthenticationFilter;

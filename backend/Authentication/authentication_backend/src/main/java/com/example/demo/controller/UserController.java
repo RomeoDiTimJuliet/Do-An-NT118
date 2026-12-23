@@ -2,9 +2,9 @@ package com.example.demo.controller;
 
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.UserDTO;
-import com.example.demo.service.AvatarService;
-import com.example.demo.service.LinkedAccountService;
-import com.example.demo.service.UserService;
+import com.example.demo.service.user.AvatarService;
+import com.example.demo.service.user.LinkedAccountService;
+import com.example.demo.service.user.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;

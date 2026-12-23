@@ -2,7 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.GoogleAuthDTO;
-import com.example.demo.service.GoogleAuthService;
+import com.example.demo.service.google.GoogleAuthService;
 
 import jakarta.validation.Valid;
 

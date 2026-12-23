@@ -3,7 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.PasswordDTO;
 
-import com.example.demo.service.PasswordService;
+import com.example.demo.service.password.PasswordService;
 import com.example.demo.security.RecoveryRateLimiter;
 
 import jakarta.validation.Valid;

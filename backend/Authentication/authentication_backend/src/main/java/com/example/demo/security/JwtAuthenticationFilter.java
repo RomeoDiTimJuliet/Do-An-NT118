@@ -1,6 +1,6 @@
 package com.example.demo.security;
 
-import com.example.demo.service.AuthSessionService;
+import com.example.demo.service.session.AuthSessionService;
 import com.example.demo.service.JwtService;
 
 import io.jsonwebtoken.Claims;

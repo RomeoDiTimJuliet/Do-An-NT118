@@ -1,17 +1,22 @@
-package com.example.demo.service;
+package com.example.demo.service.google;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
+import com.example.demo.common.Emails;
+import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.GoogleAuthDTO.GoogleAccount;
 import com.example.demo.dto.GoogleAuthDTO.GoogleLoginResponse;
 import com.example.demo.dto.GoogleAuthDTO.GooglePhoneLinkResponse;
 import com.example.demo.dto.GoogleAuthDTO.GoogleRegisterResponse;
-import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.TotpDTO.TotpSetupResponse;
 import com.example.demo.entity.User;
 import com.example.demo.exception.AppException.EmailAlreadyUsedException;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.UserRepository;
-import com.example.demo.common.Emails;
+import com.example.demo.service.JwtService;
+import com.example.demo.service.password.RecoveryCodeService;
+import com.example.demo.service.session.AuthSessionService;
+import com.example.demo.service.totp.TotpEnrollmentService;
+import com.example.demo.service.totp.TotpService;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

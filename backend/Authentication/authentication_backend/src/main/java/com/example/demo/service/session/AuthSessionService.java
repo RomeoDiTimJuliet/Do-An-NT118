@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.example.demo.service.session;
 
 import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.AuthDTO.RefreshRequest;
@@ -7,6 +7,7 @@ import com.example.demo.entity.User;
 import com.example.demo.exception.AppException;
 import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.AuthSessionRepository;
+import com.example.demo.service.JwtService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

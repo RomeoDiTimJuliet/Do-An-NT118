@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.example.demo.service.user;
 
 import com.example.demo.dto.UserDTO.DeleteAccountRequest;
 import com.example.demo.dto.UserDTO.UpdateProfileRequest;

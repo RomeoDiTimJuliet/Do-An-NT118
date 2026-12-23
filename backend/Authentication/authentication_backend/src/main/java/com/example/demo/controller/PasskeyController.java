@@ -4,7 +4,7 @@ import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.AuthDTO;
 import com.example.demo.dto.PasskeyDTO;
 import com.example.demo.security.PasskeyRateLimiter;
-import com.example.demo.service.PasskeyService;
+import com.example.demo.service.passkey.PasskeyService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;

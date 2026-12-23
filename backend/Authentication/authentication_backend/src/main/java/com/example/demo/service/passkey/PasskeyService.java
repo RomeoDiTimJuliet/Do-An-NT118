@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.example.demo.service.passkey;
 
 import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.PasskeyDTO.PasskeyInfo;
@@ -10,6 +10,7 @@ import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.JpaCredentialRepository;
 import com.example.demo.repository.PasskeyCredentialRepository;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.service.session.AuthSessionService;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

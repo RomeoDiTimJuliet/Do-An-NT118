@@ -1,8 +1,9 @@
-package com.example.demo.service;
+package com.example.demo.service.password;
 
+import com.example.demo.dto.PasswordDTO.ChangePasswordRequest;
 import com.example.demo.dto.PasswordDTO.ForgotPasswordRequest;
 import com.example.demo.dto.PasswordDTO.ResetPasswordRequest;
-import com.example.demo.dto.PasswordDTO.ChangePasswordRequest;
+import com.example.demo.service.totp.TotpService;
 
 import com.example.demo.entity.User;
 

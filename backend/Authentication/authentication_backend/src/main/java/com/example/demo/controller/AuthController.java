@@ -4,8 +4,8 @@ import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.AuthDTO;
 import com.example.demo.dto.UserDTO;
 import com.example.demo.service.AuthService;
-import com.example.demo.service.AuthSessionService;
-import com.example.demo.service.UserService;
+import com.example.demo.service.session.AuthSessionService;
+import com.example.demo.service.user.UserService;
 
 import jakarta.validation.Valid;
 

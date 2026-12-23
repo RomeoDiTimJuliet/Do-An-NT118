@@ -1,14 +1,16 @@
-package com.example.demo.service;
+package com.example.demo.service.user;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
+import com.example.demo.common.Emails;
 import com.example.demo.dto.UserDTO.UserProfileResponse;
 import com.example.demo.entity.User;
 import com.example.demo.exception.AppException.EmailAlreadyUsedException;
 import com.example.demo.exception.AppException.TooManyAttemptsException;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.AuthSessionRepository;
 import com.example.demo.repository.UserRepository;
-import com.example.demo.common.Emails;
+import com.example.demo.service.google.GoogleTokenVerifier;
+import com.example.demo.service.totp.TotpService;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

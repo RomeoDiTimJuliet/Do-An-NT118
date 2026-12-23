@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.example.demo.service.google;
 
 import com.example.demo.exception.AppException;
 import com.example.demo.exception.ErrorCode;

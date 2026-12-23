@@ -2,7 +2,7 @@ package com.example.demo.controller;
 
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.TotpDTO;
-import com.example.demo.service.TotpEnrollmentService;
+import com.example.demo.service.totp.TotpEnrollmentService;
 
 import jakarta.validation.Valid;
 

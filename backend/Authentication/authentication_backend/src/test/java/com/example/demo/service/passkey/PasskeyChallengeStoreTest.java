@@ -1,7 +1,7 @@
-package com.example.demo.service;
+package com.example.demo.service.passkey;
 
 import com.example.demo.exception.AppException.TooManyAttemptsException;
-import com.example.demo.service.PasskeyChallengeStore.Kind;
+import com.example.demo.service.passkey.PasskeyChallengeStore.Kind;
 
 import org.junit.jupiter.api.Test;
 

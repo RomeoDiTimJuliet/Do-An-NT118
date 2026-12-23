@@ -1,6 +1,6 @@
 package com.example.demo;
 
-import com.example.demo.service.TotpService;
+import com.example.demo.service.totp.TotpService;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;

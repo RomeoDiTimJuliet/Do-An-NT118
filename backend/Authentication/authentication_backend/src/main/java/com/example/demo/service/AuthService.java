@@ -1,20 +1,16 @@
 package com.example.demo.service;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
-import com.example.demo.dto.AuthDTO.RegisterRequest;
-import com.example.demo.dto.AuthDTO.RegisterResponse;
+import com.example.demo.common.Emails;
 import com.example.demo.dto.AuthDTO.LoginRequest;
 import com.example.demo.dto.AuthDTO.LoginResponse;
-
+import com.example.demo.dto.AuthDTO.RegisterRequest;
+import com.example.demo.dto.AuthDTO.RegisterResponse;
 import com.example.demo.entity.User;
-
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.UserRepository;
 
-import com.example.demo.common.Emails;
-
 import org.springframework.dao.DataIntegrityViolationException;
-
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,7 +40,6 @@ public class AuthService {
 
         this.passwordEncoder = new BCryptPasswordEncoder();
     }
-
 
     @Transactional
     public RegisterResponse register(RegisterRequest request) {
@@ -135,7 +130,6 @@ public class AuthService {
                 )
         );
     }
-
 
     @Transactional
     public LoginResponse login(LoginRequest request) {

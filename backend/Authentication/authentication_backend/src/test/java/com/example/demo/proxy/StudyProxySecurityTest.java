@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.proxy;
 
 import org.junit.jupiter.api.Test;
 

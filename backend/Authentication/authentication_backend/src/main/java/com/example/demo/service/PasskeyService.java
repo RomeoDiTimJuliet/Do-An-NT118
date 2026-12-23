@@ -1,16 +1,18 @@
 package com.example.demo.service;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
 import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.PasskeyDTO.PasskeyInfo;
 import com.example.demo.dto.PasskeyDTO.PasskeyOptionsResponse;
 import com.example.demo.entity.PasskeyCredential;
 import com.example.demo.entity.User;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.JpaCredentialRepository;
 import com.example.demo.repository.PasskeyCredentialRepository;
 import com.example.demo.repository.UserRepository;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yubico.webauthn.AssertionRequest;
 import com.yubico.webauthn.AssertionResult;
 import com.yubico.webauthn.FinishAssertionOptions;
@@ -34,9 +36,6 @@ import com.yubico.webauthn.data.UserIdentity;
 import com.yubico.webauthn.data.UserVerificationRequirement;
 import com.yubico.webauthn.exception.AssertionFailedException;
 import com.yubico.webauthn.exception.RegistrationFailedException;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

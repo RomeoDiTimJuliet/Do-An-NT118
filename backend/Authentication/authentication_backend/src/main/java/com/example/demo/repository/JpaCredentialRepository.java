@@ -1,6 +1,5 @@
 package com.example.demo.repository;
 
-import org.springframework.stereotype.Component;
 import com.example.demo.entity.PasskeyCredential;
 
 import com.yubico.webauthn.CredentialRepository;
@@ -9,6 +8,8 @@ import com.yubico.webauthn.data.AuthenticatorTransport;
 import com.yubico.webauthn.data.ByteArray;
 import com.yubico.webauthn.data.PublicKeyCredentialDescriptor;
 import com.yubico.webauthn.data.exception.Base64UrlException;
+
+import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 import java.util.Set;

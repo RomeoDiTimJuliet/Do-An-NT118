@@ -1,15 +1,15 @@
 package com.example.demo.service;
 
 import com.example.demo.dto.UserDTO.AvatarData;
+import com.example.demo.entity.UserAvatar;
 import com.example.demo.exception.AppException;
 import com.example.demo.exception.ErrorCode;
-import com.example.demo.entity.UserAvatar;
 import com.example.demo.repository.UserAvatarRepository;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;

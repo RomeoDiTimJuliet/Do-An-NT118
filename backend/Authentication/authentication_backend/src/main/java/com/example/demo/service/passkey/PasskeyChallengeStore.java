@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.example.demo.service.passkey;
 
 import com.example.demo.exception.AppException.TooManyAttemptsException;
 

@@ -9,6 +9,8 @@ public final class UserDTO {
 
     private UserDTO() {}
 
+    public record AvatarData(String contentType, byte[] data, long version) {}
+
     /**
      * Thong tin ho so nguoi dung, dung cho GET /api/v1/auth/me
      * va man hinh Profile tren app.

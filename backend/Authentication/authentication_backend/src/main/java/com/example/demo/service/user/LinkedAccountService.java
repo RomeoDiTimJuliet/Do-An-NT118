@@ -1,14 +1,16 @@
-package com.example.demo.service;
+package com.example.demo.service.user;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
+import com.example.demo.common.Emails;
 import com.example.demo.dto.UserDTO.UserProfileResponse;
 import com.example.demo.entity.User;
 import com.example.demo.exception.AppException.EmailAlreadyUsedException;
 import com.example.demo.exception.AppException.TooManyAttemptsException;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.AuthSessionRepository;
 import com.example.demo.repository.UserRepository;
-import com.example.demo.common.Emails;
+import com.example.demo.service.google.GoogleTokenVerifier;
+import com.example.demo.service.totp.TotpService;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +32,7 @@ public class LinkedAccountService {
     private final UserRepository userRepository;
     private final TotpService totpService;
     private final GoogleTokenVerifier tokenVerifier;
-    private final AuthService authService;
+    private final UserService userService;
     private final AuthSessionRepository authSessionRepository;
 
     public LinkedAccountService(
@@ -38,12 +40,12 @@ public class LinkedAccountService {
             TotpService totpService,
             GoogleTokenVerifier tokenVerifier,
             AuthSessionRepository authSessionRepository,
-            AuthService authService
+            UserService userService
     ) {
         this.userRepository = userRepository;
         this.totpService = totpService;
         this.tokenVerifier = tokenVerifier;
-        this.authService = authService;
+        this.userService = userService;
         this.authSessionRepository = authSessionRepository;
     }
 
@@ -119,7 +121,7 @@ public class LinkedAccountService {
                 userId, OffsetDateTime.now(ZoneOffset.UTC));
         userRepository.saveAndFlush(user);
 
-        return authService.getProfile(userId);
+        return userService.getProfile(userId);
     }
 
     /**
@@ -179,6 +181,6 @@ public class LinkedAccountService {
 
         userRepository.saveAndFlush(user);
 
-        return authService.getProfile(userId);
+        return userService.getProfile(userId);
     }
 }

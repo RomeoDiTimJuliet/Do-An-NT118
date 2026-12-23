@@ -1,11 +1,12 @@
-package com.example.demo.service;
+package com.example.demo.service.totp;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
 import com.example.demo.dto.TotpDTO.TotpConfirmResponse;
 import com.example.demo.dto.TotpDTO.TotpSetupResponse;
 import com.example.demo.entity.User;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.service.password.RecoveryCodeService;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;

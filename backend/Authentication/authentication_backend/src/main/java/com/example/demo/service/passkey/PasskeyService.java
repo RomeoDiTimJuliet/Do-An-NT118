@@ -1,21 +1,23 @@
-package com.example.demo.service;
+package com.example.demo.service.passkey;
 
-import com.example.demo.exception.AppException;
-import com.example.demo.exception.ErrorCode;
 import com.example.demo.dto.AuthDTO.LoginResponse;
 import com.example.demo.dto.PasskeyDTO.PasskeyInfo;
 import com.example.demo.dto.PasskeyDTO.PasskeyOptionsResponse;
 import com.example.demo.entity.PasskeyCredential;
 import com.example.demo.entity.User;
+import com.example.demo.exception.AppException;
+import com.example.demo.exception.ErrorCode;
+import com.example.demo.repository.JpaCredentialRepository;
 import com.example.demo.repository.PasskeyCredentialRepository;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.service.session.AuthSessionService;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.yubico.webauthn.AssertionRequest;
 import com.yubico.webauthn.AssertionResult;
-import com.yubico.webauthn.CredentialRepository;
 import com.yubico.webauthn.FinishAssertionOptions;
 import com.yubico.webauthn.FinishRegistrationOptions;
-import com.yubico.webauthn.RegisteredCredential;
 import com.yubico.webauthn.RegistrationResult;
 import com.yubico.webauthn.RelyingParty;
 import com.yubico.webauthn.StartAssertionOptions;
@@ -30,20 +32,14 @@ import com.yubico.webauthn.data.ClientRegistrationExtensionOutputs;
 import com.yubico.webauthn.data.PublicKeyCredential;
 import com.yubico.webauthn.data.PublicKeyCredentialCreationOptions;
 import com.yubico.webauthn.data.PublicKeyCredentialDescriptor;
-import com.yubico.webauthn.data.RelyingPartyIdentity;
 import com.yubico.webauthn.data.ResidentKeyRequirement;
 import com.yubico.webauthn.data.UserIdentity;
 import com.yubico.webauthn.data.UserVerificationRequirement;
-import com.yubico.webauthn.data.exception.Base64UrlException;
 import com.yubico.webauthn.exception.AssertionFailedException;
 import com.yubico.webauthn.exception.RegistrationFailedException;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -51,12 +47,9 @@ import java.io.IOException;
 import java.security.SecureRandom;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 /**
@@ -70,7 +63,7 @@ import java.util.stream.Collectors;
  * on dinh va khong lo so dien thoai / email cho authenticator.
  *
  * <p>Khi {@code app.passkey.rp-id} de trong, moi thao tac nem
- * {@link PasskeyNotConfiguredException} (503).
+ * {@link ErrorCode#PASSKEY_NOT_CONFIGURED} (503).
  */
 @Service
 public class PasskeyService {
@@ -87,7 +80,7 @@ public class PasskeyService {
 
     private final PasskeyCredentialRepository passkeyRepository;
     private final UserRepository userRepository;
-    private final AuthService authService;
+    private final AuthSessionService sessionService;
     private final PasskeyChallengeStore challengeStore;
 
     /** null khi chua cau hinh rp-id. */
@@ -96,49 +89,15 @@ public class PasskeyService {
     public PasskeyService(
             PasskeyCredentialRepository passkeyRepository,
             UserRepository userRepository,
-            AuthService authService,
+            AuthSessionService sessionService,
             PasskeyChallengeStore challengeStore,
-            @Value("${app.passkey.rp-id:}") String rpId,
-            @Value("${app.passkey.rp-name:StudyY}") String rpName,
-            @Value("${app.passkey.origins:}") String origins
+            Optional<RelyingParty> relyingParty
     ) {
         this.passkeyRepository = passkeyRepository;
         this.userRepository = userRepository;
-        this.authService = authService;
+        this.sessionService = sessionService;
         this.challengeStore = challengeStore;
-        this.relyingParty = buildRelyingParty(rpId, rpName, origins);
-    }
-
-    private RelyingParty buildRelyingParty(
-            String rpId,
-            String rpName,
-            String origins
-    ) {
-
-        if (rpId == null || rpId.isBlank()) {
-            log.warn("app.passkey.rp-id is empty: passkey endpoints return 503");
-            return null;
-        }
-
-        Set<String> originSet = Arrays.stream(
-                        origins == null ? new String[0] : origins.split(","))
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toCollection(HashSet::new));
-
-        RelyingParty.RelyingPartyBuilder builder = RelyingParty.builder()
-                .identity(RelyingPartyIdentity.builder()
-                        .id(rpId.trim())
-                        .name(rpName == null || rpName.isBlank() ? "StudyY" : rpName.trim())
-                        .build())
-                .credentialRepository(new JpaCredentialRepository());
-
-        // De trong -> Yubico mac dinh chi chap nhan https://<rpId>.
-        if (!originSet.isEmpty()) {
-            builder.origins(originSet);
-        }
-
-        return builder.build();
+        this.relyingParty = relyingParty.orElse(null);
     }
 
     // ------------------------------------------------------------------
@@ -165,7 +124,7 @@ public class PasskeyService {
         // dung gan voi cung mot "tai khoan" tren authenticator.
         ByteArray userHandle = existing.isEmpty()
                 ? randomHandle()
-                : decode(existing.get(0).getUserHandle());
+                : JpaCredentialRepository.decode(existing.get(0).getUserHandle());
 
         UserIdentity identity = UserIdentity.builder()
                 .name(accountName(user))
@@ -188,7 +147,7 @@ public class PasskeyService {
         // Yubico tra cuu excludeCredentials theo identity.name, con kho cua
         // ta dung id nguoi dung, nen dat tuong minh o day.
         Set<PublicKeyCredentialDescriptor> exclude = existing.stream()
-                .map(this::toDescriptor)
+                .map(JpaCredentialRepository::toDescriptor)
                 .collect(Collectors.toSet());
 
         options = options.toBuilder().excludeCredentials(exclude).build();
@@ -356,7 +315,7 @@ public class PasskeyService {
         row.setLastUsedAt(OffsetDateTime.now(ZoneOffset.UTC));
         passkeyRepository.save(row);
 
-        return authService.createSession(user);
+        return sessionService.createSession(user);
     }
 
     // ------------------------------------------------------------------
@@ -414,14 +373,6 @@ public class PasskeyService {
         return new ByteArray(bytes);
     }
 
-    private static ByteArray decode(String base64Url) {
-        try {
-            return ByteArray.fromBase64Url(base64Url);
-        } catch (Base64UrlException e) {
-            throw new IllegalStateException("Corrupt passkey value in database", e);
-        }
-    }
-
     private static String accountName(User user) {
         if (user.getEmail() != null && !user.getEmail().isBlank()) {
             return user.getEmail();
@@ -456,29 +407,6 @@ public class PasskeyService {
                 .collect(Collectors.joining(","));
     }
 
-    private static Set<AuthenticatorTransport> parseTransports(String stored) {
-        Set<AuthenticatorTransport> set = new TreeSet<>();
-        if (stored == null || stored.isBlank()) {
-            return set;
-        }
-        for (String id : stored.split(",")) {
-            if (!id.isBlank()) {
-                set.add(AuthenticatorTransport.of(id.trim()));
-            }
-        }
-        return set;
-    }
-
-    private PublicKeyCredentialDescriptor toDescriptor(PasskeyCredential row) {
-        PublicKeyCredentialDescriptor.PublicKeyCredentialDescriptorBuilder b =
-                PublicKeyCredentialDescriptor.builder().id(decode(row.getCredentialId()));
-        Set<AuthenticatorTransport> transports = parseTransports(row.getTransports());
-        if (!transports.isEmpty()) {
-            b.transports(transports);
-        }
-        return b.build();
-    }
-
     private PasskeyInfo toInfo(PasskeyCredential row) {
         return new PasskeyInfo(
                 row.getId(),
@@ -505,79 +433,5 @@ public class PasskeyService {
         } catch (IOException e) {
             throw new IllegalStateException("Cannot serialize passkey creation options", e);
         }
-    }
-
-    /**
-     * Cau noi giua Yubico va bang passkey_credentials. "Username" la id
-     * nguoi dung dang chuoi.
-     */
-    private final class JpaCredentialRepository implements CredentialRepository {
-
-        @Override
-        public Set<PublicKeyCredentialDescriptor> getCredentialIdsForUsername(String username) {
-            return parseUserId(username)
-                    .map(id -> passkeyRepository.findAllByUser_IdOrderByCreatedAtDesc(id)
-                            .stream()
-                            .map(PasskeyService.this::toDescriptor)
-                            .collect(Collectors.toSet()))
-                    .orElseGet(Set::of);
-        }
-
-        @Override
-        public Optional<ByteArray> getUserHandleForUsername(String username) {
-            return parseUserId(username)
-                    .flatMap(id -> passkeyRepository
-                            .findAllByUser_IdOrderByCreatedAtDesc(id)
-                            .stream()
-                            .findFirst())
-                    .map(row -> decode(row.getUserHandle()));
-        }
-
-        @Override
-        public Optional<String> getUsernameForUserHandle(ByteArray userHandle) {
-            return passkeyRepository
-                    .findAllByUserHandle(userHandle.getBase64Url())
-                    .stream()
-                    .findFirst()
-                    .map(row -> String.valueOf(row.getUser().getId()));
-        }
-
-        @Override
-        public Optional<RegisteredCredential> lookup(
-                ByteArray credentialId,
-                ByteArray userHandle
-        ) {
-            return passkeyRepository
-                    .findByCredentialId(credentialId.getBase64Url())
-                    .filter(row -> row.getUserHandle().equals(userHandle.getBase64Url()))
-                    .map(PasskeyService::toRegistered);
-        }
-
-        @Override
-        public Set<RegisteredCredential> lookupAll(ByteArray credentialId) {
-            return passkeyRepository
-                    .findByCredentialId(credentialId.getBase64Url())
-                    .map(PasskeyService::toRegistered)
-                    .map(Set::of)
-                    .orElseGet(Set::of);
-        }
-
-        private Optional<Long> parseUserId(String username) {
-            try {
-                return Optional.of(Long.parseLong(username));
-            } catch (NumberFormatException e) {
-                return Optional.empty();
-            }
-        }
-    }
-
-    private static RegisteredCredential toRegistered(PasskeyCredential row) {
-        return RegisteredCredential.builder()
-                .credentialId(decode(row.getCredentialId()))
-                .userHandle(decode(row.getUserHandle()))
-                .publicKeyCose(new ByteArray(row.getPublicKeyCose()))
-                .signatureCount(row.getSignCount())
-                .transports(parseTransports(row.getTransports()))
-                .build();
     }
 }

@@ -3,23 +3,32 @@ package com.example.demo.controller;
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.AuthDTO;
 import com.example.demo.dto.UserDTO;
-
 import com.example.demo.service.AuthService;
+import com.example.demo.service.session.AuthSessionService;
+import com.example.demo.service.user.UserService;
 
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 
     private final AuthService authService;
+    private final UserService userService;
+    private final AuthSessionService sessionService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, UserService userService, AuthSessionService sessionService) {
+        this.sessionService = sessionService;
+        this.userService = userService;
         this.authService = authService;
     }
 
@@ -62,7 +71,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<AuthDTO.LoginResponse>> refresh(
             @Valid @RequestBody AuthDTO.RefreshRequest request
     ) {
-        AuthDTO.LoginResponse result = authService.refresh(request);
+        AuthDTO.LoginResponse result = sessionService.refresh(request);
 
         ApiResponse<AuthDTO.LoginResponse> response =
                 new ApiResponse<>(
@@ -78,7 +87,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<Void>> logout(
             @Valid @RequestBody AuthDTO.RefreshRequest request
     ) {
-        authService.logout(request);
+        sessionService.logout(request);
 
         ApiResponse<Void> response =
                 new ApiResponse<>(
@@ -101,7 +110,7 @@ public class AuthController {
                 new ApiResponse<>(
                         true,
                         "Xác thực thành công",
-                        authService.getProfile(userId)
+                        userService.getProfile(userId)
                 )
         );
     }

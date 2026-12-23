@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.example.demo.service.password;
 
 import com.example.demo.entity.RecoveryCode;
 import com.example.demo.entity.User;

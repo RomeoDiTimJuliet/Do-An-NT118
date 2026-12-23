@@ -5,7 +5,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -15,7 +14,6 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URI;
 
 /**
@@ -72,20 +70,20 @@ public class TestProxyController {
     ) throws IOException {
 
         if (request.getContentLengthLong() > MAX_BODY_SIZE) {
-            return payloadTooLarge();
+            return ProxyResponses.payloadTooLarge();
         }
 
         byte[] body = request.getInputStream().readNBytes(MAX_BODY_SIZE + 1);
         if (body.length > MAX_BODY_SIZE) {
-            return payloadTooLarge();
+            return ProxyResponses.payloadTooLarge();
         }
 
-        if (ProxyBodies.truncated(request, body)) {
-            return ProxyBodies.incomplete();
+        if (ProxyRequests.truncated(request, body)) {
+            return ProxyResponses.incomplete();
         }
 
         HttpMethod method = HttpMethod.valueOf(request.getMethod());
-        URI target = buildTargetUri(request);
+        URI target = ProxyRequests.targetUri(request, PREFIXES);
 
         try {
             RestClient.RequestBodySpec spec = restClient
@@ -116,7 +114,7 @@ public class TestProxyController {
                     body.length == 0 ? spec : spec.body(body);
 
             return ready.exchange((outbound, inbound) -> {
-                byte[] payload = readAll(inbound.getBody());
+                byte[] payload = ProxyResponses.readAll(inbound.getBody(), "Test Service");
                 MediaType responseType = inbound.getHeaders().getContentType();
 
                 ResponseEntity.BodyBuilder builder =
@@ -130,68 +128,8 @@ public class TestProxyController {
             });
 
         } catch (ResourceAccessException ex) {
-            return serviceUnavailable();
+            return ProxyResponses.unavailable(
+                    "Dịch vụ bài kiểm tra tạm thời không phản hồi. Vui lòng thử lại sau.");
         }
-    }
-
-    private static URI buildTargetUri(HttpServletRequest request) {
-        String path = request.getRequestURI();
-        int index = -1;
-
-        for (String prefix : PREFIXES) {
-            int found = path.indexOf(prefix);
-            if (found >= 0 && (index < 0 || found < index)) {
-                index = found;
-            }
-        }
-
-        if (index > 0) {
-            path = path.substring(index);
-        }
-
-        String query = request.getQueryString();
-        return URI.create(query == null || query.isEmpty()
-                ? path
-                : path + "?" + query);
-    }
-
-    private static byte[] readAll(InputStream stream) {
-        if (stream == null) {
-            return new byte[0];
-        }
-
-        try {
-            return stream.readAllBytes();
-        } catch (IOException ex) {
-            throw new IllegalStateException(
-                    "Không đọc được phản hồi từ Test Service",
-                    ex
-            );
-        }
-    }
-
-    private static ResponseEntity<byte[]> payloadTooLarge() {
-        byte[] body = ("{\"success\":false,"
-                + "\"message\":\"Dữ liệu gửi lên quá lớn.\","
-                + "\"data\":null}")
-                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
-
-        return ResponseEntity
-                .status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(body);
-    }
-
-    private static ResponseEntity<byte[]> serviceUnavailable() {
-        byte[] body = ("{\"success\":false,"
-                + "\"message\":\"Dịch vụ bài kiểm tra tạm thời không "
-                + "phản hồi. Vui lòng thử lại sau.\","
-                + "\"data\":null}")
-                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
-
-        return ResponseEntity
-                .status(HttpStatus.SERVICE_UNAVAILABLE)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(body);
     }
 }

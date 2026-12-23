@@ -2,11 +2,9 @@ package com.example.demo.controller;
 
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.UserDTO;
-import com.example.demo.entity.UserAvatar;
-import com.example.demo.service.AuthService;
-import com.example.demo.service.AvatarService;
-import com.example.demo.service.LinkedAccountService;
-import com.example.demo.service.UserService;
+import com.example.demo.service.user.AvatarService;
+import com.example.demo.service.user.LinkedAccountService;
+import com.example.demo.service.user.UserService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -14,9 +12,15 @@ import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
-
-import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
 
@@ -32,20 +36,16 @@ import java.io.IOException;
 public class UserController {
 
     private final UserService userService;
-    private final AuthService authService;
-
     private final LinkedAccountService linkedAccountService;
     private final AvatarService avatarService;
 
     public UserController(
             UserService userService,
-            AuthService authService,
             LinkedAccountService linkedAccountService,
             AvatarService avatarService
     ) {
         this.avatarService = avatarService;
         this.userService = userService;
-        this.authService = authService;
         this.linkedAccountService = linkedAccountService;
     }
 
@@ -103,7 +103,7 @@ public class UserController {
                 new ApiResponse<>(
                         true,
                         "Cập nhật hồ sơ thành công",
-                        authService.updateProfile(userId, request)
+                        userService.updateProfile(userId, request)
                 )
         );
     }
@@ -123,14 +123,9 @@ public class UserController {
         }
         // Doc toi da MAX+1 byte: du de phat hien anh qua lon ma khong nap het body vao RAM.
         byte[] body = request.getInputStream().readNBytes(AvatarService.MAX_BYTES + 1);
-        try {
-            avatarService.save(userId, body);
-        } catch (DataIntegrityViolationException e) {
-            // Hai lan tai len dau tien chay song song: lan sau ghi de len ban vua tao.
-            avatarService.save(userId, body);
-        }
+        avatarService.save(userId, body);
         return ResponseEntity.ok(new ApiResponse<>(
-                true, "Đã cập nhật ảnh đại diện", authService.getProfile(userId)));
+                true, "Đã cập nhật ảnh đại diện", userService.getProfile(userId)));
     }
 
     /** Xoa anh tu tai len (quay ve anh Google hoac chu cai dau). */
@@ -141,7 +136,7 @@ public class UserController {
         Long userId = Long.parseLong(authentication.getName());
         avatarService.delete(userId);
         return ResponseEntity.ok(new ApiResponse<>(
-                true, "Đã xóa ảnh đại diện", authService.getProfile(userId)));
+                true, "Đã xóa ảnh đại diện", userService.getProfile(userId)));
     }
 
     /** Anh dai dien cua mot nguoi (nguoi dang nhap nao cung xem duoc, vd. thanh vien nhom). */
@@ -150,9 +145,9 @@ public class UserController {
             @PathVariable Long id,
             @RequestHeader(value = "If-None-Match", required = false) String ifNoneMatch
     ) {
-        UserAvatar a = avatarService.get(id);
+        UserDTO.AvatarData avatar = avatarService.get(id);
         // Anh doi thi ETag doi; client luon hoi lai, gap ETag cu thi nhan 304 (khong cache cu 24 gio).
-        String etag = "\"" + a.getUpdatedAt().toInstant().toEpochMilli() + "\"";
+        String etag = "\"" + avatar.version() + "\"";
         if (etag.equals(ifNoneMatch)) {
             return ResponseEntity.status(304)
                     .eTag(etag)
@@ -160,11 +155,11 @@ public class UserController {
                     .build();
         }
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(a.getContentType()))
+                .contentType(MediaType.parseMediaType(avatar.contentType()))
                 .header("X-Content-Type-Options", "nosniff")
                 .header("Cache-Control", "private, no-cache")
                 .eTag(etag)
-                .body(a.getData());
+                .body(avatar.data());
     }
 
     @DeleteMapping("/me")

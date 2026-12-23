@@ -5,7 +5,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -16,7 +15,6 @@ import org.springframework.web.client.RestClient;
 
 import java.io.IOException;
 import java.net.URI;
-import java.nio.charset.StandardCharsets;
 
 /**
  * Chuyen tiep {@code /api/v1/groups/**} sang Group Service (loopback :8086).
@@ -58,16 +56,16 @@ public class GroupProxyController {
 
         int limit = bodyLimit(request.getMethod(), request.getRequestURI());
         if (request.getContentLengthLong() > limit) {
-            return error(HttpStatus.PAYLOAD_TOO_LARGE, "Dữ liệu gửi lên quá lớn.");
+            return ProxyResponses.payloadTooLarge();
         }
 
         byte[] body = request.getInputStream().readNBytes(limit + 1);
         if (body.length > limit) {
-            return error(HttpStatus.PAYLOAD_TOO_LARGE, "Dữ liệu gửi lên quá lớn.");
+            return ProxyResponses.payloadTooLarge();
         }
 
-        if (ProxyBodies.truncated(request, body)) {
-            return ProxyBodies.incomplete();
+        if (ProxyRequests.truncated(request, body)) {
+            return ProxyResponses.incomplete();
         }
 
         String query = request.getQueryString();
@@ -115,14 +113,8 @@ public class GroupProxyController {
             });
 
         } catch (ResourceAccessException ex) {
-            return error(HttpStatus.SERVICE_UNAVAILABLE,
+            return ProxyResponses.unavailable(
                     "Dịch vụ nhóm học tạm thời không phản hồi. Vui lòng thử lại sau.");
         }
-    }
-
-    private static ResponseEntity<byte[]> error(HttpStatus status, String message) {
-        byte[] body = ("{\"success\":false,\"message\":\"" + message + "\",\"data\":null}")
-                .getBytes(StandardCharsets.UTF_8);
-        return ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON).body(body);
     }
 }

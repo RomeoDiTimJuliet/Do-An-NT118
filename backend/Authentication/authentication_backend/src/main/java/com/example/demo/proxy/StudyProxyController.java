@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -16,7 +15,6 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.net.URI;
 
 /**
@@ -114,22 +112,22 @@ public class StudyProxyController {
         // Chan truoc khi doc: neu khong, mot request lon se bi gom het vao heap
         // cua auth service roi moi toi kiem tra kich thuoc o Study Service.
         if (request.getContentLengthLong() > limit) {
-            return payloadTooLarge();
+            return ProxyResponses.payloadTooLarge();
         }
 
         byte[] body = request.getInputStream().readNBytes(limit + 1);
 
         if (body.length > limit) {
-            return payloadTooLarge();
+            return ProxyResponses.payloadTooLarge();
         }
 
-        if (ProxyBodies.truncated(request, body)) {
-            return ProxyBodies.incomplete();
+        if (ProxyRequests.truncated(request, body)) {
+            return ProxyResponses.incomplete();
         }
 
         HttpMethod method = HttpMethod.valueOf(request.getMethod());
 
-        URI target = buildTargetUri(request);
+        URI target = ProxyRequests.targetUri(request, PREFIXES);
 
         try {
             RestClient.RequestBodySpec spec = clientFor(request.getRequestURI())
@@ -172,7 +170,7 @@ public class StudyProxyController {
 
             return ready.exchange((outbound, inbound) -> {
 
-                byte[] payload = readAll(inbound.getBody());
+                byte[] payload = ProxyResponses.readAll(inbound.getBody(), "Study Service");
 
                 MediaType responseType =
                         inbound.getHeaders().getContentType();
@@ -195,35 +193,9 @@ public class StudyProxyController {
             // Study service chet / qua tai: tra 503 co envelope de app hien
             // thong bao dung thay vi "khong ket noi duoc may chu" (gay hieu
             // nham la mat mang dien thoai).
-            return serviceUnavailable();
+            return ProxyResponses.unavailable(
+                    "Dịch vụ học tập tạm thời không phản hồi. Vui lòng thử lại sau.");
         }
-    }
-
-    private static URI buildTargetUri(HttpServletRequest request) {
-
-        String path = request.getRequestURI();
-
-        // Binh thuong path da bat dau bang PREFIX, nhung khi ung dung duoc
-        // trien khai duoi context-path thi requestURI da bao gom no. Cat ve
-        // dung duong dan ma Study Service biet.
-        int index = -1;
-
-        for (String prefix : PREFIXES) {
-            int found = path.indexOf(prefix);
-            if (found >= 0 && (index < 0 || found < index)) {
-                index = found;
-            }
-        }
-
-        if (index > 0) {
-            path = path.substring(index);
-        }
-
-        String query = request.getQueryString();
-
-        return URI.create(query == null || query.isEmpty()
-                ? path
-                : path + "?" + query);
     }
 
     /** Nhap tep flashcard toi da 5 MB (cong du phong); moi route con lai chi nhan JSON nho. */
@@ -247,48 +219,5 @@ public class StudyProxyController {
             return IMAGE_BODY_LIMIT;
         }
         return DEFAULT_BODY_LIMIT;
-    }
-
-    private static ResponseEntity<byte[]> payloadTooLarge() {
-
-        byte[] body = ("{\"success\":false,"
-                + "\"message\":\"Dữ liệu gửi lên quá lớn.\","
-                + "\"data\":null}")
-                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
-
-        return ResponseEntity
-                .status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(body);
-    }
-
-    private static byte[] readAll(InputStream stream) {
-
-        if (stream == null) {
-            return new byte[0];
-        }
-
-        try {
-            return stream.readAllBytes();
-        } catch (IOException ex) {
-            throw new IllegalStateException(
-                    "Không đọc được phản hồi từ Study Service",
-                    ex
-            );
-        }
-    }
-
-    private static ResponseEntity<byte[]> serviceUnavailable() {
-
-        byte[] body = ("{\"success\":false,"
-                + "\"message\":\"Dịch vụ học tập tạm thời không "
-                + "phản hồi. Vui lòng thử lại sau.\","
-                + "\"data\":null}")
-                .getBytes(java.nio.charset.StandardCharsets.UTF_8);
-
-        return ResponseEntity
-                .status(HttpStatus.SERVICE_UNAVAILABLE)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(body);
     }
 }

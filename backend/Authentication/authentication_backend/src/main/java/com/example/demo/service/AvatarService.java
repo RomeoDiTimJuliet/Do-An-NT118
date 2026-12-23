@@ -1,11 +1,14 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.UserDTO.AvatarData;
 import com.example.demo.exception.AppException;
 import com.example.demo.exception.ErrorCode;
 import com.example.demo.entity.UserAvatar;
 import com.example.demo.repository.UserAvatarRepository;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
@@ -18,8 +21,10 @@ public class AvatarService {
     public static final int MAX_BYTES = 2 * 1024 * 1024;
 
     private final UserAvatarRepository repository;
+    private final TransactionTemplate transactions;
 
-    public AvatarService(UserAvatarRepository repository) {
+    public AvatarService(UserAvatarRepository repository, TransactionTemplate transactions) {
+        this.transactions = transactions;
         this.repository = repository;
     }
 
@@ -40,8 +45,16 @@ public class AvatarService {
     }
 
     /** Luu anh; tra ve moc phien ban (epoch millis) de client tai lai khi anh doi. */
-    @Transactional
     public long save(Long userId, byte[] data) {
+        // Two concurrent first uploads can conflict. Retry once after rollback.
+        try {
+            return transactions.execute(status -> saveOnce(userId, data));
+        } catch (DataIntegrityViolationException conflict) {
+            return transactions.execute(status -> saveOnce(userId, data));
+        }
+    }
+
+    private long saveOnce(Long userId, byte[] data) {
         if (data.length == 0) {
             throw new IllegalArgumentException("Chưa chọn ảnh");
         }
@@ -63,8 +76,10 @@ public class AvatarService {
     }
 
     @Transactional(readOnly = true)
-    public UserAvatar get(Long userId) {
+    public AvatarData get(Long userId) {
         return repository.findById(userId)
+                .map(row -> new AvatarData(row.getContentType(), row.getData(),
+                        row.getUpdatedAt().toInstant().toEpochMilli()))
                 .orElseThrow(() -> new AppException(ErrorCode.NOT_FOUND, "Người dùng chưa có ảnh đại diện"));
     }
 }

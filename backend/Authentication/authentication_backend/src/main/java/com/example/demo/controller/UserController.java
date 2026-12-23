@@ -2,7 +2,6 @@ package com.example.demo.controller;
 
 import com.example.demo.common.ApiResponse;
 import com.example.demo.dto.UserDTO;
-import com.example.demo.entity.UserAvatar;
 import com.example.demo.service.AvatarService;
 import com.example.demo.service.LinkedAccountService;
 import com.example.demo.service.UserService;
@@ -15,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import org.springframework.dao.DataIntegrityViolationException;
 
 import java.io.IOException;
 
@@ -119,12 +117,7 @@ public class UserController {
         }
         // Doc toi da MAX+1 byte: du de phat hien anh qua lon ma khong nap het body vao RAM.
         byte[] body = request.getInputStream().readNBytes(AvatarService.MAX_BYTES + 1);
-        try {
-            avatarService.save(userId, body);
-        } catch (DataIntegrityViolationException e) {
-            // Hai lan tai len dau tien chay song song: lan sau ghi de len ban vua tao.
-            avatarService.save(userId, body);
-        }
+        avatarService.save(userId, body);
         return ResponseEntity.ok(new ApiResponse<>(
                 true, "Đã cập nhật ảnh đại diện", userService.getProfile(userId)));
     }
@@ -146,9 +139,9 @@ public class UserController {
             @PathVariable Long id,
             @RequestHeader(value = "If-None-Match", required = false) String ifNoneMatch
     ) {
-        UserAvatar a = avatarService.get(id);
+        UserDTO.AvatarData avatar = avatarService.get(id);
         // Anh doi thi ETag doi; client luon hoi lai, gap ETag cu thi nhan 304 (khong cache cu 24 gio).
-        String etag = "\"" + a.getUpdatedAt().toInstant().toEpochMilli() + "\"";
+        String etag = "\"" + avatar.version() + "\"";
         if (etag.equals(ifNoneMatch)) {
             return ResponseEntity.status(304)
                     .eTag(etag)
@@ -156,11 +149,11 @@ public class UserController {
                     .build();
         }
         return ResponseEntity.ok()
-                .contentType(MediaType.parseMediaType(a.getContentType()))
+                .contentType(MediaType.parseMediaType(avatar.contentType()))
                 .header("X-Content-Type-Options", "nosniff")
                 .header("Cache-Control", "private, no-cache")
                 .eTag(etag)
-                .body(a.getData());
+                .body(avatar.data());
     }
 
     @DeleteMapping("/me")

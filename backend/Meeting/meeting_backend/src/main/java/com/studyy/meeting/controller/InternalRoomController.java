@@ -1,6 +1,6 @@
 package com.studyy.meeting.controller;
 
-import com.studyy.meeting.dto.ApiResponse;
+import com.studyy.meeting.common.ApiResponse;
 import com.studyy.meeting.service.LiveKitRoomClient;
 
 import org.springframework.beans.factory.annotation.Value;

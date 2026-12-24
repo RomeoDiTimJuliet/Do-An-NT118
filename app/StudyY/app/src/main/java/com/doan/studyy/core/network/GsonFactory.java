@@ -4,18 +4,18 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 /**
- * Mot {@link Gson} duy nhat cho ca app.
+ * Một {@link Gson} duy nhất cho cả app.
  *
- * <p>Vi sao khong tao {@code new Gson()} o moi noi: cau hinh (ten truong nao
- * duoc bo qua, dinh dang ngay thang) phai giong nhau giua tang network va cac
- * test, neu khong cung mot payload se cho ra ket qua khac nhau.
+ * <p>Vì sao không tạo {@code new Gson()} ở mọi nơi: cấu hình (tên trường nào
+ * được bỏ qua, định dạng ngày tháng) phải giống nhau giữa tầng network và các
+ * test, nếu không cùng một payload sẽ cho ra kết quả khác nhau.
  *
- * <p>Gson mac dinh **bo qua truong null** khi serialize, va do la hanh vi
- * duoc dung: {@code currentPassword} cua {@code /auth/password/change} phai
- * bien mat hoan toan voi tai khoan Google chua dat mat khau, con
- * {@code lastName}/{@code firstName} cua {@code /auth/oauth/google/phone}
- * cung vay. Khong bat {@code serializeNulls()} — bat len se gui
- * {@code "currentPassword":null} va backend tu choi.
+ * <p>Gson mặc định <strong>bỏ qua trường null</strong> khi serialize, và đó là hành vi
+ * được dùng: {@code currentPassword} của {@code /auth/password/change} phải
+ * biến mất hoàn toàn với tài khoản Google chưa đặt mật khẩu, còn
+ * {@code lastName}/{@code firstName} của {@code /auth/oauth/google/phone}
+ * cũng vậy. Không bật {@code serializeNulls()} — bật lên sẽ gửi
+ * {@code "currentPassword":null} và backend từ chối.
  */
 public final class GsonFactory {
 

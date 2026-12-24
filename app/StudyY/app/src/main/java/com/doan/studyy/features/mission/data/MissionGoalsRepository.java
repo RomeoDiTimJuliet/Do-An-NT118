@@ -11,7 +11,7 @@ import com.doan.studyy.data.model.StudyGoalWeekDay;
 
 import java.util.List;
 
-/** Nguon du lieu muc tieu hoc tap: goi {@code /study-goals} qua auth proxy. */
+/** Nguồn dữ liệu mục tiêu học tập: gọi {@code /study-goals} qua auth proxy. */
 public class MissionGoalsRepository extends MissionRepository {
 
     public MissionGoalsRepository() {

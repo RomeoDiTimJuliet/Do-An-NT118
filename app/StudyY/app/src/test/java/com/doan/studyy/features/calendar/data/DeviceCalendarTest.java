@@ -16,7 +16,7 @@ public class DeviceCalendarTest {
 
     private static final long HOUR = 3600L * 1000;
 
-    /** Thu hai 2026-11-16 09:00 theo gio may. */
+    /** Thứ hai 2026-11-16 09:00 theo giờ máy. */
     private static long monday() {
         return LocalDate.of(2026, 11, 16).atTime(9, 0)
                 .atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
@@ -100,7 +100,7 @@ public class DeviceCalendarTest {
 
     @Test
     public void untilEndsWeeklySeries() {
-        // Thu hai 2026-11-16, lap moi thu hai, ket thuc 2026-11-30.
+        // Thứ hai 2026-11-16, lặp mỗi thứ hai, kết thúc 2026-11-30.
         CalendarEvent event = ruled("FREQ=WEEKLY;UNTIL=20261130T170000Z");
 
         assertEquals(LocalDate.of(2026, 11, 30), event.getRepeatUntil());
@@ -112,7 +112,7 @@ public class DeviceCalendarTest {
 
     @Test
     public void countEndsWeeklySeriesByWeeks() {
-        // 3 lan: 16/11, 23/11, 30/11.
+        // 3 lần: 16/11, 23/11, 30/11.
         CalendarEvent event = ruled("FREQ=WEEKLY;COUNT=3");
 
         assertEquals(LocalDate.of(2026, 11, 30), event.getRepeatUntil());

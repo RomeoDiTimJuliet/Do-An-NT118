@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Ket qua bat dau/nop bai/chi tiet luot lam bai, khop {@code AttemptStartResponse} va {@code AttemptResultResponse}. */
+/** Kết quả bắt đầu/nộp bài/chi tiết lượt làm bài, khớp {@code AttemptStartResponse} và {@code AttemptResultResponse}. */
 public final class TestAttemptRemote {
 
     @SerializedName("attemptId")

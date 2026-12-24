@@ -16,9 +16,9 @@ import androidx.annotation.Nullable;
 import com.doan.studyy.R;
 
 /**
- * Boc mot hang: vuot tu phai sang trai de lo nen "Xoa", vuot tu trai sang phai
- * de lo nen "Sua". Tha tay qua nguong thi bao listener roi hang tu truot ve cho
- * cu (viec xoa/sua that do ben goi xu ly).
+ * Bọc một hàng: vuốt từ phải sang trái để lộ nền "Xóa", vuốt từ trái sang phải
+ * để lộ nền "Sửa". Thả tay qua ngưỡng thì báo listener rồi hàng tự trượt về chỗ
+ * cũ (việc xóa/sửa thật do bên gọi xử lý).
  */
 public final class SwipeToDeleteLayout extends FrameLayout {
 
@@ -82,12 +82,12 @@ public final class SwipeToDeleteLayout extends FrameLayout {
         return view;
     }
 
-    /** Vuot trai: xoa. */
+    /** Vuốt trái: xóa. */
     public void setOnSwipeListener(@Nullable OnSwipeListener listener) {
         this.listener = listener;
     }
 
-    /** Vuot phai: sua. */
+    /** Vuốt phải: sửa. */
     public void setOnEditListener(@Nullable OnSwipeListener listener) {
         this.editListener = listener;
     }

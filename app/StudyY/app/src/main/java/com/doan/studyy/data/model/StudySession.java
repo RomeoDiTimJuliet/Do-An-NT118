@@ -7,23 +7,23 @@ import com.google.gson.annotations.SerializedName;
 import com.doan.studyy.core.utils.IsoTime;
 
 /**
- * Trang thai mot phien hoc, khop voi {@code StudySessionResponse} cua backend.
+ * Trạng thái một phiên học, khớp với {@code StudySessionResponse} của backend.
  *
- * <h3>Server la nguon su that ve thoi gian</h3>
+ * <h3>Server là nguồn sự thật về thời gian</h3>
  *
- * {@link #getTotalActiveSeconds()} la tong giay hoc **da bao gom** segment dang
- * mo, do server tinh. App khong duoc tu cong {@code now - startedAt} bang dong
- * ho dien thoai, vi chi can chinh gio may la so lieu sai.
+ * {@link #getTotalActiveSeconds()} là tổng giây học **đã bao gồm** segment đang
+ * mở, do server tính. App không được tự cộng {@code now - startedAt} bằng đồng
+ * hồ điện thoại, vì chỉ cần chỉnh giờ máy là số liệu sai.
  *
- * <p>Cach hien thi dung:
+ * <p>Cách hiển thị đúng:
  * <pre>
  *   hienThi = totalActiveSeconds + (now - serverTime)
  * </pre>
- * {@code now - serverTime} chi de tick giua hai lan goi API, va phai duoc dat
- * lai moi khi co response moi (heartbeat hoac {@code /active}).
+ * {@code now - serverTime} chỉ để tick giữa hai lần gọi API, và phải được đặt
+ * lại mỗi khi có response mới (heartbeat hoặc {@code /active}).
  *
- * <p>Lop nay giu ca moc ISO goc lan gia tri epoch da parse, de tang UI khong
- * phai parse lai moi giay.
+ * <p>Lớp này giữ cả mốc ISO gốc lẫn giá trị epoch đã parse, để tầng UI không
+ * phải parse lại mỗi giây.
  */
 public final class StudySession {
 
@@ -71,9 +71,9 @@ public final class StudySession {
     @Nullable
     private StudyClosedReason closedReason;
 
-    // ------------------------------------------------------------- parse mot lan
+    // ------------------------------------------------------------- parse một lần
 
-    /** Moc server tra ve, epoch millis; 0 neu backend khong gui. */
+    /** Mốc server trả về, epoch millis; 0 nếu backend không gửi. */
     public long getServerTimeMillis() {
         Long parsed = IsoTime.parseMillis(serverTimeRaw);
         return parsed == null ? 0L : parsed;
@@ -84,27 +84,27 @@ public final class StudySession {
         return parsed == null ? 0L : parsed;
     }
 
-    /** 0 khi phien chua ket thuc. */
+    /** 0 khi phiên chưa kết thúc. */
     public long getEndedAtMillis() {
         Long parsed = IsoTime.parseMillis(endedAtRaw);
         return parsed == null ? 0L : parsed;
     }
 
-    /** 0 khi khong o trang thai {@code STUDYING}. */
+    /** 0 khi không ở trạng thái {@code STUDYING}. */
     public long getCurrentSegmentStartedAtMillis() {
         Long parsed = IsoTime.parseMillis(currentSegmentStartedAtRaw);
         return parsed == null ? 0L : parsed;
     }
 
-    /** 0 khi client chua gui heartbeat lan nao. */
+    /** 0 khi client chưa gửi heartbeat lần nào. */
     public long getLastHeartbeatAtMillis() {
         Long parsed = IsoTime.parseMillis(lastHeartbeatAtRaw);
         return parsed == null ? 0L : parsed;
     }
 
-    // ------------------------------------------------------------------ truy cap
+    // ------------------------------------------------------------------ truy cập
 
-    /** Khoa cua phien; 0 neu backend khong gui (khong nen xay ra). */
+    /** Khóa của phiên; 0 nếu backend không gửi (không nên xảy ra). */
     public long getSessionId() {
         return sessionId == null ? 0L : sessionId;
     }
@@ -119,21 +119,21 @@ public final class StudySession {
         return status == null ? StudySessionStatus.COMPLETED : status;
     }
 
-    /** Tong giay hoc hieu luc, DA bao gom segment dang mo. */
+    /** Tổng giây học hiệu lực, ĐÃ bao gồm segment đang mở. */
     public long getTotalActiveSeconds() {
         return totalActiveSeconds == null ? 0L : totalActiveSeconds;
     }
 
-    /** So giay cua segment dang mo; 0 khi khong hoc. */
+    /** Số giây của segment đang mở; 0 khi không học. */
     public long getCurrentSegmentSeconds() {
         return currentSegmentSeconds == null ? 0L : currentSegmentSeconds;
     }
 
     /**
-     * Dong ho can hien thi **ngay luc nhan response**.
+     * Đồng hồ cần hiển thị **ngay lúc nhận response**.
      *
-     * <p>Chi la moc bat dau cho phan tick: UI cong them thoi gian troi qua ke
-     * tu {@code serverTime}. Khong dung dong ho may de tinh tong.
+     * <p>Chỉ là mốc bắt đầu cho phần tick: UI cộng thêm thời gian trôi qua kể
+     * từ {@code serverTime}. Không dùng đồng hồ máy để tính tổng.
      */
     public long getTotalActiveSecondsAtServerTime() {
         return getTotalActiveSeconds();
@@ -144,31 +144,31 @@ public final class StudySession {
         return closedReason;
     }
 
-    /** True khi phien da ket thuc (COMPLETED/CANCELLED). */
+    /** True khi phiên đã kết thúc (COMPLETED/CANCELLED). */
     public boolean isFinished() {
         return !getStatus().isOpen();
     }
 
-    /** True khi dang thuc su tinh gio. */
+    /** True khi đang thực sự tính giờ. */
     public boolean isCounting() {
         return getStatus().isCounting();
     }
 
     /**
-     * True khi phien bi dong boi job quet vi app da chet.
+     * True khi phiên bị đóng bởi job quét vì app đã chết.
      *
-     * <p>UI dung co nay de hien thong bao "phien da tu dong ket thuc" thay vi
-     * im lang dua nguoi dung ve man hinh chinh.
+     * <p>UI dùng cờ này để hiện thông báo "phiên đã tự động kết thúc" thay vì
+     * im lặng đưa người dùng về màn hình chính.
      */
     public boolean isClosedAsStale() {
         return closedReason == StudyClosedReason.STALE;
     }
 
     /**
-     * So giay hoc tai thoi diem {@code nowMillis}, tinh tu moc {@code serverTime}.
+     * Số giây học tại thời điểm {@code nowMillis}, tính từ mốc {@code serverTime}.
      *
-     * <p>Chi cong phan troi qua khi phien dang {@code STUDYING}: phien
-     * {@code PAUSED} hoac {@code WAITING} phai dung yen.
+     * <p>Chỉ cộng phần trôi qua khi phiên đang {@code STUDYING}: phiên
+     * {@code PAUSED} hoặc {@code WAITING} phải đứng yên.
      */
     public long projectSecondsAt(long nowMillis) {
         long base = getTotalActiveSeconds();
@@ -177,7 +177,7 @@ public final class StudySession {
         }
         long serverMillis = getServerTimeMillis();
         if (serverMillis <= 0L) {
-            // Backend khong tra serverTime: khong the tick an toan, dung so goc.
+            // Backend không trả serverTime: không thể tick an toàn, dùng số gốc.
             return base;
         }
         long driftMillis = nowMillis - serverMillis;

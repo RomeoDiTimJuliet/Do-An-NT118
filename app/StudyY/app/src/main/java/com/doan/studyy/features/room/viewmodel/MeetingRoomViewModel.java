@@ -9,7 +9,7 @@ import com.doan.studyy.core.network.ApiClient;
 import com.doan.studyy.core.network.Resource;
 import com.doan.studyy.data.model.MeetingGrant;
 
-/** Xin quyen vao phong goi (token LiveKit) tu server. */
+/** Xin quyền vào phòng gọi (token LiveKit) từ server. */
 public class MeetingRoomViewModel extends RoomViewModel {
 
     private final MutableLiveData<Resource<MeetingGrant>> grant = new MutableLiveData<>();

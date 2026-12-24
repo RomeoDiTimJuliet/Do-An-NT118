@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Graph goc. Moi module la mot nested graph; man hinh cu the nam ben trong.
+  Graph gốc. Mỗi module là một nested graph; màn hình cụ thể nằm bên trong.
 
-  Start destination duoc dat luc chay (MainActivity): auth_nav khi chua dang
-  nhap, home_nav khi da dang nhap.
+  Start destination được đặt lúc chạy (MainActivity): auth_nav khi chưa đăng
+  nhập, home_nav khi đã đăng nhập.
 -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

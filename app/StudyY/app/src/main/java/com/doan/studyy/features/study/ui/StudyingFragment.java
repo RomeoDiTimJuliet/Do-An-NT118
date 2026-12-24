@@ -16,14 +16,14 @@ import com.doan.studyy.databinding.S08StudyoutStudyingFragmentBinding;
 import com.doan.studyy.features.study.viewmodel.StudyingViewModel;
 
 /**
- * Man hinh 3/5: dong ho dang chay, phan tren dien thoai dang bi che.
+ * Màn hình 3/5: đồng hồ đang chạy, phần trên điện thoại đang bị che.
  *
- * <p>Dong ho chi hien so giay do server tinh cong phan troi qua ke tu
+ * <p>Đồng hồ chỉ hiện số giây do server tính cộng phần trôi qua kể từ
  * {@code serverTime} — xem {@code StudySession#projectSecondsAt(long)}.
  *
- * <p>Nguoi dung nhac may len thi server chot gio ({@code pick-up}) va app sang
- * man hinh tam dung. Camera nhac may do {@code StudyTrackingService} phat
- * hien; man hinh nay chi doi khi server tra status {@code PAUSED}.
+ * <p>Người dùng nhấc máy lên thì server chốt giờ ({@code pick-up}) và app sang
+ * màn hình tạm dừng. Camera nhấc máy do {@code StudyTrackingService} phát
+ * hiện; màn hình này chỉ đổi khi server trả status {@code PAUSED}.
  */
 public final class StudyingFragment extends StudyFragment {
 
@@ -49,8 +49,8 @@ public final class StudyingFragment extends StudyFragment {
 
         observeSession();
 
-        // Back = nhac may len: dung dong ho truoc khi roi man hinh, neu khong
-        // server van tinh gio trong khi nguoi dung da thoat.
+        // Back = nhấc máy lên: dừng đồng hồ trước khi rời màn hình, nếu không
+        // server vẫn tính giờ trong khi người dùng đã thoát.
         onClick(binding.btnBack, this::pauseNow);
 
         requireActivity().getOnBackPressedDispatcher().addCallback(
@@ -69,7 +69,7 @@ public final class StudyingFragment extends StudyFragment {
             }
             Toast.makeText(requireContext(), error.getUserMessage(), Toast.LENGTH_LONG).show();
             viewModel.clearError();
-            // 401/404: phien khong con ton tai o server, khong the dem tiep.
+            // 401/404: phiên không còn tồn tại ở server, không thể đếm tiếp.
             if (error.getKind() == com.doan.studyy.core.network.ApiException.Kind.UNAUTHORIZED
                     || error.getKind() == com.doan.studyy.core.network.ApiException.Kind.NOT_FOUND) {
                 exitToHome();
@@ -77,15 +77,15 @@ public final class StudyingFragment extends StudyFragment {
         });
     }
 
-    /** Nhac may len theo y nguoi dung (nut Back): server chot gio truoc. */
+    /** Nhấc máy lên theo ý người dùng (nút Back): server chốt giờ trước. */
     private void pauseNow() {
         if (navigating) {
             return;
         }
         navigating = true;
         viewModel.pickUp();
-        // Khong doi server: dong ho dung ngay, va man hinh tam dung se duoc
-        // mo khi response ve ({@link #destinationForStatus}).
+        // Không đợi server: đồng hồ dừng ngay, và màn hình tạm dừng sẽ được
+        // mở khi response về ({@link #destinationForStatus}).
     }
 
     @Override
@@ -105,9 +105,9 @@ public final class StudyingFragment extends StudyFragment {
         super.onResume();
         navigating = false;
 
-        // Man hinh co the duoc mo lai sau khi app bi kill: doc lai so giay
-        // server da tinh thay vi hien 00:00:00. Ham tu bo qua khi phien dang
-        // chay hoac dang tao (tranh xoa mat phien vua tao).
+        // Màn hình có thể được mở lại sau khi app bị kill: đọc lại số giây
+        // server đã tính thay vì hiện 00:00:00. Hàm tự bỏ qua khi phiên đang
+        // chạy hoặc đang tạo (tránh xóa mất phiên vừa tạo).
         if (viewModel != null) {
             viewModel.refreshActiveIfIdle();
         }

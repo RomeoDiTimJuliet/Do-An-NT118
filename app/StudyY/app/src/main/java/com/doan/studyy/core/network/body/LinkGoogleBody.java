@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /users/me/google}: Google ID token cua tai khoan can lien ket. */
+/** Body của {@code POST /users/me/google}: Google ID token của tài khoản cần liên kết. */
 public final class LinkGoogleBody {
 
     @SerializedName("idToken")

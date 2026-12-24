@@ -13,31 +13,31 @@ import androidx.navigation.NavOptions;
 import com.doan.studyy.R;
 
 /**
- * Dieu huong toi man hinh nam o **nested graph khac**.
+ * Điều hướng tới màn hình nằm ở **nested graph khác**.
  *
- * <h3>Van de</h3>
- * <p>{@code NavController.navigate(destId)} khong tim thay dich den khi dich den
- * nam trong nested graph anh em. Doc source cua Navigation
+ * <h3>Vấn đề</h3>
+ * <p>{@code NavController.navigate(destId)} không tìm thấy đích đến khi đích đến
+ * nằm trong nested graph anh em. Đọc source của Navigation
  * ({@code NavGraphImpl.findNodeComprehensive}):
  *
  * <pre>
- * var destination = nodes[resId]      // 1. con truc tiep cua graph hien tai
- * if (searchChildren) { ... }         // 2. navigate(resId) truyen false
- * return destination ?: graph.parent?.findNodeComprehensive(...)  // 3. chi di LEN
+ * var destination = nodes[resId]      // 1. con trực tiếp của graph hiện tại
+ * if (searchChildren) { ... }         // 2. navigate(resId) truyền false
+ * return destination ?: graph.parent?.findNodeComprehensive(...)  // 3. chỉ đi LÊN
  * </pre>
  *
- * <p>Vi du tu {@code cl_home_root} (trong {@code home_nav}) khong toi duoc
+ * <p>Ví dụ từ {@code cl_home_root} (trong {@code home_nav}) không tới được
  * {@code cl_studyout_timing_root} (trong {@code studyout_nav}): {@code home_nav}
- * khong chua no, va graph cha {@code main_nav} cung khong chua no (no nam ben
- * trong graph con). Ket qua la nem {@code IllegalArgumentException: Navigation
+ * không chứa nó, và graph cha {@code main_nav} cũng không chứa nó (nó nằm bên
+ * trong graph con). Kết quả là ném {@code IllegalArgumentException: Navigation
  * action/destination ... cannot be found from the current destination}.
  *
- * <h3>Cach xu ly</h3>
- * <p>Di qua graph chu cua dich den. {@code main_nav} chua {@code studyout_nav}
- * nen {@code navigate(studyout_nav)} tim thay (buoc 3 o tren), roi tu trong
- * {@code studyout_nav} navigate tiep toi man hinh cu the. Khong phai them action
- * hay deep link cho tung route, nen moi route trong {@code screen_registry.json}
- * van dung nguyen.
+ * <h3>Cách xử lý</h3>
+ * <p>Đi qua graph chủ của đích đến. {@code main_nav} chứa {@code studyout_nav}
+ * nên {@code navigate(studyout_nav)} tìm thấy (bước 3 ở trên), rồi từ trong
+ * {@code studyout_nav} navigate tiếp tới màn hình cụ thể. Không phải thêm action
+ * hay deep link cho từng route, nên mọi route trong {@code screen_registry.json}
+ * vẫn dùng nguyên.
  */
 public final class NavRoutes {
 
@@ -45,9 +45,9 @@ public final class NavRoutes {
     }
 
     /**
-     * Bo **toan bo** back stack (ke ca trang chu). Dung khi dang xuat hoac het
-     * phien: popUpTo {@code auth_nav} chi bo nhanh auth, trang chu o duoi van
-     * con nen Back se quay lai giao dien da dang nhap.
+     * Bỏ **toàn bộ** back stack (kể cả trang chủ). Dùng khi đăng xuất hoặc hết
+     * phiên: popUpTo {@code auth_nav} chỉ bỏ nhánh auth, trang chủ ở dưới vẫn
+     * còn nên Back sẽ quay lại giao diện đã đăng nhập.
      */
     @NonNull
     public static NavOptions clearAll() {
@@ -56,20 +56,20 @@ public final class NavRoutes {
                 .build();
     }
 
-    /** Nhu {@link #navigate(NavController, int, NavOptions)} khong kem options. */
+    /** Như {@link #navigate(NavController, int, NavOptions)} không kèm options. */
     public static boolean navigate(@NonNull NavController controller, @IdRes int destId) {
         return navigate(controller, destId, null);
     }
 
     /**
-     * Chuyen tab: toi {@code destId} va **bo sach back stack cu**.
+     * Chuyển tab: tới {@code destId} và **bỏ sạch back stack cũ**.
      *
-     * <p>Bam qua lai giua 4 tab ma khong pop thi moi lan bam lai chong them mot
-     * man hinh, phim Back phai bam nhieu lan moi thoat duoc app. Dung
-     * {@code popUpTo(graph goc, inclusive = false)} de back stack luon chi con
-     * dung mot man hinh tab.
+     * <p>Bấm qua lại giữa 4 tab mà không pop thì mỗi lần bấm lại chồng thêm một
+     * màn hình, phím Back phải bấm nhiều lần mới thoát được app. Dùng
+     * {@code popUpTo(graph goc, inclusive = false)} để back stack luôn chỉ còn
+     * đúng một màn hình tab.
      *
-     * @return {@code false} neu khong tim thay {@code destId}
+     * @return {@code false} nếu không tìm thấy {@code destId}
      */
     public static boolean navigateToTab(
             @NonNull NavController controller,
@@ -88,8 +88,8 @@ public final class NavRoutes {
             return navigate(controller, destId);
         }
 
-        // Bo toan bo nested graph cua tab cu (khong inclusive: giu lai man hinh
-        // goc cua main_nav de Back con cho de thoat).
+        // Bỏ toàn bộ nested graph của tab cũ (không inclusive: giữ lại màn hình
+        // gốc của main_nav để Back còn chỗ để thoát).
         NavOptions options = new NavOptions.Builder()
                 .setPopUpTo(owner.getId(), false)
                 .setLaunchSingleTop(true)
@@ -99,13 +99,13 @@ public final class NavRoutes {
     }
 
     /**
-     * Di toi {@code destId}, ke ca khi no nam o nested graph khac.
+     * Đi tới {@code destId}, kể cả khi nó nằm ở nested graph khác.
      *
-     * @param options ap dung cho buoc cuoi cung (toi man hinh dich), vi du
-     *                {@code popUpTo(current, inclusive)} de Back khong quay lai
-     *                man hinh vua qua
-     * @return {@code false} neu khong tim thay dich den trong toan bo graph —
-     *         khi do khong navigate gi de tranh crash
+     * @param options áp dụng cho bước cuối cùng (tới màn hình đích), ví dụ
+     *                {@code popUpTo(current, inclusive)} để Back không quay lại
+     *                màn hình vừa qua
+     * @return {@code false} nếu không tìm thấy đích đến trong toàn bộ graph —
+     *         khi đó không navigate gì để tránh crash
      */
     public static boolean navigate(
             @NonNull NavController controller,
@@ -116,12 +116,12 @@ public final class NavRoutes {
     }
 
     /**
-     * Nhu {@link #navigate(NavController, int, NavOptions)} nhung co them
+     * Như {@link #navigate(NavController, int, NavOptions)} nhưng có thêm
      * {@code args}.
      *
-     * <p>Argument duoc gan o **buoc cuoi cung** — buoc thuc su tao ra man hinh
-     * dich. Gan cho buoc "vao graph chu" la sai: do la graph, khong phai
-     * fragment nhan argument.
+     * <p>Argument được gắn ở **bước cuối cùng** — bước thực sự tạo ra màn hình
+     * đích. Gắn cho bước "vào graph chủ" là sai: đó là graph, không phải
+     * fragment nhận argument.
      */
     public static boolean navigate(
             @NonNull NavController controller,
@@ -138,8 +138,8 @@ public final class NavRoutes {
 
         NavDestination current = controller.getCurrentDestination();
 
-        // Cung tam voi man hinh hien tai (cung graph, hoac graph con cua no):
-        // de Navigation lam viec, giu nguyen options nguoi goi dua vao.
+        // Cùng tầm với màn hình hiện tại (cùng graph, hoặc graph con của nó):
+        // để Navigation làm việc, giữ nguyên options người gọi đưa vào.
         if (current != null && isReachableFrom(current, destId)) {
             controller.navigate(destId, args, options);
             return true;
@@ -155,13 +155,13 @@ public final class NavRoutes {
     }
 
     /**
-     * Ra khoi mot nested graph va di toi {@code destId} o graph khac.
+     * Ra khỏi một nested graph và đi tới {@code destId} ở graph khác.
      *
-     * <p>Dung khi ket thuc luong hoc ngoai app: phai bo **toan bo**
-     * {@code studyout_nav} khoi back stack, neu khong Back tu trang chu se quay
-     * lai man hinh dang hoc.
+     * <p>Dùng khi kết thúc luồng học ngoài app: phải bỏ **toàn bộ**
+     * {@code studyout_nav} khỏi back stack, nếu không Back từ trang chủ sẽ quay
+     * lại màn hình đang học.
      *
-     * @param popUpToGraphId graph can bo (vi du {@code studyout_nav})
+     * @param popUpToGraphId graph cần bỏ (ví dụ {@code studyout_nav})
      */
     public static boolean exitTo(
             @NonNull NavController controller,
@@ -169,13 +169,13 @@ public final class NavRoutes {
             @IdRes int popUpToGraphId
     ) {
 
-        // Bo ca nested graph. Sau buoc nay back stack ket thuc o man hinh ben
-        // duoi (thuong la trang chu) hoac rong neu mo app thang vao luong nay.
+        // Bỏ cả nested graph. Sau bước này back stack kết thúc ở màn hình bên
+        // dưới (thường là trang chủ) hoặc rỗng nếu mở app thẳng vào luồng này.
         controller.popBackStack(popUpToGraphId, true);
 
         NavDestination current = controller.getCurrentDestination();
 
-        // Da ve dung dich den (truong hop thuong gap: trang chu nam ngay duoi).
+        // Đã về đúng đích đến (trường hợp thường gặp: trang chủ nằm ngay dưới).
         if (current != null && current.getId() == destId) {
             return true;
         }
@@ -184,12 +184,12 @@ public final class NavRoutes {
     }
 
     /**
-     * Vao graph {@code owner} roi toi {@code destId} trong do, ap dung
-     * {@code options} o buoc cuoi.
+     * Vào graph {@code owner} rồi tới {@code destId} trong đó, áp dụng
+     * {@code options} ở bước cuối.
      *
-     * <p>Neu {@code destId} chinh la start destination cua graph thi chi can
-     * mot buoc — navigate thang vao graph — va {@code options} (ke ca
-     * {@code popUpTo}) duoc ap dung luon, nen Back van dung.
+     * <p>Nếu {@code destId} chính là start destination của graph thì chỉ cần
+     * một bước — navigate thẳng vào graph — và {@code options} (kể cả
+     * {@code popUpTo}) được áp dụng luôn, nên Back vẫn đúng.
      */
     private static boolean enterAndRoute(
             @NonNull NavController controller,
@@ -200,14 +200,14 @@ public final class NavRoutes {
     ) {
 
         if (owner.getStartDestinationId() == destId) {
-            // Vao graph = toi dung man hinh dich. Mot buoc, options dung nguyen.
+            // Vào graph = tới đúng màn hình đích. Một bước, options dùng nguyên.
             controller.navigate(owner.getId(), args, options);
             return true;
         }
 
-        // Graph start destination khac dich den: phai hai buoc. Buoc 1 vao graph
-        // khong hieu ung hinh anh (chi tiet ky thuat), buoc 2 thay start
-        // destination bang man hinh dich.
+        // Graph start destination khác đích đến: phải hai bước. Bước 1 vào graph
+        // không hiệu ứng hình ảnh (chi tiết kỹ thuật), bước 2 thay start
+        // destination bằng màn hình đích.
         controller.navigate(owner.getId(), null, silent(owner.getId()));
 
         controller.navigate(
@@ -220,9 +220,9 @@ public final class NavRoutes {
     }
 
     /**
-     * Dich den co nam trong tam voi {@code current} khong — dung lai dung logic
-     * cua {@code NavController.findDestination}: tu graph cua man hinh hien tai
-     * di len cac graph cha.
+     * Đích đến có nằm trong tầm với {@code current} không — dùng lại đúng logic
+     * của {@code NavController.findDestination}: từ graph của màn hình hiện tại
+     * đi lên các graph cha.
      */
     private static boolean isReachableFrom(@NonNull NavDestination current, @IdRes int destId) {
 
@@ -233,7 +233,7 @@ public final class NavRoutes {
         return graph != null && graph.findNode(destId) != null;
     }
 
-    /** Tim dich den trong toan bo cay graph (khong chi graph hien tai). */
+    /** Tìm đích đến trong toàn bộ cây graph (không chỉ graph hiện tại). */
     @Nullable
     private static NavDestination findDeep(@Nullable NavGraph graph, @IdRes int destId) {
 
@@ -260,9 +260,9 @@ public final class NavRoutes {
     }
 
     /**
-     * NavOptions cho buoc ky thuat "vao graph chu": pop chinh graph do (neu da
-     * co tren back stack) de khong sinh ban sao, va tat animation de nguoi dung
-     * khong thay hai lan chuyen man hinh.
+     * NavOptions cho bước kỹ thuật "vào graph chủ": pop chính graph đó (nếu đã
+     * có trên back stack) để không sinh bản sao, và tắt animation để người dùng
+     * không thấy hai lần chuyển màn hình.
      */
     @NonNull
     private static NavOptions silent(@IdRes int popUpToId) {

@@ -1,7 +1,7 @@
 package com.doan.studyy.data.model;
 
 /**
- * Trang thai mot phien hoc, khop voi {@code StudySessionStatus} cua backend.
+ * Trạng thái một phiên học, khớp với {@code StudySessionStatus} của backend.
  *
  * <pre>
  * WAITING  ──face-down──▶  STUDYING  ──pick-up──▶  PAUSED
@@ -13,27 +13,27 @@ package com.doan.studyy.data.model;
  */
 public enum StudySessionStatus {
 
-    /** Da tao phien nhung chua up may — chua tinh giay nao. */
+    /** Đã tạo phiên nhưng chưa úp máy — chưa tính giây nào. */
     WAITING,
 
-    /** Dang ghi nhan thoi gian. */
+    /** Đang ghi nhận thời gian. */
     STUDYING,
 
-    /** Tam dung, da cong don thoi gian cua segment vua dong. */
+    /** Tạm dừng, đã cộng dồn thời gian của segment vừa đóng. */
     PAUSED,
 
-    /** Da ket thuc va chot so giay. */
+    /** Đã kết thúc và chốt số giây. */
     COMPLETED,
 
-    /** Trang thai cu, khong con duong nao tao ra. Giu de doc du lieu cu. */
+    /** Trạng thái cũ, không còn đường nào tạo ra. Giữ để đọc dữ liệu cũ. */
     CANCELLED;
 
-    /** Phien con hieu luc (chua ket thuc) hay khong. */
+    /** Phiên còn hiệu lực (chưa kết thúc) hay không. */
     public boolean isOpen() {
         return this != COMPLETED && this != CANCELLED;
     }
 
-    /** Dang thuc su tinh gio hay khong. */
+    /** Đang thực sự tính giờ hay không. */
     public boolean isCounting() {
         return this == STUDYING;
     }

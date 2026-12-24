@@ -18,14 +18,14 @@ public class DurationFormatTest {
 
     @Test
     public void clockDoesNotWrapAtTwentyFourHours() {
-        // Phien hoc 1 tieng khong duoc hien "01:00:00"; phien 30 tieng cung vay.
+        // Phiên học 1 tiếng không được hiện "01:00:00"; phiên 30 tiếng cũng vậy.
         assertEquals("30:00:00", DurationFormat.clock(108_000));
     }
 
     @Test
     public void clockNeverShowsNegativeTime() {
-        // Du lieu am chi co the den tu bug; hien "-00:01" se lam nguoi dung
-        // hoang hon hon la hien 0.
+        // Dữ liệu âm chỉ có thể đến từ bug; hiện "-00:01" sẽ làm người dùng
+        // hoảng hồn hơn là hiện 0.
         assertEquals("00:00:00", DurationFormat.clock(-1));
         assertEquals("00:00:00", DurationFormat.clock(-9999));
     }

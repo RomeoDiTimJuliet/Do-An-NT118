@@ -21,16 +21,16 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Lop cha cua moi ViewModel.
+ * Lớp cha của mọi ViewModel.
  *
- * <p>Cung cap:
+ * <p>Cung cấp:
  * <ul>
- *   <li>{@link #loading} va {@link #error} de Fragment chi can observe.</li>
- *   <li>{@link #execute(ApiCall, MutableLiveData)} chay request tren luong nen,
- *       tu day ket qua ve main thread, va tu huy khi man hinh dong.</li>
+ *   <li>{@link #loading} và {@link #error} để Fragment chỉ cần observe.</li>
+ *   <li>{@link #execute(ApiCall, MutableLiveData)} chạy request trên luồng nền,
+ *       tự đẩy kết quả về main thread, và tự hủy khi màn hình đóng.</li>
  * </ul>
  *
- * <p>Su dung:
+ * <p>Sử dụng:
  * <pre>
  * public final class AuthViewModel extends BaseViewModel {
  *     public final MutableLiveData&lt;Resource&lt;AuthSession&gt;&gt; loginState = new MutableLiveData&lt;&gt;();
@@ -41,8 +41,8 @@ import java.util.concurrent.Executors;
  * }
  * </pre>
  *
- * <p>{@code execute} tu set {@link Resource#loading()} truoc khi chay, nen
- * Fragment khong phai tu bat/tat ProgressBar theo cach thu cong.
+ * <p>{@code execute} tự set {@link Resource#loading()} trước khi chạy, nên
+ * Fragment không phải tự bật/tắt ProgressBar theo cách thủ công.
  */
 public abstract class BaseViewModel extends ViewModel {
 
@@ -54,16 +54,16 @@ public abstract class BaseViewModel extends ViewModel {
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
 
-    /** True trong luc co it nhat mot request dang chay. */
+    /** True trong lúc có ít nhất một request đang chạy. */
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
 
-    /** Loi gan nhat; Fragment observe de hien Snackbar/Dialog. */
+    /** Lỗi gần nhất; Fragment observe để hiện Snackbar/Dialog. */
     private final MutableLiveData<ApiException> error = new MutableLiveData<>();
 
-    /** Cac request dang bay, de huy trong {@link #onCleared()}. */
+    /** Các request đang bay, để hủy trong {@link #onCleared()}. */
     private final List<ApiCall<?>> inFlight = new ArrayList<>();
 
-    /** Request moi nhat cua tung target; chi truy cap tren main thread. */
+    /** Request mới nhất của từng target; chỉ truy cập trên main thread. */
     private final java.util.IdentityHashMap<MutableLiveData<?>, ApiCall<?>> latest =
             new java.util.IdentityHashMap<>();
 
@@ -80,24 +80,24 @@ public abstract class BaseViewModel extends ViewModel {
         return error;
     }
 
-    /** Xoa loi da hien de khong hien lai khi Fragment duoc tao lai. */
+    /** Xóa lỗi đã hiện để không hiện lại khi Fragment được tạo lại. */
     public void clearError() {
         error.setValue(null);
     }
 
     /**
-     * Chay {@code call} tren luong nen va day ket qua vao {@code target}.
+     * Chạy {@code call} trên luồng nền và đẩy kết quả vào {@code target}.
      *
-     * @param call   endpoint can goi
-     * @param target noi nhan ket qua, thuong la mot {@code MutableLiveData<Resource<T>>}
-     * @param <T>    kieu du lieu thanh cong
+     * @param call   endpoint cần gọi
+     * @param target nơi nhận kết quả, thường là một {@code MutableLiveData<Resource<T>>}
+     * @param <T>    kiểu dữ liệu thành công
      */
     protected <T> void execute(@NonNull ApiCall<T> call, @NonNull MutableLiveData<Resource<T>> target) {
         synchronized (inFlight) {
             inFlight.add(call);
         }
-        // Chi request goi sau cung cho moi target duoc ghi ket qua; phan hoi cu toi
-        // muon (bam nhanh doi ngay, go tim kiem) khong duoc de len phan hoi moi.
+        // Chỉ request gọi sau cùng cho mỗi target được ghi kết quả; phản hồi cũ tới
+        // muộn (bấm nhanh đổi ngày, gõ tìm kiếm) không được đè lên phản hồi mới.
         latest.put(target, call);
         target.setValue(Resource.loading());
         loading.setValue(true);
@@ -111,7 +111,7 @@ public abstract class BaseViewModel extends ViewModel {
                 logFailure(call, e);
                 result = Resource.error(e);
             } catch (RuntimeException e) {
-                // Khong de mot loi bat ngo lam chet luong nen va treo UI o LOADING.
+                // Không để một lỗi bất ngờ làm chết luồng nền và treo UI ở LOADING.
                 result = Resource.error(new ApiException(
                         ApiException.Kind.UNKNOWN,
                         0,
@@ -141,8 +141,8 @@ public abstract class BaseViewModel extends ViewModel {
     }
 
     /**
-     * Chay request ma khong can {@code Resource}: dung cho thao tac phu
-     * (vi du logout, goi ngam). Ket qua chi bao qua {@link #getError()}.
+     * Chạy request mà không cần {@code Resource}: dùng cho thao tác phụ
+     * (ví dụ logout, gọi ngầm). Kết quả chỉ báo qua {@link #getError()}.
      */
     protected <T> void executeQuietly(@NonNull ApiCall<T> call) {
         synchronized (inFlight) {
@@ -182,11 +182,11 @@ public abstract class BaseViewModel extends ViewModel {
     }
 
     /**
-     * Ghi lai loi request o ban debug.
+     * Ghi lại lỗi request ở bản debug.
      *
-     * <p>Chi chay khi {@link BuildConfig#DEBUG}: ban release khong ghi gi, nen
-     * khong lo thong tin request ra logcat tren may nguoi dung. Muc dich la
-     * doc duoc HTTP status that khi UI chi hien mot cau tieng Viet chung chung.
+     * <p>Chỉ chạy khi {@link BuildConfig#DEBUG}: bản release không ghi gì, nên
+     * không lộ thông tin request ra logcat trên máy người dùng. Mục đích là
+     * đọc được HTTP status thật khi UI chỉ hiện một câu tiếng Việt chung chung.
      */
     private static void logFailure(@NonNull ApiCall<?> call, @NonNull ApiException e) {
         if (!BuildConfig.DEBUG) {
@@ -197,7 +197,7 @@ public abstract class BaseViewModel extends ViewModel {
                 + " : " + e.getUserMessage(), e);
     }
 
-    /** Dang co request chay hay khong (doc dong bo, dung trong test). */
+    /** Đang có request chạy hay không (đọc đồng bộ, dùng trong test). */
     public boolean hasPendingRequests() {
         synchronized (inFlight) {
             return !inFlight.isEmpty();
@@ -205,8 +205,8 @@ public abstract class BaseViewModel extends ViewModel {
     }
 
     /**
-     * Huy moi request khi ViewModel bi huy (man hinh dong, xoay man hinh...).
-     * Nho vay khong con callback ve mot Fragment da chet.
+     * Hủy mọi request khi ViewModel bị hủy (màn hình đóng, xoay màn hình...).
+     * Nhờ vậy không còn callback về một Fragment đã chết.
      */
     @Override
     protected void onCleared() {

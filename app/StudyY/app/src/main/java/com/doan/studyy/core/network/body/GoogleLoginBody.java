@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /auth/oauth/google}. */
+/** Body của {@code POST /auth/oauth/google}. */
 public final class GoogleLoginBody {
 
     @SerializedName("idToken")

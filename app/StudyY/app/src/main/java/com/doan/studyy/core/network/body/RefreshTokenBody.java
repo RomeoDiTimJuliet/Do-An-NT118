@@ -5,11 +5,11 @@ import androidx.annotation.NonNull;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code POST /auth/refresh} va {@code POST /auth/logout}.
+ * Body của {@code POST /auth/refresh} và {@code POST /auth/logout}.
  *
- * <p>Ca hai endpoint xac dinh phien bang chinh refresh token trong body, khong
- * dua vao header {@code Authorization}. Nho vay dang xuat van chay duoc khi
- * access token da het han.
+ * <p>Cả hai endpoint xác định phiên bằng chính refresh token trong body, không
+ * dựa vào header {@code Authorization}. Nhờ vậy đăng xuất vẫn chạy được khi
+ * access token đã hết hạn.
  */
 public final class RefreshTokenBody {
 

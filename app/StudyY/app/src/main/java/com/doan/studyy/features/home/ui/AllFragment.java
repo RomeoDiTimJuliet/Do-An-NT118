@@ -10,14 +10,14 @@ import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.features.mission.ui.GoalsSheetFragment;
 
 /**
- * Man hinh "Xem tat ca" — danh sach day du tien ich hoc tap cua Trang chu.
+ * Màn hình "Xem tất cả" — danh sách đầy đủ tiện ích học tập của Trang chủ.
  *
- * <h3>Vi sao khong ke thua {@link HomeFragment}</h3>
- * <p>Truoc day lop nay {@code extends HomeFragment}. Nhung {@code HomeFragment}
- * gan cung layout cua Trang chu qua
- * {@code S02HomeFragmentBinding.bind(view)} trong {@code onViewCreated}. Lop
- * con goi {@code super.onViewCreated(...)} nen no chay binding do tren layout
- * cua **man "Xem tat ca"** — layout khong co {@code btn_home_avatar} — va nem:
+ * <h3>Vì sao không kế thừa {@link HomeFragment}</h3>
+ * <p>Trước đây lớp này {@code extends HomeFragment}. Nhưng {@code HomeFragment}
+ * gắn cứng layout của Trang chủ qua
+ * {@code S02HomeFragmentBinding.bind(view)} trong {@code onViewCreated}. Lớp
+ * con gọi {@code super.onViewCreated(...)} nên nó chạy binding đó trên layout
+ * của **màn "Xem tất cả"** — layout không có {@code btn_home_avatar} — và ném:
  * <pre>
  * NullPointerException: Missing required view with ID:
  *     com.doan.studyy:id/btn_home_avatar
@@ -25,13 +25,13 @@ import com.doan.studyy.features.mission.ui.GoalsSheetFragment;
  *     at HomeFragment.onViewCreated(HomeFragment.java:27)
  *     at AllFragment.onViewCreated(AllFragment.java:23)
  * </pre>
- * <p>App chet ngay khi bam "Xem tat ca".
+ * <p>App chết ngay khi bấm "Xem tất cả".
  *
- * <p>Hai man khong chia se hanh vi nao: Home co timer/thong ke va the "Sap
- * dien ra", con man nay chi la danh sach tinh cac loi tat. Ke thua chi mang
- * theo binding sai, nen lop nay ke thua {@link BaseScreenFragment} truc tiep —
- * no tu inflate layout theo {@code screen_registry.json} va tu gan route theo
- * danh sach nut trong layout.
+ * <p>Hai màn không chia sẻ hành vi nào: Home có timer/thống kê và thẻ "Sắp
+ * diễn ra", còn màn này chỉ là danh sách tĩnh các lối tắt. Kế thừa chỉ mang
+ * theo binding sai, nên lớp này kế thừa {@link BaseScreenFragment} trực tiếp —
+ * nó tự inflate layout theo {@code screen_registry.json} và tự gắn route theo
+ * danh sách nút trong layout.
  */
 public final class AllFragment extends BaseScreenFragment {
 
@@ -41,7 +41,7 @@ public final class AllFragment extends BaseScreenFragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // BaseScreenFragment da inflate layout va gan route; rieng "Muc tieu" mo ngan keo.
+        // BaseScreenFragment đã inflate layout và gắn route; riêng "Mục tiêu" mở ngăn kéo.
         View goals = view.findViewById(com.doan.studyy.R.id.btn_home_goals);
         if (goals != null) {
             goals.setOnClickListener(v -> GoalsSheetFragment.show(this));

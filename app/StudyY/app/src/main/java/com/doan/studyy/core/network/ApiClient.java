@@ -33,18 +33,20 @@ import retrofit2.converter.gson.GsonConverterFactory;
  * Điểm duy nhất chịu trách nhiệm giao tiếp với Backend, sử dụng thư viện Retrofit + Gson 
  * để thiết lập cấu hình HTTP.
  *
- * Nhiệm vụ chính của lớp này:
- * - Gắn Header `Authorization: Bearer <accessToken>` vào các request cần xác thực 
- *   (dựa vào danh sách `PUBLIC_PATHS`).
- * - Bóc tách vỏ bọc `ApiResponse` ({success, message, data}) để lấy ra data thực sự.
- * - Khi gặp lỗi 401 (Hết hạn Token), tự động gọi API Refresh Token **MỘT LẦN DUY NHẤT** 
+ * <h2>Nhiệm vụ chính của lớp này</h2>
+ * <ul>
+ *   <li>Gắn Header {@code Authorization: Bearer <accessToken>} vào các request cần xác thực
+ *   (dựa vào danh sách {@code PUBLIC_PATHS}).</li>
+ *   <li>Bóc tách vỏ bọc {@code ApiResponse} ({success, message, data}) để lấy ra data thực sự.</li>
+ *   <li>Khi gặp lỗi 401 (Hết hạn Token), tự động gọi API Refresh Token <strong>MỘT LẦN DUY NHẤT</strong>
  *   để lấy Token mới, sau đó thử gọi lại API vừa bị lỗi. Các API khác gọi cùng lúc 
- *   cũng sẽ dùng chung một lần refresh đó (cơ chế single-flight).
- * - Chuẩn hóa mọi lỗi (Lỗi mạng, Lỗi server 500, Lỗi Parser...) thành một ngoại lệ 
- *   duy nhất là ApiException.
+ *   cũng sẽ dùng chung một lần refresh đó (cơ chế single-flight).</li>
+ *   <li>Chuẩn hóa mọi lỗi (Lỗi mạng, Lỗi server 500, Lỗi Parser...) thành một ngoại lệ
+ *   duy nhất là ApiException.</li>
+ * </ul>
  *
- * Lưu ý:
- * - Timeout được thiết lập cao (15s connect / 30s read) vì Server backend có thể phản 
+ * <h2>Lưu ý</h2>
+ * <p>Timeout được thiết lập cao (15s connect / 30s read) vì Server backend có thể phản
  *   hồi chậm khi mạng 3G/4G yếu. Việc đặt timeout quá ngắn có thể khiến người dùng 
  *   bị báo lỗi mạng dù Server vẫn đang xử lý chưa xong.
  */
@@ -93,11 +95,13 @@ public final class ApiClient {
 
 
     /**
-     * constructor cấu hình cho Retrofit qua retrofitBuilder
-     * tạo ra một đối tượng do Retrofit triển khai để khi gọi hàm trong api thì nó sẽ tự động
-     * dựa vào annotation tạo ra một call tương ứng
-     * tạo apiservice đóng gói các API thành các apicall
-     * qua apicall ta mới tạo 1 Call mới của retrofit và truyền cho apiclient để mak thực thi tiếp
+     * Constructor cấu hình cho Retrofit qua retrofitBuilder.
+     *
+     * <p>Tạo ra một đối tượng do Retrofit triển khai để khi gọi hàm trong api thì nó sẽ tự động
+     * dựa vào annotation tạo ra một call tương ứng.
+     *
+     * <p>Tạo apiservice đóng gói các API thành các apicall. Qua apicall ta mới tạo một Call mới
+     * của Retrofit và truyền cho apiclient để mà thực thi tiếp.
      */
     private ApiClient(
             @NonNull HttpUrl baseUrl,
@@ -118,7 +122,7 @@ public final class ApiClient {
         this.service = new ApiService(this, api);
     }
 
-    // ------------------------------------------------------------- khoi tao
+    // ------------------------------------------------------------- khởi tạo
 
     @NonNull
     static ApiClient create(@NonNull HttpUrl baseUrl, @NonNull TokenStore tokenStore) {
@@ -255,10 +259,14 @@ public final class ApiClient {
 
     // ------------------------------------------------------------- interceptors
 
-    /** Interceptor gắn Header chung cho tất cả các Request bay lên.
-     * Content-Type: cho server biết dữ liệu gửi lên có định dạng JSON.
-     * Accept: cho server biết ứng dụng mong muốn nhận JSON.
-     * User-Agent: thông tin nhận diện ứng dụng gửi request.
+    /**
+     * Interceptor gắn Header chung cho tất cả các Request bay lên.
+     *
+     * <ul>
+     *   <li>{@code Content-Type}: cho server biết dữ liệu gửi lên có định dạng JSON.</li>
+     *   <li>{@code Accept}: cho server biết ứng dụng mong muốn nhận JSON.</li>
+     *   <li>{@code User-Agent}: thông tin nhận diện ứng dụng gửi request.</li>
+     * </ul>
      */
     private static final class JsonHeadersInterceptor implements Interceptor {
         @NonNull
@@ -278,7 +286,7 @@ public final class ApiClient {
     /**
      * Interceptor gắn Access Token (Bearer) vào Request (với những API cần xác thực).
      *
-     * Lưu ý quan trọng: Luôn đọc Token tại thời điểm gửi Request đi, KHÔNG đọc lúc khởi tạo ApiCall.
+     * <p>Lưu ý quan trọng: Luôn đọc Token tại thời điểm gửi Request đi, KHÔNG đọc lúc khởi tạo ApiCall.
      * Vì lỡ có gọi refresh token xong, gọi lại ApiCall thì interceptor vẫn lấy được Token mới nhất.
      */
     private static final class AuthInterceptor implements Interceptor {
@@ -510,9 +518,9 @@ public final class ApiClient {
     /**
      * Bóc lớp vỏ Envelope (tháo ApiResponse) và map sang kiểu dữ liệu đích (Model).
      *
-     * Lưu ý: Mã lỗi HTTP (như 200, 400) và trường cờ `success` trong JSON body hoàn toàn độc lập!
-     * Server có thể trả về HTTP 200 OK nhưng body ghi là `success = false`,
-     * hoặc lỗi HTTP 400 nhưng Body vẫn chứa chuỗi JSON có trường `message` để in lỗi.
+     * <p>Lưu ý: Mã lỗi HTTP (như 200, 400) và trường cờ {@code success} trong JSON body hoàn toàn độc lập!
+     * Server có thể trả về HTTP 200 OK nhưng body ghi là {@code success = false},
+     * hoặc lỗi HTTP 400 nhưng Body vẫn chứa chuỗi JSON có trường {@code message} để in lỗi.
      */
     @Nullable
     private <T> T unwrap(
@@ -584,7 +592,7 @@ public final class ApiClient {
         return data;
     }
 
-    /** Đọc giá trị trường `message` trong chuỗi JSON lỗi. Trả về Null nếu body trống hoặc parse thất bại. */
+    /** Đọc giá trị trường {@code message} trong chuỗi JSON lỗi. Trả về Null nếu body trống hoặc parse thất bại. */
     @Nullable
     private static String messageOf(@NonNull Response<?> response) {
         ResponseBody body = response.errorBody();
@@ -612,7 +620,7 @@ public final class ApiClient {
     /**
      * Yêu cầu Backend cấp phát Access Token mới khi cái cũ hết hạn (Mã 401).
      *
-     * Chạy theo nguyên tắc Single-Flight (Tránh đụng độ luồng khi refresh đồng loạt).
+     * <p>Chạy theo nguyên tắc Single-Flight (Tránh đụng độ luồng khi refresh đồng loạt).
      * Nếu 2, 3 request cùng văng lỗi 401: 
      * request nào chạy đến đây khóa Thread trước thì sẽ gọi API refresh. 
      * Mấy request sau đứng chờ, khi cái đầu làm xong thì lập tức xài luôn Token mới 
@@ -659,7 +667,7 @@ public final class ApiClient {
      * Tuyệt đối không qua hệ thống ApiCall ở trên, nếu không nó sẽ bị vòng lặp vô tận (đệ quy) 
      * nếu hàm /auth/refresh này lại bắn ra lỗi 401 nữa.
      *
-     * Đường dẫn này thuộc PUBLIC_PATHS nên AuthInterceptor sẽ lướt qua, không gắn Header Bearer, 
+     * <p>Đường dẫn này thuộc PUBLIC_PATHS nên AuthInterceptor sẽ lướt qua, không gắn Header Bearer,
      * thay vào đó RefreshToken sẽ nằm trong Body.
      */
     @NonNull

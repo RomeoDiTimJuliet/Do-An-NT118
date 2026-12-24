@@ -1,22 +1,22 @@
 package com.doan.studyy.data.model;
 
 /**
- * Loai phien hoc, khop voi {@code StudyActivityType} cua study service.
+ * Loại phiên học, khớp với {@code StudyActivityType} của study service.
  *
- * <p>Ten enum PHAI giong het backend vi duoc gui thang trong
+ * <p>Tên enum PHẢI giống hết backend vì được gửi thẳng trong
  * {@code {"activityType":"OUTSIDE_STUDY"}}.
  */
 public enum StudyActivityType {
 
-    /** Hoc ngoai app: phien bat dau o {@code WAITING}, chi tinh gio khi up may. */
+    /** Học ngoài app: phiên bắt đầu ở {@code WAITING}, chỉ tính giờ khi úp máy. */
     OUTSIDE_STUDY,
 
-    /** Hoc bang flashcard trong app: tinh gio ngay khi bat dau. */
+    /** Học bằng flashcard trong app: tính giờ ngay khi bắt đầu. */
     FLASHCARD,
 
-    /** Lam bai test trong app: tinh gio ngay khi bat dau. */
+    /** Làm bài test trong app: tính giờ ngay khi bắt đầu. */
     TEST,
 
-    /** Hoc nhom: tinh gio ngay khi bat dau. */
+    /** Học nhóm: tính giờ ngay khi bắt đầu. */
     GROUP_STUDY
 }

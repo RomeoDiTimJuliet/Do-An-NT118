@@ -18,25 +18,25 @@ import android.os.Looper;
 import com.doan.studyy.data.model.ScheduleEventRemote;
 
 /**
- * Day ban sao su kien len server ({@code /schedule-events}) o luong nen.
+ * Đẩy bản sao sự kiện lên server ({@code /schedule-events}) ở luồng nền.
  *
- * <p>Ban luu trong {@link CalendarRepository} van la nguon chinh: chua dang
- * nhap, mat mang hoac server tu choi thi thao tac bi bo qua, man hinh lich
- * khong bi anh huong. PUT/DELETE/sync deu idempotent nen goi lai an toan.
+ * <p>Bản lưu trong {@link CalendarRepository} vẫn là nguồn chính: chưa đăng
+ * nhập, mất mạng hoặc server từ chối thì thao tác bị bỏ qua, màn hình lịch
+ * không bị ảnh hưởng. PUT/DELETE/sync đều idempotent nên gọi lại an toàn.
  *
- * <p>Su kien do app tao di theo {@code PUT /{id}}. Su kien nhap tu lich thiet
- * bi di theo {@code POST /sync} (theo lo, dinh danh bang {@code externalId}) va
- * khong kem ghi chu.
+ * <p>Sự kiện do app tạo đi theo {@code PUT /{id}}. Sự kiện nhập từ lịch thiết
+ * bị đi theo {@code POST /sync} (theo lô, định danh bằng {@code externalId}) và
+ * không kèm ghi chú.
  */
 public final class CalendarSync {
 
-    /** Khop {@code ScheduleEventService.MAX_SYNC_EVENTS}. */
+    /** Khớp {@code ScheduleEventService.MAX_SYNC_EVENTS}. */
     static final int BATCH_SIZE = 500;
 
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private CalendarSync() {
-        throw new AssertionError("Khong tao instance cho CalendarSync");
+        throw new AssertionError("Không tạo instance cho CalendarSync");
     }
 
     static void push(@NonNull CalendarEvent event) {
@@ -65,8 +65,8 @@ public final class CalendarSync {
     }
 
     /**
-     * Gui cac su kien nhap tu lich thiet bi theo lo toi da {@link #BATCH_SIZE}.
-     * {@code onSuccess} chi chay khi moi lo deu thanh cong.
+     * Gửi các sự kiện nhập từ lịch thiết bị theo lô tối đa {@link #BATCH_SIZE}.
+     * {@code onSuccess} chỉ chạy khi mọi lô đều thành công.
      */
     static void syncDevice(
             @NonNull List<CalendarEvent> events,
@@ -144,7 +144,7 @@ public final class CalendarSync {
                 return;
             }
         } catch (RuntimeException notInstalled) {
-            // Chua khoi tao (test JVM): khong co gi de dong bo.
+            // Chưa khởi tạo (test JVM): không có gì để đồng bộ.
             if (onComplete != null) {
                 onComplete.run();
             }
@@ -155,8 +155,8 @@ public final class CalendarSync {
             try {
                 call.run();
             } catch (ApiException | RuntimeException ignored) {
-                // Offline hoac bi tu choi: ban cuc bo van dung. Su kien nhap tu may
-                // duoc gui lai o lan lam moi sau; su kien do app tao o lan luu sau.
+                // Offline hoặc bị từ chối: bản cục bộ vẫn đúng. Sự kiện nhập từ máy
+                // được gửi lại ở lần làm mới sau; sự kiện do app tạo ở lần lưu sau.
             }
             if (onComplete != null) {
                 onComplete.run();

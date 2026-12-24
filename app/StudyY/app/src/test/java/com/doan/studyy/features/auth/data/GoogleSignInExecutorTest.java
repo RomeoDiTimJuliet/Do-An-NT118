@@ -10,14 +10,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 
 /**
- * Callback cua {@link GoogleSignInClient} phai chay tren main thread.
+ * Callback của {@link GoogleSignInClient} phải chạy trên main thread.
  *
- * <h3>Loi da xay ra</h3>
- * <p>Lop nay tu tao mot {@code Executor} chay tren thread nen
- * ({@code studyy-google-signin}) roi truyen no cho
- * {@code CredentialManager.getCredentialAsync(...)}. Javadoc cua lop van hua
- * "callback tren main thread", nen {@code LoginFragment} cap nhat view ngay
- * trong callback — dung nhu moi callback Android khac:
+ * <h2>Lỗi đã xảy ra</h2>
+ * <p>Lớp này tự tạo một {@code Executor} chạy trên thread nền
+ * ({@code studyy-google-signin}) rồi truyền nó cho
+ * {@code CredentialManager.getCredentialAsync(...)}. Javadoc của lớp vẫn hứa
+ * "callback trên main thread", nên {@code LoginFragment} cập nhật view ngay
+ * trong callback — đúng như mọi callback Android khác:
  * <pre>
  * FATAL EXCEPTION: studyy-google-signin
  * android.view.ViewRootImpl$CalledFromWrongThreadException:
@@ -25,15 +25,15 @@ import java.nio.file.Files;
  *     at ViewGroup.focusableViewAvailable(ViewGroup.java:984)
  *     at View.setFlags(View.java:18860)
  * </pre>
- * <p>Nguoi dung thay: bam "Tiep tuc voi Google", app **tat ngay** khong thong
- * bao. Build van xanh, unit test van xanh, vi khong co gi sai ve kieu.
+ * <p>Người dùng thấy: bấm "Tiếp tục với Google", app <strong>tắt ngay</strong> không thông
+ * báo. Build vẫn xanh, unit test vẫn xanh, vì không có gì sai về kiểu.
  *
- * <h3>Test nay khoa gi</h3>
- * <p>Khong co Robolectric trong du an, nen kiem tra o muc ma nguon: file nay
- * phai lay executor tu {@code ContextCompat.getMainExecutor(...)} va khong duoc
- * tu tao executor chay nen. Cach kiem tra tho hon so voi chay that, nhung bat
- * dung loi vua roi va khong the lot qua neu ai do "toi uu" bang cach dua
- * callback ve thread nen lan nua.
+ * <h2>Test này khóa gì</h2>
+ * <p>Không có Robolectric trong dự án, nên kiểm tra ở mức mã nguồn: file này
+ * phải lấy executor từ {@code ContextCompat.getMainExecutor(...)} và không được
+ * tự tạo executor chạy nền. Cách kiểm tra thô hơn so với chạy thật, nhưng bắt
+ * đúng lỗi vừa rồi và không thể lọt qua nếu ai đó "tối ưu" bằng cách đưa
+ * callback về thread nền lần nữa.
  */
 public final class GoogleSignInExecutorTest {
 
@@ -43,7 +43,7 @@ public final class GoogleSignInExecutorTest {
     @Test
     public void callbackChayTrenMainThread() throws Exception {
 
-        assertTrue("khong thay file nguon: " + SOURCE.getAbsolutePath(),
+        assertTrue("không thấy file nguồn: " + SOURCE.getAbsolutePath(),
                 SOURCE.exists());
 
         String source = new String(
@@ -55,27 +55,27 @@ public final class GoogleSignInExecutorTest {
                 .replaceAll("(?m)//.*$", "");
 
         assertTrue(
-                "GoogleSignInClient phai lay executor tu "
-                        + "ContextCompat.getMainExecutor(...) de callback chay tren main thread",
+                "GoogleSignInClient phải lấy executor từ "
+                        + "ContextCompat.getMainExecutor(...) để callback chạy trên main thread",
                 withoutComments.contains("getMainExecutor")
         );
 
         assertFalse(
-                "GoogleSignInClient khong duoc tu tao executor chay nen: callback se "
-                        + "cham vao view tu thread khac va nem CalledFromWrongThreadException",
+                "GoogleSignInClient không được tự tạo executor chạy nền: callback sẽ "
+                        + "chạm vào view từ thread khác và ném CalledFromWrongThreadException",
                 withoutComments.contains("newSingleThreadExecutor")
         );
 
         assertFalse(
-                "GoogleSignInClient khong duoc dung Executors.* de chay callback",
+                "GoogleSignInClient không được dùng Executors.* để chạy callback",
                 withoutComments.contains("Executors.")
         );
 
-        // Executor van duoc truyen vao getCredentialAsync — bo no di thi
-        // Credential Manager dung executor mac dinh, khong con la lua chon cua
-        // minh nua.
+        // Executor vẫn được truyền vào getCredentialAsync — bỏ nó đi thì
+        // Credential Manager dùng executor mặc định, không còn là lựa chọn của
+        // mình nữa.
         assertTrue(
-                "phai truyen executor da chon vao getCredentialAsync",
+                "phải truyền executor đã chọn vào getCredentialAsync",
                 withoutComments.contains("getCredentialAsync")
         );
     }

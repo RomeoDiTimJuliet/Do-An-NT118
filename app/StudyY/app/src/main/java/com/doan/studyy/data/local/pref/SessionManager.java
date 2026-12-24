@@ -16,13 +16,13 @@ import com.doan.studyy.features.flashcard.data.FlashcardImageLoader;
 import java.io.File;
 
 /**
- * Luu JWT access token, refresh token va user id vao {@code SharedPreferences}
- * de giu trang thai dang nhap khi tat app mo lai.
+ * Lưu JWT access token, refresh token và user id vào {@code SharedPreferences}
+ * để giữ trạng thái đăng nhập khi tắt app mở lại.
  *
- * <p>Day la implementation that cua {@link TokenStore}. Tang network chi biet
- * interface do, nen phan refresh token kiem thu duoc tren JVM.
+ * <p>Đây là implementation thật của {@link TokenStore}. Tầng network chỉ biết
+ * interface đó, nên phần refresh token kiểm thử được trên JVM.
  *
- * <p>Duoc tao mot lan trong {@code StudyYApplication} va truyen vao
+ * <p>Được tạo một lần trong {@code StudyYApplication} và truyền vào
  * {@code ApiClient.install(...)}.
  */
 public final class SessionManager implements TokenStore {
@@ -38,7 +38,7 @@ public final class SessionManager implements TokenStore {
     }
 
     /**
-     * Instance dung chung. Phai duoc khoi tao truoc qua {@link #install(Context)}
+     * Instance dùng chung. Phải được khởi tạo trước qua {@link #install(Context)}
      * trong {@code StudyYApplication.onCreate()}.
      */
     @NonNull
@@ -76,12 +76,12 @@ public final class SessionManager implements TokenStore {
         return prefs.getString(Constants.KEY_TOKEN_TYPE, "Bearer");
     }
 
-    /** Thoi diem access token het han (epoch millis), 0 neu chua co. */
+    /** Thời điểm access token hết hạn (epoch millis), 0 nếu chưa có. */
     public long getExpiresAt() {
         return prefs.getLong(Constants.KEY_EXPIRES_AT, 0L);
     }
 
-    /** True khi access token con han (tru 30 giay de tranh gui request vua het). */
+    /** True khi access token còn hạn (trừ 30 giây để tránh gửi request vừa hết). */
     public boolean isAccessTokenValid() {
         long expiresAt = getExpiresAt();
         return expiresAt > 0 && System.currentTimeMillis() < expiresAt - 30_000L;
@@ -101,7 +101,7 @@ public final class SessionManager implements TokenStore {
                 .apply();
     }
 
-    /** Luu id nguoi dung de cac man hinh khac biet minh dang xem ai. */
+    /** Lưu id người dùng để các màn hình khác biết mình đang xem ai. */
     public void saveUserId(long userId) {
         prefs.edit().putLong(Constants.KEY_USER_ID, userId).apply();
     }
@@ -110,7 +110,7 @@ public final class SessionManager implements TokenStore {
         return prefs.getLong(Constants.KEY_USER_ID, 0L);
     }
 
-    /** Luu phien ban anh dai dien cua minh (0 = chua co) de header hien dung anh ngay. */
+    /** Lưu phiên bản ảnh đại diện của mình (0 = chưa có) để header hiện đúng ảnh ngay. */
     public void saveUserAvatarVersion(long version) {
         prefs.edit().putLong(Constants.KEY_USER_AVATAR_VERSION, Math.max(0L, version)).apply();
     }
@@ -120,11 +120,11 @@ public final class SessionManager implements TokenStore {
     }
 
     /**
-     * Luu ten hien thi va chu viet tat de avatar o header cac tab hien dung.
+     * Lưu tên hiển thị và chữ viết tắt để avatar ở header các tab hiện đúng.
      *
-     * <p>Goi moi khi server tra ve ho so: sau dang nhap, {@code GET /auth/me},
-     * va {@code PUT /users/me}. Khong co buoc nay thi moi tab phai tu goi
-     * {@code /auth/me} chi de lay hai chu cai.
+     * <p>Gọi mỗi khi server trả về hồ sơ: sau đăng nhập, {@code GET /auth/me},
+     * và {@code PUT /users/me}. Không có bước này thì mỗi tab phải tự gọi
+     * {@code /auth/me} chỉ để lấy hai chữ cái.
      */
     public void saveUserIdentity(@Nullable String displayName, @Nullable String initials) {
 
@@ -145,13 +145,13 @@ public final class SessionManager implements TokenStore {
         editor.apply();
     }
 
-    /** Ten hien thi da luu; null khi chua biet (vi du vua cai app, chua goi API). */
+    /** Tên hiển thị đã lưu; null khi chưa biết (ví dụ vừa cài app, chưa gọi API). */
     @Nullable
     public String getUserName() {
         return emptyToNull(prefs.getString(Constants.KEY_USER_NAME, null));
     }
 
-    /** Chu viet tat cho avatar; null khi chua biet. */
+    /** Chữ viết tắt cho avatar; null khi chưa biết. */
     @Nullable
     public String getUserInitials() {
         return emptyToNull(prefs.getString(Constants.KEY_USER_INITIALS, null));
@@ -163,7 +163,7 @@ public final class SessionManager implements TokenStore {
         return access != null && !access.isEmpty();
     }
 
-    /** True khi co refresh token, tuc la con co the xin access token moi. */
+    /** True khi có refresh token, tức là còn có thể xin access token mới. */
     public boolean canRefresh() {
         String refresh = getRefreshToken();
         return refresh != null && !refresh.isEmpty();
@@ -171,9 +171,9 @@ public final class SessionManager implements TokenStore {
 
     @Override
     public void clear() {
-        // Giu lai khong xoa toan bo file de sau nay con key khac (cai dat, theme...);
-        // chi xoa dung cac key cua phien dang nhap.
-        // Roi phong truoc khi xoa token: lenh dong phien hoc nhom can token de toi duoc server.
+        // Giữ lại không xóa toàn bộ file để sau này còn key khác (cài đặt, theme...);
+        // chỉ xóa đúng các key của phiên đăng nhập.
+        // Rời phòng trước khi xóa token: lệnh đóng phiên học nhóm cần token để tới được server.
         com.doan.studyy.features.room.data.MeetingClient.leave();
 
         prefs.edit()
@@ -189,17 +189,17 @@ public final class SessionManager implements TokenStore {
 
         com.doan.studyy.features.group.data.GroupState.set(null);
 
-        // Lich luu cuc bo la cua tai khoan vua thoat: khong de nguoi dang nhap sau thay hoac day len.
+        // Lịch lưu cục bộ là của tài khoản vừa thoát: không để người đăng nhập sau thấy hoặc đẩy lên.
         CalendarRepository.get(appContext).clear();
 
-        // De, ket qua va flashcard cuc bo cung la cua tai khoan vua thoat.
+        // Đề, kết quả và flashcard cục bộ cũng là của tài khoản vừa thoát.
         FlashcardImageLoader.clear();
         com.doan.studyy.features.auth.data.AvatarLoader.clear();
         new Thread(() -> {
             try {
                 StudyYDb.getInstance(appContext).clearAllTables();
             } catch (RuntimeException ignored) {
-                // DB chua mo duoc thi cung khong co gi de lo.
+                // DB chưa mở được thì cũng không có gì để lộ.
             }
             File[] images = new File(appContext.getFilesDir(), "flashcard_images").listFiles();
             if (images != null) {

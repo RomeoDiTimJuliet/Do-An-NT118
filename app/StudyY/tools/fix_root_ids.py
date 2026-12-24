@@ -1,7 +1,7 @@
-"""Doi root id tho tu Figma thanh id nghiep vu.
+"""Đổi root id thô từ Figma thành id nghiệp vụ.
 
-Chi doi khi id do KHONG duoc tham chieu o bat ky file java/xml nao khac
-(ngoai chinh layout cua no), de khong lam hong code dang chay.
+Chỉ đổi khi id đó KHÔNG được tham chiếu ở bất kỳ file java/xml nào khác
+(ngoài chính layout của nó), để không làm hỏng code đang chạy.
 """
 
 import glob
@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 MAIN = r"D:\temp\fe-connect\app\StudyY\app\src\main"
 LAYOUT = os.path.join(MAIN, "res", "layout")
 
-# (layout, id cu, id moi)
+# (layout, id cũ, id mới)
 RENAMES = [
     ("s04_test_explore_fragment", "screen_root_422_983", "cl_test_explore_root"),
     ("s04_test_my_tests_fragment", "screen_root_422_2959", "cl_test_my_tests_root"),
@@ -46,8 +46,8 @@ def all_files():
 
 
 def scan_references(old_id, own_layout_path):
-    # Phai dung ranh gioi tu: "node_422_184" la chuoi con cua "node_422_1842"
-    # nen tim theo chuoi thuong se bao dong gia.
+    # Phải dùng ranh giới từ: "node_422_184" là chuỗi con của "node_422_1842"
+    # nên tìm theo chuỗi thường sẽ báo động giả.
     pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(old_id) + r"(?![A-Za-z0-9_])")
     hits = []
     for p in all_files():
@@ -59,25 +59,25 @@ def scan_references(old_id, own_layout_path):
     return hits
 
 
-print(f"{'LAYOUT':42s} {'ID CU':26s} THAM CHIEU")
+print(f"{'LAYOUT':42s} {'ID CŨ':26s} THAM CHIẾU")
 print("-" * 100)
 blocked = []
 for lay, old, new in RENAMES:
     p = os.path.join(LAYOUT, lay + ".xml")
     if not os.path.isfile(p):
-        print(f"{lay:42s} {old:26s} KHONG CO FILE")
+        print(f"{lay:42s} {old:26s} KHÔNG CÓ FILE")
         continue
     refs = scan_references(old, p)
     if refs:
-        print(f"{lay:42s} {old:26s} {len(refs)} noi: {', '.join(refs[:2])}")
+        print(f"{lay:42s} {old:26s} {len(refs)} nơi: {', '.join(refs[:2])}")
         blocked.append((lay, old, refs))
     else:
-        print(f"{lay:42s} {old:26s} sach")
+        print(f"{lay:42s} {old:26s} sạch")
 
-print(f"\n{len(RENAMES) - len(blocked)} doi duoc, {len(blocked)} bi chan")
+print(f"\n{len(RENAMES) - len(blocked)} đổi được, {len(blocked)} bị chặn")
 
 if blocked:
-    print("\n=== bi chan, can xu ly rieng:")
+    print("\n=== bị chặn, cần xử lý riêng:")
     for lay, old, refs in blocked:
         print(f"  {lay} ({old})")
         for r in refs:
@@ -85,16 +85,16 @@ if blocked:
     sys.exit(0)
 
 if not WRITE:
-    print("\n(chay lai voi --write de doi)")
+    print("\n(chạy lại với --write để đổi)")
     sys.exit(0)
 
-print("\n=== doi id")
+print("\n=== đổi id")
 for lay, old, new in RENAMES:
     p = os.path.join(LAYOUT, lay + ".xml")
     s = io.open(p, encoding="utf-8", errors="replace").read()
     n = s.count(f'@+id/{old}')
     s2 = s.replace(f'@+id/{old}', f'@+id/{new}')
-    # tham chieu kieu @id/... trong cung file
+    # tham chiếu kiểu @id/... trong cùng file
     s2 = s2.replace(f'@id/{old}', f'@id/{new}')
     io.open(p, "w", encoding="utf-8", newline="\n").write(s2)
-    print(f"  {lay:42s} {n} lan")
+    print(f"  {lay:42s} {n} lần")

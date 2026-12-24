@@ -6,17 +6,17 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code POST /auth/login}.
+ * Body của {@code POST /auth/login}.
  *
- * <p>Backend chap nhan **so dien thoai hoac email** o cung mot endpoint:
+ * <p>Backend chấp nhận <strong>số điện thoại hoặc email</strong> ở cùng một endpoint:
  * <ul>
  *   <li>{@code {"phoneNumber":"0901234567","password":"..."}}</li>
  *   <li>{@code {"email":"an@example.com","password":"..."}}</li>
  * </ul>
  *
- * <p>Chi mot trong hai truong duoc gui; truong con lai la {@code null} nen
- * Gson bo han khoi JSON (xem {@code GsonFactory}). Gui ca hai thi backend
- * uu tien {@code email}.
+ * <p>Chỉ một trong hai trường được gửi; trường còn lại là {@code null} nên
+ * Gson bỏ hẳn khỏi JSON (xem {@code GsonFactory}). Gửi cả hai thì backend
+ * ưu tiên {@code email}.
  */
 public final class LoginBody {
 
@@ -38,13 +38,13 @@ public final class LoginBody {
         this.password = password;
     }
 
-    /** Dang nhap bang so dien thoai. */
+    /** Đăng nhập bằng số điện thoại. */
     @NonNull
     public static LoginBody byPhone(@NonNull String phoneNumber, @NonNull String password) {
         return new LoginBody(phoneNumber, null, password);
     }
 
-    /** Dang nhap bang email. */
+    /** Đăng nhập bằng email. */
     @NonNull
     public static LoginBody byEmail(@NonNull String email, @NonNull String password) {
         return new LoginBody(null, email, password);

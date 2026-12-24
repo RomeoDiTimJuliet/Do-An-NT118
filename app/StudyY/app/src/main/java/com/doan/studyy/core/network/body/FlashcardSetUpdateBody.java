@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code PUT /flashcards/sets/{id}}. Truong null thi server giu nguyen. */
+/** Body của {@code PUT /flashcards/sets/{id}}. Trường null thì server giữ nguyên. */
 public final class FlashcardSetUpdateBody {
 
     @SerializedName("name")

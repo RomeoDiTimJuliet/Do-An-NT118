@@ -22,7 +22,7 @@ public final class GroupStudyTracker {
 
     private static final long RETRY_MILLIS = 20_000L;
 
-    /** Phien nhom co the bi chan (phien khac dang mo) hoac start loi mang: thu lai den khi co. */
+    /** Phiên nhóm có thể bị chặn (phiên khác đang mở) hoặc start lỗi mạng: thử lại đến khi có. */
     private static final Runnable RETRY = new Runnable() {
         @Override
         public void run() {

@@ -1,38 +1,38 @@
 package com.doan.studyy.core.network;
 
 /**
- * Loi duy nhat ma tang network nem ra. UI chi can bat {@link ApiException}
- * la du, khong phai phan biet IOException / JSONException / HTTP status.
+ * Lỗi duy nhất mà tầng network ném ra. UI chỉ cần bắt {@link ApiException}
+ * là đủ, không phải phân biệt IOException / JSONException / HTTP status.
  *
- * <p>{@link #getUserMessage()} luon la cau tieng Viet doc duoc truc tiep
- * tren man hinh. Khi backend tra ve envelope {@code success=false} thi day
- * chinh la {@code message} cua backend (da duoc viet cho nguoi dung doc).
+ * <p>{@link #getUserMessage()} luôn là câu tiếng Việt đọc được trực tiếp
+ * trên màn hình. Khi backend trả về envelope {@code success=false} thì đây
+ * chính là {@code message} của backend (đã được viết cho người dùng đọc).
  */
 public final class ApiException extends Exception {
 
-    /** Nhom loi, de UI quyet dinh cach xu ly (hien dialog, day ve login...). */
+    /** Nhóm lỗi, để UI quyết định cách xử lý (hiện dialog, đẩy về login...). */
     public enum Kind {
-        /** Khong co ket noi mang, DNS loi, mat ket noi giua chung. */
+        /** Không có kết nối mạng, DNS lỗi, mất kết nối giữa chừng. */
         NETWORK,
-        /** Ket noi duoc nhung qua thoi gian cho. */
+        /** Kết nối được nhưng quá thời gian chờ. */
         TIMEOUT,
-        /** 401 - chua dang nhap, token het han hoac sai mat khau. */
+        /** 401 - chưa đăng nhập, token hết hạn hoặc sai mật khẩu. */
         UNAUTHORIZED,
-        /** 403 - chua xac minh so dien thoai hoac tai khoan bi khoa. */
+        /** 403 - chưa xác minh số điện thoại hoặc tài khoản bị khóa. */
         FORBIDDEN,
-        /** 404 - khong tim thay tai nguyen. */
+        /** 404 - không tìm thấy tài nguyên. */
         NOT_FOUND,
-        /** 409 - xung dot trang thai (vi du TOTP da bat). */
+        /** 409 - xung đột trạng thái (ví dụ TOTP đã bật). */
         CONFLICT,
-        /** 429 - nhap sai qua nhieu lan, phai doi. */
+        /** 429 - nhập sai quá nhiều lần, phải đợi. */
         RATE_LIMIT,
-        /** 400 - du lieu gui len khong hop le. */
+        /** 400 - dữ liệu gửi lên không hợp lệ. */
         VALIDATION,
-        /** 5xx - loi phia may chu. */
+        /** 5xx - lỗi phía máy chủ. */
         SERVER,
-        /** Response khong dung dinh dang envelope. */
+        /** Response không đúng định dạng envelope. */
         PARSE,
-        /** Loi khac khong phan loai duoc. */
+        /** Lỗi khác không phân loại được. */
         UNKNOWN
     }
 
@@ -57,12 +57,12 @@ public final class ApiException extends Exception {
         return kind;
     }
 
-    /** HTTP status thuc te, hoac 0 khi loi xay ra truoc khi co response. */
+    /** HTTP status thực tế, hoặc 0 khi lỗi xảy ra trước khi có response. */
     public int getHttpStatus() {
         return httpStatus;
     }
 
-    /** Cau tieng Viet hien truc tiep tren UI. Khong bao gio null. */
+    /** Câu tiếng Việt hiện trực tiếp trên UI. Không bao giờ null. */
     public String getUserMessage() {
         return userMessage;
     }
@@ -79,12 +79,12 @@ public final class ApiException extends Exception {
         return kind == Kind.FORBIDDEN && userMessage.toLowerCase(java.util.Locale.ROOT).contains("bị khóa");
     }
 
-    /** Loi tam thoi: co the thu lai duoc ma khong can doi thao tac nguoi dung. */
+    /** Lỗi tạm thời: có thể thử lại được mà không cần đợi thao tác người dùng. */
     public boolean isRetryable() {
         return kind == Kind.NETWORK || kind == Kind.TIMEOUT || kind == Kind.SERVER;
     }
 
-    /** Anh xa HTTP status sang nhom loi. */
+    /** Ánh xạ HTTP status sang nhóm lỗi. */
     public static Kind kindForStatus(int status) {
         if (status == 400) {
             return Kind.VALIDATION;

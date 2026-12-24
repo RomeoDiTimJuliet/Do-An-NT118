@@ -6,14 +6,14 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Cap token tra ve tu {@code /auth/login}, {@code /auth/refresh} va
+ * Cặp token trả về từ {@code /auth/login}, {@code /auth/refresh} và
  * {@code /auth/oauth/google}.
  *
- * <p>Access token song 15 phut; refresh token song 7 ngay va **bi thay moi lan
- * refresh**, nen app phai luu ca hai sau moi lan goi {@code /auth/refresh}.
+ * <p>Access token sống 15 phút; refresh token sống 7 ngày và **bị thay mỗi lần
+ * refresh**, nên app phải lưu cả hai sau mỗi lần gọi {@code /auth/refresh}.
  *
- * <p>Hai truong {@code tokenType} va {@code expiresInSeconds} co gia tri mac
- * dinh de model van dung duoc khi backend bo hai truong nay.
+ * <p>Hai trường {@code tokenType} và {@code expiresInSeconds} có giá trị mặc
+ * định để model vẫn dùng được khi backend bỏ hai trường này.
  */
 public final class AuthSession {
 
@@ -32,7 +32,7 @@ public final class AuthSession {
     @SerializedName("expiresInSeconds")
     private long expiresInSeconds = 900L;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public AuthSession() {
     }
 
@@ -67,7 +67,7 @@ public final class AuthSession {
         return expiresInSeconds;
     }
 
-    /** True khi ca hai token deu rong, tuc la khong dung de dang nhap duoc. */
+    /** True khi cả hai token đều rỗng, tức là không dùng để đăng nhập được. */
     public boolean isEmpty() {
         return getAccessToken().isEmpty() && getRefreshToken().isEmpty();
     }
@@ -75,7 +75,7 @@ public final class AuthSession {
     @NonNull
     @Override
     public String toString() {
-        // Khong in token that ra log.
+        // Không in token thật ra log.
         return "AuthSession{tokenType='" + getTokenType() + '\''
                 + ", expiresInSeconds=" + expiresInSeconds
                 + ", accessToken=" + (getAccessToken().isEmpty() ? "<empty>" : "<hidden>")

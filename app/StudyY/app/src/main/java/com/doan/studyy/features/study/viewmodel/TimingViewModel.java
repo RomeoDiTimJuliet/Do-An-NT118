@@ -6,10 +6,10 @@ import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
- * Man hinh dau tien cua luong: tao phien {@code OUTSIDE_STUDY}.
+ * Màn hình đầu tiên của luồng: tạo phiên {@code OUTSIDE_STUDY}.
  *
- * <p>{@code /study-sessions/start} idempotent o server, nen bam hai lan lien
- * tiep (double-tap, hoac back ve roi bam lai) khong tao hai phien.
+ * <p>{@code /study-sessions/start} idempotent ở server, nên bấm hai lần liên
+ * tiếp (double-tap, hoặc back về rồi bấm lại) không tạo hai phiên.
  */
 public final class TimingViewModel extends StudyViewModel {
 
@@ -22,16 +22,16 @@ public final class TimingViewModel extends StudyViewModel {
     }
 
     /**
-     * Tao phien hoc ngoai app.
+     * Tạo phiên học ngoài app.
      *
-     * <p>Khong can kiem tra "da co phien chua": server tra lai phien dang hoat
-     * dong neu co, va dong phien treo truoc khi tao phien moi.
+     * <p>Không cần kiểm tra "đã có phiên chưa": server trả lại phiên đang hoạt
+     * động nếu có, và đóng phiên treo trước khi tạo phiên mới.
      */
     public void startOutsideStudy() {
         StudySession current = currentSession();
         if (current != null && !current.isFinished()
                 && current.getActivityType() == com.doan.studyy.data.model.StudyActivityType.OUTSIDE_STUDY) {
-            // Dang co phien ngoai app (vi du back ve tu man hinh cho): dung lai.
+            // Đang có phiên ngoài app (ví dụ back về từ màn hình chờ): dùng lại.
             return;
         }
         controller.startOutsideStudy();

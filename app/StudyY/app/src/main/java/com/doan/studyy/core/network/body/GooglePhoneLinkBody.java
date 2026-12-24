@@ -6,11 +6,11 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code POST /auth/oauth/google/phone} va
+ * Body của {@code POST /auth/oauth/google/phone} và
  * {@code /phone/resume}.
  *
- * <p>{@code lastName}/{@code firstName} bo trong duoc (nguoi dung co the chua
- * dien ten); Gson bo han truong null khoi JSON.
+ * <p>{@code lastName}/{@code firstName} bỏ trống được (người dùng có thể chưa
+ * điền tên); Gson bỏ hẳn trường null khỏi JSON.
  */
 public final class GooglePhoneLinkBody {
 
@@ -42,7 +42,7 @@ public final class GooglePhoneLinkBody {
         this.firstName = emptyToNull(firstName);
     }
 
-    /** Gan so dien thoai va (tuy chon) ten hien thi. */
+    /** Gắn số điện thoại và (tùy chọn) tên hiển thị. */
     @NonNull
     public static GooglePhoneLinkBody link(
             @NonNull String linkToken,
@@ -53,7 +53,7 @@ public final class GooglePhoneLinkBody {
         return new GooglePhoneLinkBody(linkToken, phoneNumber, lastName, firstName);
     }
 
-    /** Lay lai QR khi nguoi dung thoat giua luc quet ma. */
+    /** Lấy lại QR khi người dùng thoát giữa lúc quét mã. */
     @NonNull
     public static GooglePhoneLinkBody resume(@NonNull String linkToken) {
         return new GooglePhoneLinkBody(linkToken, null, null, null);

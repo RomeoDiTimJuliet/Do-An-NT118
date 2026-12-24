@@ -32,11 +32,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Man hinh dieu chinh / xoa su kien (module 6).
+ * Màn hình điều chỉnh / xóa sự kiện (module 6).
  *
- * <p>Nhan {@code eventId} tu arguments. Du lieu nhap (gio, kieu lap) nam trong
- * {@link SavedStateHandle} cua man hinh nay de khong mat khi mo man chon gio /
- * lap lai roi quay ve.
+ * <p>Nhận {@code eventId} từ arguments. Dữ liệu nhập (giờ, kiểu lặp) nằm trong
+ * {@link SavedStateHandle} của màn hình này để không mất khi mở màn chọn giờ /
+ * lặp lại rồi quay về.
  */
 public final class CalendarAdjustFragment extends BaseScreenFragment {
 
@@ -60,7 +60,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
     @Nullable
     private CalendarEvent event;
 
-    /** Ngay cua su kien, giu nguyen khi chi doi gio. */
+    /** Ngày của sự kiện, giữ nguyên khi chỉ đổi giờ. */
     private LocalDate day = LocalDate.now();
 
     public CalendarAdjustFragment() {
@@ -86,8 +86,8 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         event = repository.findById(eventId);
 
         if (event == null) {
-            // Su kien bi xoa tu noi khac (hoac mo man hinh bang deep link sai):
-            // bao ro va dong man hinh thay vi hien thi form rong kho hieu.
+            // Sự kiện bị xóa từ nơi khác (hoặc mở màn hình bằng deep link sai):
+            // báo rõ và đóng màn hình thay vì hiển thị form rỗng khó hiểu.
             Toast.makeText(requireContext(),
                     R.string.msg_calendar_event_not_found, Toast.LENGTH_SHORT).show();
             navController.popBackStack();
@@ -105,8 +105,8 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         renderRecurrence();
         renderReminder();
 
-        // Giu chu da sua khi mo man chon gio / lap lai roi quay ve: view bi huy
-        // nen khong the dua vao noi dung EditText con nguyen.
+        // Giữ chữ đã sửa khi mở màn chọn giờ / lặp lại rồi quay về: view bị hủy
+        // nên không thể dựa vào nội dung EditText còn nguyên.
         binding.etCalendarEventName.setOnFocusChangeListener((v, hasFocus) -> {
             if (!hasFocus) {
                 saveTextFields();
@@ -131,7 +131,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
 
     // ------------------------------------------------------------------ state
 
-    /** Lan dau mo man hinh: lay gio / kieu lap tu su kien that. */
+    /** Lần đầu mở màn hình: lấy giờ / kiểu lặp từ sự kiện thật. */
     private void initializeDraft() {
         if (event == null || handle.get(DRAFT_START) != null) {
             return;
@@ -145,8 +145,8 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         int endMinutes = end.getHour() * 60 + end.getMinute();
 
         if (endMinutes <= startMinutes) {
-            // Su kien vat qua nua dem: tren form chi hien thi gio, nen dat gio
-            // ket thuc = 23:59 de nguoi dung thay duoc va sua duoc.
+            // Sự kiện vắt qua nửa đêm: trên form chỉ hiển thị giờ, nên đặt giờ
+            // kết thúc = 23:59 để người dùng thấy được và sửa được.
             endMinutes = 23 * 60 + 59;
         }
 
@@ -170,7 +170,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
                 event.getReminderMinutes() == null ? NO_REMINDER : event.getReminderMinutes());
     }
 
-    /** Doc ket qua tu man lap lai, roi xoa key. */
+    /** Đọc kết quả từ màn lặp lại, rồi xóa key. */
     private void applyPickerResults() {
         String recurrence = handle.get(CalendarNavArgs.RESULT_RECURRENCE);
         if (recurrence != null) {
@@ -219,14 +219,14 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         binding.tvCalendarEndTimeValue.setText(formatMinutes(endMinutes()));
     }
 
-    /** Gia tri nhap dang do (neu co) thay vi gia tri goc cua su kien. */
+    /** Giá trị nhập dang dở (nếu có) thay vì giá trị gốc của sự kiện. */
     @NonNull
     private String draftText(@NonNull String key, @NonNull String fallback) {
         String value = handle.get(key);
         return value == null ? fallback : value;
     }
 
-    /** Cat ten / ghi chu vao {@link SavedStateHandle} truoc khi view bi huy. */
+    /** Cất tên / ghi chú vào {@link SavedStateHandle} trước khi view bị hủy. */
     private void saveTextFields() {
         if (binding == null) {
             return;
@@ -298,7 +298,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         binding.btnCalendarDelete.setOnClickListener(v -> confirmDelete(navController));
     }
 
-    /** Popup chon gio ngay tren man hinh nay; khong mo man hinh khac. */
+    /** Popup chọn giờ ngay trên màn hình này; không mở màn hình khác. */
     private void showTimeDialog(@NonNull String target) {
         boolean end = CalendarNavArgs.TIME_TARGET_END.equals(target);
 
@@ -325,7 +325,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         );
     }
 
-    /** Ngay bat dau chuoi lap do nguoi dung chon; khong bi day ra khoi qua khu. */
+    /** Ngày bắt đầu chuỗi lặp do người dùng chọn; không bị đẩy ra khỏi quá khứ. */
     @NonNull
     private LocalDate repeatStart() {
         Long value = handle.get(DRAFT_REPEAT_START);
@@ -334,7 +334,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
                 : LocalDate.ofEpochDay(value);
     }
 
-    /** Ngay ket thuc chuoi lap; null = khong ket thuc. */
+    /** Ngày kết thúc chuỗi lặp; null = không kết thúc. */
     @Nullable
     private LocalDate repeatEnd() {
         Long value = handle.get(DRAFT_REPEAT_END);
@@ -446,7 +446,7 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
         goBackToCalendar(navController);
     }
 
-    /** Hoi xac nhan roi xoa that, sau do ve man lich. */
+    /** Hỏi xác nhận rồi xóa thật, sau đó về màn lịch. */
     private void confirmDelete(@NonNull NavController navController) {
         if (event == null) {
             return;
@@ -471,9 +471,9 @@ public final class CalendarAdjustFragment extends BaseScreenFragment {
             events.getSavedStateHandle().set(CalendarNavArgs.RESULT_RELOAD, true);
         }
 
-        // Pop het cac man trung gian (man dieu chinh co the duoc mo tu man lich
-        // hoac tu man tao). PopBackStack() chi lui mot buoc, du cho luong thuong
-        // dung: lich -> dieu chinh -> (chon gio) -> lui ve.
+        // Pop hết các màn trung gian (màn điều chỉnh có thể được mở từ màn lịch
+        // hoặc từ màn tạo). PopBackStack() chỉ lùi một bước, đủ cho luồng thường
+        // dùng: lịch -> điều chỉnh -> (chọn giờ) -> lùi về.
         if (!navController.popBackStack(R.id.cl_calendar_events_root, false)) {
             navController.popBackStack();
         }

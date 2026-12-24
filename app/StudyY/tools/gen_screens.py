@@ -1,11 +1,11 @@
-"""Cau hinh noi man hinh: sinh Fragment class + nav graph + registry.
+"""Cấu hình nối màn hình: sinh Fragment class + nav graph + registry.
 
-Chay lai duoc nhieu lan (idempotent): noi dung file sinh ra duoc ghi de hoan
-toan, cac man hinh do nguoi viet tay (auth/home/study/statistics) khong bi dong
-toi.
+Chạy lại được nhiều lần (idempotent): nội dung file sinh ra được ghi đè hoàn
+toàn, các màn hình do người viết tay (auth/home/study/statistics) không bị động
+tới.
 
-Cach dung:
-    python gen_screens.py            # chi bao cao
+Cách dùng:
+    python gen_screens.py            # chỉ báo cáo
     python gen_screens.py --write    # ghi file
 """
 
@@ -40,10 +40,10 @@ MODULES = {
 }
 
 # ---------------------------------------------------------------------------
-# Man hinh: (spec_id, layout, module, ten hien thi)
+# Màn hình: (spec_id, layout, module, tên hiển thị)
 #
-# Chi liet ke man hinh THAT SU dieu huong duoc (page). Cac layout item/dialog
-# khong nam trong danh sach nay.
+# Chỉ liệt kê màn hình THẬT SỰ điều hướng được (page). Các layout item/dialog
+# không nằm trong danh sách này.
 # ---------------------------------------------------------------------------
 SCREENS = [
     # ---- 3. Flashcard -----------------------------------------------------
@@ -103,8 +103,8 @@ SCREENS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Route: view id -> spec id dich. Chi khai bao nut co y nghia dieu huong that.
-# Nut chua co man hinh dich se do BaseScreenFragment bo qua (khong gan listener).
+# Route: view id -> spec id đích. Chỉ khai báo nút có ý nghĩa điều hướng thật.
+# Nút chưa có màn hình đích sẽ do BaseScreenFragment bỏ qua (không gắn listener).
 # ---------------------------------------------------------------------------
 ROUTES = {
     "cl_flashcard_lib_root": [
@@ -205,8 +205,8 @@ ROUTES = {
     ],
 }
 
-# Man hinh co them route tu Home (khong nam trong file nay vi home da duoc
-# viet tay). Ghi de o day de ro rang:
+# Màn hình có thêm route từ Home (không nằm trong file này vì home đã được
+# viết tay). Ghi đè ở đây để rõ ràng:
 EXTRA_ROUTES_ON_EXISTING = {
     "cl_home_root": [
         ("btn_home_avatar", "sv_auth_profile_root"),
@@ -243,7 +243,7 @@ EXTRA_ROUTES_ON_EXISTING = {
     ],
 }
 
-# Man hinh da co Fragment viet tay -> khong sinh class moi
+# Màn hình đã có Fragment viết tay -> không sinh class mới
 EXISTING_CLASS = {
     "cl_home_root": "com.doan.studyy.features.home.ui.HomeFragment",
     "cl_home_view_all_root": "com.doan.studyy.features.home.ui.AllFragment",
@@ -283,7 +283,7 @@ def main():
     generated = []
     for sid, lay, mod, label in SCREENS:
         if sid in EXISTING_CLASS:
-            print(f"{sid:38s} {'(viet tay)':30s} {mod}")
+            print(f"{sid:38s} {'(viết tay)':30s} {mod}")
             continue
         pkg, graph, gfile = MODULES[mod]
         cls = class_name(lay)
@@ -294,19 +294,19 @@ def main():
             "pkg": pkg, "cls": cls, "fqcn": fqcn, "graph": graph, "gfile": gfile,
         })
 
-    print(f"\n{len(generated)} fragment se sinh, "
-          f"{len(SCREENS) - len(generated)} da co san")
+    print(f"\n{len(generated)} fragment sẽ sinh, "
+          f"{len(SCREENS) - len(generated)} đã có sẵn")
 
-    # ---- kiem tra moi layout ton tai
-    print("\n=== kiem tra layout")
+    # ---- kiểm tra mọi layout tồn tại
+    print("\n=== kiểm tra layout")
     missing = []
     for sid, lay, mod, label in SCREENS:
         if not os.path.isfile(os.path.join(LAYOUT, lay + ".xml")):
             missing.append(lay)
-    print("  thieu:", missing if missing else "khong")
+    print("  thiếu:", missing if missing else "không")
 
-    # ---- kiem tra id goc cua layout co trung voi spec id
-    print("=== kiem tra id goc")
+    # ---- kiểm tra id gốc của layout có trùng với spec id
+    print("=== kiểm tra id gốc")
     bad = []
     for sid, lay, mod, label in SCREENS:
         p = os.path.join(LAYOUT, lay + ".xml")
@@ -319,14 +319,14 @@ def main():
         if root != sid:
             bad.append((lay, root, sid))
     if bad:
-        print("  CAN SUA id goc:")
+        print("  CẦN SỬA id gốc:")
         for lay, root, sid in bad:
-            print(f"    {lay:44s} hien {root!s:34s} -> can {sid}")
+            print(f"    {lay:44s} hiện {root!s:34s} -> cần {sid}")
     else:
-        print("  tat ca dung")
+        print("  tất cả đúng")
 
     if not WRITE:
-        print("\n(chay lai voi --write de ghi file)")
+        print("\n(chạy lại với --write để ghi file)")
         return
 
     write_all(generated)
@@ -365,7 +365,7 @@ public final class {g["cls"]} extends BaseScreenFragment {{
     for g in generated:
         by_graph.setdefault(g["graph"], (g["gfile"], []))[1].append(g)
 
-    # them man hinh viet tay vao graph cua no
+    # thêm màn hình viết tay vào graph của nó
     MANUAL = {
         "cl_home_root": ("home_nav", "home_nav.xml", 2, "Trang chủ"),
         "cl_home_view_all_root": ("home_nav", "home_nav.xml", 2, "Tất cả tính năng"),
@@ -378,7 +378,7 @@ public final class {g["cls"]} extends BaseScreenFragment {{
 
 
 def write_graph(graph, gfile, items):
-    """Sinh nav graph. Man hinh dau tien la start destination."""
+    """Sinh nav graph. Màn hình đầu tiên là start destination."""
     frags = []
     for g in items:
         frags.append(f'''    <fragment
@@ -389,12 +389,12 @@ def write_graph(graph, gfile, items):
     body = "\n".join(frags)
     xml = f'''<?xml version="1.0" encoding="utf-8"?>
 <!--
-  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
-  danh sach man hinh trong SCREENS.
+  Sinh từ tools gen_screens.py — đừng sửa tay, chạy lại script sau khi đổi
+  danh sách màn hình trong SCREENS.
 
-  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
-  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
-  nen du lieu hien thi la mau tinh.
+  Mỗi màn hình là một fragment rỗng kế thừa BaseScreenFragment: layout lấy từ
+  assets/screen_registry.json, route cũng lấy từ đó. Module chưa có API backend
+  nên dữ liệu hiển thị là mẫu tĩnh.
 -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

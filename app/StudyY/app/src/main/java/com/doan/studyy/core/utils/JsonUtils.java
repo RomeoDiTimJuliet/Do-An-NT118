@@ -11,12 +11,12 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Tro giup doc JSON an toan.
+ * Trợ giúp đọc JSON an toàn.
  *
- * <p>{@code org.json} nem {@code JSONException} khi thieu field bat buoc va tra
- * {@code null} khi field ton tai nhung mang gia tri null. Backend StudyY co vai
- * field co the null that (vi du {@code email} voi tai khoan dang nhap bang so
- * dien thoai), nen cac ham o day phan biet ro hai truong hop do.
+ * <p>{@code org.json} ném {@code JSONException} khi thiếu field bắt buộc và trả
+ * {@code null} khi field tồn tại nhưng mang giá trị null. Backend StudyY có vài
+ * field có thể null thật (ví dụ {@code email} với tài khoản đăng nhập bằng số
+ * điện thoại), nên các hàm ở đây phân biệt rõ hai trường hợp đó.
  */
 public final class JsonUtils {
 
@@ -24,7 +24,7 @@ public final class JsonUtils {
         throw new AssertionError("No instance for JsonUtils");
     }
 
-    /** Chuoi hoac null neu field vang mat / mang gia tri null. */
+    /** Chuỗi hoặc null nếu field vắng mặt / mang giá trị null. */
     @Nullable
     public static String optStringOrNull(@NonNull JSONObject json, @NonNull String key) {
         if (!json.has(key) || json.isNull(key)) {
@@ -34,7 +34,7 @@ public final class JsonUtils {
         return value == null || value.isEmpty() ? null : value;
     }
 
-    /** Chuoi, tra ve {@code fallback} khi vang mat hoac null. */
+    /** Chuỗi, trả về {@code fallback} khi vắng mặt hoặc null. */
     @NonNull
     public static String optString(@NonNull JSONObject json, @NonNull String key, @NonNull String fallback) {
         String value = optStringOrNull(json, key);
@@ -58,13 +58,13 @@ public final class JsonUtils {
         return json.has(key) && !json.isNull(key) ? json.optBoolean(key, fallback) : fallback;
     }
 
-    /** Object con, hoac null neu vang mat / null. */
+    /** Object con, hoặc null nếu vắng mặt / null. */
     @Nullable
     public static JSONObject optObject(@NonNull JSONObject json, @NonNull String key) {
         return json.has(key) && !json.isNull(key) ? json.optJSONObject(key) : null;
     }
 
-    /** Mang chuoi; mang rong neu vang mat. */
+    /** Mảng chuỗi; mảng rỗng nếu vắng mặt. */
     @NonNull
     public static List<String> optStringList(@NonNull JSONObject json, @NonNull String key) {
         JSONArray array = json.has(key) && !json.isNull(key) ? json.optJSONArray(key) : null;

@@ -1,10 +1,10 @@
-"""Mo rong screen_registry.json voi cac man hinh moi + route.
+"""Mở rộng screen_registry.json với các màn hình mới + route.
 
-Giu nguyen 21 spec cu (ScreenRegistryTest khoa con so 21 -> se cap nhat test
-sau). Them spec cho cac man hinh vua sinh, va route cho ca man hinh cu.
+Giữ nguyên 21 spec cũ (ScreenRegistryTest khóa con số 21 -> sẽ cập nhật test
+sau). Thêm spec cho các màn hình vừa sinh, và route cho cả màn hình cũ.
 
-Cach dung:
-    python gen_registry.py           # bao cao
+Cách dùng:
+    python gen_registry.py           # báo cáo
     python gen_registry.py --write   # ghi file
 """
 
@@ -21,7 +21,7 @@ WRITE = "--write" in sys.argv
 sys.path.insert(0, r"D:\temp\fe-connect\app\StudyY\tools")
 from gen_screens import SCREENS, ROUTES, EXTRA_ROUTES_ON_EXISTING, EXISTING_CLASS, MODULES
 
-# spec id -> (ten hien thi day du, primary)
+# spec id -> (tên hiển thị đầy đủ, primary)
 NAMES = {sid: label for sid, lay, mod, label in SCREENS}
 
 
@@ -48,7 +48,7 @@ def build():
         }
         added += 1
 
-    # route: gop voi route da co, khong ghi de route cu cung view
+    # route: gộp với route đã có, không ghi đè route cũ cùng view
     route_changed = 0
     for sid, pairs in ROUTES.items():
         if sid not in by_id:
@@ -93,12 +93,12 @@ def build():
 def main():
     data, added, route_changed = build()
 
-    print(f"spec cu: 21")
-    print(f"spec moi: {added}")
-    print(f"tong   : {len(data)}")
-    print(f"route moi: {route_changed}")
+    print(f"spec cũ: 21")
+    print(f"spec mới: {added}")
+    print(f"tổng   : {len(data)}")
+    print(f"route mới: {route_changed}")
 
-    # kiem tra target co ton tai
+    # kiểm tra target có tồn tại
     ids = {s["id"] for s in data}
     bad = []
     for s in data:
@@ -106,17 +106,17 @@ def main():
             t = r.get("target") or ""
             if r["action"] == "navigate" and t and t not in ids:
                 bad.append((s["id"], r["view"], t))
-    print(f"\ntarget khong ton tai: {len(bad)}")
+    print(f"\ntarget không tồn tại: {len(bad)}")
     for sid, view, t in bad:
         print(f"  {sid} / {view} -> {t}")
 
     if not WRITE:
-        print("\n(chay lai voi --write)")
+        print("\n(chạy lại với --write)")
         return
 
     io.open(ASSET, "w", encoding="utf-8", newline="\n").write(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    print(f"\nda ghi {ASSET}")
+    print(f"\nđã ghi {ASSET}")
 
 
 if __name__ == "__main__":

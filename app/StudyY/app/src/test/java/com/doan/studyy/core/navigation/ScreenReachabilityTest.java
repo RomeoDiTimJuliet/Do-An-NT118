@@ -73,7 +73,7 @@ public final class ScreenReachabilityTest {
             allIds.add(screens.getJSONObject(i).getString("id"));
         }
 
-        // Nguon 1+2: route trong registry va tab bar
+        // Nguồn 1+2: route trong registry và tab bar
         Map<String, Set<String>> incoming = new HashMap<>();
         for (String id : allIds) {
             incoming.put(id, new LinkedHashSet<>());
@@ -109,11 +109,11 @@ public final class ScreenReachabilityTest {
             }
         }
 
-        // Nguon 3: R.id.* xuat hien trong code (luong dieu huong bang lap trinh).
+        // Nguồn 3: R.id.* xuất hiện trong code (luồng điều hướng bằng lập trình).
         //
-        // Quet ca thu muc java, khong loc theo tu khoa: lan dau tien chi quet
-        // file co chu "navigate" nen bo sot cac man hinh duoc mo qua helper
-        // goTo() nam o file khac.
+        // Quét cả thư mục java, không lọc theo từ khóa: lần đầu tiên chỉ quét
+        // file có chữ "navigate" nên bỏ sót các màn hình được mở qua helper
+        // goTo() nằm ở file khác.
         Set<String> usedInCode = collectIdsUsedInCode();
 
         List<String> orphans = new ArrayList<>();

@@ -5,10 +5,10 @@ import androidx.annotation.NonNull;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
- * Man hinh tong ket sau khi ket thuc phien.
+ * Màn hình tổng kết sau khi kết thúc phiên.
  *
- * <p>Chi doc so giay server da chot ({@code totalActiveSeconds}); khong tick
- * them, vi phien da ket thuc.
+ * <p>Chỉ đọc số giây server đã chốt ({@code totalActiveSeconds}); không tick
+ * thêm, vì phiên đã kết thúc.
  */
 public final class SummaryViewModel extends StudyViewModel {
 
@@ -20,7 +20,7 @@ public final class SummaryViewModel extends StudyViewModel {
         super(controller);
     }
 
-    /** Dung dong ho/heartbeat khi da ket thuc. */
+    /** Dừng đồng hồ/heartbeat khi đã kết thúc. */
     public void settleAfterFinish() {
         stopTimers();
     }

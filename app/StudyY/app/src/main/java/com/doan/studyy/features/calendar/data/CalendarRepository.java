@@ -19,15 +19,15 @@ import java.util.List;
 import com.doan.studyy.data.model.ScheduleEventRemote;
 
 /**
- * Kho su kien lich luu offline trong {@code SharedPreferences}.
+ * Kho sự kiện lịch lưu offline trong {@code SharedPreferences}.
  *
- * <p>Du lieu la mot mang JSON trong file {@code studyy_calendar}, key
- * {@code events}. Moi thao tac doc/ghi deu {@code synchronized} tren cung mot
- * khoa, va moi lan ghi deu doc lai danh sach hien tai truoc khi sua, nen hai
- * man hinh cung luu mot luc khong ghi de mat su kien cua nhau.
+ * <p>Dữ liệu là một mảng JSON trong file {@code studyy_calendar}, key
+ * {@code events}. Mọi thao tác đọc/ghi đều {@code synchronized} trên cùng một
+ * khóa, và mỗi lần ghi đều đọc lại danh sách hiện tại trước khi sửa, nên hai
+ * màn hình cùng lưu một lúc không ghi đè mất sự kiện của nhau.
  *
- * <p>Khong dung Room/DB: module chi can mot danh sach nho, va project chua co
- * annotation processor nao.
+ * <p>Không dùng Room/DB: module chỉ cần một danh sách nhỏ, và project chưa có
+ * annotation processor nào.
  */
 public final class CalendarRepository {
 
@@ -49,9 +49,9 @@ public final class CalendarRepository {
     }
 
     /**
-     * Instance dung chung, tu khoi tao lan dau.
+     * Instance dùng chung, tự khởi tạo lần đầu.
      *
-     * <p>Goi tu Fragment/ViewModel voi {@code requireContext().getApplicationContext()}.
+     * <p>Gọi từ Fragment/ViewModel với {@code requireContext().getApplicationContext()}.
      */
     @NonNull
     public static CalendarRepository get(@NonNull Context context) {
@@ -73,9 +73,9 @@ public final class CalendarRepository {
     }
 
     /**
-     * Instance da duoc khoi tao truoc do.
+     * Instance đã được khởi tạo trước đó.
      *
-     * @throws IllegalStateException neu chua ai goi {@link #get(Context)}
+     * @throws IllegalStateException nếu chưa ai gọi {@link #get(Context)}
      */
     @NonNull
     public static CalendarRepository get() {
@@ -88,7 +88,7 @@ public final class CalendarRepository {
         return current;
     }
 
-    /** Tat ca su kien, sap xep theo gio bat dau tang dan. */
+    /** Tất cả sự kiện, sắp xếp theo giờ bắt đầu tăng dần. */
     @NonNull
     public List<CalendarEvent> getAll() {
         synchronized (LOCK) {
@@ -97,17 +97,17 @@ public final class CalendarRepository {
     }
 
     /**
-     * Su kien dien ra trong {@code day}, da doi sang dung ngay do.
+     * Sự kiện diễn ra trong {@code day}, đã đổi sang đúng ngày đó.
      *
-     * <p>Su kien lap duoc nhan ban: ban sao giu nguyen id nen bam vao van mo duoc
-     * su kien goc o man dieu chinh.
+     * <p>Sự kiện lặp được nhân bản: bản sao giữ nguyên id nên bấm vào vẫn mở được
+     * sự kiện gốc ở màn điều chỉnh.
      */
     @NonNull
     public List<CalendarEvent> getForDay(@NonNull LocalDate day) {
         return getForDay(day, ZoneId.systemDefault());
     }
 
-    /** Nhu {@link #getForDay(LocalDate)} nhung chi dinh mui gio (dung trong test). */
+    /** Như {@link #getForDay(LocalDate)} nhưng chỉ định múi giờ (dùng trong test). */
     @NonNull
     public List<CalendarEvent> getForDay(@NonNull LocalDate day, @NonNull ZoneId zone) {
         List<CalendarEvent> result = new ArrayList<>();
@@ -125,9 +125,9 @@ public final class CalendarRepository {
     }
 
     /**
-     * Danh sach ngay (trong thang) co it nhat mot su kien.
+     * Danh sách ngày (trong tháng) có ít nhất một sự kiện.
      *
-     * <p>Dung cho luoi thang: chi can biet ngay nao to sang, khong can su kien.
+     * <p>Dùng cho lưới tháng: chỉ cần biết ngày nào tô sáng, không cần sự kiện.
      */
     @NonNull
     public List<LocalDate> getDaysWithEvents(@NonNull LocalDate from, @NonNull LocalDate to) {
@@ -153,7 +153,7 @@ public final class CalendarRepository {
         return days;
     }
 
-    /** True khi ngay do co it nhat mot su kien. */
+    /** True khi ngày đó có ít nhất một sự kiện. */
     public boolean hasEventOn(@NonNull LocalDate day) {
         synchronized (LOCK) {
             for (CalendarEvent event : readAll()) {
@@ -167,9 +167,9 @@ public final class CalendarRepository {
     }
 
     /**
-     * Chen moi hoac cap nhat theo id.
+     * Chèn mới hoặc cập nhật theo id.
      *
-     * @return chinh doi tuong vua luu (id duoc sinh neu thieu)
+     * @return chính đối tượng vừa lưu (id được sinh nếu thiếu)
      */
     @NonNull
     public CalendarEvent save(@NonNull CalendarEvent event) {
@@ -205,9 +205,9 @@ public final class CalendarRepository {
     }
 
     /**
-     * Gop su kien doc tu lich thiet bi: them moi, cap nhat noi dung, va go su
-     * kien da bi xoa tren may. Su kien do app tao (chua co deviceEventId) khong bi dong toi.
-     * Chay o luong nen cua {@link DeviceCalendarSync}.
+     * Gộp sự kiện đọc từ lịch thiết bị: thêm mới, cập nhật nội dung, và gỡ sự
+     * kiện đã bị xóa trên máy. Sự kiện do app tạo (chưa có deviceEventId) không bị động tới.
+     * Chạy ở luồng nền của {@link DeviceCalendarSync}.
      */
     void mergeDeviceEvents(@NonNull List<CalendarEvent> device) {
         List<CalendarEvent> changed = new ArrayList<>();
@@ -226,7 +226,7 @@ public final class CalendarRepository {
                 }
                 seen.add(deviceId);
 
-                // Kiem tra trong khoa: nguoi dung co the vua xoa su kien nay.
+                // Kiểm tra trong khóa: người dùng có thể vừa xóa sự kiện này.
                 if (DeviceCalendarSync.isPendingDelete(deviceId)) {
                     continue;
                 }
@@ -249,7 +249,7 @@ public final class CalendarRepository {
                     continue;
                 } else if (differs(local, incoming)) {
                     if (incoming.isLocalOnly() && !local.isLocalOnly()) {
-                        // Vua doi sang rieng tu: go ban da gui len server.
+                        // Vừa đổi sang riêng tư: gỡ bản đã gửi lên server.
                         becamePrivate.add(deviceId);
                     }
                     local.setLocalOnly(incoming.isLocalOnly());
@@ -266,7 +266,7 @@ public final class CalendarRepository {
                 }
             }
 
-            // Doc bi cat o MAX_EVENTS hoac ngoai cua so LOOKBACK thi khong the ket luan "da xoa".
+            // Đọc bị cắt ở MAX_EVENTS hoặc ngoài cửa sổ LOOKBACK thì không thể kết luận "đã xóa".
             if (device.size() < DeviceCalendar.MAX_EVENTS) {
                 long cutoff = System.currentTimeMillis() - DeviceCalendar.LOOKBACK_MILLIS;
                 for (int i = events.size() - 1; i >= 0; i--) {
@@ -317,7 +317,7 @@ public final class CalendarRepository {
         pushDevice(deviceBatch, deletedExternalIds);
     }
 
-    /** Dong bo lich thiet bi len server dang bat (mac dinh tat). */
+    /** Đồng bộ lịch thiết bị lên server đang bật (mặc định tắt). */
     public boolean isDeviceSyncEnabled() {
         return prefs.getBoolean(KEY_SYNC_DEVICE, false);
     }
@@ -393,10 +393,10 @@ public final class CalendarRepository {
     }
 
     /**
-     * Bat/tat gui su kien nhap tu lich thiet bi len server.
+     * Bật/tắt gửi sự kiện nhập từ lịch thiết bị lên server.
      *
-     * <p>Bat: gui ngay cac su kien dang co. Tat: go chung khoi server de du
-     * lieu da gui khong nam lai ngoai y muon.
+     * <p>Bật: gửi ngay các sự kiện đang có. Tắt: gỡ chúng khỏi server để dữ
+     * liệu đã gửi không nằm lại ngoài ý muốn.
      */
     public void setDeviceSyncEnabled(boolean enabled) {
         List<CalendarEvent> deviceEvents = new ArrayList<>();
@@ -422,8 +422,8 @@ public final class CalendarRepository {
     }
 
     /**
-     * Gui su kien nhap tu may. Chi gui khi nguoi dung da bat dong bo va bo qua
-     * su kien rieng tu; yeu cau xoa luon duoc gui (xoa tren server khong ro ri gi).
+     * Gửi sự kiện nhập từ máy. Chỉ gửi khi người dùng đã bật đồng bộ và bỏ qua
+     * sự kiện riêng tư; yêu cầu xóa luôn được gửi (xóa trên server không rò rỉ gì).
      */
     private void pushDevice(@NonNull List<CalendarEvent> events, @NonNull List<String> deleted) {
         List<CalendarEvent> allowed = new ArrayList<>();
@@ -437,13 +437,13 @@ public final class CalendarRepository {
         CalendarSync.syncDevice(allowed, deleted, null);
     }
 
-    /** Gan id su kien tren lich may cho su kien vua duoc ghi xuong may. */
+    /** Gắn id sự kiện trên lịch máy cho sự kiện vừa được ghi xuống máy. */
     void linkDevice(@NonNull String id, @NonNull String deviceEventId) {
         synchronized (LOCK) {
             List<CalendarEvent> events = readAll();
             int index = indexOf(events, id);
             if (index < 0) {
-                // Da bi xoa trong luc dang ghi xuong may: go ban vua tao tren may.
+                // Đã bị xóa trong lúc đang ghi xuống máy: gỡ bản vừa tạo trên máy.
                 DeviceCalendarSync.mirrorDelete(appContext, deviceEventId);
                 return;
             }
@@ -464,7 +464,7 @@ public final class CalendarRepository {
                 || !java.util.Objects.equals(a.getRepeatUntil(), b.getRepeatUntil());
     }
 
-    /** Xoa theo id; khong lam gi neu id khong ton tai. */
+    /** Xóa theo id; không làm gì nếu id không tồn tại. */
     public void delete(@Nullable String id) {
         if (id == null || id.isEmpty()) {
             return;
@@ -492,7 +492,7 @@ public final class CalendarRepository {
         DeviceCalendarSync.mirrorDelete(appContext, deviceEventId);
     }
 
-    /** Su kien goc theo id, null neu khong con. */
+    /** Sự kiện gốc theo id, null nếu không còn. */
     @Nullable
     public CalendarEvent findById(@Nullable String id) {
         if (id == null || id.isEmpty()) {
@@ -509,7 +509,7 @@ public final class CalendarRepository {
         return null;
     }
 
-    /** Xoa sach, chi dung cho test/debug. */
+    /** Xóa sạch, chỉ dùng cho test/debug. */
     public void clear() {
         synchronized (LOCK) {
             prefs.edit().remove(KEY_EVENTS).apply();
@@ -517,11 +517,11 @@ public final class CalendarRepository {
         }
     }
 
-    // ---------------------------------------------------------------- noi bo
+    // ---------------------------------------------------------------- nội bộ
 
     /**
-     * Doc toan bo tu prefs. Khong bao gio nem: JSON hong bi coi la rong de
-     * nguoi dung van mo duoc man hinh lich thay vi app crash.
+     * Đọc toàn bộ từ prefs. Không bao giờ ném: JSON hỏng bị coi là rỗng để
+     * người dùng vẫn mở được màn hình lịch thay vì app crash.
      */
     @NonNull
     private List<CalendarEvent> readAll() {
@@ -547,8 +547,8 @@ public final class CalendarRepository {
             }
             return cleaned;
         } catch (RuntimeException e) {
-            // JsonSyntaxException cung la RuntimeException: mot lan sua tay vao
-            // file prefs khong duoc lam app khong mo duoc man hinh lich.
+            // JsonSyntaxException cũng là RuntimeException: một lần sửa tay vào
+            // file prefs không được làm app không mở được màn hình lịch.
             return new ArrayList<>();
         }
     }

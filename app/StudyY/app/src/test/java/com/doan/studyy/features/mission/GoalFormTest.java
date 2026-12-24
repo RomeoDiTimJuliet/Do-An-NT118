@@ -11,7 +11,7 @@ import com.doan.studyy.features.mission.data.GoalForm;
 
 import org.junit.Test;
 
-/** Luat nhap form Muc tieu: don vi mac dinh la phut, o chi nhan so, khop gioi han backend. */
+/** Luật nhập form Mục tiêu: đơn vị mặc định là phút, ô chỉ nhận số, khớp giới hạn backend. */
 public class GoalFormTest {
 
     @Test
@@ -50,7 +50,7 @@ public class GoalFormTest {
 
         GoalForm.Result self = GoalForm.validate(StudyActivityType.OUTSIDE_STUDY, "30", "25");
         assertTrue(self.isOk());
-        assertEquals("so luong bi bo qua voi tu hoc", 0, self.getTargetCount());
+        assertEquals("số lượng bị bỏ qua với tự học", 0, self.getTargetCount());
     }
 
     @Test
@@ -61,7 +61,7 @@ public class GoalFormTest {
         assertEquals(20, countOnly.getTargetCount());
 
         assertTrue(GoalForm.validate(StudyActivityType.TEST, "45", "").isOk());
-        assertFalse("can it nhat mot muc tieu", GoalForm.validate(StudyActivityType.TEST, "", "").isOk());
+        assertFalse("cần ít nhất một mục tiêu", GoalForm.validate(StudyActivityType.TEST, "", "").isOk());
         assertFalse(GoalForm.validate(StudyActivityType.TEST, "0", "0").isOk());
     }
 
@@ -73,7 +73,7 @@ public class GoalFormTest {
 
     @Test
     public void groupStudyIsNeverAllowed() {
-        // Backend: "Khong dat muc tieu cho hoc nhom".
+        // Backend: "Không đặt mục tiêu cho học nhóm".
         assertFalse(GoalForm.validate(StudyActivityType.GROUP_STUDY, "30", "").isOk());
         assertNull(GoalForm.validate(StudyActivityType.FLASHCARD, "30", "").getError());
     }

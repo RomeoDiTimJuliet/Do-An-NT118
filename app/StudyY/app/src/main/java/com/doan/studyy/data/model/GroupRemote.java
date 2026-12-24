@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Mot nhom hoc, khop {@code GroupView} cua Group service. */
+/** Một nhóm học, khớp {@code GroupView} của Group service. */
 public final class GroupRemote {
 
     public static final String OWNER = "OWNER";
@@ -13,7 +13,7 @@ public final class GroupRemote {
     @SerializedName("id")
     private long id;
 
-    /** Chi co khi minh la thanh vien. */
+    /** Chỉ có khi mình là thành viên. */
     @SerializedName("code")
     @Nullable
     private String code;

@@ -4,12 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/**
- * Body cua {@code POST /auth/password/reset}.
- *
- * @param code ma 6 so trong Google Authenticator **hoac** mot ma khoi phuc
- *             ({@code XXXXX-XXXXX})
- */
+/** Body của {@code POST /auth/password/reset}. */
 public final class ResetPasswordBody {
 
     @SerializedName("phoneNumber")
@@ -28,6 +23,12 @@ public final class ResetPasswordBody {
     @NonNull
     private final String confirmPassword;
 
+    /**
+     * Tạo dữ liệu đặt lại mật khẩu.
+     *
+     * @param code mã 6 số trong Google Authenticator <strong>hoặc</strong> một mã khôi phục
+     *             ({@code XXXXX-XXXXX})
+     */
     public ResetPasswordBody(
             @NonNull String phoneNumber,
             @NonNull String code,

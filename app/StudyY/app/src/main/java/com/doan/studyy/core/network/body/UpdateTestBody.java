@@ -5,8 +5,8 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code PATCH /tests/{id}} ({@code UpdateTestRequest}).
- * Truong {@code null} duoc {@code GsonFactory} bo qua khi serialize de ho tro cap nhat tung phan.
+ * Body của {@code PATCH /tests/{id}} ({@code UpdateTestRequest}).
+ * Trường {@code null} được {@code GsonFactory} bỏ qua khi serialize để hỗ trợ cập nhật từng phần.
  */
 public final class UpdateTestBody {
 
@@ -50,7 +50,7 @@ public final class UpdateTestBody {
             @Nullable Boolean shuffleAnswers,
             @Nullable Boolean showResults
     ) {
-        // Server bat 1..N ky tu; chuoi rong phai coi la "khong sua" (null), khong gui len.
+        // Server bắt 1..N ký tự; chuỗi rỗng phải coi là "không sửa" (null), không gửi lên.
         this.title = blankToNull(title);
         this.description = blankToNull(description);
         this.durationSeconds = durationSeconds;

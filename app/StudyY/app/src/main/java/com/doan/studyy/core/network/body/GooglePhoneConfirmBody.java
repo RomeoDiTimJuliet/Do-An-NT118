@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /auth/oauth/google/phone/confirm}. */
+/** Body của {@code POST /auth/oauth/google/phone/confirm}. */
 public final class GooglePhoneConfirmBody {
 
     @SerializedName("linkToken")

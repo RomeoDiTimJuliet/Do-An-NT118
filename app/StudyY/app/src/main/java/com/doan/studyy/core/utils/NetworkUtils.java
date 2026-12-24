@@ -11,10 +11,10 @@ import androidx.annotation.Nullable;
 import com.doan.studyy.core.network.ApiException;
 
 /**
- * Kiem tra thiet bi co mang truoc khi goi API, de bao loi som va ro rang
- * thay vi de OkHttp nem {@code UnknownHostException}.
+ * Kiểm tra thiết bị có mạng trước khi gọi API, để báo lỗi sớm và rõ ràng
+ * thay vì để OkHttp ném {@code UnknownHostException}.
  *
- * <p>Can quyen {@code ACCESS_NETWORK_STATE} — da khai bao trong manifest.
+ * <p>Cần quyền {@code ACCESS_NETWORK_STATE} — đã khai báo trong manifest.
  */
 public final class NetworkUtils {
 
@@ -22,7 +22,7 @@ public final class NetworkUtils {
         throw new AssertionError("No instance for NetworkUtils");
     }
 
-    /** True neu thiet bi dang co ket noi mang dung duoc. */
+    /** True nếu thiết bị đang có kết nối mạng dùng được. */
     public static boolean isConnected(@Nullable Context context) {
         if (context == null) {
             return false;
@@ -30,12 +30,12 @@ public final class NetworkUtils {
         ConnectivityManager manager = (ConnectivityManager) context.getApplicationContext()
                 .getSystemService(Context.CONNECTIVITY_SERVICE);
         if (manager == null) {
-            // Khong lay duoc service thi khong the ket luan la mat mang;
-            // de request tu thu va bao loi chinh xac hon.
+            // Không lấy được service thì không thể kết luận là mất mạng;
+            // để request tự thử và báo lỗi chính xác hơn.
             return true;
         }
 
-        // minSdk = 24 nen luon co API Network-capability.
+        // minSdk = 24 nên luôn có API Network-capability.
         Network network = manager.getActiveNetwork();
         if (network == null) {
             return false;
@@ -47,8 +47,8 @@ public final class NetworkUtils {
     }
 
     /**
-     * Nem {@link ApiException} loai {@code NETWORK} ngay neu mat mang.
-     * Dung o dau moi request de UI bao loi tuc thi.
+     * Ném {@link ApiException} loại {@code NETWORK} ngay nếu mất mạng.
+     * Dùng ở đầu mỗi request để UI báo lỗi tức thì.
      */
     public static void requireConnection(@Nullable Context context) throws ApiException {
         if (!isConnected(context)) {
@@ -60,7 +60,7 @@ public final class NetworkUtils {
         }
     }
 
-    /** Mo ta loai ket noi hien tai, dung cho log chan doan. */
+    /** Mô tả loại kết nối hiện tại, dùng cho log chẩn đoán. */
     @NonNull
     public static String describe(@Nullable Context context) {
         if (context == null) {

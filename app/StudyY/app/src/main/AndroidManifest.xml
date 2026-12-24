@@ -5,17 +5,17 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- Phong goi: liet ke va chon loa/tai nghe Bluetooth (Android 12+ can quyen nay luc chay). -->
+    <!-- Phòng gọi: liệt kê và chọn loa/tai nghe Bluetooth (Android 12+ cần quyền này lúc chạy). -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
-    <!-- Lich: doc/ghi lich cua thiet bi (xin luc chay trong man hinh Lich). -->
+    <!-- Lịch: đọc/ghi lịch của thiết bị (xin lúc chạy trong màn hình Lịch). -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
 
     <!--
-        Hoc ngoai app: che phan tren dien thoai = dang hoc (co che giong cuoc
-        goi). Khi cam bien tien lai bi che, he dieu hanh tat man hinh; tien
-        trinh phai song tiep de doc cam bien va gui heartbeat.
+        Học ngoài app: che phần trên điện thoại = đang học (cơ chế giống cuộc
+        gọi). Khi cảm biến tiệm cận bị che, hệ điều hành tắt màn hình; tiến
+        trình phải sống tiếp để đọc cảm biến và gửi heartbeat.
     -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -27,8 +27,8 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!--
-        Khong bat buoc: may khong co cam bien tien lai van cai duoc (dung gia
-        toc ke du phong, hoac chi bam tay).
+        Không bắt buộc: máy không có cảm biến tiệm cận vẫn cài được (dùng gia
+        tốc kế dự phòng, hoặc chỉ bấm tay).
     -->
     <uses-feature
         android:name="android.hardware.sensor.proximity"

@@ -2,7 +2,7 @@ package com.doan.studyy.core.network.body;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code PUT /attempts/{id}/answer} ({@code SaveAnswerRequest}). */
+/** Body của {@code PUT /attempts/{id}/answer} ({@code SaveAnswerRequest}). */
 public final class SaveAnswerBody {
 
     @SerializedName("questionId")

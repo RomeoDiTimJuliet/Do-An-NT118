@@ -7,18 +7,18 @@ import com.google.gson.annotations.SerializedName;
 /**
  * Khuôn dạng (Envelope) Response chung mà Backend trả về: {success, message, data}.
  *
- * Mọi endpoint từ Backend (bất kể thành công hay thất bại) đều được thiết kế trả về 
+ * <p>Mọi endpoint từ Backend (bất kể thành công hay thất bại) đều được thiết kế trả về
  * đúng chuẩn JSON này. Nhờ vậy, App chỉ cần tạo đúng một class này để đón toàn bộ dữ liệu.
- * Trong thư viện Retrofit + Gson, lớp này sẽ giúp tự động bóc tách phần `data` thành các Model (ví dụ: User, Session...).
+ * Trong thư viện Retrofit + Gson, lớp này sẽ giúp tự động bóc tách phần {@code data} thành các Model (ví dụ: User, Session...).
  *
- * Lưu ý quan trọng: 
- * Biến `success` bên trong JSON và Mã trạng thái HTTP (HTTP status) là hai thứ HOÀN TOÀN ĐỘC LẬP.
- * Backend có thể trả về HTTP 200 OK nhưng `success = false` (gọi là Lỗi Nghiệp Vụ - Business Error).
- * Ngược lại, những lỗi như HTTP 400 Bad Request cũng sẽ đi kèm vỏ bọc chuẩn này để App đọc được `message`
+ * <p>Lưu ý quan trọng:
+ * Biến {@code success} bên trong JSON và Mã trạng thái HTTP (HTTP status) là hai thứ HOÀN TOÀN ĐỘC LẬP.
+ * Backend có thể trả về HTTP 200 OK nhưng {@code success = false} (gọi là Lỗi Nghiệp Vụ - Business Error).
+ * Ngược lại, những lỗi như HTTP 400 Bad Request cũng sẽ đi kèm vỏ bọc chuẩn này để App đọc được {@code message}
  * và hiển thị lỗi tiếng Việt thân thiện lên màn hình.
  * Đó là lý do tại sao ở tầng Network (file ApiClient) phải kiểm tra thủ công cả 2 cờ này.
  *
- * @param <T> Kiểu dữ liệu thật sự nằm trong trường `data`.
+ * @param <T> Kiểu dữ liệu thật sự nằm trong trường {@code data}.
  */
 public final class ApiResponse<T> {
 

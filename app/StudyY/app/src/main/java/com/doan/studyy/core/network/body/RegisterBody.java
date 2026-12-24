@@ -5,11 +5,11 @@ import androidx.annotation.NonNull;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code POST /auth/register}.
+ * Body của {@code POST /auth/register}.
  *
- * <p>{@code email} la BAT BUOC tu backend v0.6: no vua la dinh danh dang nhap
- * thu hai, vua de hien thi. Email khong duoc xac minh bang OTP (he thong
- * khong cau hinh SMTP), nhung thieu no thi backend tra 400.
+ * <p>{@code email} là BẮT BUỘC từ backend v0.6: nó vừa là định danh đăng nhập
+ * thứ hai, vừa để hiển thị. Email không được xác minh bằng OTP (hệ thống
+ * không cấu hình SMTP), nhưng thiếu nó thì backend trả 400.
  */
 public final class RegisterBody {
 

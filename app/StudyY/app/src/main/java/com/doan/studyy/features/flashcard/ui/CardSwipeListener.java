@@ -11,9 +11,9 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 
 /**
- * Cu chi tren the hoc: cham nhe thi {@link View#performClick()} (lat the), keo
- * sang phai/trai qua nguong thi the bay ra va bao "da thuoc" ({@code true}) hoac
- * "chua thuoc" ({@code false}). Dung chung cho ca hai mat.
+ * Cử chỉ trên thẻ học: chạm nhẹ thì {@link View#performClick()} (lật thẻ), kéo
+ * sang phải/trái qua ngưỡng thì thẻ bay ra và báo "đã thuộc" ({@code true}) hoặc
+ * "chưa thuộc" ({@code false}). Dùng chung cho cả hai mặt.
  */
 final class CardSwipeListener implements View.OnTouchListener {
 

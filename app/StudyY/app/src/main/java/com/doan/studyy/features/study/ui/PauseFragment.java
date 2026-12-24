@@ -16,10 +16,10 @@ import com.doan.studyy.databinding.S08StudyoutPauseFragmentBinding;
 import com.doan.studyy.features.study.viewmodel.PauseViewModel;
 
 /**
- * Man hinh 4/5: nguoi dung vua nhac may len, dong ho dung yen.
+ * Màn hình 4/5: người dùng vừa nhấc máy lên, đồng hồ đứng yên.
  *
- * <p>Che cam bien lai thi tiep tuc tinh gio; bam "Kết thúc học ngoài app" thi
- * chot phien va sang man hinh tong ket.
+ * <p>Che cảm biến lại thì tiếp tục tính giờ; bấm "Kết thúc học ngoài app" thì
+ * chốt phiên và sang màn hình tổng kết.
  */
 public final class PauseFragment extends StudyFragment {
 
@@ -39,7 +39,7 @@ public final class PauseFragment extends StudyFragment {
 
         binding.tvStudyoutPauseTimer.setText(DurationFormat.clock(0L));
 
-        // Tam dung thi khong tick: hien dung so giay server da chot.
+        // Tạm dừng thì không tick: hiện đúng số giây server đã chốt.
         viewModel.getDisplaySeconds().observe(getViewLifecycleOwner(), seconds ->
                 binding.tvStudyoutPauseTimer.setText(
                         DurationFormat.clock(seconds == null ? 0L : seconds)));
@@ -52,7 +52,7 @@ public final class PauseFragment extends StudyFragment {
             }
             navigating = true;
             viewModel.finish();
-            // Man hinh tong ket se mo khi server tra COMPLETED
+            // Màn hình tổng kết sẽ mở khi server trả COMPLETED
             // ({@link #destinationForStatus}).
         });
 
@@ -63,8 +63,8 @@ public final class PauseFragment extends StudyFragment {
                 new OnBackPressedCallback(true) {
                     @Override
                     public void handleOnBackPressed() {
-                        // Back khi dang tam dung phai thoat han luong: quay ve
-                        // man hinh "dang hoc" se hien dong ho dung yen, vo nghia.
+                        // Back khi đang tạm dừng phải thoát hẳn luồng: quay về
+                        // màn hình "đang học" sẽ hiện đồng hồ đứng yên, vô nghĩa.
                         exitToHome();
                     }
                 }
@@ -81,7 +81,7 @@ public final class PauseFragment extends StudyFragment {
     @Override
     protected int destinationForStatus(@NonNull StudySessionStatus status) {
         if (status.isCounting()) {
-            // Che cam bien lai: tiep tuc tinh gio.
+            // Che cảm biến lại: tiếp tục tính giờ.
             return R.id.cl_studyout_studying_root;
         }
         if (status == StudySessionStatus.COMPLETED

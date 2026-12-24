@@ -15,21 +15,21 @@ import com.doan.studyy.data.repository.AuthRepository;
 import com.doan.studyy.features.auth.data.PendingVerification;
 
 /**
- * Xac minh so dien thoai ngay sau khi dang ky.
+ * Xác minh số điện thoại ngay sau khi đăng ký.
  *
- * <h3>Vi sao phai co buoc nay</h3>
- * <p>{@code POST /auth/register} luu tai khoan voi {@code phone_verified = false}.
- * Backend chi bat co nay khi xac nhan duoc ma TOTP dau tien
- * ({@code POST /auth/totp/confirm}), va {@code POST /auth/login} tra 403
- * "Số điện thoại chưa được xác minh" truoc do. Nghia la dang ky xong ma bo qua
- * man hinh nay thi tai khoan khong dung duoc.
+ * <h2>Vì sao phải có bước này</h2>
+ * <p>{@code POST /auth/register} lưu tài khoản với {@code phone_verified = false}.
+ * Backend chỉ bật cờ này khi xác nhận được mã TOTP đầu tiên
+ * ({@code POST /auth/totp/confirm}), và {@code POST /auth/login} trả 403
+ * "Số điện thoại chưa được xác minh" trước đó. Nghĩa là đăng ký xong mà bỏ qua
+ * màn hình này thì tài khoản không dùng được.
  *
- * <p>Hai buoc trong mot ViewModel:
+ * <p>Hai bước trong một ViewModel:
  * <ol>
- *   <li>{@link #confirm(String)} — gui ma 6 so, backend bat
+ *   <li>{@link #confirm(String, String)} — gửi mã 6 số, backend bật
  *       {@code phone_verified}.</li>
- *   <li>{@link #loginAfterConfirm(String)} — dang nhap de lay phien, vi endpoint
- *       confirm khong tra token.</li>
+ *   <li>{@link #loginAfterConfirm()} — đăng nhập để lấy phiên, vì endpoint
+ *       confirm không trả token.</li>
  * </ol>
  */
 public class VerifyPhoneViewModel extends BaseViewModel {
@@ -53,31 +53,31 @@ public class VerifyPhoneViewModel extends BaseViewModel {
         return loginState;
     }
 
-    /** Man hinh co du du lieu de ve QR khong (secret + URI). */
+    /** Màn hình có đủ dữ liệu để vẽ QR không (secret + URI). */
     public static boolean hasTotp(@Nullable PendingVerification.Entry entry) {
         return entry != null
                 && entry.getSecret() != null && !entry.getSecret().isEmpty()
                 && entry.getOtpauthUri() != null && !entry.getOtpauthUri().isEmpty();
     }
 
-    /** True khi ma gom dung 6 chu so — backend tu choi moi do dai khac. */
+    /** True khi mã gồm đúng 6 chữ số — backend từ chối mọi độ dài khác. */
     public static boolean isValidCode(@Nullable String code) {
         return code != null && code.matches("\\d{6}");
     }
 
-    /** Gui ma 6 so. Thanh cong thi tai khoan da kich hoat. */
+    /** Gửi mã 6 số. Thành công thì tài khoản đã kích hoạt. */
     public void confirm(@NonNull String phoneNumber, @NonNull String code) {
         execute(AuthRepository.get().confirmTotp(phoneNumber, code), confirmState);
     }
 
     /**
-     * Dang nhap sau khi xac minh xong, de lay access token.
+     * Đăng nhập sau khi xác minh xong, để lấy access token.
      *
-     * <p>Mat khau lay tu {@link PendingVerification} chu khong tu Bundle: khong
-     * ghi mat khau xuong saved state cua Fragment.
+     * <p>Mật khẩu lấy từ {@link PendingVerification} chứ không từ Bundle: không
+     * ghi mật khẩu xuống saved state của Fragment.
      *
-     * @return true neu da co du lieu de goi; false thi Fragment phai bao nguoi
-     *         dung dang nhap lai
+     * @return true nếu đã có dữ liệu để gọi; false thì Fragment phải báo người
+     *         dùng đăng nhập lại
      */
     public boolean loginAfterConfirm() {
 
@@ -94,7 +94,7 @@ public class VerifyPhoneViewModel extends BaseViewModel {
         return true;
     }
 
-    /** Xin secret moi (QR cu bi mat hoac nguoi dung loi giua buoc). */
+    /** Xin secret mới (QR cũ bị mất hoặc người dùng lỗi giữa bước). */
     public void resend() {
 
         PendingVerification.Entry entry = PendingVerification.get();
@@ -112,7 +112,7 @@ public class VerifyPhoneViewModel extends BaseViewModel {
         );
     }
 
-    /** Ghi secret moi vao bo nho tam sau khi xin lai thanh cong. */
+    /** Ghi secret mới vào bộ nhớ tạm sau khi xin lại thành công. */
     public void rememberNewSecret(@Nullable TotpSetup setup) {
 
         PendingVerification.Entry entry = PendingVerification.get();

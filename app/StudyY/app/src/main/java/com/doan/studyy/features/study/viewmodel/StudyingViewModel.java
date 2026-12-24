@@ -5,10 +5,10 @@ import androidx.annotation.NonNull;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
- * Man hinh "Dang hoc ngoai app": dong ho dang chay, cam bien bao nhac may len.
+ * Màn hình "Đang học ngoài app": đồng hồ đang chạy, cảm biến báo nhấc máy lên.
  *
- * <p>Heartbeat nam trong {@link StudySessionController} chu khong o day, nen
- * xoay man hinh hay chuyen fragment khong lam dut heartbeat.
+ * <p>Heartbeat nằm trong {@link StudySessionController} chứ không ở đây, nên
+ * xoay màn hình hay chuyển fragment không làm đứt heartbeat.
  */
 public final class StudyingViewModel extends StudyViewModel {
 

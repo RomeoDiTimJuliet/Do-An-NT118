@@ -7,7 +7,7 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/** Body cua {@code POST /flashcards/sets/{id}/results}. */
+/** Body của {@code POST /flashcards/sets/{id}/results}. */
 public final class FlashcardResultBody {
 
     @SerializedName("masteredCardIds")

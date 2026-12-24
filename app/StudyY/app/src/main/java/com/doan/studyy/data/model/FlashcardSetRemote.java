@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Bo the, khop {@code FlashcardSetResponse}. {@code cards} rong trong danh sach
- * thu vien, day du khi xem chi tiet. {@code owner} cho biet co duoc sua hay khong.
+ * Bộ thẻ, khớp {@code FlashcardSetResponse}. {@code cards} rỗng trong danh sách
+ * thư viện, đầy đủ khi xem chi tiết. {@code owner} cho biết có được sửa hay không.
  */
 public final class FlashcardSetRemote {
 

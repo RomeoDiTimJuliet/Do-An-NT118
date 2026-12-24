@@ -83,14 +83,14 @@ import retrofit2.http.Query;
 /**
  * Hợp đồng HTTP của backend StudyY, viết dưới dạng Retrofit interface.
  *
- * Mỗi phương thức trả về Call của envelope ApiResponse.
+ * <p>Mỗi phương thức trả về Call của envelope ApiResponse.
  * ApiClient chạy call, bóc envelope, chuẩn hóa lỗi và trả về model.
  *
- * Đường dẫn ở đây là tương đối so với Constants.API_BASE_URL
+ * <p>Đường dẫn ở đây là tương đối so với Constants.API_BASE_URL
  * (mặc định https://studxy-api.finnvnoi.top/api/v1/). Không bắt đầu
  * bằng '/' vì Retrofit sẽ coi là đường dẫn tuyệt đối và cắt mất /api/v1.
  *
- * Endpoint study đi qua auth service (proxy) nên app chỉ cần một base URL
+ * <p>Endpoint study đi qua auth service (proxy) nên app chỉ cần một base URL
  * và dùng chung access token. Study service thật vẫn chỉ nghe loopback 127.0.0.1:8082.
  */
 public interface StudyYApi {
@@ -120,7 +120,7 @@ public interface StudyYApi {
     /**
      * POST /auth/login — Số điện thoại hoặc email + mật khẩu.
      *
-     * Dùng LoginBody.byPhone hoặc LoginBody.byEmail; chỉ trường tương ứng được gửi trong JSON.
+     * <p>Dùng LoginBody.byPhone hoặc LoginBody.byEmail; chỉ trường tương ứng được gửi trong JSON.
      */
     @POST("auth/login")
     Call<ApiResponse<AuthSession>> login(
@@ -136,7 +136,7 @@ public interface StudyYApi {
     /**
      * POST /auth/logout — Thu hồi refresh token.
      *
-     * Endpoint này nằm trong permitAll và xác định phiên bằng chính
+     * <p>Endpoint này nằm trong permitAll và xác định phiên bằng chính
      * refreshToken trong body, nên ApiClient không gắn Bearer:
      * đăng xuất vẫn chạy được khi access token đã hết hạn.
      */
@@ -222,7 +222,7 @@ public interface StudyYApi {
     /**
      * PUT /users/me — Sửa họ và tên của chính mình.
      *
-     * Trả về cùng hình dáng với GET /auth/me để màn hình Profile cập
+     * <p>Trả về cùng hình dáng với GET /auth/me để màn hình Profile cập
      * nhật ngay mà không phải gọi thêm một request.
      */
     @PUT("users/me")
@@ -257,7 +257,7 @@ public interface StudyYApi {
     /**
      * POST /study-sessions/start — Bắt đầu phiên.
      *
-     * Idempotent: nếu đã có phiên đang hoạt động, server trả lại chính
+     * <p>Idempotent: nếu đã có phiên đang hoạt động, server trả lại chính
      * phiên đó (200), không tạo phiên mới và không trả 409. Double-tap an toàn.
      */
     @POST("study-sessions/start")
@@ -268,7 +268,7 @@ public interface StudyYApi {
     /**
      * POST /study-sessions/{id}/end — Kết thúc phiên, chốt số giây.
      *
-     * Idempotent: gọi lần hai trả lại trạng thái đã kết thúc, không đổi số.
+     * <p>Idempotent: gọi lần hai trả lại trạng thái đã kết thúc, không đổi số.
      */
     @POST("study-sessions/{sessionId}/end")
     Call<ApiResponse<StudySession>> endStudySession(
@@ -278,7 +278,7 @@ public interface StudyYApi {
     /**
      * POST /study-sessions/{id}/heartbeat — Báo "tôi vẫn đang học".
      *
-     * Gọi mỗi 30-60 giây khi app còn mở. Không có heartbeat thì server
+     * <p>Gọi mỗi 30-60 giây khi app còn mở. Không có heartbeat thì server
      * không phân biệt được app bị kill với người dùng đang học, và sẽ chốt
      * thời gian sai (hoặc phóng to lên hàng giờ).
      */
@@ -291,7 +291,7 @@ public interface StudyYApi {
      * POST /study-sessions/active/heartbeat — Heartbeat cho phiên đang
      * hoạt động mà app không nhớ id.
      *
-     * 204 khi không có phiên — đó là trạng thái bình thường, không phải lỗi.
+     * <p>204 khi không có phiên — đó là trạng thái bình thường, không phải lỗi.
      */
     @POST("study-sessions/active/heartbeat")
     Call<ApiResponse<StudySession>> heartbeatActive();
@@ -299,7 +299,7 @@ public interface StudyYApi {
     /**
      * GET /study-sessions/active — Phiên đang hoạt động.
      *
-     * 200 + data khi có, 204 khi không. Nếu phiên đã treo quá hạn heartbeat,
+     * <p>200 + data khi có, 204 khi không. Nếu phiên đã treo quá hạn heartbeat,
      * endpoint này tự động đóng phiên và trả về COMPLETED với closedReason = STALE.
      */
     @GET("study-sessions/active")
@@ -308,7 +308,7 @@ public interface StudyYApi {
     /**
      * POST /study-sessions/{id}/face-down — Úp điện thoại xuống.
      *
-     * WAITING hoặc PAUSED chuyển sang STUDYING và mở segment mới.
+     * <p>WAITING hoặc PAUSED chuyển sang STUDYING và mở segment mới.
      * Đang STUDYING thì trả lại trạng thái (idempotent).
      * Trạng thái khác (đã kết thúc) trả 409.
      */
@@ -320,7 +320,7 @@ public interface StudyYApi {
     /**
      * POST /study-sessions/{id}/pick-up — Nhấc điện thoại lên.
      *
-     * STUDYING đóng segment và cộng dồn thời gian. Đang
+     * <p>STUDYING đóng segment và cộng dồn thời gian. Đang
      * PAUSED trả lại trạng thái (idempotent).
      */
     @POST("study-sessions/{sessionId}/pick-up")
@@ -338,7 +338,7 @@ public interface StudyYApi {
     /**
      * GET /study-sessions/statistics — Thời gian học thật của người đang đăng nhập.
      *
-     * Trả cả ngày lẫn tháng trong một response: màn Trang chủ và màn Tổng
+     * <p>Trả cả ngày lẫn tháng trong một response: màn Trang chủ và màn Tổng
      * thời gian học cần hai con số khác nhau nhưng cùng một nguồn, nên gộp lại
      * để chỉ một vòng gọi mạng và không bao giờ lệch nhau.
      */
@@ -358,14 +358,14 @@ public interface StudyYApi {
 
     // ============================================================== mục tiêu
 
-    /** GET /study-goals?date=&tz= — Mục tiêu hiệu lực của một ngày kèm tiến độ. */
+    /** {@code GET /study-goals?date=&tz=} — Mục tiêu hiệu lực của một ngày kèm tiến độ. */
     @GET("study-goals")
     Call<ApiResponse<List<StudyGoal>>> studyGoals(
             @NonNull @Query("date") String date,
             @NonNull @Query("tz") String timeZone
     );
 
-    /** GET /study-goals/week?start=&tz= — Tóm tắt 7 ngày để tô màu ô thứ. */
+    /** {@code GET /study-goals/week?start=&tz=} — Tóm tắt 7 ngày để tô màu ô thứ. */
     @GET("study-goals/week")
     Call<ApiResponse<List<StudyGoalWeekDay>>> studyGoalWeek(
             @NonNull @Query("start") String start,
@@ -395,7 +395,7 @@ public interface StudyYApi {
 
     // ================================================================== lịch
 
-    /** GET /schedule-events?from=&to= — Sự kiện gốc có thể rơi vào khoảng (tối đa 92 ngày). */
+    /** {@code GET /schedule-events?from=&to=} — Sự kiện gốc có thể rơi vào khoảng (tối đa 92 ngày). */
     @GET("schedule-events")
     Call<ApiResponse<List<ScheduleEventRemote>>> scheduleEvents(
             @NonNull @Query("from") String from,
@@ -700,7 +700,7 @@ public interface StudyYApi {
             @NonNull @Query("filter") String filter
     );
 
-    /** {@code POST /meetings/token} - xin quyen vao phong LiveKit. */
+    /** {@code POST /meetings/token} - xin quyền vào phòng LiveKit. */
     @NonNull
     @POST("meetings/token")
     Call<ApiResponse<com.doan.studyy.data.model.MeetingGrant>> meetingToken(
@@ -725,7 +725,7 @@ public interface StudyYApi {
     Call<ApiResponse<Void>> unregisterDevice(
             @NonNull @Body com.doan.studyy.core.network.body.DeviceTokenBody body);
 
-    // ================================================================= nhom
+    // ================================================================= nhóm
 
     @NonNull
     @GET("groups")
@@ -779,7 +779,7 @@ public interface StudyYApi {
     Call<ApiResponse<Void>> unblockGroupMember(
             @Path("id") long id, @Path("userId") long userId);
 
-    /** {@code after}: id tin cuoi da co; null = tin moi nhat. */
+    /** {@code after}: id tin cuối đã có; null = tin mới nhất. */
     @NonNull
     @GET("groups/{id}/messages")
     Call<ApiResponse<List<com.doan.studyy.data.model.GroupMessageRemote>>> groupMessages(
@@ -791,7 +791,7 @@ public interface StudyYApi {
             @Path("id") long id,
             @NonNull @Body com.doan.studyy.core.network.body.GroupMessageBody body);
 
-    /** Gui tep: noi dung tep gui tho trong body, ten tep va chu thich o query. */
+    /** Gửi tệp: nội dung tệp gửi thô trong body, tên tệp và chú thích ở query. */
     @NonNull
     @POST("groups/{id}/messages/files")
     Call<ApiResponse<com.doan.studyy.data.model.GroupMessageRemote>> sendGroupFile(
@@ -800,13 +800,13 @@ public interface StudyYApi {
             @Nullable @Query("caption") String caption,
             @NonNull @Body RequestBody content);
 
-    /** Thu hoi tin cua minh. */
+    /** Thu hồi tin của mình. */
     @NonNull
     @DELETE("groups/{id}/messages/{messageId}")
     Call<ApiResponse<com.doan.studyy.data.model.GroupMessageRemote>> recallGroupMessage(
             @Path("id") long id, @Path("messageId") long messageId);
 
-    /** Byte tep dinh kem, khong boc envelope. */
+    /** Byte tệp đính kèm, không bóc envelope. */
     @NonNull
     @GET("groups/{id}/messages/{messageId}/file")
     Call<okhttp3.ResponseBody> groupMessageFile(

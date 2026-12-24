@@ -9,20 +9,20 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Ho so nguoi dung, dung chung cho Auth, Home, Chat va Room.
+ * Hồ sơ người dùng, dùng chung cho Auth, Home, Chat và Room.
  *
- * <p>Khop voi {@code GET /auth/me} cua backend:
+ * <p>Khớp với {@code GET /auth/me} của backend:
  * <pre>
  * { "id":12, "phoneNumber":"0901234567", "email":"an@example.com",
  *   "firstName":"An", "lastName":"Nguyễn",
  *   "phoneVerified":true, "totpEnabled":true, "hasPassword":true }
  * </pre>
  *
- * <p>Hai truong co the null that su:
+ * <p>Hai trường có thể null thật sự:
  * <ul>
- *   <li>{@code phoneNumber} — tai khoan Google vua tao, chua lien ket so.</li>
- *   <li>{@code email} — tai khoan cu (truoc v0.6) dang ky chi bang so dien
- *       thoai, khong co email.</li>
+ *   <li>{@code phoneNumber} — tài khoản Google vừa tạo, chưa liên kết số.</li>
+ *   <li>{@code email} — tài khoản cũ (trước v0.6) đăng ký chỉ bằng số điện
+ *       thoại, không có email.</li>
  * </ul>
  */
 public final class User {
@@ -50,7 +50,7 @@ public final class User {
     @Nullable
     private String avatarUrl;
 
-    /** Moc phien ban anh tai len (epoch millis); null khi chua co anh. */
+    /** Mốc phiên bản ảnh tải lên (epoch millis); null khi chưa có ảnh. */
     @SerializedName("avatarVersion")
     @Nullable
     private Long avatarVersion;
@@ -61,15 +61,15 @@ public final class User {
     @SerializedName("totpEnabled")
     private boolean totpEnabled;
 
-    /** Mac dinh true: backend cu khong gui truong nay. */
+    /** Mặc định true: backend cũ không gửi trường này. */
     @SerializedName("hasPassword")
     private boolean hasPassword = true;
 
-    /** True khi tai khoan da lien ket Google; da lien ket thi khong doi duoc. */
+    /** True khi tài khoản đã liên kết Google; đã liên kết thì không đổi được. */
     @SerializedName("googleLinked")
     private boolean googleLinked;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public User() {
     }
 
@@ -119,13 +119,13 @@ public final class User {
         return lastName;
     }
 
-    /** URL anh dai dien; chi co voi tai khoan dang nhap bang Google. */
+    /** URL ảnh đại diện; chỉ có với tài khoản đăng nhập bằng Google. */
     @Nullable
     public String getAvatarUrl() {
         return avatarUrl;
     }
 
-    /** Phien ban anh tai len, 0 khi chua co (khi do hien chu cai dau). */
+    /** Phiên bản ảnh tải lên, 0 khi chưa có (khi đó hiện chữ cái đầu). */
     public long getAvatarVersion() {
         return avatarVersion == null ? 0L : avatarVersion;
     }
@@ -139,8 +139,8 @@ public final class User {
     }
 
     /**
-     * False voi tai khoan tao bang Google chua dat mat khau. UI dung co nay
-     * de hien "Dat mat khau" thay vi "Doi mat khau".
+     * False với tài khoản tạo bằng Google chưa đặt mật khẩu. UI dùng cờ này
+     * để hiện "Đặt mật khẩu" thay vì "Đổi mật khẩu".
      */
     public boolean hasPassword() {
         return hasPassword;
@@ -150,7 +150,7 @@ public final class User {
         return googleLinked;
     }
 
-    /** "Nguyễn An" — ten day du de hien thi. */
+    /** "Nguyễn An" — tên đầy đủ để hiển thị. */
     @NonNull
     public String getDisplayName() {
         StringBuilder builder = new StringBuilder();
@@ -164,7 +164,7 @@ public final class User {
             builder.append(firstName.trim());
         }
         if (builder.length() == 0) {
-            // Tai khoan Google co the chua co ten; dung email hoac so lam ban:
+            // Tài khoản Google có thể chưa có tên; dùng email hoặc số làm ban:
             if (email != null && !email.isEmpty()) {
                 return email;
             }
@@ -177,8 +177,8 @@ public final class User {
     }
 
     /**
-     * Chu viet tat de ve avatar khi chua co anh: "ĐN" cho "Đoàn Đăng Nguyên".
-     * Lay chu dau cua tu cuoi va tu dau.
+     * Chữ viết tắt để vẽ avatar khi chưa có ảnh: "ĐN" cho "Đoàn Đăng Nguyên".
+     * Lấy chữ đầu của từ cuối và từ đầu.
      */
     @NonNull
     public String getInitials() {
@@ -188,8 +188,8 @@ public final class User {
         if (initials.isEmpty()) {
             String source = email != null ? email : (phoneNumber != null ? phoneNumber : "");
             String fallback = firstInitialOf(source);
-            // Locale.ROOT: chu viet tat phai giong nhau tren moi may, khong phu
-            // thuoc ngon ngu he thong (vi du thu toc doi 'i' thanh 'İ').
+            // Locale.ROOT: chữ viết tắt phải giống nhau trên mọi máy, không phụ
+            // thuộc ngôn ngữ hệ thống (ví dụ thu toc đổi 'i' thành 'İ').
             return fallback.isEmpty() ? "?" : fallback.toUpperCase(Locale.ROOT);
         }
         return initials.toUpperCase(Locale.ROOT);

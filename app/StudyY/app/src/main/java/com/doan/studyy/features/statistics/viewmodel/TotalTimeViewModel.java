@@ -12,37 +12,37 @@ import com.doan.studyy.data.model.StudyStatistics;
 import com.doan.studyy.features.statistics.data.TotalTimeRepository;
 
 /**
- * ViewModel cua man "Tong thoi gian hoc".
+ * ViewModel của màn "Tổng thời gian học".
  *
- * <h3>So lieu tu dau</h3>
- * <p>Truoc day sau o trong man hinh nay la chuoi mau ("02 giờ 05 phút",
- * "01 giờ 48 phút"...). Gio moi o den tu {@code GET /study-sessions/statistics}
- * — server cong cac segment that cua nguoi dang dang nhap, cat theo mui gio
- * cua ho, nen so khop voi thoi gian ho da hoc ngoai app.
+ * <h3>Số liệu từ đâu</h3>
+ * <p>Trước đây sáu ô trong màn hình này là chuỗi mẫu ("02 giờ 05 phút",
+ * "01 giờ 48 phút"...). Giờ mỗi ô đến từ {@code GET /study-sessions/statistics}
+ * — server cộng các segment thật của người đang đăng nhập, cắt theo múi giờ
+ * của họ, nên số khớp với thời gian họ đã học ngoài app.
  *
- * <h3>Vi sao dung {@link LiveDataMap#map} chu khong set gia tri trong
+ * <h3>Vì sao dùng {@link LiveDataMap#map} chứ không set giá trị trong
  * {@code andThen}</h3>
- * <p>{@code ApiCall.andThen} chay tren luong mang, con {@code LiveData.setValue}
- * chi hop le tren main thread — goi sai se nem {@code IllegalStateException},
- * va {@code ApiCall} co tinh nuot exception cua hook de mot hook loi khong bien
- * request thanh cong thanh that bai. Ket qua la so lieu khong bao gio duoc cap
- * nhat ma cung khong co loi nao hien ra.
+ * <p>{@code ApiCall.andThen} chạy trên luồng mạng, còn {@code LiveData.setValue}
+ * chỉ hợp lệ trên main thread — gọi sai sẽ ném {@code IllegalStateException},
+ * và {@code ApiCall} cố tình nuốt exception của hook để một hook lỗi không biến
+ * request thành công thành thất bại. Kết quả là số liệu không bao giờ được cập
+ * nhật mà cũng không có lỗi nào hiện ra.
  *
- * <p>{@link LiveDataMap#map} chay dung tren main thread, nen vua an toan vua
- * khong phai tu post.
+ * <p>{@link LiveDataMap#map} chạy đúng trên main thread, nên vừa an toàn vừa
+ * không phải tự post.
  *
- * <h3>Vi sao hien {@code "--"} khi dang tai hoac khi loi</h3>
- * <p>Giu nguyen so cu se lam nguoi dung tuong so do la that nhung khong doi.
- * Dat ve {@code "--"} de man hinh khong bao gio hien mot con so sai.
+ * <h3>Vì sao hiện {@code "--"} khi đang tải hoặc khi lỗi</h3>
+ * <p>Giữ nguyên số cũ sẽ làm người dùng tưởng số đó là thật nhưng không đổi.
+ * Đặt về {@code "--"} để màn hình không bao giờ hiện một con số sai.
  */
 public class TotalTimeViewModel extends StatisticsViewModel {
 
-    /** Gia tri hien khi chua co du lieu, dang tai, hoac tai loi. */
+    /** Giá trị hiện khi chưa có dữ liệu, đang tải, hoặc tải lỗi. */
     public static final String PLACEHOLDER = "--";
 
     private final TotalTimeRepository repository = new TotalTimeRepository();
 
-    /** Trang thai request gan nhat — Fragment observe de hien loi. */
+    /** Trạng thái request gần nhất — Fragment observe để hiện lỗi. */
     private final MutableLiveData<Resource<StudyStatistics>> state =
             new MutableLiveData<>();
 
@@ -68,11 +68,11 @@ public class TotalTimeViewModel extends StatisticsViewModel {
     }
 
     /**
-     * Tai so lieu that. Goi tu {@code onViewCreated}.
+     * Tải số liệu thật. Gọi từ {@code onViewCreated}.
      *
-     * <p>Dung chung mot request cho ca sau o: server da tra du ca sau con so
-     * trong mot response, goi sau lan rieng le chi lam cham man hinh ma khong
-     * co them thong tin.
+     * <p>Dùng chung một request cho cả sáu ô: server đã trả đủ cả sáu con số
+     * trong một response, gọi sáu lần riêng lẻ chỉ làm chậm màn hình mà không
+     * có thêm thông tin.
      */
     public void load() {
         execute(repository.statistics(), state);
@@ -83,18 +83,18 @@ public class TotalTimeViewModel extends StatisticsViewModel {
         return state;
     }
 
-    /** Lay mot o so giay tu resource; {@code -1} nghia la chua co du lieu that. */
+    /** Lấy một ô số giây từ resource; {@code -1} nghĩa là chưa có dữ liệu thật. */
     private interface SecondsSelector {
         long select(@NonNull StudyStatistics stats);
     }
 
     /**
-     * Dinh dang mot o so giay.
+     * Định dạng một ô số giây.
      *
-     * <p>Dung {@link DurationFormat#shortDuration(long)} de cung kieu chu voi
-     * man hinh hoc ngoai app — nguoi dung thay "1 giờ 05 phút" o ca hai noi.
-     * Rieng 0 giay thi tra {@code "--"}: chua hoc gi khac han voi vua hoc
-     * duoi mot phut.
+     * <p>Dùng {@link DurationFormat#shortDuration(long)} để cùng kiểu chữ với
+     * màn hình học ngoài app — người dùng thấy "1 giờ 05 phút" ở cả hai nơi.
+     * Riêng 0 giây thì trả {@code "--"}: chưa học gì khác hẳn với vừa học
+     * dưới một phút.
      */
     @NonNull
     private static String format(

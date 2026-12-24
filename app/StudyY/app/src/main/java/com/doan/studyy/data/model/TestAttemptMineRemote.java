@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Muc lich su luot lam bai cua nguoi dung, khop {@code AttemptMineItemResponse} tu {@code GET /attempts/mine}. */
+/** Mục lịch sử lượt làm bài của người dùng, khớp {@code AttemptMineItemResponse} từ {@code GET /attempts/mine}. */
 public final class TestAttemptMineRemote {
 
     @SerializedName("attemptId")

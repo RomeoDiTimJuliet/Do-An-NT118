@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Man hinh hoan tat tai khoan Google (2 buoc: gan so dien thoai -> quet QR TOTP).
+<!-- Màn hình hoàn tất tài khoản Google (2 bước: gắn số điện thoại -> quét QR TOTP).
 
-  Dung chung mot man hinh cho ca hai buoc, chuyen noi dung bang cach an/hien
-  hai nhom view:
-    - ll_google_onboarding_phone  : nhap so dien thoai (buoc PHONE)
-    - ll_google_onboarding_totp   : hien QR + nhap ma 6 so (buoc TOTP)
+  Dùng chung một màn hình cho cả hai bước, chuyển nội dung bằng cách ẩn/hiện
+  hai nhóm view:
+    - ll_google_onboarding_phone  : nhập số điện thoại (bước PHONE)
+    - ll_google_onboarding_totp   : hiện QR + nhập mã 6 số (bước TOTP)
 
-  Ly do khong tach hai fragment: buoc 2 chi co the toi tu buoc 1 trong cung mot
-  phien onboarding, va giu chung mot ViewModel giup khong mat linkToken khi
-  xoay man hinh. -->
+  Lý do không tách hai fragment: bước 2 chỉ có thể tới từ bước 1 trong cùng một
+  phiên onboarding, và giữ chung một ViewModel giúp không mất linkToken khi
+  xoay màn hình. -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -70,7 +70,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/tv_google_onboarding_subtitle"
             app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- The hien thi tai khoan Google dang dang nhap -->
+        <!-- Thẻ hiển thị tài khoản Google đang đăng nhập -->
         <LinearLayout
             android:id="@+id/ll_google_onboarding_account"
             android:layout_width="0dp"
@@ -111,7 +111,7 @@
                 android:includeFontPadding="false" />
         </LinearLayout>
 
-        <!-- ================= BUOC 1: GAN SO DIEN THOAI ================= -->
+        <!-- ================= BƯỚC 1: GẮN SỐ ĐIỆN THOẠI ================= -->
         <LinearLayout
             android:id="@+id/ll_google_onboarding_phone"
             android:layout_width="0dp"
@@ -181,7 +181,7 @@
                 android:fontFamily="@font/roboto" />
         </LinearLayout>
 
-        <!-- ================= BUOC 2: QUET QR TOTP ================= -->
+        <!-- ================= BƯỚC 2: QUÉT QR TOTP ================= -->
         <LinearLayout
             android:id="@+id/ll_google_onboarding_totp"
             android:layout_width="0dp"

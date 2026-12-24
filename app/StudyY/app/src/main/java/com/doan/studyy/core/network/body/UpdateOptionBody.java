@@ -5,8 +5,8 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code PATCH /tests/{id}/questions/{qid}/options/{oid}} ({@code UpdateOptionRequest}).
- * Truong {@code null} bi bo qua khi serialize nen co the sua rieng noi dung hoac dap an dung.
+ * Body của {@code PATCH /tests/{id}/questions/{qid}/options/{oid}} ({@code UpdateOptionRequest}).
+ * Trường {@code null} bị bỏ qua khi serialize nên có thể sửa riêng nội dung hoặc đáp án đúng.
  */
 public final class UpdateOptionBody {
 

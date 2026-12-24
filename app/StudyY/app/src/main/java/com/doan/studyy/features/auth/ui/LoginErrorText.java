@@ -7,19 +7,19 @@ import com.doan.studyy.core.network.ApiException;
 import com.doan.studyy.core.utils.ValidationUtils;
 
 /**
- * Chon cau thong bao hien cho nguoi dung khi dang nhap that bai.
+ * Chọn câu thông báo hiện cho người dùng khi đăng nhập thất bại.
  *
- * <p>Tach ra khoi {@code LoginFragment} vi day la cho de sai mot cach am tham:
- * cau chu hien ra van "dung ngu phap" nhung noi ve mot thu nguoi dung khong
- * dang nhap. Khong co Android o day nen test chay duoc bang JUnit thuong.
+ * <p>Tách ra khỏi {@code LoginFragment} vì đây là chỗ dễ sai một cách âm thầm:
+ * câu chữ hiện ra vẫn "đúng ngữ pháp" nhưng nói về một thứ người dùng không
+ * đăng nhập. Không có Android ở đây nên test chạy được bằng JUnit thường.
  */
 public final class LoginErrorText {
 
     /**
-     * Backend chan dang nhap khi {@code phone_verified = false}, va tra cung
-     * mot cau {@code "Số điện thoại chưa được xác minh"} du nguoi dung dang
-     * nhap bang **email** — vi rang buoc nam o tai khoan chu khong o dinh danh
-     * dang nhap. Voi nguoi vua go email, cau do khong chi ra duoc viec can lam.
+     * Backend chặn đăng nhập khi {@code phone_verified = false}, và trả cùng
+     * một câu {@code "Số điện thoại chưa được xác minh"} dù người dùng đang
+     * nhập bằng <strong>email</strong> — vì ràng buộc nằm ở tài khoản chứ không ở định danh
+     * đăng nhập. Với người vừa gõ email, câu đó không chỉ ra được việc cần làm.
      */
     static final String PHONE_NOT_VERIFIED_BY_EMAIL =
             "Tài khoản này chưa xác minh số điện thoại. "
@@ -31,12 +31,12 @@ public final class LoginErrorText {
     }
 
     /**
-     * Cau hien duoi o mat khau.
+     * Câu hiện dưới ô mật khẩu.
      *
-     * @param kind       nhom loi tu {@link ApiException}; {@code null} khi loi
-     *                   khong den tu tang network
-     * @param identifier dinh danh nguoi dung vua go (email hoac so dien thoai)
-     * @param message    cau cua backend, co the {@code null} hoac rong
+     * @param kind       nhóm lỗi từ {@link ApiException}; {@code null} khi lỗi
+     *                   không đến từ tầng network
+     * @param identifier định danh người dùng vừa gõ (email hoặc số điện thoại)
+     * @param message    câu của backend, có thể {@code null} hoặc rỗng
      */
     @NonNull
     public static String describe(@Nullable ApiException.Kind kind,
@@ -51,8 +51,8 @@ public final class LoginErrorText {
             return fallback;
         }
 
-        // 403 khi dang nhap bang *so dien thoai* da duoc xu ly rieng: man dang
-        // nhap chuyen sang man xac minh, nen toi day chi con truong hop email.
+        // 403 khi đăng nhập bằng *số điện thoại* đã được xử lý riêng: màn đăng
+        // nhập chuyển sang màn xác minh, nên tới đây chỉ còn trường hợp email.
         String trimmed = identifier == null ? "" : identifier.trim();
 
         if (ValidationUtils.isValidEmail(trimmed)) {

@@ -24,33 +24,33 @@ import java.util.Set;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 /**
- * Kiem tra moi route trong {@code screen_registry.json} deu bam duoc.
+ * Kiểm tra mọi route trong {@code screen_registry.json} đều bấm được.
  *
- * <h3>Loi da xay ra</h3>
- * <p>Nut "Học ngoài app" o trang chu tro toi {@code cl_studyout_timing_root},
- * nam trong {@code studyout_nav}; con nut nam trong {@code home_nav}. Hai graph
- * la anh em nen {@code NavController.navigate(destId)} nem
+ * <h3>Lỗi đã xảy ra</h3>
+ * <p>Nút "Học ngoài app" ở trang chủ trỏ tới {@code cl_studyout_timing_root},
+ * nằm trong {@code studyout_nav}; còn nút nằm trong {@code home_nav}. Hai graph
+ * là anh em nên {@code NavController.navigate(destId)} ném
  * {@code IllegalArgumentException: Navigation action/destination
  * cl_studyout_timing_root cannot be found from the current destination
- * Destination(cl_home_root)} — app crash ngay khi bam. Khong co test nao bat
- * duoc vi registry chi duoc doc luc chay.
+ * Destination(cl_home_root)} — app crash ngay khi bấm. Không có test nào bắt
+ * được vì registry chỉ được đọc lúc chạy.
  *
- * <h3>Test nay kiem tra gi</h3>
+ * <h3>Test này kiểm tra gì</h3>
  * <ol>
- *   <li>Moi {@code target} phai la mot fragment co that trong mot file
+ *   <li>Mọi {@code target} phải là một fragment có thật trong một file
  *       {@code res/navigation/*.xml}.</li>
- *   <li>Moi route di qua {@code NavRoutes} (khong goi thang
- *       {@code navigate(destId)}) phai duoc liet ke trong
- *       {@link #CROSS_GRAPH_ALLOWED}. Them route cross-graph moi ma quen suy
- *       nghi la test do.</li>
+ *   <li>Mọi route đi qua {@code NavRoutes} (không gọi thẳng
+ *       {@code navigate(destId)}) phải được liệt kê trong
+ *       {@link #CROSS_GRAPH_ALLOWED}. Thêm route cross-graph mới mà quên suy
+ *       nghĩ là test đỏ.</li>
  * </ol>
  *
- * <p>Test chay tren JVM: doc file XML/JSON truc tiep, khong can Robolectric hay
- * thiet bi.
+ * <p>Test chạy trên JVM: đọc file XML/JSON trực tiếp, không cần Robolectric hay
+ * thiết bị.
  */
 public class NavRoutesTest {
 
-    /** Thuoc tinh id cua Android trong XML: {@code @+id/ten}. */
+    /** Thuộc tính id của Android trong XML: {@code @+id/ten}. */
     private static final String A_NS = "http://schemas.android.com/apk/res/android";
     private static final String APP_NS = "http://schemas.android.com/apk/res-auto";
 
@@ -84,14 +84,14 @@ public class NavRoutesTest {
 
                 assertTrue(
                         "route " + screenId + "/" + route.optString("view")
-                                + " thieu target",
+                                + " thiếu target",
                         !target.trim().isEmpty()
                 );
 
                 assertTrue(
                         "route " + screenId + " -> " + target
-                                + " tro toi man hinh khong co trong nav graph"
-                                + " (bam se crash)",
+                                + " trỏ tới màn hình không có trong nav graph"
+                                + " (bấm sẽ crash)",
                         owner.containsKey(target)
                 );
             }
@@ -99,18 +99,18 @@ public class NavRoutesTest {
     }
 
     /**
-     * Route khong cung graph voi man nguon deu phai do {@link NavRoutes} xu ly.
+     * Route không cùng graph với màn nguồn đều phải do {@link NavRoutes} xử lý.
      *
-     * <h3>Vi sao khong con danh sach whitelist</h3>
-     * <p>Truoc day test nay giu mot danh sach tay cac route cross-graph duoc
-     * chap nhan. Cach do chi dung khi so route con it: moi route moi lai phai
-     * sua test, va danh sach se lo ra ngoai khi route bi bo.
+     * <h3>Vì sao không còn danh sách whitelist</h3>
+     * <p>Trước đây test này giữ một danh sách tay các route cross-graph được
+     * chấp nhận. Cách đó chỉ đúng khi số route còn ít: mỗi route mới lại phải
+     * sửa test, và danh sách sẽ lộ ra ngoài khi route bị bỏ.
      *
-     * <p>Hien tai {@code BaseScreenFragment} di qua {@link NavRoutes#navigate}
-     * cho **moi** route, nen cross-graph khong con la truong hop dac biet phai
-     * liet ke. Cai con lai phai kiem tra la: graph chua dich den da duoc noi
-     * vao {@code main_nav} chua — neu thieu, {@code NavRoutes} khong tim duoc
-     * graph cha va route im lang khong lam gi.
+     * <p>Hiện tại {@code BaseScreenFragment} đi qua {@link NavRoutes#navigate}
+     * cho **mọi** route, nên cross-graph không còn là trường hợp đặc biệt phải
+     * liệt kê. Cái còn lại phải kiểm tra là: graph chứa đích đến đã được nối
+     * vào {@code main_nav} chưa — nếu thiếu, {@code NavRoutes} không tìm được
+     * graph cha và route im lặng không làm gì.
      */
     @Test
     public void everyGraphOwningARegistryScreenIsIncludedInMainGraph() throws Exception {
@@ -150,17 +150,17 @@ public class NavRoutesTest {
         }
 
         assertTrue(
-                "man hinh nam trong graph chua duoc main_nav include: " + missing,
+                "màn hình nằm trong graph chưa được main_nav include: " + missing,
                 missing.isEmpty()
         );
     }
 
     /**
-     * Moi route trong registry phai bam duoc: dich den ton tai, va nav graph
-     * chua no da duoc noi vao cay graph.
+     * Mọi route trong registry phải bấm được: đích đến tồn tại, và nav graph
+     * chứa nó đã được nối vào cây graph.
      *
-     * <p>Day la dieu kien du de {@link NavRoutes} di duoc trong moi truong hop,
-     * ke ca khi man nguon va dich nam o hai nested graph anh em.
+     * <p>Đây là điều kiện đủ để {@link NavRoutes} đi được trong mọi trường hợp,
+     * kể cả khi màn nguồn và đích nằm ở hai nested graph anh em.
      */
     @Test
     public void everyRegistryRouteIsReachableFromMainGraph() throws Exception {
@@ -194,7 +194,7 @@ public class NavRoutesTest {
                 List<String> targetGraphs = owner.get(target);
 
                 if (targetGraphs == null) {
-                    broken.add(screenId + " -> " + target + " (khong co fragment)");
+                    broken.add(screenId + " -> " + target + " (không có fragment)");
                     continue;
                 }
 
@@ -207,31 +207,31 @@ public class NavRoutesTest {
                 }
 
                 if (!ok) {
-                    broken.add(screenId + " -> " + target + " (graph chua noi)");
+                    broken.add(screenId + " -> " + target + " (graph chưa nối)");
                 }
             }
         }
 
-        assertTrue("route khong bam duoc: " + broken, broken.isEmpty());
+        assertTrue("route không bấm được: " + broken, broken.isEmpty());
     }
 
     /**
-     * Moi fragment trong {@code studyout_nav} phai ton tai, va
-     * {@code main_nav} phai include no — neu khong, NavRoutes khong tim duoc
-     * graph chu de di vao.
+     * Mọi fragment trong {@code studyout_nav} phải tồn tại, và
+     * {@code main_nav} phải include nó — nếu không, NavRoutes không tìm được
+     * graph chủ để đi vào.
      */
     @Test
     public void mainGraphIncludesEveryFeatureGraph() throws Exception {
 
         Map<String, List<String>> includes = graphIncludes();
 
-        assertTrue("main_nav phai include home_nav",
+        assertTrue("main_nav phải include home_nav",
                 includes.get("main_nav").contains("home_nav"));
-        assertTrue("main_nav phai include studyout_nav",
+        assertTrue("main_nav phải include studyout_nav",
                 includes.get("main_nav").contains("studyout_nav"));
-        assertTrue("main_nav phai include statistics_nav",
+        assertTrue("main_nav phải include statistics_nav",
                 includes.get("main_nav").contains("statistics_nav"));
-        assertTrue("main_nav phai include auth_nav",
+        assertTrue("main_nav phải include auth_nav",
                 includes.get("main_nav").contains("auth_nav"));
     }
 
@@ -280,7 +280,7 @@ public class NavRoutesTest {
         }
     }
 
-    /** fragmentId -> cac graph chua no. */
+    /** fragmentId -> các graph chứa nó. */
     private static Map<String, List<String>> fragmentOwners() throws Exception {
 
         Map<String, List<String>> owner = new HashMap<>();
@@ -303,7 +303,7 @@ public class NavRoutesTest {
         return owner;
     }
 
-    /** graphId -> cac graph con duoc include. */
+    /** graphId -> các graph con được include. */
     private static Map<String, List<String>> graphIncludes() throws Exception {
 
         Map<String, List<String>> includes = new HashMap<>();
@@ -335,7 +335,7 @@ public class NavRoutesTest {
             Element fragment = (Element) nodes.item(i);
             String id = fragment.getAttributeNS(A_NS, "id");
 
-            assertNotNull("fragment thieu id trong " + file.getName(), id);
+            assertNotNull("fragment thiếu id trong " + file.getName(), id);
             out.add(lastSegment(id));
         }
 
@@ -347,7 +347,7 @@ public class NavRoutesTest {
         Element root = parse(file).getDocumentElement();
         String id = root.getAttributeNS(A_NS, "id");
 
-        assertNotNull("nav graph thieu id: " + file.getName(), id);
+        assertNotNull("nav graph thiếu id: " + file.getName(), id);
         return lastSegment(id);
     }
 
@@ -362,14 +362,14 @@ public class NavRoutesTest {
 
         File[] files = NAV_DIR.listFiles((dir, name) -> name.endsWith(".xml"));
 
-        assertNotNull("khong tim thay " + NAV_DIR.getAbsolutePath(), files);
-        assertTrue("khong co nav graph nao", files.length > 0);
+        assertNotNull("không tìm thấy " + NAV_DIR.getAbsolutePath(), files);
+        assertTrue("không có nav graph nào", files.length > 0);
         return files;
     }
 
     private static JSONArray readRegistry() throws Exception {
 
-        assertTrue("khong tim thay " + REGISTRY.getAbsolutePath(), REGISTRY.isFile());
+        assertTrue("không tìm thấy " + REGISTRY.getAbsolutePath(), REGISTRY.isFile());
 
         String json = new String(
                 java.nio.file.Files.readAllBytes(REGISTRY.toPath()),
@@ -379,7 +379,7 @@ public class NavRoutesTest {
         return new JSONArray(json);
     }
 
-    /** {@code @+id/abc} hoac {@code @navigation/abc} -> {@code abc}. */
+    /** {@code @+id/abc} hoặc {@code @navigation/abc} -> {@code abc}. */
     private static String lastSegment(String raw) {
 
         if (raw == null) {
@@ -390,7 +390,7 @@ public class NavRoutesTest {
         return slash < 0 ? raw : raw.substring(slash + 1);
     }
 
-    /** Giu cho trinh bien dich khong canh bao import thua. */
+    /** Giữ cho trình biên dịch không cảnh báo import thừa. */
     @SuppressWarnings("unused")
     private static String describe(Node node) {
         return node == null ? "" : node.getNodeName();

@@ -29,9 +29,9 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * ViewModel cua man Trang chu.
+ * ViewModel của màn Trang chủ.
  *
- * <p>Hai nguon du lieu khac nhau:
+ * <p>Hai nguồn dữ liệu khác nhau:
  * <ul>
  *   <li><b>Tên và avatar</b> — từ {@code GET /auth/me}, tức là dữ liệu thật của
  *       tài khoản đang đăng nhập.</li>
@@ -55,16 +55,16 @@ public class HomeViewModel extends BaseViewModel {
     private final HomeRepository repository = new HomeRepository();
 
     /**
-     * So lieu thoi gian hoc that tu {@code GET /study-sessions/statistics}.
+     * Số liệu thời gian học thật từ {@code GET /study-sessions/statistics}.
      *
-     * <p>Truoc day ba o nay la hang so (47916 giay, "01 giờ 48 phút") nen dong
-     * ho dung yen du nguoi dung vua hoc xong mot phien. Gio lay tu server —
-     * cung nguon voi man "Tong thời gian học", nen hai man khong bao gio lech.
+     * <p>Trước đây ba ô này là hằng số (47916 giây, "01 giờ 48 phút") nên đồng
+     * hồ đứng yên dù người dùng vừa học xong một phiên. Giờ lấy từ server —
+     * cùng nguồn với màn "Tổng thời gian học", nên hai màn không bao giờ lệch.
      *
-     * <p>Dung {@link LiveDataMap#map} thay vi set gia tri trong
-     * {@code andThen}: hook do chay tren luong mang, ma {@code setValue} chi
-     * hop le tren main thread. Goi sai se nem {@code IllegalStateException}
-     * va {@code ApiCall} nuot mat exception do — so lieu im lang khong cap nhat.
+     * <p>Dùng {@link LiveDataMap#map} thay vì set giá trị trong
+     * {@code andThen}: hook đó chạy trên luồng mạng, mà {@code setValue} chỉ
+     * hợp lệ trên main thread. Gọi sai sẽ ném {@code IllegalStateException}
+     * và {@code ApiCall} nuốt mất exception đó — số liệu im lặng không cập nhật.
      */
     private final MutableLiveData<Resource<StudyStatistics>> statisticsState =
             new MutableLiveData<>();
@@ -118,7 +118,7 @@ public class HomeViewModel extends BaseViewModel {
                 return stats == null ? NO_DATA : formatAverage(stats.getDailyAverageSeconds());
             });
 
-    /** Chu hien khi chua co du lieu (nguoi dung moi, chua hoc gi). */
+    /** Chữ hiện khi chưa có dữ liệu (người dùng mới, chưa học gì). */
     private static final String NO_DATA = "--";
 
     private final MutableLiveData<String> subtitle = new MutableLiveData<>("");
@@ -132,9 +132,9 @@ public class HomeViewModel extends BaseViewModel {
 
     public HomeViewModel() {
         super();
-        // Khong tai so lieu o day: HomeFragment goi loadStatistics() trong
-        // onResume, nho vay moi lan quay lai Trang chu (ke ca sau khi ket thuc
-        // mot phien hoc ngoai app) dong ho deu duoc cap nhat.
+        // Không tải số liệu ở đây: HomeFragment gọi loadStatistics() trong
+        // onResume, nhờ vậy mỗi lần quay lại Trang chủ (kể cả sau khi kết thúc
+        // một phiên học ngoài app) đồng hồ đều được cập nhật.
     }
 
     public void fetchUser() {
@@ -175,21 +175,21 @@ public class HomeViewModel extends BaseViewModel {
     }
 
     /**
-     * Tai so lieu thoi gian hoc that cho dong ho hom nay va trung binh ngay.
+     * Tải số liệu thời gian học thật cho đồng hồ hôm nay và trung bình ngày.
      *
-     * <p>Lay tu server thay vi tu tinh: app khong co endpoint liet ke phien, va
-     * mot phien bat dau 23:50 phai chia cho hai ngay theo mui gio nguoi dung
-     * — chi server lam dung duoc viec do.
+     * <p>Lấy từ server thay vì tự tính: app không có endpoint liệt kê phiên, và
+     * một phiên bắt đầu 23:50 phải chia cho hai ngày theo múi giờ người dùng
+     * — chỉ server làm đúng được việc đó.
      *
-     * <p>Loi mang o day khong hien Toast: man Trang chu van dung duoc (lich,
-     * ten, avatar), va ba o so chi la thong tin phu. Hien Toast moi lan mo app
-     * khi mat mang se phien hon la giup.
+     * <p>Lỗi mạng ở đây không hiện Toast: màn Trang chủ vẫn dùng được (lịch,
+     * tên, avatar), và ba ô số chỉ là thông tin phụ. Hiện Toast mỗi lần mở app
+     * khi mất mạng sẽ phiền hơn là giúp.
      */
     public void loadStatistics() {
         execute(repository.statistics(), statisticsState);
     }
 
-    /** Tai muc tieu cua hom nay (goi o onResume de thay doi tu man Muc tieu). */
+    /** Tải mục tiêu của hôm nay (gọi ở onResume để thấy đổi từ màn Mục tiêu). */
     public void loadGoals() {
         execute(repository.goalsOf(LocalDate.now().toString(), ZoneId.systemDefault().getId()), goalsState);
     }
@@ -202,7 +202,7 @@ public class HomeViewModel extends BaseViewModel {
         return resource.getData();
     }
 
-    /** Du lieu that trong resource, hoac null khi chua tai xong / tai loi. */
+    /** Dữ liệu thật trong resource, hoặc null khi chưa tải xong / tải lỗi. */
     @Nullable
     private static StudyStatistics dataOf(@Nullable Resource<StudyStatistics> resource) {
         if (resource == null || !resource.isSuccess()) {
@@ -212,11 +212,11 @@ public class HomeViewModel extends BaseViewModel {
     }
 
     /**
-     * Trung binh moi ngay: giu nguyen {@code "--"} khi chua hoc gi.
+     * Trung bình mỗi ngày: giữ nguyên {@code "--"} khi chưa học gì.
      *
-     * <p>{@link DurationFormat#shortDuration(long)} tra "duới 1 phút" cho 0
-     * giay, nhung o nay la trung binh ca thang — nguoi dung moi chua hoc gi ma
-     * thay "duới 1 phút" se tuong minh da hoc.
+     * <p>{@link DurationFormat#shortDuration(long)} trả "duới 1 phút" cho 0
+     * giây, nhưng ô này là trung bình cả tháng — người dùng mới chưa học gì mà
+     * thấy "duới 1 phút" sẽ tưởng mình đã học.
      */
     @NonNull
     private static String formatAverage(long seconds) {

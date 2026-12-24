@@ -20,11 +20,11 @@ import java.util.EnumMap;
 import java.util.Map;
 
 /**
- * Ve ma QR tu mot chuoi (vi du {@code otpauth://totp/...}).
+ * Vẽ mã QR từ một chuỗi (ví dụ {@code otpauth://totp/...}).
  *
- * <p>Dung ZXing {@code core} (khong can Activity camera): chi encode, khong
- * decode. Ma duoc ve mot lan khi {@link #setContent(String)} duoc goi, va giu
- * nguyen do phan giai that cua bitmap de khong bi mo khi phong to.
+ * <p>Dùng ZXing {@code core} (không cần Activity camera): chỉ encode, không
+ * decode. Mã được vẽ một lần khi {@link #setContent(String)} được gọi, và giữ
+ * nguyên độ phân giải thật của bitmap để không bị mờ khi phóng to.
  */
 public final class QrCodeView extends AppCompatImageView {
 
@@ -48,10 +48,10 @@ public final class QrCodeView extends AppCompatImageView {
     }
 
     /**
-     * Dat noi dung can ma hoa. {@code null} hoac rong se xoa anh.
+     * Đặt nội dung cần mã hóa. {@code null} hoặc rỗng sẽ xóa ảnh.
      *
-     * <p>Khong ve lai khi noi dung khong doi — tranh cap phat bitmap moi moi lan
-     * Fragment duoc tao lai (xoay man hinh).
+     * <p>Không vẽ lại khi nội dung không đổi — tránh cấp phát bitmap mới mỗi lần
+     * Fragment được tạo lại (xoay màn hình).
      */
     public void setContent(@Nullable String newContent) {
 
@@ -75,12 +75,12 @@ public final class QrCodeView extends AppCompatImageView {
     }
 
     /**
-     * Encode {@code text} thanh bitmap vuong {@code sizePx}.
+     * Encode {@code text} thành bitmap vuông {@code sizePx}.
      *
-     * <p>Dung muc sua loi {@code M}: du de quet bang camera thuong trong khi
-     * khong lam ma day dac kho doc tren man hinh nho.
+     * <p>Dùng mức sửa lỗi {@code M}: đủ để quét bằng camera thường trong khi
+     * không làm mã dày đặc khó đọc trên màn hình nhỏ.
      *
-     * @return null khi ZXing tu choi (chuoi qua dai voi muc sua loi nay)
+     * @return null khi ZXing từ chối (chuỗi quá dài với mức sửa lỗi này)
      */
     @Nullable
     private static Bitmap encode(@NonNull String text, int sizePx) {

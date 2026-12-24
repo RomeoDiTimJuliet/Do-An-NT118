@@ -6,8 +6,8 @@ import androidx.annotation.Nullable;
 import com.doan.studyy.data.model.StudyActivityType;
 
 /**
- * Luat nhap form Muc tieu (thuan Java, test duoc): o thoi gian chi nhan so va
- * don vi mac dinh la phut; gioi han khop backend (<= 24 gio, so luong <= 10000).
+ * Luật nhập form Mục tiêu (thuần Java, test được): ô thời gian chỉ nhận số và
+ * đơn vị mặc định là phút; giới hạn khớp backend (<= 24 giờ, số lượng <= 10000).
  */
 public final class GoalForm {
 
@@ -17,7 +17,7 @@ public final class GoalForm {
     private GoalForm() {
     }
 
-    /** Chi Flashcard va Luyen de co "so luong" (the / de). */
+    /** Chỉ Flashcard và Luyện đề có "số lượng" (thẻ / đề). */
     public static boolean usesCount(@NonNull StudyActivityType type) {
         return type == StudyActivityType.FLASHCARD || type == StudyActivityType.TEST;
     }
@@ -52,7 +52,7 @@ public final class GoalForm {
 
     private static final long INVALID = -1L;
 
-    /** Rong = 0; chi chu so (toi da 9 chu so); con lai = {@link #INVALID}. */
+    /** Rỗng = 0; chỉ chữ số (tối đa 9 chữ số); còn lại = {@link #INVALID}. */
     private static long parse(@Nullable String text) {
         String t = text == null ? "" : text.trim();
         if (t.isEmpty()) {

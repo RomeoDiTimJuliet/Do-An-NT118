@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Mot ma khoa cua nguoi dung (ket qua {@code POST /auth/passkeys/register/finish}). */
+/** Một mã khóa của người dùng (kết quả {@code POST /auth/passkeys/register/finish}). */
 public final class PasskeyInfo {
 
     @SerializedName("id")
@@ -15,7 +15,7 @@ public final class PasskeyInfo {
     @Nullable
     private String name;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public PasskeyInfo() {
     }
 

@@ -13,8 +13,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Hien mot anh vua khung man hinh va mot khung cat keo duoc: keo ben trong de
- * di chuyen, keo bon goc de doi kich thuoc.
+ * Hiện một ảnh vừa khung màn hình và một khung cắt kéo được: kéo bên trong để
+ * di chuyển, kéo bốn góc để đổi kích thước.
  */
 final class CropImageView extends View {
 
@@ -83,7 +83,7 @@ final class CropImageView extends View {
         crop.set(imageRect);
     }
 
-    /** Phan anh nam trong khung cat; null khi chua co anh. */
+    /** Phần ảnh nằm trong khung cắt; null khi chưa có ảnh. */
     @Nullable
     Bitmap croppedBitmap() {
         if (bitmap == null || imageRect.width() <= 0f) {

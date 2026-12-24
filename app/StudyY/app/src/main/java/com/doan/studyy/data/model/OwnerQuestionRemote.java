@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Cau hoi danh cho chu so huu de thi (kem dap an dung),
+ * Câu hỏi dành cho chủ sở hữu đề thi (kèm đáp án đúng),
  * khop {@code QuestionResponse} + {@code OptionResponse}.
  */
 public final class OwnerQuestionRemote {

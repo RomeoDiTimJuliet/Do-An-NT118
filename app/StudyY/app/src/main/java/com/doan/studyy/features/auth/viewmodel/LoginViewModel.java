@@ -47,32 +47,32 @@ public class LoginViewModel extends AuthViewModel {
 
     // ------------------------------------------------------------------ google
 
-    /** Trang thai dung chung cho ca dang nhap thuong va dang nhap Google. */
+    /** Trạng thái dùng chung cho cả đăng nhập thường và đăng nhập Google. */
     private final MutableLiveData<Resource<GoogleLoginResult>> googleState =
             new MutableLiveData<>();
 
     /**
-     * ID token Google vua lay duoc.
+     * ID token Google vừa lấy được.
      *
-     * <p>Giu o ViewModel chu khong o Fragment: khi man hinh xoay hoac bi tao
-     * lai giua luc doi token, Fragment moi se mat bien va bao "phien dang nhap
-     * Google da het" du nguoi dung vua chon tai khoan xong.
+     * <p>Giữ ở ViewModel chứ không ở Fragment: khi màn hình xoay hoặc bị tạo
+     * lại giữa lúc đợi token, Fragment mới sẽ mất biến và báo "phiên đăng nhập
+     * Google đã hết" dù người dùng vừa chọn tài khoản xong.
      */
     @Nullable
     private String googleIdToken;
 
-    /** Ghi nho token de man hinh hoan tat dung lai sau khi Fragment tao lai. */
+    /** Ghi nhớ token để màn hình hoàn tất dùng lại sau khi Fragment tạo lại. */
     public void rememberGoogleIdToken(@NonNull String idToken) {
         this.googleIdToken = idToken;
     }
 
-    /** Token da lay duoc, hoac null. */
+    /** Token đã lấy được, hoặc null. */
     @Nullable
     public String rememberedGoogleIdToken() {
         return googleIdToken;
     }
 
-    /** Da dung token: khong dung lai lan nua. */
+    /** Đã dùng token: không dùng lại lần nữa. */
     public void forgetGoogleIdToken() {
         this.googleIdToken = null;
     }
@@ -83,10 +83,10 @@ public class LoginViewModel extends AuthViewModel {
     }
 
     /**
-     * Doi Google ID token thanh phien StudyY.
+     * Đổi Google ID token thành phiên StudyY.
      *
-     * <p>Ket qua co the la: co phien (vao thang trang chu), hoac linkToken +
-     * nextStep (phai qua man hinh hoan tat).
+     * <p>Kết quả có thể là: có phiên (vào thẳng trang chủ), hoặc linkToken +
+     * nextStep (phải qua màn hình hoàn tất).
      */
     public void loginWithGoogle(@NonNull String idToken) {
         execute(AuthRepository.get().loginWithGoogle(idToken), googleState);
@@ -94,17 +94,17 @@ public class LoginViewModel extends AuthViewModel {
 
     // ----------------------------------------------------------------- passkey
 
-    /** Buoc 1: xin challenge tu server. */
+    /** Bước 1: xin challenge từ server. */
     private final MutableLiveData<Resource<PasskeyOptions>> passkeyOptionsState =
             new MutableLiveData<>();
 
-    /** Buoc 3: gui chu ky len server, nhan phien. */
+    /** Bước 3: gửi chữ ký lên server, nhận phiên. */
     private final MutableLiveData<Resource<AuthSession>> passkeyLoginState =
             new MutableLiveData<>();
 
     /**
-     * Options chua duoc UI dung. Chi giao mot lan: xoay man hinh se observe lai
-     * trang thai SUCCESS cu, nhung khong duoc mo bang chon ma khoa lan nua.
+     * Options chưa được UI dùng. Chỉ giao một lần: xoay màn hình sẽ observe lại
+     * trạng thái SUCCESS cũ, nhưng không được mở bảng chọn mã khóa lần nữa.
      */
     @Nullable
     private volatile PasskeyOptions pendingPasskeyOptions;
@@ -127,7 +127,7 @@ public class LoginViewModel extends AuthViewModel {
                 passkeyOptionsState);
     }
 
-    /** Lay options mot lan duy nhat; lan sau tra null. */
+    /** Lấy options một lần duy nhất; lần sau trả null. */
     @Nullable
     public PasskeyOptions takePasskeyOptions() {
         PasskeyOptions options = pendingPasskeyOptions;
@@ -135,7 +135,7 @@ public class LoginViewModel extends AuthViewModel {
         return options;
     }
 
-    /** {@code POST /auth/passkeys/login/finish}; tu luu token khi thanh cong. */
+    /** {@code POST /auth/passkeys/login/finish}; tự lưu token khi thành công. */
     public void finishPasskeyLogin(@NonNull String requestId, @NonNull String credentialJson) {
         execute(AuthRepository.get().passkeyLoginFinish(requestId, credentialJson),
                 passkeyLoginState);

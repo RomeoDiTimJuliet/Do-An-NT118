@@ -7,24 +7,24 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 /**
- * Cau thong bao theo ma status cua Google Sign-In cu.
+ * Câu thông báo theo mã status của Google Sign-In cũ.
  *
- * <h3>Vi sao phai khoa lai</h3>
- * <p>Tren may vivo, duong Credential Manager bi provider cua OEM lam chet
- * (xem {@link GoogleSignInClient}), nen nut Google roi xuong
- * {@link LegacyGoogleSignIn}. Duong nay tra loi qua ma status cua
- * {@code ApiException}, va cau chu hien cho nguoi dung phu thuoc hoan toan vao
- * viec map so sang nghia.
+ * <h2>Vì sao phải khóa lại</h2>
+ * <p>Trên máy vivo, đường Credential Manager bị provider của OEM làm chết
+ * (xem {@link GoogleSignInClient}), nên nút Google rơi xuống
+ * {@link LegacyGoogleSignIn}. Đường này trả lỗi qua mã status của
+ * {@code ApiException}, và câu chữ hiện cho người dùng phụ thuộc hoàn toàn vào
+ * việc map số sang nghĩa.
  *
- * <p>Hai ma quan trong nhat:
+ * <p>Hai mã quan trọng nhất:
  * <ul>
- *   <li>{@code 12501} — nguoi dung dong bang chon. **Khong phai loi**, khong
- *       duoc hien thong bao do.</li>
- *   <li>{@code 10} — {@code DEVELOPER_ERROR}: cau hinh OAuth thieu SHA-1.
- *       Thong bao phai noi viec phai lam, khong chi "da xay ra loi".</li>
+ *   <li>{@code 12501} — người dùng đóng bảng chọn. <strong>Không phải lỗi</strong>, không
+ *       được hiện thông báo đỏ.</li>
+ *   <li>{@code 10} — {@code DEVELOPER_ERROR}: cấu hình OAuth thiếu SHA-1.
+ *       Thông báo phải nói việc phải làm, không chỉ "đã xảy ra lỗi".</li>
  * </ul>
  *
- * <p>Test thuan JVM: khong cham vao GMS, chi kiem tra phan map chuoi.
+ * <p>Test thuần JVM: không chạm vào GMS, chỉ kiểm tra phần map chuỗi.
  */
 public class LegacyGoogleSignInTest {
 
@@ -35,7 +35,7 @@ public class LegacyGoogleSignInTest {
 
         assertTrue(message.toLowerCase().contains("huỷ")
                 || message.toLowerCase().contains("hủy"));
-        // Khong duoc goi day la "that bai" — nguoi dung chu dong dong.
+        // Không được gọi đây là "thất bại" — người dùng chủ động đóng.
         assertFalse(message.toLowerCase().contains("thất bại"));
     }
 
@@ -44,7 +44,7 @@ public class LegacyGoogleSignInTest {
         String message = LegacyGoogleSignIn.describeStatus(
                 LegacyGoogleSignIn.STATUS_DEVELOPER_ERROR);
 
-        // Nguoi cau hinh doc duoc ngay: thieu dang ky package + SHA-1.
+        // Người cấu hình đọc được ngay: thiếu đăng ký package + SHA-1.
         assertTrue(message.contains("SHA-1"));
         assertTrue(message.contains("Google Cloud Console"));
     }
@@ -75,18 +75,18 @@ public class LegacyGoogleSignInTest {
 
     @Test
     public void ngoai_le_khong_phai_ApiException_tra_status_0() {
-        // null/khac ApiException: khong co ma status, khong duoc nem.
+        // null/khác ApiException: không có mã status, không được ném.
         assertEquals(0, LegacyGoogleSignIn.statusOf(
                 new IllegalStateException("intent hong")));
     }
 
     @Test
     public void chi_bo_qua_khi_nguoi_dung_huy() {
-        // Huy: khong co gi de sua, dung hien loi.
+        // Hủy: không có gì để sửa, đừng hiện lỗi.
         assertFalse(LegacyGoogleSignIn.isRecoverableByOtherProvider(
                 LegacyGoogleSignIn.STATUS_CANCELLED));
 
-        // Cac ma con lai deu la van de moi truong/cau hinh.
+        // Các mã còn lại đều là vấn đề môi trường/cấu hình.
         assertTrue(LegacyGoogleSignIn.isRecoverableByOtherProvider(
                 LegacyGoogleSignIn.STATUS_DEVELOPER_ERROR));
         assertTrue(LegacyGoogleSignIn.isRecoverableByOtherProvider(

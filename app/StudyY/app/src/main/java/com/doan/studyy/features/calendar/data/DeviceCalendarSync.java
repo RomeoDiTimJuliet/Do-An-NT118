@@ -14,27 +14,27 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Dong bo hai chieu giua {@link CalendarRepository} va lich thiet bi.
+ * Đồng bộ hai chiều giữa {@link CalendarRepository} và lịch thiết bị.
  *
- * <p>Moi thao tac chay tuan tu tren mot luong nen duy nhat, nen "ghi vao lich
- * may" va "doc lai lich may" khong chen nhau (neu chen, su kien vua them se bi
- * doc ve va nhan doi). Khong co quyen lich thi moi ham la no-op.
+ * <p>Mọi thao tác chạy tuần tự trên một luồng nền duy nhất, nên "ghi vào lịch
+ * máy" và "đọc lại lịch máy" không chèn nhau (nếu chèn, sự kiện vừa thêm sẽ bị
+ * đọc về và nhân đôi). Không có quyền lịch thì mọi hàm là no-op.
  */
 public final class DeviceCalendarSync {
 
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
-    /** Su kien vua bi xoa trong app nhung chua kip xoa tren may: dung de khong nhap lai. */
+    /** Sự kiện vừa bị xóa trong app nhưng chưa kịp xóa trên máy: dùng để không nhập lại. */
     private static final Set<String> PENDING_DELETES = ConcurrentHashMap.newKeySet();
 
     private static volatile Handler main;
 
     private DeviceCalendarSync() {
-        throw new AssertionError("Khong tao instance cho DeviceCalendarSync");
+        throw new AssertionError("Không tạo instance cho DeviceCalendarSync");
     }
 
     /**
-     * Doc lich thiet bi va gop vao kho cuc bo, roi goi {@code onDone} tren luong chinh.
+     * Đọc lịch thiết bị và gộp vào kho cục bộ, rồi gọi {@code onDone} trên luồng chính.
      * Gọi {@code onDone} cả khi chưa có quyền hoặc nhà cung cấp lịch lỗi.
      */
     public static void refresh(@NonNull Context context, @Nullable Runnable onDone) {
@@ -58,7 +58,7 @@ public final class DeviceCalendarSync {
 
                 CalendarRepository.get(app).mergeDeviceEvents(device);
             } catch (RuntimeException ignored) {
-                // Lich may loi: giu nguyen ban cuc bo.
+                // Lịch máy lỗi: giữ nguyên bản cục bộ.
                 return;
             } finally {
                 if (onDone != null) {
@@ -68,12 +68,12 @@ public final class DeviceCalendarSync {
         });
     }
 
-    /** True khi su kien tren may dang cho xoa; {@code mergeDeviceEvents} khong duoc nhap lai. */
+    /** True khi sự kiện trên máy đang chờ xóa; {@code mergeDeviceEvents} không được nhập lại. */
     static boolean isPendingDelete(@Nullable String deviceEventId) {
         return deviceEventId != null && PENDING_DELETES.contains(deviceEventId);
     }
 
-    /** Ghi su kien vua luu trong app xuong lich may (them moi hoac sua). */
+    /** Ghi sự kiện vừa lưu trong app xuống lịch máy (thêm mới hoặc sửa). */
     static void mirrorSave(@NonNull Context context, @NonNull CalendarEvent snapshot) {
         final Context app = context.getApplicationContext();
         if (!DeviceCalendar.canWrite(app)) {
@@ -82,8 +82,8 @@ public final class DeviceCalendarSync {
 
         IO.execute(() -> {
             try {
-                // Doc lai id moi nhat: lan luu truoc co the da gan deviceEventId
-                // trong luc tac vu nay cho trong hang doi (tranh insert hai lan).
+                // Đọc lại id mới nhất: lần lưu trước có thể đã gán deviceEventId
+                // trong lúc tác vụ này chờ trong hàng đợi (tránh insert hai lần).
                 CalendarEvent latest = CalendarRepository.get(app).findById(snapshot.getId());
                 if (latest == null) {
                     return;
@@ -99,12 +99,12 @@ public final class DeviceCalendarSync {
                     CalendarRepository.get(app).linkDevice(snapshot.getId(), deviceId);
                 }
             } catch (RuntimeException ignored) {
-                // Ban cuc bo van dung.
+                // Bản cục bộ vẫn đúng.
             }
         });
     }
 
-    /** Xoa su kien tuong ung tren lich may. */
+    /** Xóa sự kiện tương ứng trên lịch máy. */
     static void mirrorDelete(@NonNull Context context, @Nullable String deviceEventId) {
         if (deviceEventId == null) {
             return;
@@ -120,7 +120,7 @@ public final class DeviceCalendarSync {
             try {
                 DeviceCalendar.delete(app, deviceEventId);
             } catch (RuntimeException ignored) {
-                // Ban cuc bo da xoa.
+                // Bản cục bộ đã xóa.
             } finally {
                 PENDING_DELETES.remove(deviceEventId);
             }

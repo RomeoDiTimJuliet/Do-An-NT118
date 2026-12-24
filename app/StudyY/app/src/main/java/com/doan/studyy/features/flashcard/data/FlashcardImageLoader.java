@@ -20,14 +20,14 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Tai anh mat the tu server (co token) va giu vai anh gan day trong bo nho.
+ * Tải ảnh mặt thẻ từ server (có token) và giữ vài ảnh gần đây trong bộ nhớ.
  *
- * <p>Anh chi de minh hoa nen moi loi (mang, 404, anh hong) deu cho ra
- * {@code null} thay vi bao loi.
+ * <p>Ảnh chỉ để minh họa nên mọi lỗi (mạng, 404, ảnh hỏng) đều cho ra
+ * {@code null} thay vì báo lỗi.
  */
 public final class FlashcardImageLoader {
 
-    /** Nhan anh tren main thread; {@code null} khi khong tai duoc. */
+    /** Nhận ảnh trên main thread; {@code null} khi không tải được. */
     public interface Callback {
         void onLoaded(@Nullable Bitmap bitmap);
     }
@@ -46,10 +46,10 @@ public final class FlashcardImageLoader {
             };
 
     private FlashcardImageLoader() {
-        throw new AssertionError("Khong tao instance cho FlashcardImageLoader");
+        throw new AssertionError("Không tạo instance cho FlashcardImageLoader");
     }
 
-    /** {@code side}: {@code front} hoac {@code back}. */
+    /** {@code side}: {@code front} hoặc {@code back}. */
     public static void load(long cardId, @NonNull String side, @NonNull Callback callback) {
         final String key = cardId + "/" + side;
 
@@ -78,7 +78,7 @@ public final class FlashcardImageLoader {
         });
     }
 
-    /** Doc anh tu file cuc bo truoc; neu chua co thi tai tu server, luu file va cap nhat RoomDB. */
+    /** Đọc ảnh từ file cục bộ trước; nếu chưa có thì tải từ server, lưu file và cập nhật RoomDB. */
     public static void load(
             @NonNull Context context,
             long cardId,
@@ -197,7 +197,7 @@ public final class FlashcardImageLoader {
         }
     }
 
-    /** Bo anh da luu dem cua mot mat the, goi sau khi anh tren server doi hoac bi xoa. */
+    /** Bỏ ảnh đã lưu đệm của một mặt thẻ, gọi sau khi ảnh trên server đổi hoặc bị xóa. */
     public static void evict(long cardId, @NonNull String side) {
         CACHE.remove(cardId + "/" + side);
     }

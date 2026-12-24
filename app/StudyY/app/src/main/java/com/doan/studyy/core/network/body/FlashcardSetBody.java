@@ -7,7 +7,7 @@ import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
 
-/** Body cua {@code POST /flashcards/sets}. server luon ghi PUBLIC bat ke {@code visibility}. */
+/** Body của {@code POST /flashcards/sets}. server luôn ghi PUBLIC bất kể {@code visibility}. */
 public final class FlashcardSetBody {
 
     @SerializedName("name")

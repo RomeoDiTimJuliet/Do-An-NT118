@@ -9,11 +9,11 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Ket qua buoc 3 cua dang nhap Google
+ * Kết quả bước 3 của đăng nhập Google
  * ({@code POST /auth/oauth/google/phone/confirm}).
  *
- * <p>Day la lan duy nhat app nhan duoc {@link #getRecoveryCodes()} — phai
- * hien cho nguoi dung luu lai truoc khi roi man hinh.
+ * <p>Đây là lần duy nhất app nhận được {@link #getRecoveryCodes()} — phải
+ * hiện cho người dùng lưu lại trước khi rời màn hình.
  */
 public final class GoogleRegisterResult {
 
@@ -31,7 +31,7 @@ public final class GoogleRegisterResult {
     @Nullable
     private List<String> recoveryCodes;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public GoogleRegisterResult() {
     }
 
@@ -47,7 +47,7 @@ public final class GoogleRegisterResult {
         this.recoveryCodes = recoveryCodes;
     }
 
-    /** Phien dang nhap that; null neu backend khong tra ve. */
+    /** Phiên đăng nhập thật; null nếu backend không trả về. */
     @Nullable
     public AuthSession getSession() {
         return session;
@@ -65,7 +65,7 @@ public final class GoogleRegisterResult {
         return phoneVerified;
     }
 
-    /** 10 ma khoi phuc, moi ma dung mot lan. */
+    /** 10 mã khôi phục, mỗi mã dùng một lần. */
     @NonNull
     public List<String> getRecoveryCodes() {
         return recoveryCodes == null ? Collections.emptyList() : recoveryCodes;

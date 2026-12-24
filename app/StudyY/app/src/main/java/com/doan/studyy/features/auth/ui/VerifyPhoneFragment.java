@@ -18,22 +18,22 @@ import com.doan.studyy.features.auth.data.PendingVerification;
 import com.doan.studyy.features.auth.viewmodel.VerifyPhoneViewModel;
 
 /**
- * Man hinh "Xac minh so dien thoai" — bat buoc ngay sau khi dang ky thanh cong.
+ * Màn hình "Xác minh số điện thoại" — bắt buộc ngay sau khi đăng ký thành công.
  *
- * <p>Du lieu lay tu {@link PendingVerification} (bo nho tam, khong qua Bundle)
- * vi response dang ky da tra ve secret TOTP. Man hinh hien QR, nhan ma 6 so, roi
- * dang nhap de lay phien.
+ * <p>Dữ liệu lấy từ {@link PendingVerification} (bộ nhớ tạm, không qua Bundle)
+ * vì response đăng ký đã trả về secret TOTP. Màn hình hiện QR, nhận mã 6 số, rồi
+ * đăng nhập để lấy phiên.
  *
- * <p>Neu tien trinh bi huy giua chung thi {@link PendingVerification} rong: khi
- * do khong con mat khau de xin lai QR, nen dua nguoi dung ve man dang nhap kem
- * thong bao thay vi de ho nhap ma vo nghia.
+ * <p>Nếu tiến trình bị hủy giữa chừng thì {@link PendingVerification} rỗng: khi
+ * đó không còn mật khẩu để xin lại QR, nên đưa người dùng về màn đăng nhập kèm
+ * thông báo thay vì để họ nhập mã vô nghĩa.
  */
 public final class VerifyPhoneFragment extends AuthFragment {
 
     private S01AuthVerifyPhoneFragmentBinding binding;
     private VerifyPhoneViewModel viewModel;
 
-    /** Da tu xin secret mot lan chua (tranh goi lai khi xoay man hinh). */
+    /** Đã tự xin secret một lần chưa (tránh gọi lại khi xoay màn hình). */
     private boolean requestedSecret;
 
     @Override
@@ -76,15 +76,15 @@ public final class VerifyPhoneFragment extends AuthFragment {
 
     // ------------------------------------------------------------------- view
 
-    /** Ve QR tu du lieu dang ky. Khong co secret thi xin lai tu server. */
+    /** Vẽ QR từ dữ liệu đăng ký. Không có secret thì xin lại từ server. */
     private void bindQr(@NonNull NavController navController) {
 
         PendingVerification.Entry entry = PendingVerification.get();
 
         if (!VerifyPhoneViewModel.hasTotp(entry)) {
-            // Khong co secret: nguoi dung vao day tu man dang nhap (tai khoan
-            // dang ky tu truoc), hoac da mat QR. Xin secret moi bang mat khau
-            // vua nhap — khong bat ho bam them mot nut.
+            // Không có secret: người dùng vào đây từ màn đăng nhập (tài khoản
+            // đăng ký từ trước), hoặc đã mất QR. Xin secret mới bằng mật khẩu
+            // vừa nhập — không bắt họ bấm thêm một nút.
             binding.llVerifyQr.setVisibility(View.GONE);
             binding.btnVerifyResend.setVisibility(View.VISIBLE);
 
@@ -101,7 +101,7 @@ public final class VerifyPhoneFragment extends AuthFragment {
         binding.btnVerifyResend.setVisibility(View.VISIBLE);
     }
 
-    /** Nhom secret theo 4 ky tu de doc va nhap tay de hon. */
+    /** Nhóm secret theo 4 ký tự để đọc và nhập tay dễ hơn. */
     @NonNull
     private static String formattedSecret(@Nullable String raw) {
 
@@ -195,7 +195,7 @@ public final class VerifyPhoneFragment extends AuthFragment {
                 return;
             }
 
-            // Xac minh xong: backend khong tra token, phai dang nhap de lay phien.
+            // Xác minh xong: backend không trả token, phải đăng nhập để lấy phiên.
             if (!viewModel.loginAfterConfirm()) {
                 Toast.makeText(requireContext(),
                         R.string.msg_auth_verify_session_lost, Toast.LENGTH_LONG).show();
@@ -213,8 +213,8 @@ public final class VerifyPhoneFragment extends AuthFragment {
             }
 
             if (resource.isError()) {
-                // Tai khoan da kich hoat nhung dang nhap loi (hiem): dua ve man
-                // dang nhap de nguoi dung tu dang nhap, thay vi giu ho o day.
+                // Tài khoản đã kích hoạt nhưng đăng nhập lỗi (hiếm): đưa về màn
+                // đăng nhập để người dùng tự đăng nhập, thay vì giữ họ ở đây.
                 Toast.makeText(requireContext(),
                         resource.getErrorMessage(), Toast.LENGTH_LONG).show();
                 backToLogin(navController);
@@ -259,8 +259,8 @@ public final class VerifyPhoneFragment extends AuthFragment {
 
     private void backToLogin(@NonNull NavController navController) {
 
-        // Roi luong xac minh thi bo du lieu tam: mat khau trong
-        // PendingVerification khong duoc song tiep sau khi nguoi dung da bo di.
+        // Rời luồng xác minh thì bỏ dữ liệu tạm: mật khẩu trong
+        // PendingVerification không được sống tiếp sau khi người dùng đã bỏ đi.
         PendingVerification.clear();
 
         NavOptions options = new NavOptions.Builder()

@@ -11,21 +11,25 @@ import retrofit2.Call;
 /**
  * Đại diện cho một lời gọi API đã được cấu hình sẵn nhưng chưa thực thi.
  *
- * Lớp này bọc lớp Call của thư viện Retrofit nhằm cung cấp 2 tính năng chính cho tầng ViewModel:
- * 1. Hàm execute(): Chạy đồng bộ (blocking) trên luồng nền và ném ra ApiException 
- *    duy nhất cho mọi loại lỗi (mạng, HTTP, parse dữ liệu).
- * 2. Hàm cancel(): Hủy request mạng khi giao diện bị đóng.
+ * <p>Lớp này bọc lớp Call của thư viện Retrofit nhằm cung cấp 2 tính năng chính cho tầng ViewModel:
+ * <ol>
+ *   <li>Hàm execute(): Chạy đồng bộ (blocking) trên luồng nền và ném ra ApiException
+ *    duy nhất cho mọi loại lỗi (mạng, HTTP, parse dữ liệu).</li>
+ *   <li>Hàm cancel(): Hủy request mạng khi giao diện bị đóng.</li>
+ * </ol>
  *
- * Tại sao cần sử dụng Factory thay vì giữ trực tiếp một đối tượng Call?
+ * <p>Tại sao cần sử dụng Factory thay vì giữ trực tiếp một đối tượng Call?
  * Vì mỗi đối tượng Call của Retrofit chỉ có thể chạy một lần duy nhất. Khi gọi mạng gặp lỗi 401 
  * (hết hạn token), ApiClient cần tự động làm mới (refresh) token và gọi lại, đồng nghĩa với việc
  * nó phải tạo ra một lời gọi mạng hoàn toàn mới (clone) tới cùng endpoint đó.
  *
- * Lớp này cung cấp các hook (callback) chạy sau khi request hoàn tất (thường dùng để lưu/xóa token):
- * - Hàm andThen(): Chỉ chạy callback này khi gọi API thành công.
- * - Hàm andThenAlways(): Luôn chạy callback này bất kể request thành công hay thất bại.
+ * <p>Lớp này cung cấp các hook (callback) chạy sau khi request hoàn tất (thường dùng để lưu/xóa token):
+ * <ul>
+ *   <li>Hàm andThen(): Chỉ chạy callback này khi gọi API thành công.</li>
+ *   <li>Hàm andThenAlways(): Luôn chạy callback này bất kể request thành công hay thất bại.</li>
+ * </ul>
  *
- * Lưu ý: Các exception sinh ra bên trong các hook này sẽ bị catch và bỏ qua (nuốt lỗi) 
+ * <p>Lưu ý: Các exception sinh ra bên trong các hook này sẽ bị catch và bỏ qua (nuốt lỗi)
  * để tránh việc biến một request đã thực thi thành công trên server thành lỗi ở phía client.
  *
  * @param <T> Kiểu dữ liệu trả về khi gọi API thành công.
@@ -126,8 +130,9 @@ public final class ApiCall<T> {
     /**
      * Đăng ký một hook chạy ngay sau khi request thành công.
      *
-     * Trả về chính instance hiện tại để hỗ trợ viết chuỗi (chaining):
-     * Ví dụ: api.login(body).andThen(session -> store.save(session))
+     * <p>Trả về chính instance hiện tại để hỗ trợ viết chuỗi (chaining).
+     *
+     * <p>Ví dụ: {@code api.login(body).andThen(session -> store.save(session))}
      */
     @NonNull
     public ApiCall<T> andThen(@NonNull SuccessAction<T> action) {

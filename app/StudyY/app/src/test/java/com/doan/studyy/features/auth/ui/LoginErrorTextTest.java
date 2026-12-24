@@ -8,19 +8,19 @@ import com.doan.studyy.core.network.ApiException;
 import org.junit.Test;
 
 /**
- * Cau thong bao loi tren man dang nhap.
+ * Câu thông báo lỗi trên màn đăng nhập.
  *
- * <h3>Loi da xay ra</h3>
- * <p>Nguoi dung go email cua mot tai khoan chua xac minh so dien thoai, app
- * hien nguyen van cau cua backend:
+ * <h2>Lỗi đã xảy ra</h2>
+ * <p>Người dùng gõ email của một tài khoản chưa xác minh số điện thoại, app
+ * hiện nguyên văn câu của backend:
  * <pre>
  *   Số điện thoại chưa được xác minh
  * </pre>
- * <p>Ho dang nhap bang email, khong nhap so dien thoai nao, nen cau do khong
- * chi ra duoc viec phai lam. Ngoai ra loi con bi dat bang
- * {@code EditText.setError()}: khi o khong focus, Android chi ve **icon do**
- * chu khong hien chu — tren may that chi thay mot cham do, khong doc duoc loi.
- * Hai loi nay di cung nhau nen nguoi dung khong biet minh dang o dau.
+ * <p>Họ đăng nhập bằng email, không nhập số điện thoại nào, nên câu đó không
+ * chỉ ra được việc phải làm. Ngoài ra lỗi còn bị đặt bằng
+ * {@code EditText.setError()}: khi ô không focus, Android chỉ vẽ <strong>icon đỏ</strong>
+ * chứ không hiện chữ — trên máy thật chỉ thấy một chấm đỏ, không đọc được lỗi.
+ * Hai lỗi này đi cùng nhau nên người dùng không biết mình đang ở đâu.
  */
 public class LoginErrorTextTest {
 
@@ -37,17 +37,17 @@ public class LoginErrorTextTest {
 
         assertEquals(LoginErrorText.PHONE_NOT_VERIFIED_BY_EMAIL, text);
 
-        // Phai noi ro so dien thoai la duong di tiep theo, khong chi bao loi.
-        assertTrue("thieu huong dan dang nhap bang so dien thoai: " + text,
+        // Phải nói rõ số điện thoại là đường đi tiếp theo, không chỉ báo lỗi.
+        assertTrue("thiếu hướng dẫn đăng nhập bằng số điện thoại: " + text,
                 text.contains("số điện thoại"));
-        assertTrue("khong neu duoc viec can lam: " + text,
+        assertTrue("không nêu được việc cần làm: " + text,
                 text.contains("xác minh"));
     }
 
     @Test
     public void dangNhapBangSoDienThoaiGiuNguyenCauBackend() {
-        // Truong hop nay khong bao gio toi day (man dang nhap chuyen sang man
-        // xac minh truoc), nhung neu co thi khong duoc tra ve cau danh cho email.
+        // Trường hợp này không bao giờ tới đây (màn đăng nhập chuyển sang màn
+        // xác minh trước), nhưng nếu có thì không được trả về câu dành cho email.
         String text = LoginErrorText.describe(
                 ApiException.Kind.FORBIDDEN,
                 "0901234567",
@@ -81,7 +81,7 @@ public class LoginErrorTextTest {
         String fallback = LoginErrorText.describe(
                 ApiException.Kind.SERVER, "kt123456@example.com", null);
 
-        assertTrue("cau mac dinh khong duoc rong", !fallback.trim().isEmpty());
+        assertTrue("câu mặc định không được rỗng", !fallback.trim().isEmpty());
 
         assertEquals(fallback, LoginErrorText.describe(
                 ApiException.Kind.SERVER, "kt123456@example.com", "   "));

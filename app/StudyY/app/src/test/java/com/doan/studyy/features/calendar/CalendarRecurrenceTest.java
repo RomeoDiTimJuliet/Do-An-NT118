@@ -20,18 +20,18 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Test logic lap lich thuan JVM (khong can Android runtime, khong can
+ * Test logic lặp lịch thuần JVM (không cần Android runtime, không cần
  * {@code SharedPreferences}).
  *
- * <p>Ham duoc test la {@link CalendarRecurrence#occursOn} — ham ma
- * {@code CalendarRepository.getForDay} goi cho tung su kien. Test dung mot mui
- * gio co dinh de khong phu thuoc mui gio cua may chay CI.
+ * <p>Hàm được test là {@link CalendarRecurrence#occursOn} — hàm mà
+ * {@code CalendarRepository.getForDay} gọi cho từng sự kiện. Test dùng một múi
+ * giờ cố định để không phụ thuộc múi giờ của máy chạy CI.
  */
 public class CalendarRecurrenceTest {
 
     private static final ZoneId ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
 
-    /** Thu 4, 05/11/2025 (2025-11-05 la thu tu). */
+    /** Thứ 4, 05/11/2025 (2025-11-05 là thứ tư). */
     private static final LocalDate WEDNESDAY = LocalDate.of(2025, 11, 5);
 
     // ---------------------------------------------------------------- helpers
@@ -75,7 +75,7 @@ public class CalendarRecurrenceTest {
         assertFalse(occursOn(event, WEDNESDAY.plusWeeks(1)));
     }
 
-    // ------------------------------------------------------- CUSTOM (ngay cu the)
+    // ------------------------------------------------------- CUSTOM (ngày cụ thể)
 
     @Test
     public void customDatesOccurOnlyOnPickedDays() {
@@ -87,7 +87,7 @@ public class CalendarRecurrenceTest {
         assertTrue(occursOn(event, WEDNESDAY));
         assertTrue(occursOn(event, second));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
-        // Cung thu voi ngay da chon nhung khong duoc chon: khong lap tuan.
+        // Cùng thứ với ngày đã chọn nhưng không được chọn: không lặp tuần.
         assertFalse(occursOn(event, WEDNESDAY.plusWeeks(1)));
         assertFalse(occursOn(event, second.plusWeeks(1)));
     }
@@ -117,9 +117,9 @@ public class CalendarRecurrenceTest {
         for (CalendarEvent.Recurrence recurrence : CalendarEvent.Recurrence.values()) {
             CalendarEvent event = event(WEDNESDAY, recurrence, 4);
 
-            assertFalse("kieu " + recurrence + " khong duoc tra ngay truoc start",
+            assertFalse("kiểu " + recurrence + " không được trả ngày trước start",
                     occursOn(event, WEDNESDAY.minusDays(1)));
-            assertFalse("kieu " + recurrence + " khong duoc tra ngay truoc start",
+            assertFalse("kiểu " + recurrence + " không được trả ngày trước start",
                     occursOn(event, WEDNESDAY.minusWeeks(4)));
         }
     }
@@ -134,7 +134,7 @@ public class CalendarRecurrenceTest {
         assertTrue(occursOn(event, WEDNESDAY.plusWeeks(1)));
         assertTrue(occursOn(event, WEDNESDAY.plusWeeks(6)));
 
-        // Cac ngay khac trong cung tuan khong duoc tra ve.
+        // Các ngày khác trong cùng tuần không được trả về.
         assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(3)));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(6)));
@@ -142,7 +142,7 @@ public class CalendarRecurrenceTest {
 
     @Test
     public void weeklyWithWeekdaysOccursOnEachPickedWeekday() {
-        // Thu 2 (1), thu 4 (3), thu 6 (5); bat dau tu thu 4 05/11/2025.
+        // Thứ 2 (1), thứ 4 (3), thứ 6 (5); bắt đầu từ thứ 4 05/11/2025.
         CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.WEEKLY, 1, 3, 5);
 
         assertTrue(occursOn(event, WEDNESDAY));
@@ -199,13 +199,13 @@ public class CalendarRecurrenceTest {
 
     @Test
     public void firstWeeklyDaySkipsToFirstPickedWeekday() {
-        // 05/11/2025 la thu 4; chon thu 6 (5) va CN (7) -> thu 6 07/11.
+        // 05/11/2025 là thứ 4; chọn thứ 6 (5) và CN (7) -> thứ 6 07/11.
         assertEquals(WEDNESDAY.plusDays(2),
                 CalendarRecurrence.firstWeeklyDay(WEDNESDAY, Arrays.asList(5, 7)));
-        // Ngay bat dau da la mot thu duoc chon: giu nguyen.
+        // Ngày bắt đầu đã là một thứ được chọn: giữ nguyên.
         assertEquals(WEDNESDAY,
                 CalendarRecurrence.firstWeeklyDay(WEDNESDAY, Arrays.asList(3, 5)));
-        // Chon thu 2 (1): sang tuan sau, 10/11.
+        // Chọn thứ 2 (1): sang tuần sau, 10/11.
         assertEquals(WEDNESDAY.plusDays(5),
                 CalendarRecurrence.firstWeeklyDay(WEDNESDAY, Arrays.asList(1)));
     }
@@ -214,7 +214,7 @@ public class CalendarRecurrenceTest {
 
     @Test
     public void customOccursOnlyOnSelectedWeekdays() {
-        // Thu 2 (1) va thu 6 (5).
+        // Thứ 2 (1) và thứ 6 (5).
         CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.CUSTOM, 1, 5);
 
         LocalDate monday = WEDNESDAY.plusDays(5);      // 10/11/2025 la thu 2
@@ -228,7 +228,7 @@ public class CalendarRecurrenceTest {
         assertTrue(occursOn(event, monday.plusWeeks(2)));
         assertTrue(occursOn(event, friday.plusWeeks(3)));
 
-        // Thu 3, 4, 7, CN khong duoc chon.
+        // Thứ 3, 4, 7, CN không được chọn.
         assertFalse(occursOn(event, WEDNESDAY));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(3)));
@@ -242,14 +242,14 @@ public class CalendarRecurrenceTest {
 
         for (int i = 0; i < 21; i++) {
             LocalDate day = WEDNESDAY.plusDays(i);
-            assertEquals("ngay " + day, occursOn(weekly, day), occursOn(custom, day));
+            assertEquals("ngày " + day, occursOn(weekly, day), occursOn(custom, day));
         }
     }
 
     @Test
     public void customWithoutWeekdaysFallsBackToStartDay() {
-        // Nguoi dung chon "tuy chon" nhung khong tick thu nao: khong duoc bien
-        // mat su kien khoi lich, chi hien o dung ngay bat dau.
+        // Người dùng chọn "tùy chọn" nhưng không tick thứ nào: không được biến
+        // mất sự kiện khỏi lịch, chỉ hiện ở đúng ngày bắt đầu.
         CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.CUSTOM);
 
         assertTrue(occursOn(event, WEDNESDAY));
@@ -261,7 +261,7 @@ public class CalendarRecurrenceTest {
     public void customWeekdaysOutsideRangeAreIgnored() {
         CalendarEvent event = event(WEDNESDAY, CalendarEvent.Recurrence.CUSTOM, 0, 8, -1, 3);
 
-        // Chi thu 4 (3) hop le.
+        // Chỉ thứ 4 (3) hợp lệ.
         assertEquals(Arrays.asList(3), event.getWeekdays());
         assertTrue(occursOn(event, WEDNESDAY));
         assertFalse(occursOn(event, WEDNESDAY.plusDays(1)));
@@ -282,13 +282,13 @@ public class CalendarRecurrenceTest {
         assertEquals(LocalTime.of(9, 0), timeOf(copy.getStartMillis()));
         assertEquals(LocalTime.of(10, 30), timeOf(copy.getEndMillis()));
 
-        // Ban sao khong duoc lam thay doi su kien goc.
+        // Bản sao không được làm thay đổi sự kiện gốc.
         assertEquals(WEDNESDAY, CalendarRecurrence.dateOf(event.getStartMillis(), ZONE));
     }
 
     @Test
     public void copyOnKeepsDurationForOvernightEvent() {
-        // 23:00 - 01:00: do dai phai giu nguyen 2 gio khi doi ngay.
+        // 23:00 - 01:00: độ dài phải giữ nguyên 2 giờ khi đổi ngày.
         ZonedDateTime start = WEDNESDAY.atTime(LocalTime.of(23, 0)).atZone(ZONE);
         ZonedDateTime end = WEDNESDAY.plusDays(1).atTime(LocalTime.of(1, 0)).atZone(ZONE);
 
@@ -308,7 +308,7 @@ public class CalendarRecurrenceTest {
 
     @Test
     public void weekdayValueMatchesJavaTimeConvention() {
-        // 1 = thu 2 ... 7 = chu nhat, dung voi java.time (khac Calendar cu).
+        // 1 = thứ 2 ... 7 = chủ nhật, đúng với java.time (khác Calendar cũ).
         assertEquals(1, CalendarRecurrence.weekdayValue(LocalDate.of(2025, 11, 3)));
         assertEquals(3, CalendarRecurrence.weekdayValue(WEDNESDAY));
         assertEquals(7, CalendarRecurrence.weekdayValue(LocalDate.of(2025, 11, 9)));
@@ -318,8 +318,8 @@ public class CalendarRecurrenceTest {
 
     @Test
     public void dayExpansionMatchesRepositoryContract() {
-        // Mo phong dung vong lap ma CalendarRepository.getForDay chay: duyet 7
-        // ngay trong tuan va chi lay ngay thoa man.
+        // Mô phỏng đúng vòng lặp mà CalendarRepository.getForDay chạy: duyệt 7
+        // ngày trong tuần và chỉ lấy ngày thỏa mãn.
         List<CalendarEvent> events = Arrays.asList(
                 event(WEDNESDAY, CalendarEvent.Recurrence.NONE),
                 event(WEDNESDAY, CalendarEvent.Recurrence.DAILY),
@@ -337,7 +337,7 @@ public class CalendarRecurrenceTest {
             }
         }
 
-        // NONE chi thu 4, DAILY moi ngay, CUSTOM thu 3 -> ca 7 ngay deu co su kien.
+        // NONE chỉ thứ 4, DAILY mỗi ngày, CUSTOM thứ 3 -> cả 7 ngày đều có sự kiện.
         assertEquals(7, matches.size());
         assertEquals(WEDNESDAY, matches.get(0));
         assertEquals(WEDNESDAY.plusDays(6), matches.get(6));

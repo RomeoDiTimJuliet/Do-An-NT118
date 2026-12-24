@@ -6,11 +6,11 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code POST /auth/passkeys/login/finish} va
+ * Body của {@code POST /auth/passkeys/login/finish} và
  * {@code /auth/passkeys/register/finish}.
  *
- * <p>{@code credential} la chuoi JSON Credential Manager tra ve (gui nguyen,
- * khong parse). {@code name} chi dung khi dang ky; null thi Gson bo qua truong.
+ * <p>{@code credential} là chuỗi JSON Credential Manager trả về (gửi nguyên,
+ * không parse). {@code name} chỉ dùng khi đăng ký; null thì Gson bỏ qua trường.
  */
 public final class PasskeyFinishBody {
 

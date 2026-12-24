@@ -5,15 +5,15 @@ import androidx.annotation.NonNull;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code PUT /users/me}.
+ * Body của {@code PUT /users/me}.
  *
- * <p>Backend chi cho sua ho va ten: so dien thoai, email va mat khau la dinh
- * danh dang nhap nen phai di qua luong xac minh rieng (chua co), va mat khau co
+ * <p>Backend chỉ cho sửa họ và tên: số điện thoại, email và mật khẩu là định
+ * danh đăng nhập nên phải đi qua luồng xác minh riêng (chưa có), và mật khẩu có
  * endpoint {@code /auth/password/change}.
  *
- * <p>Hai truong deu la {@code @NonNull va co the la chuoi rong}: tai khoan tao
- * bang Google co the chua co ten, va backend coi chuoi rong la hop le de ho van
- * sua duoc ten sau nay.
+ * <p>Hai trường đều là {@code @NonNull} và có thể là chuỗi rỗng: tài khoản tạo
+ * bằng Google có thể chưa có tên, và backend coi chuỗi rỗng là hợp lệ để họ vẫn
+ * sửa được tên sau này.
  */
 public final class UpdateProfileBody {
 

@@ -7,25 +7,25 @@ import androidx.navigation.NavBackStackEntry;
 import androidx.navigation.NavController;
 
 /**
- * Truy van {@link SavedStateHandle} cua mot man hinh cu the trong module 6.
+ * Truy vấn {@link SavedStateHandle} của một màn hình cụ thể trong module 6.
  *
- * <p>Ly do khong dung {@code getCurrentBackStackEntry()}: khi Back (pop back
- * stack), FragmentManager tao lai view cua fragment bi lo ra TRUOC khi
- * NavController cap nhat destination hien tai, nen ham do van tra ve man hinh
- * vua roi. Doc nham entry se lay sai handle — mat du lieu nhap va mat ket qua
- * tra ve tu man chon gio.
+ * <p>Lý do không dùng {@code getCurrentBackStackEntry()}: khi Back (pop back
+ * stack), FragmentManager tạo lại view của fragment bị lộ ra TRƯỚC khi
+ * NavController cập nhật destination hiện tại, nên hàm đó vẫn trả về màn hình
+ * vừa rồi. Đọc nhầm entry sẽ lấy sai handle — mất dữ liệu nhập và mất kết quả
+ * trả về từ màn chọn giờ.
  *
- * <p>Tim theo id destination la thong tin bat bien.
+ * <p>Tìm theo id destination là thông tin bất biến.
  */
 final class CalendarHandles {
 
     private CalendarHandles() {
-        throw new AssertionError("Khong tao instance cho CalendarHandles");
+        throw new AssertionError("Không tạo instance cho CalendarHandles");
     }
 
     /**
-     * Handle cua man hinh {@code destinationId}, hoac {@code null} neu man hinh
-     * khong con trong back stack.
+     * Handle của màn hình {@code destinationId}, hoặc {@code null} nếu màn hình
+     * không còn trong back stack.
      */
     @Nullable
     static SavedStateHandle find(@NonNull NavController controller, int destinationId) {
@@ -33,16 +33,16 @@ final class CalendarHandles {
             NavBackStackEntry entry = controller.getBackStackEntry(destinationId);
             return entry.getSavedStateHandle();
         } catch (IllegalArgumentException e) {
-            // Man hinh khong nam trong back stack (vi du mo bang deep link roi
-            // bi pop): nguoi goi tu quyet dinh dung handle tam.
+            // Màn hình không nằm trong back stack (ví dụ mở bằng deep link rồi
+            // bị pop): người gọi tự quyết định dùng handle tạm.
             return null;
         }
     }
 
     /**
-     * Nhu {@link #find} nhung luon tra ve mot handle dung duoc.
+     * Như {@link #find} nhưng luôn trả về một handle dùng được.
      *
-     * @param fallback handle tam dung khi man hinh khong con trong back stack
+     * @param fallback handle tạm dùng khi màn hình không còn trong back stack
      */
     @NonNull
     static SavedStateHandle findOr(

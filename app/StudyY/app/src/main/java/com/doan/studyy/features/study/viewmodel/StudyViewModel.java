@@ -10,15 +10,15 @@ import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
- * Lop cha cua ViewModel cho 5 man hinh hoc ngoai app.
+ * Lớp cha của ViewModel cho 5 màn hình học ngoài app.
  *
- * <p>Khong tu giu phien hoc: moi thu deu uy thac cho
- * {@link StudySessionController} (singleton). Ly do: 5 man hinh la 5
- * {@code ViewModel} khac nhau, neu moi cai giu trang thai rieng thi id phien va
- * dong ho dem se mat khi chuyen man hinh.
+ * <p>Không tự giữ phiên học: mọi thứ đều ủy thác cho
+ * {@link StudySessionController} (singleton). Lý do: 5 màn hình là 5
+ * {@code ViewModel} khác nhau, nếu mỗi cái giữ trạng thái riêng thì id phiên và
+ * đồng hồ đếm sẽ mất khi chuyển màn hình.
  *
- * <p>Giữ {@code ViewModel} o day chi de Fragment co diem observe theo
- * lifecycle va de sau nay co the them hanh vi rieng cho tung man hinh.
+ * <p>Giữ {@code ViewModel} ở đây chỉ để Fragment có điểm observe theo
+ * lifecycle và để sau này có thể thêm hành vi riêng cho từng màn hình.
  */
 public abstract class StudyViewModel extends BaseViewModel {
 
@@ -32,31 +32,31 @@ public abstract class StudyViewModel extends BaseViewModel {
         this.controller = controller;
     }
 
-    // --------------------------------------------------------------- du lieu
+    // --------------------------------------------------------------- dữ liệu
 
-    /** Phien hien tai; null khi khong co. */
+    /** Phiên hiện tại; null khi không có. */
     @NonNull
     public LiveData<StudySession> getSession() {
         return controller.getSession();
     }
 
-    /** So giay hoc de hien thi, cap nhat moi giay khi dang STUDYING. */
+    /** Số giây học để hiển thị, cập nhật mỗi giây khi đang STUDYING. */
     @NonNull
     public LiveData<Long> getDisplaySeconds() {
         return controller.getDisplaySeconds();
     }
 
-    /** Loi gan nhat tu server. */
+    /** Lỗi gần nhất từ server. */
     @NonNull
     public LiveData<ApiException> getError() {
         return controller.getError();
     }
 
     /**
-     * Phien hien tai (doc dong bo, khong qua LiveData).
+     * Phiên hiện tại (đọc đồng bộ, không qua LiveData).
      *
-     * <p>Dung trong callback cam bien: can biet ngay co phien hay chua de
-     * quyet dinh goi {@code face-down} hay cho response {@code start}.
+     * <p>Dùng trong callback cảm biến: cần biết ngay có phiên hay chưa để
+     * quyết định gọi {@code face-down} hay chờ response {@code start}.
      */
     @Nullable
     public StudySession currentSession() {
@@ -67,39 +67,39 @@ public abstract class StudyViewModel extends BaseViewModel {
         controller.clearError();
     }
 
-    // --------------------------------------------------------------- hanh dong
+    // --------------------------------------------------------------- hành động
 
-    /** Bat dau phien {@code OUTSIDE_STUDY} (WAITING, chua tinh gio). */
+    /** Bắt đầu phiên {@code OUTSIDE_STUDY} (WAITING, chưa tính giờ). */
     public void startOutsideStudy() {
         controller.startOutsideStudy();
     }
 
-    /** Lay lai phien dang hoat dong (mo lai app sau khi bi kill). */
+    /** Lấy lại phiên đang hoạt động (mở lại app sau khi bị kill). */
     public void refreshActive() {
         controller.refreshActive();
     }
 
-    /** Lay lai phien chi khi dang khong dem gio va khong tao phien. */
+    /** Lấy lại phiên chỉ khi đang không đếm giờ và không tạo phiên. */
     public void refreshActiveIfIdle() {
         controller.refreshActiveIfIdle();
     }
 
-    /** Up may xuong: bat dau/tiep tuc tinh gio. */
+    /** Úp máy xuống: bắt đầu/tiếp tục tính giờ. */
     public void faceDown() {
         controller.faceDown();
     }
 
-    /** Nhac may len: tam dung va cong don thoi gian. */
+    /** Nhấc máy lên: tạm dừng và cộng dồn thời gian. */
     public void pickUp() {
         controller.pickUp();
     }
 
-    /** Ket thuc phien. */
+    /** Kết thúc phiên. */
     public void finish() {
         controller.finish();
     }
 
-    /** Ngung dong ho + heartbeat khi roi han luong man hinh. */
+    /** Ngừng đồng hồ + heartbeat khi rời hẳn luồng màn hình. */
     public void stopTimers() {
         controller.stopTimers();
     }

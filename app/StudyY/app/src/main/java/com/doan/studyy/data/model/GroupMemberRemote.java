@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Thanh vien nhom, khop {@code MemberView}. */
+/** Thành viên nhóm, khớp {@code MemberView}. */
 public final class GroupMemberRemote {
 
     @SerializedName("userId")

@@ -20,36 +20,36 @@ import androidx.credentials.exceptions.GetCredentialException;
 import androidx.credentials.exceptions.NoCredentialException;
 
 /**
- * Boc Credential Manager cho ma khoa (passkey): lay chu ky dang nhap va tao ma
- * khoa moi.
+ * Bọc Credential Manager cho mã khóa (passkey): lấy chữ ký đăng nhập và tạo mã
+ * khóa mới.
  *
- * <p>Day la lop duy nhat cua tinh nang ma khoa cham vao Credential Manager.
- * Options la chuoi JSON do server cap (da bo lop {@code publicKey}); ket qua la
- * chuoi JSON gui nguyen len server, app khong parse.
+ * <p>Đây là lớp duy nhất của tính năng mã khóa chạm vào Credential Manager.
+ * Options là chuỗi JSON do server cấp (đã bỏ lớp {@code publicKey}); kết quả là
+ * chuỗi JSON gửi nguyên lên server, app không parse.
  *
- * <p>Phai truyen **Activity** lam context: bang chon ma khoa cua he dieu hanh
- * can mot cua so de hien len. Callback luon chay tren main thread va chi goi
- * mot lan.
+ * <p>Phải truyền <strong>Activity</strong> làm context: bảng chọn mã khóa của hệ điều hành
+ * cần một cửa sổ để hiện lên. Callback luôn chạy trên main thread và chỉ gọi
+ * một lần.
  *
- * <p>Ma khoa chi dung duoc khi domain trong {@code rpId} cong khai file
- * {@code /.well-known/assetlinks.json} khop voi package va chu ky cua app (xem
+ * <p>Mã khóa chỉ dùng được khi domain trong {@code rpId} công khai file
+ * {@code /.well-known/assetlinks.json} khớp với package và chữ ký của app (xem
  * docs/passkeys-assetlinks.json).
  */
 public final class PasskeyClient {
 
-    /** Ket qua tra ve cho Fragment. */
+    /** Kết quả trả về cho Fragment. */
     public interface Callback {
 
-        /** Chuoi JSON ket qua cua Credential Manager, gui nguyen len server. */
+        /** Chuỗi JSON kết quả của Credential Manager, gửi nguyên lên server. */
         void onSuccess(@NonNull String responseJson);
 
-        /** Nguoi dung dong bang chon. Khong phai loi, khong hien thong bao do. */
+        /** Người dùng đóng bảng chọn. Không phải lỗi, không hiện thông báo đỏ. */
         void onCancelled();
 
-        /** May chua co ma khoa nao cho ung dung nay (chi xay ra khi dang nhap). */
+        /** Máy chưa có mã khóa nào cho ứng dụng này (chỉ xảy ra khi đăng nhập). */
         void onNoCredential();
 
-        /** Loi that: hien cho nguoi dung. */
+        /** Lỗi thật: hiện cho người dùng. */
         void onError(@NonNull String message);
     }
 
@@ -59,7 +59,7 @@ public final class PasskeyClient {
         this.context = context;
     }
 
-    /** Dang nhap: hien bang chon ma khoa va ky challenge cua server. */
+    /** Đăng nhập: hiện bảng chọn mã khóa và ký challenge của server. */
     public void get(@NonNull String requestJson, @NonNull Callback callback) {
 
         GetCredentialRequest request = new GetCredentialRequest.Builder()
@@ -98,12 +98,12 @@ public final class PasskeyClient {
                     }
             );
         } catch (RuntimeException e) {
-            // options khong hop le hoac may khong ho tro Credential Manager
+            // options không hợp lệ hoặc máy không hỗ trợ Credential Manager
             callback.onError("Thiết bị không hỗ trợ đăng nhập bằng mã khóa.");
         }
     }
 
-    /** Tao ma khoa moi tren thiet bi theo options cua server. */
+    /** Tạo mã khóa mới trên thiết bị theo options của server. */
     public void create(@NonNull String requestJson, @NonNull Callback callback) {
 
         try {

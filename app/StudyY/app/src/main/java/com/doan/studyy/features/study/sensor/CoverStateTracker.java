@@ -3,44 +3,44 @@ package com.doan.studyy.features.study.sensor;
 import androidx.annotation.NonNull;
 
 /**
- * Quyet dinh khi nao bao server "bi che" / "khong bi che".
+ * Quyết định khi nào báo server "bị che" / "không bị che".
  *
- * <h3>Vi sao tach thanh lop rieng</h3>
- * <p>Day la phan de sai nhat cua tinh nang, va sai o day khong bao gio hien ra
- * thanh loi: no chi lam so gio hoc sai. Tach khoi {@link FaceDownDetector}
- * (co {@code SensorManager} + {@code Handler}, khong chay duoc tren JVM) de
- * khoa lai bang test thuong.
+ * <h3>Vì sao tách thành lớp riêng</h3>
+ * <p>Đây là phần dễ sai nhất của tính năng, và sai ở đây không bao giờ hiện ra
+ * thành lỗi: nó chỉ làm số giờ học sai. Tách khỏi {@link FaceDownDetector}
+ * (có {@code SensorManager} + {@code Handler}, không chạy được trên JVM) để
+ * khóa lại bằng test thường.
  *
- * <h3>Bat bien quan trong nhat</h3>
- * <p>Moi lan bao {@code face-down} **phai** co dung mot lan {@code pick-up}
- * tuong ung. Neu bo qua {@code pick-up} (vi du loc "doan qua ngan"), phien
- * ket o trang thai {@code STUDYING} vinh vien: dong ho chay mai du nguoi dung
- * da nhac may len, va tong gio hoc phong len khong gioi han.
+ * <h3>Bất biến quan trọng nhất</h3>
+ * <p>Mỗi lần báo {@code face-down} **phải** có đúng một lần {@code pick-up}
+ * tương ứng. Nếu bỏ qua {@code pick-up} (ví dụ lọc "đoạn quá ngắn"), phiên
+ * kẹt ở trạng thái {@code STUDYING} vĩnh viễn: đồng hồ chạy mãi dù người dùng
+ * đã nhấc máy lên, và tổng giờ học phồng lên không giới hạn.
  *
- * <p>Nguoc lai, bao lap {@code face-down} hai lan lien tiep chi ton mot vong
- * mang (server idempotent), nen o day chong lap de giam nhieu.
+ * <p>Ngược lại, báo lặp {@code face-down} hai lần liên tiếp chỉ tốn một vòng
+ * mạng (server idempotent), nên ở đây chống lặp để giảm nhiễu.
  */
 public final class CoverStateTracker {
 
-    /** Noi nhan lenh; test tiem ban gia de dem so lan goi. */
+    /** Nơi nhận lệnh; test tiêm bản giả để đếm số lần gọi. */
     public interface Sink {
 
-        /** Bat dau/tiep tuc tinh gio. */
+        /** Bắt đầu/tiếp tục tính giờ. */
         void faceDown();
 
-        /** Tam dung va cong don thoi gian. */
+        /** Tạm dừng và cộng dồn thời gian. */
         void pickUp();
     }
 
-    /** Trang thai da bao gan nhat: {@code true} = dang bao "bi che". */
+    /** Trạng thái đã báo gần nhất: {@code true} = đang báo "bị che". */
     private boolean covered;
 
     /**
-     * Nap trang thai moi tu cam bien.
+     * Nạp trạng thái mới từ cảm biến.
      *
-     * @param coveredNow cam bien co dang bi che hay khong
-     * @param sink       noi nhan lenh; chi bi goi khi trang thai **that su doi**
-     * @return {@code true} khi co lenh duoc gui di
+     * @param coveredNow cảm biến có đang bị che hay không
+     * @param sink       nơi nhận lệnh; chỉ bị gọi khi trạng thái **thật sự đổi**
+     * @return {@code true} khi có lệnh được gửi đi
      */
     public boolean update(boolean coveredNow, @NonNull Sink sink) {
 
@@ -59,16 +59,16 @@ public final class CoverStateTracker {
         return true;
     }
 
-    /** Dang o trang thai "da bao bi che" hay khong. */
+    /** Đang ở trạng thái "đã báo bị che" hay không. */
     public boolean isCovered() {
         return covered;
     }
 
     /**
-     * Quen trang thai cu khi dung theo doi.
+     * Quên trạng thái cũ khi dừng theo dõi.
      *
-     * <p>Lan {@code start} sau phai bao lai su kien dau tien, du no giong lan
-     * truoc: nguoi dung co the da nhac may len trong luc service khong chay.
+     * <p>Lần {@code start} sau phải báo lại sự kiện đầu tiên, dù nó giống lần
+     * trước: người dùng có thể đã nhấc máy lên trong lúc service không chạy.
      */
     public void reset() {
         covered = false;

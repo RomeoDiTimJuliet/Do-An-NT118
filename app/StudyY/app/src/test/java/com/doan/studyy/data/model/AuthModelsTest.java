@@ -13,11 +13,11 @@ import org.junit.Test;
 import java.util.List;
 
 /**
- * Kiem tra Gson map dung du lieu backend tra ve (xem {@code docs/API.md} muc 3.1).
+ * Kiểm tra Gson map đúng dữ liệu backend trả về (xem {@code docs/API.md} mục 3.1).
  *
- * <p>Dung chinh {@link GsonFactory#get()} thay vi {@code new Gson()} de test
- * kiem tra dung cau hinh ma app dung — neu ai bat {@code serializeNulls()}
- * hoac doi naming policy, test nay se bat duoc.
+ * <p>Dùng chính {@link GsonFactory#get()} thay vì {@code new Gson()} để test
+ * kiểm tra đúng cấu hình mà app dùng — nếu ai bật {@code serializeNulls()}
+ * hoặc đổi naming policy, test này sẽ bắt được.
  */
 public class AuthModelsTest {
 
@@ -56,8 +56,8 @@ public class AuthModelsTest {
 
     @Test
     public void nullTokensDoNotProduceNullStrings() {
-        // Backend co the tra {"accessToken":null}; getter phai tra "" chu khong
-        // phai null, neu khong UI se NPE khi kiem tra isEmpty().
+        // Backend có thể trả {"accessToken":null}; getter phải trả "" chứ không
+        // phải null, nếu không UI sẽ NPE khi kiểm tra isEmpty().
         AuthSession session = parse("{\"accessToken\":null,\"refreshToken\":null}",
                 AuthSession.class);
 

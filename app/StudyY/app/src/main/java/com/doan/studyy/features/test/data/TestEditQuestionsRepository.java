@@ -97,7 +97,7 @@ public class TestEditQuestionsRepository extends TestRepository {
         }
     }
 
-    /** Them mot cau hoi moi vao de nhap (server tu choi neu de da xuat ban). */
+    /** Thêm một câu hỏi mới vào đề nháp (server từ chối nếu đề đã xuất bản). */
     public void addQuestion(
             long testId,
             @NonNull String content,

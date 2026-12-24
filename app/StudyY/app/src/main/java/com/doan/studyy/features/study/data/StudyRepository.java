@@ -9,14 +9,14 @@ import com.doan.studyy.data.model.StudyActivityType;
 import com.doan.studyy.data.model.StudySession;
 
 /**
- * Boc cac endpoint {@code /study-sessions/**}.
+ * Bọc các endpoint {@code /study-sessions/**}.
  *
- * <p>Tat ca di qua auth service (proxy), dung chung access token voi phan auth.
- * Study service that van chi nghe {@code 127.0.0.1:8082}.
+ * <p>Tất cả đi qua auth service (proxy), dùng chung access token với phần auth.
+ * Study service thật vẫn chỉ nghe {@code 127.0.0.1:8082}.
  *
- * <p>Khong co {@code sessionId} duoc luu o day: phien hien tai luon do server
- * quyet dinh ({@link #active()}), nen app mo lai sau khi bi kill van tim lai
- * duoc phien dang hoc.
+ * <p>Không có {@code sessionId} được lưu ở đây: phiên hiện tại luôn do server
+ * quyết định ({@link #active()}), nên app mở lại sau khi bị kill vẫn tìm lại
+ * được phiên đang học.
  */
 public class StudyRepository extends BaseRepository {
 
@@ -25,51 +25,51 @@ public class StudyRepository extends BaseRepository {
     }
 
     /**
-     * Bat dau phien. Idempotent: da co phien dang hoat dong thi server tra lai
-     * chinh phien do, khong tao phien moi.
+     * Bắt đầu phiên. Idempotent: đã có phiên đang hoạt động thì server trả lại
+     * chính phiên đó, không tạo phiên mới.
      */
     @NonNull
     public ApiCall<StudySession> start(@NonNull StudyActivityType type) {
         return ApiClient.get().api().startStudySession(type);
     }
 
-    /** Ket thuc phien va chot so giay. Idempotent. */
+    /** Kết thúc phiên và chốt số giây. Idempotent. */
     @NonNull
     public ApiCall<StudySession> end(long sessionId) {
         return ApiClient.get().api().endStudySession(sessionId);
     }
 
-    /** Bao server "toi van dang hoc" — goi moi 45 giay khi app con mo. */
+    /** Báo server "tôi vẫn đang học" — gọi mỗi 45 giây khi app còn mở. */
     @NonNull
     public ApiCall<StudySession> heartbeat(long sessionId) {
         return ApiClient.get().api().heartbeat(sessionId);
     }
 
-    /** Heartbeat khi khong nho id; {@code null} neu khong co phien. */
+    /** Heartbeat khi không nhớ id; {@code null} nếu không có phiên. */
     @NonNull
     public ApiCall<StudySession> heartbeatActive() {
         return ApiClient.get().api().heartbeatActive();
     }
 
-    /** Phien dang hoat dong; {@code null} neu khong co. */
+    /** Phiên đang hoạt động; {@code null} nếu không có. */
     @NonNull
     public ApiCall<StudySession> active() {
         return ApiClient.get().api().activeStudySession();
     }
 
-    /** Up dien thoai xuong: bat dau (hoac tiep tuc) tinh gio. */
+    /** Úp điện thoại xuống: bắt đầu (hoặc tiếp tục) tính giờ. */
     @NonNull
     public ApiCall<StudySession> faceDown(long sessionId) {
         return ApiClient.get().api().faceDown(sessionId);
     }
 
-    /** Nhac dien thoai len: tam dung va cong don thoi gian. */
+    /** Nhấc điện thoại lên: tạm dừng và cộng dồn thời gian. */
     @NonNull
     public ApiCall<StudySession> pickUp(long sessionId) {
         return ApiClient.get().api().pickUp(sessionId);
     }
 
-    /** Phien {@code OUTSIDE_STUDY} dang hoat dong; {@code null} neu khong co. */
+    /** Phiên {@code OUTSIDE_STUDY} đang hoạt động; {@code null} nếu không có. */
     @NonNull
     public ApiCall<StudySession> activeOutsideStudy() {
         return ApiClient.get().api().activeOutsideStudy();

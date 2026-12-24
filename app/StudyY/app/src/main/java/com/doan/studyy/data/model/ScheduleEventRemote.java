@@ -8,7 +8,7 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Su kien do server tra ve, khop {@code ScheduleEventResponse}. */
+/** Sự kiện do server trả về, khớp {@code ScheduleEventResponse}. */
 public final class ScheduleEventRemote {
 
     @SerializedName("id")

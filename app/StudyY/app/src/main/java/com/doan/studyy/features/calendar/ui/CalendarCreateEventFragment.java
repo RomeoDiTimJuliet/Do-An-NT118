@@ -30,11 +30,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Man hinh tao su kien (module 6).
+ * Màn hình tạo sự kiện (module 6).
  *
- * <p>Trang thai nhap duoc giu trong {@link SavedStateHandle} cua chinh man hinh
- * nay (khong phai bien instance): khi mo man chon gio / lap lai, Fragment bi huy
- * va tao lai khi quay ve, nen du lieu phai nam o cho song lau hon view.
+ * <p>Trạng thái nhập được giữ trong {@link SavedStateHandle} của chính màn hình
+ * này (không phải biến instance): khi mở màn chọn giờ / lặp lại, Fragment bị hủy
+ * và tạo lại khi quay về, nên dữ liệu phải nằm ở chỗ sống lâu hơn view.
  */
 public final class CalendarCreateEventFragment extends BaseScreenFragment {
 
@@ -46,7 +46,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     private CalendarRepository repository;
     private SavedStateHandle handle;
 
-    /** Ngay cua su kien, lay tu man lich. */
+    /** Ngày của sự kiện, lấy từ màn lịch. */
     private LocalDate day = LocalDate.now();
 
     public CalendarCreateEventFragment() {
@@ -74,9 +74,9 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         renderRecurrence();
         renderReminder();
 
-        // Man hinh bi huy view khi mo man chon gio / lap lai, nen chu da nhap
-        // phai duoc cat vao savedState truoc khi roi di — neu khong nguoi dung
-        // quay ve se thay form trong.
+        // Màn hình bị hủy view khi mở màn chọn giờ / lặp lại, nên chữ đã nhập
+        // phải được cất vào savedState trước khi rời đi — nếu không người dùng
+        // quay về sẽ thấy form trống.
         binding.etCalendarEventName.setOnFocusChangeListener((v, hasFocus) -> {
             if (!hasFocus) {
                 saveTextFields();
@@ -113,8 +113,8 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
 
     @Override
     public void onDestroyView() {
-        // Luu lai chu da nhap truoc khi view bi huy (mo man chon gio/lap lai,
-        // hoac roi man hinh bang phim Back).
+        // Lưu lại chữ đã nhập trước khi view bị hủy (mở màn chọn giờ/lặp lại,
+        // hoặc rời màn hình bằng phím Back).
         saveTextFields();
         super.onDestroyView();
         binding = null;
@@ -128,7 +128,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         day = epochDay < 0 ? LocalDate.now() : LocalDate.ofEpochDay(epochDay);
     }
 
-    /** Dat gia tri mac dinh cho lan mo dau tien. */
+    /** Đặt giá trị mặc định cho lần mở đầu tiên. */
     private void initializeDraft() {
         if (handle.get(DRAFT_START) == null) {
             int start = CalendarEventDefaults.startMinutes(LocalTime.now());
@@ -151,10 +151,10 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     }
 
     /**
-     * Doc ket qua tu man lap lai.
+     * Đọc kết quả từ màn lặp lại.
      *
-     * <p>Man hinh nay bi tao lai khi quay ve nen chi can doc mot lan trong
-     * {@code onViewCreated}, roi xoa key de lan sau khong ap dung lai gia tri cu.
+     * <p>Màn hình này bị tạo lại khi quay về nên chỉ cần đọc một lần trong
+     * {@code onViewCreated}, rồi xóa key để lần sau không áp dụng lại giá trị cũ.
      */
     private void applyPickerResults() {
         String recurrence = handle.get(CalendarNavArgs.RESULT_RECURRENCE);
@@ -182,8 +182,8 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
             handle.set(DRAFT_REPEAT_END, repeatEnd);
         }
 
-        // Da ap dung xong: xoa de khong ap dung lai khi man hinh duoc tao lai vi
-        // ly do khac (xoay man hinh, doi theme...).
+        // Đã áp dụng xong: xóa để không áp dụng lại khi màn hình được tạo lại vì
+        // lý do khác (xoay màn hình, đổi theme...).
         handle.remove(CalendarNavArgs.RESULT_RECURRENCE);
         handle.remove(CalendarNavArgs.RESULT_WEEKDAYS);
         handle.remove(CalendarNavArgs.RESULT_CUSTOM_DATES);
@@ -193,7 +193,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
 
     // ----------------------------------------------------------------- render
 
-    /** Dien lai ten / ghi chu da nhap khi view duoc tao lai. */
+    /** Điền lại tên / ghi chú đã nhập khi view được tạo lại. */
     private void restoreTextFields() {
         if (binding == null) {
             return;
@@ -210,7 +210,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         }
     }
 
-    /** Cat ten / ghi chu vao {@link SavedStateHandle} truoc khi roi man hinh. */
+    /** Cất tên / ghi chú vào {@link SavedStateHandle} trước khi rời màn hình. */
     private void saveTextFields() {
         if (binding == null) {
             return;
@@ -248,7 +248,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
 
     // ---------------------------------------------------------------- actions
 
-    /** Popup chon gio ngay tren man hinh nay; khong mo man hinh khac. */
+    /** Popup chọn giờ ngay trên màn hình này; không mở màn hình khác. */
     private void showTimeDialog(@NonNull String target) {
         boolean end = CalendarNavArgs.TIME_TARGET_END.equals(target);
 
@@ -265,8 +265,8 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
                         handle.set(DRAFT_END, minutes);
                     } else {
                         handle.set(DRAFT_START, minutes);
-                        // Gio bat dau doi sang sau gio ket thuc: keo gio ket thuc
-                        // theo de khong phai sua hai lan.
+                        // Giờ bắt đầu đổi sang sau giờ kết thúc: kéo giờ kết thúc
+                        // theo để không phải sửa hai lần.
                         if (endMinutes() <= minutes) {
                             handle.set(DRAFT_END, Math.min(minutes + 60, 24 * 60 - 1));
                         }
@@ -277,9 +277,9 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     }
 
     /**
-     * Ngay bat dau chuoi lap hang ngay / hang tuan: ngay nguoi dung da chon o
-     * man lap lai, mac dinh la ngay dang xem. Khong bi day sang hom nay / ngay
-     * mai, nen co the dat lich cho ngay trong qua khu.
+     * Ngày bắt đầu chuỗi lặp hàng ngày / hàng tuần: ngày người dùng đã chọn ở
+     * màn lặp lại, mặc định là ngày đang xem. Không bị đẩy sang hôm nay / ngày
+     * mai, nên có thể đặt lịch cho ngày trong quá khứ.
      */
     @NonNull
     private LocalDate repeatStart() {
@@ -289,7 +289,7 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
                 : LocalDate.ofEpochDay(value);
     }
 
-    /** Ngay ket thuc chuoi lap; null = khong ket thuc. */
+    /** Ngày kết thúc chuỗi lặp; null = không kết thúc. */
     @Nullable
     private LocalDate repeatEnd() {
         Long value = handle.get(DRAFT_REPEAT_END);
@@ -355,9 +355,9 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         List<Integer> weekdays = toIntegerList(currentWeekdays());
         LocalDate repeatEnd = null;
 
-        // Su kien lap: ngay bat dau la ngay dau tien trong danh sach (tuy chon)
-        // hoac ngay do nguoi dung chon (hang ngay / hang tuan). Hang tuan phai
-        // bat dau o mot ngay dung thu da chon.
+        // Sự kiện lặp: ngày bắt đầu là ngày đầu tiên trong danh sách (tùy chọn)
+        // hoặc ngày do người dùng chọn (hàng ngày / hàng tuần). Hàng tuần phải
+        // bắt đầu ở một ngày đúng thứ đã chọn.
         LocalDate startDay;
         if (!customDates.isEmpty()) {
             startDay = java.util.Collections.min(customDates);
@@ -405,12 +405,12 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
     }
 
     /**
-     * Quay ve man lich.
+     * Quay về màn lịch.
      *
-     * <p>Uu tien {@code popBackStack()} vi man lich nam ngay duoi trong back
-     * stack va tu doc lai du lieu trong {@code onResume()}. Chi khi khong con
-     * man lich nao (vi du mo thang man tao bang deep link) moi navigate kem
-     * {@code popUpTo} de khong chong them mot ban sao.
+     * <p>Ưu tiên {@code popBackStack()} vì màn lịch nằm ngay dưới trong back
+     * stack và tự đọc lại dữ liệu trong {@code onResume()}. Chỉ khi không còn
+     * màn lịch nào (ví dụ mở thẳng màn tạo bằng deep link) mới navigate kèm
+     * {@code popUpTo} để không chồng thêm một bản sao.
      */
     private void goBackToCalendar(@NonNull NavController navController) {
         NavBackStackEntry events = navController.getPreviousBackStackEntry();
@@ -471,8 +471,8 @@ public final class CalendarCreateEventFragment extends BaseScreenFragment {
         try {
             return CalendarEvent.Recurrence.valueOf(name);
         } catch (IllegalArgumentException e) {
-            // Gia tri la do phien ban cu / du lieu sua tay: quay ve mac dinh thay
-            // vi crash man hinh tao su kien.
+            // Giá trị lạ do phiên bản cũ / dữ liệu sửa tay: quay về mặc định thay
+            // vì crash màn hình tạo sự kiện.
             return CalendarEvent.Recurrence.NONE;
         }
     }

@@ -20,37 +20,37 @@ import com.doan.studyy.features.study.tracking.StudyScreenBrightness;
 import com.doan.studyy.features.study.tracking.StudyTrackingService;
 
 /**
- * Lop cha cua 5 man hinh hoc ngoai app.
+ * Lớp cha của 5 màn hình học ngoài app.
  *
- * <p>Chung mot {@link StudySessionController} de phien hoc, dong ho dem va
- * heartbeat khong bi mat khi chuyen man hinh. Cung cap hai thao tac dieu huong
- * ma luong nay can: toi man hinh tiep theo (khong cho back ve man hinh da qua)
- * va thoat han ve trang chu.
+ * <p>Chung một {@link StudySessionController} để phiên học, đồng hồ đếm và
+ * heartbeat không bị mất khi chuyển màn hình. Cung cấp hai thao tác điều hướng
+ * mà luồng này cần: tới màn hình tiếp theo (không cho back về màn hình đã qua)
+ * và thoát hẳn về trang chủ.
  *
- * <h3>Ai giu cam bien</h3>
- * <p>**Khong** fragment nao dang ky cam bien nua. Viec do thuoc ve
- * {@link StudyTrackingService} (foreground service song ca khi man hinh tat) —
- * xem javadoc o do. Cac fragment chi **quan sat trang thai phien** de biet nen
- * hien man hinh nao.
+ * <h3>Ai giữ cảm biến</h3>
+ * <p>**Không** fragment nào đăng ký cảm biến nữa. Việc đó thuộc về
+ * {@link StudyTrackingService} (foreground service sống cả khi màn hình tắt) —
+ * xem javadoc ở đó. Các fragment chỉ **quan sát trạng thái phiên** để biết nên
+ * hiện màn hình nào.
  *
- * <p>Ly do: co che tinh gio la "che phan tren dien thoai giong luc goi dien",
- * nen he dieu hanh se tat man hinh. Man hinh tat keo theo {@code onPause} cua
- * fragment; neu cam bien nam trong fragment thi bi huy dung luc can nhat.
+ * <p>Lý do: cơ chế tính giờ là "che phần trên điện thoại giống lúc gọi điện",
+ * nên hệ điều hành sẽ tắt màn hình. Màn hình tắt kéo theo {@code onPause} của
+ * fragment; nếu cảm biến nằm trong fragment thì bị hủy đúng lúc cần nhất.
  *
- * <h3>Dieu huong theo trang thai</h3>
- * <p>Server la nguon su that: app khong tu doi man hinh khi cam bien bao, ma
- * doi khi **server tra status tuong ung**. Nho vay khi man hinh tat (khong
- * navigate duoc) trang thai van dung, va khi man hinh sang lai thi app nhay
- * thang toi man hinh khop voi thuc te — ke ca khi nguoi dung da hoc 30 phut
- * trong luc man hinh tat.
+ * <h3>Điều hướng theo trạng thái</h3>
+ * <p>Server là nguồn sự thật: app không tự đổi màn hình khi cảm biến báo, mà
+ * đợi khi **server trả status tương ứng**. Nhờ vậy khi màn hình tắt (không
+ * navigate được) trạng thái vẫn đúng, và khi màn hình sáng lại thì app nhảy
+ * thẳng tới màn hình khớp với thực tế — kể cả khi người dùng đã học 30 phút
+ * trong lúc màn hình tắt.
  *
- * <p>Khong navigate khi fragment chua {@code RESUMED}: luc man hinh tat,
- * activity da {@code onSaveInstanceState} va navigate se nem
- * {@code IllegalStateException}. {@link #onResume()} lo phan dong bo lai.
+ * <p>Không navigate khi fragment chưa {@code RESUMED}: lúc màn hình tắt,
+ * activity đã {@code onSaveInstanceState} và navigate sẽ ném
+ * {@code IllegalStateException}. {@link #onResume()} lo phần đồng bộ lại.
  */
 public abstract class StudyFragment extends BaseScreenFragment {
 
-    /** Da yeu cau thoat nhung fragment chua RESUMED. */
+    /** Đã yêu cầu thoát nhưng fragment chưa RESUMED. */
     private boolean pendingExit;
 
     public StudyFragment() {
@@ -67,10 +67,10 @@ public abstract class StudyFragment extends BaseScreenFragment {
     }
 
     /**
-     * Bat dau quan sat phien: giu foreground service dung trang thai va dieu
-     * huong toi man hinh khop voi status server.
+     * Bắt đầu quan sát phiên: giữ foreground service đúng trạng thái và điều
+     * hướng tới màn hình khớp với status server.
      *
-     * <p>Goi mot lan trong {@code onViewCreated}.
+     * <p>Gọi một lần trong {@code onViewCreated}.
      */
     protected void observeSession() {
         controller().getSession().observe(getViewLifecycleOwner(), session -> {
@@ -85,8 +85,8 @@ public abstract class StudyFragment extends BaseScreenFragment {
     }
 
     /**
-     * Man hinh tuong ung voi status, hoac {@code 0} neu fragment nay khong tu
-     * chuyen di dau (man hinh dau va man hinh tong ket).
+     * Màn hình tương ứng với status, hoặc {@code 0} nếu fragment này không tự
+     * chuyển đi đâu (màn hình đầu và màn hình tổng kết).
      */
     @IdRes
     protected int destinationForStatus(@NonNull StudySessionStatus status) {
@@ -94,10 +94,10 @@ public abstract class StudyFragment extends BaseScreenFragment {
     }
 
     /**
-     * Chuyen toi man hinh khop voi status hien tai (neu khac man hinh dang mo).
+     * Chuyển tới màn hình khớp với status hiện tại (nếu khác màn hình đang mở).
      *
-     * <p>Goi trong {@code onResume}: sau khi man hinh tat roi sang lai, observer
-     * khong phat lai gia tri cu, nen phai tu dong bo mot lan.
+     * <p>Gọi trong {@code onResume}: sau khi màn hình tắt rồi sáng lại, observer
+     * không phát lại giá trị cũ, nên phải tự đồng bộ một lần.
      */
     protected final void followSessionStatus() {
 
@@ -128,24 +128,24 @@ public abstract class StudyFragment extends BaseScreenFragment {
     public void onResume() {
         super.onResume();
 
-        // Thoat duoc yeu cau trong luc man hinh chua san sang (vd loi mang ve
-        // dung luc nguoi dung bam Home): lam ngay bay gio.
+        // Thoát được yêu cầu trong lúc màn hình chưa sẵn sàng (vd lỗi mạng về
+        // đúng lúc người dùng bấm Home): làm ngay bây giờ.
         if (pendingExit) {
             pendingExit = false;
             performExitToHome();
             return;
         }
 
-        // Man hinh vua sang lai (nguoi dung nhac may len): dong bo man hinh voi
-        // trang thai server da doi trong luc man hinh tat.
+        // Màn hình vừa sáng lại (người dùng nhấc máy lên): đồng bộ màn hình với
+        // trạng thái server đã đổi trong lúc màn hình tắt.
         followSessionStatus();
     }
 
     /**
-     * Bat/dung foreground service theo trang thai phien.
+     * Bật/dừng foreground service theo trạng thái phiên.
      *
-     * <p>Service chi can song khi con phien dang mo: no giu cam bien va
-     * heartbeat khi man hinh tat. Phien da ket thuc thi khong con gi de dem.
+     * <p>Service chỉ cần sống khi còn phiên đang mở: nó giữ cảm biến và
+     * heartbeat khi màn hình tắt. Phiên đã kết thúc thì không còn gì để đếm.
      */
     private void applyTrackingState(@NonNull StudySession session) {
 
@@ -159,9 +159,9 @@ public abstract class StudyFragment extends BaseScreenFragment {
         } else {
             StudyTrackingService.start(requireContext());
             if (session.isCounting()) {
-                // Neu proximity wake lock duoc ho tro, man hinh se tat han.
-                // Neu OEM khong cho phep, fallback nay van tiet kiem pin bang
-                // cach ha do sang cua rieng cua so StudyY.
+                // Nếu proximity wake lock được hỗ trợ, màn hình sẽ tắt hẳn.
+                // Nếu OEM không cho phép, fallback này vẫn tiết kiệm pin bằng
+                // cách hạ độ sáng của riêng cửa sổ StudyY.
                 StudyScreenBrightness.dim(requireActivity());
             } else {
                 StudyScreenBrightness.restore(requireActivity());
@@ -169,7 +169,7 @@ public abstract class StudyFragment extends BaseScreenFragment {
         }
     }
 
-    /** Fragment dang o foreground va duoc phep navigate. */
+    /** Fragment đang ở foreground và được phép navigate. */
     protected boolean isResumedNow() {
         return isAdded()
                 && getViewLifecycleOwner().getLifecycle().getCurrentState()
@@ -177,10 +177,10 @@ public abstract class StudyFragment extends BaseScreenFragment {
     }
 
     /**
-     * Di toi man hinh tiep theo va **bo man hinh hien tai** khoi back stack.
+     * Đi tới màn hình tiếp theo và **bỏ màn hình hiện tại** khỏi back stack.
      *
-     * <p>Neu khong pop, nguoi dung bam Back o man "dang hoc" se quay ve man
-     * "cho up may" va luong bi roi vao trang thai khong ro rang.
+     * <p>Nếu không pop, người dùng bấm Back ở màn "đang học" sẽ quay về màn
+     * "chờ úp máy" và luồng bị rơi vào trạng thái không rõ ràng.
      */
     protected void goTo(@IdRes int destinationId) {
         NavController controller = nav();
@@ -193,18 +193,18 @@ public abstract class StudyFragment extends BaseScreenFragment {
     }
 
     /**
-     * Thoat han khoi luong hoc ngoai app, ve trang chu.
+     * Thoát hẳn khỏi luồng học ngoài app, về trang chủ.
      *
-     * <p>Phai bo **ca** {@code studyout_nav} khoi back stack: neu chi navigate
-     * toi {@code cl_home_root} thi Back tu trang chu se quay lai man hinh dang
-     * hoc. {@link NavRoutes#exitTo} lo ca hai truong hop (trang chu con duoi
-     * stack, hoac mo app thang vao luong nay).
+     * <p>Phải bỏ **cả** {@code studyout_nav} khỏi back stack: nếu chỉ navigate
+     * tới {@code cl_home_root} thì Back từ trang chủ sẽ quay lại màn hình đang
+     * học. {@link NavRoutes#exitTo} lo cả hai trường hợp (trang chủ còn dưới
+     * stack, hoặc mở app thẳng vào luồng này).
      */
     protected void exitToHome() {
 
-        // Khong navigate khi fragment chua RESUMED: activity co the da
-        // onSaveInstanceState (nguoi dung vua bam Home), va NavController se
-        // nem IllegalStateException. Doi den onResume.
+        // Không navigate khi fragment chưa RESUMED: activity có thể đã
+        // onSaveInstanceState (người dùng vừa bấm Home), và NavController sẽ
+        // ném IllegalStateException. Đợi đến onResume.
         if (!isResumedNow()) {
             pendingExit = true;
             return;
@@ -219,13 +219,13 @@ public abstract class StudyFragment extends BaseScreenFragment {
         }
         StudyTrackingService.stop(requireContext());
         StudyScreenBrightness.restore(requireActivity());
-        // Quen phien da dong: neu con giu, lan sau vao luong nay man hinh se
-        // nhay thang toi trang tong ket cu (xem {@code clearIfFinished}).
+        // Quên phiên đã đóng: nếu còn giữ, lần sau vào luồng này màn hình sẽ
+        // nhảy thẳng tới trang tổng kết cũ (xem {@code clearIfFinished}).
         controller().clearIfFinished();
         NavRoutes.exitTo(nav(), R.id.cl_home_root, R.id.studyout_nav);
     }
 
-    /** Gan listener, bo qua neu view khong ton tai (layout co the thieu nut). */
+    /** Gắn listener, bỏ qua nếu view không tồn tại (layout có thể thiếu nút). */
     protected static void onClick(@Nullable View view, @NonNull Runnable action) {
         if (view != null) {
             view.setOnClickListener(v -> action.run());

@@ -1,20 +1,20 @@
-"""Dien du lieu mau cho cac layout con duoc <include> TINH.
+"""Điền dữ liệu mẫu cho các layout con được <include> TĨNH.
 
-gen_static_samples.py chi xu ly layout cua "man hinh" trong registry. Nhung
-layout con duoc <include> vao man hinh (card nhom, hang thanh vien, bong chat,
-o cau hoi) khong nam trong danh sach do, nen `android:text=""` cua chung van
-hien TRONG tren man hinh that.
+gen_static_samples.py chỉ xử lý layout của "màn hình" trong registry. Nhưng
+layout con được <include> vào màn hình (card nhóm, hàng thành viên, bóng chat,
+ô câu hỏi) không nằm trong danh sách đó, nên `android:text=""` của chúng vẫn
+hiện TRỐNG trên màn hình thật.
 
-Vi du: tab "Nhom" co 2 dong trang o card nhom dau tien vi
-`tv_group_set_title` / `tv_group_set_subtitle` de rong.
+Ví dụ: tab "Nhóm" có 2 dòng trắng ở card nhóm đầu tiên vì
+`tv_group_set_title` / `tv_group_set_subtitle` để rỗng.
 
-Nguyen tac:
- - Chi sua layout DUOC <include> tinh (noi dung co dinh, khong ai ghi de).
- - KHONG sua layout do adapter bom luc chay (QuestionGridAdapter...), vi gia
-   tri mau se bi ghi de va chi lam nhap nhay.
- - KHONG sua layout khong duoc dung o dau (khong hien ra thi sua cung vo ich).
+Nguyên tắc:
+ - Chỉ sửa layout ĐƯỢC <include> tĩnh (nội dung cố định, không ai ghi đè).
+ - KHÔNG sửa layout do adapter bơm lúc chạy (QuestionGridAdapter...), vì giá
+   trị mẫu sẽ bị ghi đè và chỉ làm nhấp nháy.
+ - KHÔNG sửa layout không được dùng ở đâu (không hiện ra thì sửa cũng vô ích).
 
-Cach dung:
+Cách dùng:
     python fill_included_samples.py [--write]
 """
 
@@ -34,7 +34,7 @@ WRITE = "--write" in sys.argv
 
 
 def included_layouts():
-    """Ten layout duoc <include> o mot layout khac."""
+    """Tên layout được <include> ở một layout khác."""
     found = set()
     for p in glob.glob(os.path.join(LAYOUT, "*.xml")):
         s = io.open(p, encoding="utf-8", errors="replace").read()
@@ -44,7 +44,7 @@ def included_layouts():
 
 
 def used_by_code():
-    """Ten layout duoc code tham chieu (adapter inflate / binding)."""
+    """Tên layout được code tham chiếu (adapter inflate / binding)."""
     found = set()
     for p in glob.glob(os.path.join(JAVA, "**", "*.java"), recursive=True):
         s = io.open(p, encoding="utf-8", errors="replace").read()
@@ -84,9 +84,9 @@ def main():
 
     targets = sorted(inc - code)
 
-    print(f"layout duoc <include> tinh: {len(inc)}")
-    print(f"layout do code dung (bo qua): {len(inc & code)}")
-    print(f"se xu ly: {len(targets)}\n")
+    print(f"layout được <include> tĩnh: {len(inc)}")
+    print(f"layout do code dùng (bỏ qua): {len(inc & code)}")
+    print(f"sẽ xử lý: {len(targets)}\n")
 
     total_files = 0
     total_fields = 0
@@ -101,10 +101,10 @@ def main():
             total_fields += n
             print(f"  {name:40s} +{n}")
 
-    print(f"\n{total_files} layout, {total_fields} o duoc dien")
+    print(f"\n{total_files} layout, {total_fields} ô được điền")
 
     if not WRITE:
-        print("(chay lai voi --write)")
+        print("(chạy lại với --write)")
 
 
 if __name__ == "__main__":

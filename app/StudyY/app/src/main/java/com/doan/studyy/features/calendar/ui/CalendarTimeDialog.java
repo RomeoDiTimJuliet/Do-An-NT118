@@ -7,17 +7,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 
 /**
- * Popup chon gio hien ngay tren man tao / sua su kien, thay cho man hinh rieng.
+ * Popup chọn giờ hiện ngay trên màn tạo / sửa sự kiện, thay cho màn hình riêng.
  */
 final class CalendarTimeDialog {
 
     interface Listener {
-        /** @param minutesOfDay so phut ke tu 00:00 (0..1439) */
+        /** @param minutesOfDay số phút kể từ 00:00 (0..1439) */
         void onPicked(int minutesOfDay);
     }
 
     private CalendarTimeDialog() {
-        throw new AssertionError("Khong tao instance cho CalendarTimeDialog");
+        throw new AssertionError("Không tạo instance cho CalendarTimeDialog");
     }
 
     static void show(

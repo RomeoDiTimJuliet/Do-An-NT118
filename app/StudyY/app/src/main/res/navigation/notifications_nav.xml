@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
-  danh sach man hinh trong SCREENS.
+  Sinh từ tools gen_screens.py — đừng sửa tay, chạy lại script sau khi đổi
+  danh sách màn hình trong SCREENS.
 
-  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
-  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
-  nen du lieu hien thi la mau tinh.
+  Mỗi màn hình là một fragment rỗng kế thừa BaseScreenFragment: layout lấy từ
+  assets/screen_registry.json, route cũng lấy từ đó. Module chưa có API backend
+  nên dữ liệu hiển thị là mẫu tĩnh.
 -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

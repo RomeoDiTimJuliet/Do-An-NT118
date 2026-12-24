@@ -86,38 +86,38 @@ public class MainActivity extends AppCompatActivity {
             NavController mainNav = host.getNavController();
             mainNavController = mainNav;
 
-            // Gan thanh dieu huong duoi TRUOC khi dat graph: listener duoc goi
-            // ngay khi graph duoc dat, nho vay trang thai hien/an dung ngay tu
-            // man hinh dau tien chu khong phai cho den lan chuyen man hinh sau.
+            // Gắn thanh điều hướng dưới TRƯỚC khi đặt graph: listener được gọi
+            // ngay khi graph được đặt, nhờ vậy trạng thái hiện/ẩn đúng ngay từ
+            // màn hình đầu tiên chứ không phải chờ đến lần chuyển màn hình sau.
             ScreenNavigator.bind(this, mainNav);
 
-            // Dat graph MOI lan Activity duoc tao, ke ca khi dang khoi phuc.
+            // Đặt graph MỖI lần Activity được tạo, kể cả khi đang khôi phục.
             //
-            // Truoc day khoi lenh nay nam trong `if (savedInstanceState == null)`.
-            // Nhung NavHostFragment trong activity_main.xml khong khai bao
-            // app:navGraph, nen khi Activity bi tao lai (nguoi dung tat/mo man
-            // hinh, he thong thu hoi tien trinh, doi cau hinh...) graph **khong
-            // duoc dat o dau ca**, va fragment dau tien goi getGraph() se nem:
+            // Trước đây khối lệnh này nằm trong `if (savedInstanceState == null)`.
+            // Nhưng NavHostFragment trong activity_main.xml không khai báo
+            // app:navGraph, nên khi Activity bị tạo lại (người dùng tắt/mở màn
+            // hình, hệ thống thu hồi tiến trình, đổi cấu hình...) graph **không
+            // được đặt ở đâu cả**, và fragment đầu tiên gọi getGraph() sẽ ném:
             //
             //   IllegalStateException: You must call setGraph() before
             //   calling getGraph()
             //
-            // Tren may that vivo, loi nay lam app chet ngay khi bat man hinh
-            // lai trong luc dang hoc ngoai app.
+            // Trên máy thật vivo, lỗi này làm app chết ngay khi bật màn hình
+            // lại trong lúc đang học ngoài app.
             //
-            // Goi setGraph() khi dang khoi phuc la dung y dinh cua Navigation:
-            // NavController da restoreState() san, va setGraph() se ap lai
-            // back stack cu len graph moi. Start destination khong con y nghia
-            // trong truong hop nay (back stack da co san).
+            // Gọi setGraph() khi đang khôi phục là đúng ý định của Navigation:
+            // NavController đã restoreState() sẵn, và setGraph() sẽ áp lại
+            // back stack cũ lên graph mới. Start destination không còn ý nghĩa
+            // trong trường hợp này (back stack đã có sẵn).
             NavInflater inflater = mainNav.getNavInflater();
             NavGraph graph = inflater.inflate(R.navigation.main_nav);
 
-            // Doc phien that tu SessionManager thay vi hardcode false.
+            // Đọc phiên thật từ SessionManager thay vì hardcode false.
             //
-            // Truoc day app luon vao man dang nhap ke ca khi da dang nhap:
-            // nguoi dung dang nhap xong, tat app, mo lai thi bi bat dang
-            // nhap lai. Token nam trong SharedPreferences nen chi can doc ra
-            // la biet.
+            // Trước đây app luôn vào màn đăng nhập kể cả khi đã đăng nhập:
+            // người dùng đăng nhập xong, tắt app, mở lại thì bị bắt đăng
+            // nhập lại. Token nằm trong SharedPreferences nên chỉ cần đọc ra
+            // là biết.
             boolean loggedIn = SessionManager.get().isLoggedIn();
 
             graph.setStartDestination(loggedIn ? R.id.home_nav : R.id.auth_nav);
@@ -170,8 +170,8 @@ public class MainActivity extends AppCompatActivity {
                 }
             }));
 
-            // Phien het han o bat ky man nao: ve man dang nhap va bo sach back
-            // stack, de Back khong quay lai giao dien da dang nhap.
+            // Phiên hết hạn ở bất kỳ màn nào: về màn đăng nhập và bỏ sạch back
+            // stack, để Back không quay lại giao diện đã đăng nhập.
             ApiClient.setSessionExpiredListener(() -> runOnUiThread(() -> {
                 NavDestination current = mainNav.getCurrentDestination();
                 // Đang ở màn hình bị khóa/chặn thì giữ nguyên: nhiều request cùng 401 sau khi bị

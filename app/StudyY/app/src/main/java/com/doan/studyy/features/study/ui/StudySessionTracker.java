@@ -14,20 +14,20 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Tinh gio hoc (flashcard, luyen de, ...) vao study-session cua server theo loai hoat dong.
+ * Tính giờ học (flashcard, luyện đề, ...) vào study-session của server theo loại hoạt động.
  *
- * <p>Mo man hoc thi {@link #start()}, tam dung hoac xong luot thi {@link #stop()}:
- * moi lan la mot phien, nen thoi gian chi tinh luc man hinh dang mo. Heartbeat
- * moi 45 giay de server khong coi la app da chet. Neu server dang giu mot phien
- * loai khac (vd hoc ngoai app) thi khong dung vao phien do.
+ * <p>Mở màn học thì {@link #start()}, tạm dừng hoặc xong lượt thì {@link #stop()}:
+ * mỗi lần là một phiên, nên thời gian chỉ tính lúc màn hình đang mở. Heartbeat
+ * mỗi 45 giây để server không coi là app đã chết. Nếu server đang giữ một phiên
+ * loại khác (vd học ngoài app) thì không đụng vào phiên đó.
  *
- * <p>Goi tu main thread.
+ * <p>Gọi từ main thread.
  */
 public final class StudySessionTracker {
 
     private static final long HEARTBEAT_MILLIS = 45_000L;
 
-    /** Executor dung chung de moi lenh start/end toi server di theo dung thu tu. */
+    /** Executor dùng chung để mọi lệnh start/end tới server đi theo đúng thứ tự. */
     public static ExecutorService sharedExecutor() {
         return EXECUTOR;
     }
@@ -65,7 +65,7 @@ public final class StudySessionTracker {
                 try {
                     repository.heartbeat(id).execute();
                 } catch (ApiException | RuntimeException ignored) {
-                    // Lan sau thu lai; mat vai nhip chi lam server chot som hon.
+                    // Lần sau thử lại; mất vài nhịp chỉ làm server chốt sớm hơn.
                 }
             });
             main.postDelayed(this, HEARTBEAT_MILLIS);
@@ -86,8 +86,8 @@ public final class StudySessionTracker {
         EXECUTOR.execute(() -> {
             try {
                 StudySession session = repository.start(type).execute();
-                // Server tra lai phien dang mo cua loai khac. Phien WAITING/PAUSED khong tinh gio
-                // va server khong tu dong, nen no chan flashcard mai mai: dong no roi bat dau lai.
+                // Server trả lại phiên đang mở của loại khác. Phiên WAITING/PAUSED không tính giờ
+                // và server không tự đóng, nên nó chặn flashcard mãi mãi: đóng nó rồi bắt đầu lại.
                 if (session != null && GroupStudyGate.mustCloseOther(type,
                         session.getActivityType(), session.isFinished(), session.isCounting())) {
                     repository.end(session.getSessionId()).execute();
@@ -96,7 +96,7 @@ public final class StudySessionTracker {
                 final StudySession started = session;
                 main.post(() -> onStarted(started));
             } catch (ApiException | RuntimeException ignored) {
-                // Khong co mang van hoc binh thuong; chi la khong tinh vao thong ke.
+                // Không có mạng vẫn học bình thường; chỉ là không tính vào thống kê.
             }
         });
     }
@@ -107,7 +107,7 @@ public final class StudySessionTracker {
             return;
         }
         if (!running) {
-            // Da roi man hinh truoc khi server tra loi: dong phien vua mo.
+            // Đã rời màn hình trước khi server trả lời: đóng phiên vừa mở.
             end(session.getSessionId());
             return;
         }
@@ -117,12 +117,12 @@ public final class StudySessionTracker {
         main.postDelayed(beat, HEARTBEAT_MILLIS);
     }
 
-    /** Dang chay nhung chua co phien tren server (start bi chan hoac loi mang). */
+    /** Đang chạy nhưng chưa có phiên trên server (start bị chặn hoặc lỗi mạng). */
     boolean needsRetry() {
         return running && sessionId == null;
     }
 
-    /** Ket thuc phien dang chay (neu co). */
+    /** Kết thúc phiên đang chạy (nếu có). */
     public void stop() {
         running = false;
         main.removeCallbacks(beat);
@@ -138,7 +138,7 @@ public final class StudySessionTracker {
         }
     }
 
-    /** Id phien gan nhat da bat dau, de gan vao ket qua hoc; {@code null} neu chua co. */
+    /** Id phiên gần nhất đã bắt đầu, để gắn vào kết quả học; {@code null} nếu chưa có. */
     @Nullable
     public Long lastSessionId() {
         return lastSessionId;
@@ -149,7 +149,7 @@ public final class StudySessionTracker {
             try {
                 repository.end(id).execute();
             } catch (ApiException | RuntimeException ignored) {
-                // Server tu dong phien khi het heartbeat.
+                // Server tự đóng phiên khi hết heartbeat.
             }
         });
     }

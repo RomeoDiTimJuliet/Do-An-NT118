@@ -22,20 +22,20 @@ import java.util.List;
 import java.util.TimeZone;
 
 /**
- * Doc/ghi lich cua thiet bi qua {@link CalendarContract}.
+ * Đọc/ghi lịch của thiết bị qua {@link CalendarContract}.
  *
- * <p>Chi can quyen {@code READ_CALENDAR}/{@code WRITE_CALENDAR} (xin luc chay).
- * Moi ham tra ve rong / false khi chua co quyen, hoac khi provider loi, de man
- * lich van chay bang ban luu noi bo.
+ * <p>Chỉ cần quyền {@code READ_CALENDAR}/{@code WRITE_CALENDAR} (xin lúc chạy).
+ * Mọi hàm trả về rỗng / false khi chưa có quyền, hoặc khi provider lỗi, để màn
+ * lịch vẫn chạy bằng bản lưu nội bộ.
  *
- * <p>Quy tac lap duoc dich sang {@link CalendarEvent.Recurrence}: DAILY,
- * WEEKLY (khong co hoac chi 1 thu trung ngay bat dau) va CUSTOM (nhieu thu
- * trong {@code BYDAY}). Cac kieu khac (thang, nam, INTERVAL &gt; 1) khong co
- * trong app nen chi hien lan dau tien.
+ * <p>Quy tắc lặp được dịch sang {@link CalendarEvent.Recurrence}: DAILY,
+ * WEEKLY (không có hoặc chỉ 1 thứ trùng ngày bắt đầu) và CUSTOM (nhiều thứ
+ * trong {@code BYDAY}). Các kiểu khác (tháng, năm, INTERVAL &gt; 1) không có
+ * trong app nên chỉ hiện lần đầu tiên.
  */
 public final class DeviceCalendar {
 
-    /** So su kien toi da doc moi lan, de khong doc qua nhieu lich lon. */
+    /** Số sự kiện tối đa đọc mỗi lần, để không đọc quá nhiều lịch lớn. */
     public static final int MAX_EVENTS = 500;
 
     public static final long LOOKBACK_MILLIS = 30L * 24 * 3600 * 1000;
@@ -43,7 +43,7 @@ public final class DeviceCalendar {
     private static final String[] DAY_CODES = {"MO", "TU", "WE", "TH", "FR", "SA", "SU"};
 
     private DeviceCalendar() {
-        throw new AssertionError("Khong tao instance cho DeviceCalendar");
+        throw new AssertionError("Không tạo instance cho DeviceCalendar");
     }
 
     public static boolean canRead(@NonNull Context context) {
@@ -60,10 +60,10 @@ public final class DeviceCalendar {
     }
 
     /**
-     * Su kien tren thiet bi (da bo qua cai bi xoa); {@code deviceEventId} duoc dien san.
+     * Sự kiện trên thiết bị (đã bỏ qua cái bị xóa); {@code deviceEventId} được điền sẵn.
      *
-     * @return null khi khong doc duoc (chua co quyen, provider loi), de nguoi goi
-     *         khong nham "khong doc duoc" voi "lich trong" roi xoa du lieu da luu
+     * @return null khi không đọc được (chưa có quyền, provider lỗi), để người gọi
+     *         không nhầm "không đọc được" với "lịch trống" rồi xóa dữ liệu đã lưu
      */
     @Nullable
     public static List<CalendarEvent> readEvents(@NonNull Context context) {
@@ -85,7 +85,7 @@ public final class DeviceCalendar {
                 CalendarContract.Events.RDATE,
         };
 
-        // Bo su kien da huy (STATUS 2) va ban ngoai le cua chuoi lap (ORIGINAL_ID khac null).
+        // Bỏ sự kiện đã hủy (STATUS 2) và bản ngoại lệ của chuỗi lặp (ORIGINAL_ID khác null).
         String selection = CalendarContract.Events.DELETED + " = 0 AND "
                 + "(" + CalendarContract.Events.STATUS + " IS NULL OR "
                 + CalendarContract.Events.STATUS + " != "
@@ -114,7 +114,7 @@ public final class DeviceCalendar {
                 }
             }
         } catch (RuntimeException e) {
-            // SecurityException (quyen bi thu hoi giua chung) hoac provider loi.
+            // SecurityException (quyền bị thu hồi giữa chừng) hoặc provider lỗi.
             return null;
         }
 
@@ -135,9 +135,9 @@ public final class DeviceCalendar {
         }
 
         if (allDay) {
-            // Su kien ca ngay luu theo UTC; doi ve 0h theo gio may de khong lech ngay.
+            // Sự kiện cả ngày lưu theo UTC; đổi về 0h theo giờ máy để không lệch ngày.
             ZoneId zone = ZoneId.systemDefault();
-            // Khong dung LocalDate.ofInstant (API 34): minSdk la 24.
+            // Không dùng LocalDate.ofInstant (API 34): minSdk là 24.
             start = Instant.ofEpochMilli(start).atZone(ZoneOffset.UTC).toLocalDate()
                     .atStartOfDay(zone).toInstant().toEpochMilli();
             end = Instant.ofEpochMilli(end).atZone(ZoneOffset.UTC).toLocalDate()
@@ -165,8 +165,8 @@ public final class DeviceCalendar {
     }
 
     /**
-     * Doc RDATE ({@code "TZID;20261120T090000,20261122T090000"}) thanh danh sach
-     * ngay cu the. Chi lay phan ngay; ngay bat dau cung la mot ngay cua chuoi.
+     * Đọc RDATE ({@code "TZID;20261120T090000,20261122T090000"}) thành danh sách
+     * ngày cụ thể. Chỉ lấy phần ngày; ngày bắt đầu cũng là một ngày của chuỗi.
      */
     static void applyRdate(@NonNull CalendarEvent event, @Nullable String rdate, long startMillis) {
         if (rdate == null || rdate.trim().isEmpty() || event.getRecurrence() != CalendarEvent.Recurrence.NONE) {
@@ -186,7 +186,7 @@ public final class DeviceCalendar {
                 dates.add(LocalDate.parse(text.substring(0, 8),
                         java.time.format.DateTimeFormatter.BASIC_ISO_DATE));
             } catch (RuntimeException ignored) {
-                // Gia tri khong doc duoc: bo qua.
+                // Giá trị không đọc được: bỏ qua.
             }
         }
 
@@ -196,7 +196,7 @@ public final class DeviceCalendar {
         }
     }
 
-    /** {@code P3600S} / {@code PT1H} / {@code P1D}; sai dinh dang thi dung 1 gio. */
+    /** {@code P3600S} / {@code PT1H} / {@code P1D}; sai định dạng thì dùng 1 giờ. */
     static long durationMillis(@Nullable String raw, boolean allDay) {
         long fallback = allDay ? 24L * 3600 * 1000 : DEFAULT_DURATION_MILLIS;
         if (raw == null || raw.length() < 3 || raw.charAt(0) != 'P') {
@@ -245,7 +245,7 @@ public final class DeviceCalendar {
         return seconds > 0 ? seconds * 1000 : fallback;
     }
 
-    /** Dich RRULE sang kieu lap cua app; khong dich duoc thi giu {@code NONE}. */
+    /** Dịch RRULE sang kiểu lặp của app; không dịch được thì giữ {@code NONE}. */
     static void applyRule(@NonNull CalendarEvent event, @Nullable String rrule, long startMillis) {
         if (rrule == null || rrule.isEmpty()) {
             return;
@@ -304,7 +304,7 @@ public final class DeviceCalendar {
         List<Integer> days = new ArrayList<>();
         if (byDay != null) {
             for (String code : byDay.split(",")) {
-                // Bo tien to "1MO", "-1FR": chi lay hai ky tu cuoi.
+                // Bỏ tiền tố "1MO", "-1FR": chỉ lấy hai ký tự cuối.
                 String two = code.length() >= 2 ? code.substring(code.length() - 2) : code;
                 for (int i = 0; i < DAY_CODES.length; i++) {
                     if (DAY_CODES[i].equals(two) && !days.contains(i + 1)) {
@@ -321,7 +321,7 @@ public final class DeviceCalendar {
             event.setRecurrence(CalendarEvent.Recurrence.CUSTOM);
             event.setWeekdays(days);
         }
-        // WEEKLY cung thu: dem theo dung thu cua ngay bat dau (khong phai moi ngay).
+        // WEEKLY cùng thứ: đếm theo đúng thứ của ngày bắt đầu (không phải mỗi ngày).
         List<Integer> countDays = event.getRecurrence() == CalendarEvent.Recurrence.CUSTOM
                 ? days
                 : java.util.Collections.singletonList(startWeekday);
@@ -329,9 +329,9 @@ public final class DeviceCalendar {
     }
 
     /**
-     * Ngay cuoi cung cua chuoi lap tu UNTIL hoac COUNT; null neu khong gioi han.
+     * Ngày cuối cùng của chuỗi lặp từ UNTIL hoặc COUNT; null nếu không giới hạn.
      *
-     * @param weekdays thu lap (1..7) cho kieu theo thu; null = DAILY / WEEKLY cung thu
+     * @param weekdays thứ lặp (1..7) cho kiểu theo thứ; null = DAILY / WEEKLY cùng thứ
      */
     @Nullable
     static LocalDate lastDate(
@@ -353,7 +353,7 @@ public final class DeviceCalendar {
                             .withZoneSameInstant(ZoneId.systemDefault());
                     java.time.LocalTime startTime = Instant.ofEpochMilli(startMillis)
                             .atZone(ZoneId.systemDefault()).toLocalTime();
-                    // Lan dien ra cuoi la lan co gio bat dau khong vuot UNTIL.
+                    // Lần diễn ra cuối là lần có giờ bắt đầu không vượt UNTIL.
                     return limit.toLocalTime().isBefore(startTime)
                             ? limit.toLocalDate().minusDays(1)
                             : limit.toLocalDate();
@@ -361,18 +361,18 @@ public final class DeviceCalendar {
                 return LocalDate.parse(text.substring(0, 8),
                         java.time.format.DateTimeFormatter.BASIC_ISO_DATE);
             } catch (RuntimeException ignored) {
-                // UNTIL khong doc duoc: coi nhu khong gioi han.
+                // UNTIL không đọc được: coi như không giới hạn.
             }
         }
 
         if (count > 0) {
             if (weekdays == null) {
-                // weekdays null = DAILY: moi ngay mot lan.
+                // weekdays null = DAILY: mỗi ngày một lần.
                 return start.plusDays(count - 1L);
             }
             int found = 0;
             LocalDate day = start;
-            // Gioi han cung de khong lap vo han khi du lieu la.
+            // Giới hạn cứng để không lặp vô hạn khi dữ liệu lạ.
             for (int i = 0; i < 366 * 20; i++) {
                 if (weekdays.contains(day.getDayOfWeek().getValue())) {
                     found++;
@@ -386,7 +386,7 @@ public final class DeviceCalendar {
         return null;
     }
 
-    /** {@code ;UNTIL=...} (UTC, het ngay cuoi theo gio may) hoac chuoi rong. */
+    /** {@code ;UNTIL=...} (UTC, hết ngày cuối theo giờ máy) hoặc chuỗi rỗng. */
     @NonNull
     static String untilPart(@NonNull CalendarEvent event) {
         LocalDate until = event.getRepeatUntil();
@@ -408,9 +408,9 @@ public final class DeviceCalendar {
     // ------------------------------------------------------------------ ghi
 
     /**
-     * Them su kien vao lich co the ghi cua thiet bi.
+     * Thêm sự kiện vào lịch có thể ghi của thiết bị.
      *
-     * @return id su kien tren thiet bi, null neu khong ghi duoc
+     * @return id sự kiện trên thiết bị, null nếu không ghi được
      */
     @Nullable
     public static String insert(@NonNull Context context, @NonNull CalendarEvent event) {
@@ -485,7 +485,7 @@ public final class DeviceCalendar {
             values.putNull(CalendarContract.Events.RDATE);
             values.putNull(CalendarContract.Events.DURATION);
         } else {
-            // Su kien lap phai dung DURATION va khong co DTEND.
+            // Sự kiện lặp phải dùng DURATION và không có DTEND.
             long seconds = Math.max(60L, (event.getEndMillis() - event.getStartMillis()) / 1000L);
             if (rule == null) {
                 values.putNull(CalendarContract.Events.RRULE);
@@ -504,8 +504,8 @@ public final class DeviceCalendar {
     }
 
     /**
-     * RDATE cho kieu {@code CUSTOM} co ngay cu the: cac ngay con lai ngoai ngay
-     * bat dau (chinh DTSTART da la mot lan dien ra). Null khi khong ap dung.
+     * RDATE cho kiểu {@code CUSTOM} có ngày cụ thể: các ngày còn lại ngoài ngày
+     * bắt đầu (chính DTSTART đã là một lần diễn ra). Null khi không áp dụng.
      */
     @Nullable
     static String rdateOf(@NonNull CalendarEvent event) {
@@ -536,7 +536,7 @@ public final class DeviceCalendar {
         return out.length() == 0 ? null : TimeZone.getDefault().getID() + ";" + out;
     }
 
-    /** {@code FREQ=WEEKLY} kem {@code BYDAY} khi su kien chon thu cu the. */
+    /** {@code FREQ=WEEKLY} kèm {@code BYDAY} khi sự kiện chọn thứ cụ thể. */
     @NonNull
     static String weeklyRule(@NonNull CalendarEvent event) {
         StringBuilder byDay = new StringBuilder();
@@ -590,7 +590,7 @@ public final class DeviceCalendar {
         }
     }
 
-    /** Lich ghi duoc: uu tien lich chinh, neu khong co thi lich ghi duoc dau tien. */
+    /** Lịch ghi được: ưu tiên lịch chính, nếu không có thì lịch ghi được đầu tiên. */
     private static long writableCalendarId(@NonNull ContentResolver resolver) {
         String[] projection = {
                 CalendarContract.Calendars._ID,

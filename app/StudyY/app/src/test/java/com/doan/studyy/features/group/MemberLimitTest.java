@@ -8,7 +8,7 @@ import com.doan.studyy.features.group.data.MemberLimit;
 
 import org.junit.Test;
 
-/** So thanh vien nhom: 2..50, mac dinh 50. */
+/** Số thành viên nhóm: 2..50, mặc định 50. */
 public class MemberLimitTest {
 
     @Test
@@ -42,7 +42,7 @@ public class MemberLimitTest {
         assertEquals(45, MemberLimit.step(50, -5));
         assertEquals(2, MemberLimit.step(3, -5));
         assertEquals(50, MemberLimit.step(48, +5));
-        // gia tri ngoai khoang (vd nhap tay 300) van duoc keo ve khoang hop le
+        // giá trị ngoài khoảng (vd nhập tay 300) vẫn được kéo về khoảng hợp lệ
         assertEquals(50, MemberLimit.step(300, -5));
     }
 }

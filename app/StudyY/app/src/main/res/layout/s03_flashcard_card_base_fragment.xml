@@ -97,7 +97,7 @@
             android:id="@+id/layout_card_front"
             layout="@layout/s03_flashcard_card_front_item" />
 
-        <!-- Icon hien dan khi keo the: tich = da thuoc (phai), dau ? = chua thuoc (trai) -->
+        <!-- Icon hiện dần khi kéo thẻ: tích = đã thuộc (phải), dấu ? = chưa thuộc (trái) -->
         <ImageView
             android:id="@+id/iv_flashcard_swipe_known"
             android:layout_width="@dimen/_52sdp"

@@ -2,7 +2,7 @@ package com.doan.studyy.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Ket qua mot luot hoc vua ghi, khop {@code FlashcardResultResponse}. */
+/** Kết quả một lượt học vừa ghi, khớp {@code FlashcardResultResponse}. */
 public final class FlashcardResultRemote {
 
     @SerializedName("id")

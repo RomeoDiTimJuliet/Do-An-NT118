@@ -4,7 +4,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body {@code POST /groups/{id}/join} va {@code /groups/join-by-code} (code chi khi vao bang ma). */
+/** Body {@code POST /groups/{id}/join} và {@code /groups/join-by-code} (code chỉ khi vào bằng mã). */
 public final class JoinGroupBody {
 
     @SerializedName("code")

@@ -10,14 +10,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Noi dung su kien gui len server, khop {@code ScheduleEventRequest}.
+ * Nội dung sự kiện gửi lên server, khớp {@code ScheduleEventRequest}.
  *
- * <p>Dung cho {@code PUT /schedule-events/{id}} va cho tung phan tu trong
- * {@link DeviceSyncBody}. Thoi gian la chuoi ISO-8601 UTC.
+ * <p>Dùng cho {@code PUT /schedule-events/{id}} và cho từng phần tử trong
+ * {@link DeviceSyncBody}. Thời gian là chuỗi ISO-8601 UTC.
  */
 public final class ScheduleEventBody {
 
-    /** Khop gioi han cua {@code ScheduleEventRequest}; dai hon thi server tra 400. */
+    /** Khớp giới hạn của {@code ScheduleEventRequest}; dài hơn thì server trả 400. */
     private static final int MAX_TITLE = 200;
     private static final int MAX_NOTE = 2000;
 

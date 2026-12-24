@@ -9,13 +9,13 @@ import com.google.gson.annotations.SerializedName;
 import org.json.JSONObject;
 
 /**
- * Du lieu de ve ma QR cho Google Authenticator.
+ * Dữ liệu để vẽ mã QR cho Google Authenticator.
  *
- * <p>{@code otpauthUri} da chua secret nen app chi can render QR tu URI nay.
- * {@code secret} tra ve rieng de nguoi dung nhap tay khi camera hong.
+ * <p>{@code otpauthUri} đã chứa secret nên app chỉ cần render QR từ URI này.
+ * {@code secret} trả về riêng để người dùng nhập tay khi camera hỏng.
  *
  * <p>Cac truong {@code issuer}/{@code algorithm}/{@code digits}/
- * {@code periodSeconds} co mac dinh theo RFC 6238 khi backend khong gui.
+ * {@code periodSeconds} có mặc định theo RFC 6238 khi backend không gửi.
  */
 public final class TotpSetup {
 
@@ -48,7 +48,7 @@ public final class TotpSetup {
     @SerializedName("periodSeconds")
     private int periodSeconds = 30;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public TotpSetup() {
     }
 
@@ -95,13 +95,13 @@ public final class TotpSetup {
         return phoneNumber;
     }
 
-    /** Khoa bi mat de nhap tay vao ung dung Authenticator. */
+    /** Khóa bí mật để nhập tay vào ứng dụng Authenticator. */
     @NonNull
     public String getSecret() {
         return secret == null ? "" : secret;
     }
 
-    /** {@code otpauth://totp/...} — render QR truc tiep tu chuoi nay. */
+    /** {@code otpauth://totp/...} — render QR trực tiếp từ chuỗi này. */
     @NonNull
     public String getOtpauthUri() {
         return otpauthUri == null ? "" : otpauthUri;
@@ -125,7 +125,7 @@ public final class TotpSetup {
         return periodSeconds <= 0 ? 30 : periodSeconds;
     }
 
-    /** Secret nhom theo 4 ky tu de de doc khi nhap tay. */
+    /** Secret nhóm theo 4 ký tự để dễ đọc khi nhập tay. */
     @NonNull
     public String getFormattedSecret() {
         String raw = getSecret();

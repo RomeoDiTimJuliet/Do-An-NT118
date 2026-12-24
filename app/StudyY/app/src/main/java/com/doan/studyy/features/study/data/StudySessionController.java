@@ -19,39 +19,39 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Giu trang thai phien hoc ngoai app trong suot ca luong man hinh
- * (chon cach ghi nhan -> cho up may -> dang hoc -> tam dung -> tong ket).
+ * Giữ trạng thái phiên học ngoài app trong suốt cả luồng màn hình
+ * (chọn cách ghi nhận -> chờ úp máy -> đang học -> tạm dừng -> tổng kết).
  *
- * <h3>Vi sao la singleton chu khong phai ViewModel</h3>
- * <p>Bon man hinh cua luong nay la bon destination khac nhau. Neu moi man hinh
- * tu tao {@code ViewModel} rieng thi id phien, dong ho dem va heartbeat se mat
- * moi lan chuyen man hinh — dung thu ma nguoi dung de y nhat.
+ * <h3>Vì sao là singleton chứ không phải ViewModel</h3>
+ * <p>Bốn màn hình của luồng này là bốn destination khác nhau. Nếu mỗi màn hình
+ * tự tạo {@code ViewModel} riêng thì id phiên, đồng hồ đếm và heartbeat sẽ mất
+ * mỗi lần chuyển màn hình — đúng thứ mà người dùng để ý nhất.
  *
- * <h3>Server la nguon su that ve thoi gian</h3>
- * <p>{@code totalActiveSeconds} do server tinh. Dong ho tren man hinh chi tick
- * them phan troi qua ke tu {@code serverTime} cua lan response gan nhat, va chi
- * khi dang {@link com.doan.studyy.data.model.StudySessionStatus#STUDYING}.
- * Moi lan {@link #refreshActive()} hoac heartbeat, moc {@code serverTime} duoc
- * dat lai.
+ * <h3>Server là nguồn sự thật về thời gian</h3>
+ * <p>{@code totalActiveSeconds} do server tính. Đồng hồ trên màn hình chỉ tick
+ * thêm phần trôi qua kể từ {@code serverTime} của lần response gần nhất, và chỉ
+ * khi đang {@link com.doan.studyy.data.model.StudySessionStatus#STUDYING}.
+ * Mỗi lần {@link #refreshActive()} hoặc heartbeat, mốc {@code serverTime} được
+ * đặt lại.
  *
  * <h3>Heartbeat</h3>
- * <p>Gui moi {@link #HEARTBEAT_INTERVAL_MILLIS} khi phien dang STUDYING. Khong
- * co heartbeat thi job quet cua server se dong phien sau ~2 phut (coi app da
- * chet) va cat thoi gian o moc heartbeat cuoi.
+ * <p>Gửi mỗi {@link #HEARTBEAT_INTERVAL_MILLIS} khi phiên đang STUDYING. Không
+ * có heartbeat thì job quét của server sẽ đóng phiên sau ~2 phút (coi app đã
+ * chết) và cắt thời gian ở mốc heartbeat cuối.
  */
 public final class StudySessionController {
 
-    /** Chu ky heartbeat. Backend cho phep tre 120s, nen 45s la an toan. */
+    /** Chu kỳ heartbeat. Backend cho phép trễ 120s, nên 45s là an toàn. */
     public static final long HEARTBEAT_INTERVAL_MILLIS = 45_000L;
 
-    /** Chu ky cap nhat dong ho tren UI. */
+    /** Chu kỳ cập nhật đồng hồ trên UI. */
     private static final long TICK_INTERVAL_MILLIS = 1_000L;
 
     /**
-     * So lan gui {@code face-down}/{@code pick-up} (ke ca lan dau).
+     * Số lần gửi {@code face-down}/{@code pick-up} (kể cả lần đầu).
      *
-     * <p>3 lan cach nhau {@link #SENSOR_RETRY_DELAY_MILLIS} đu de vuot mot
-     * khoang mat song ngan khi dien thoai dang dat tren ban.
+     * <p>3 lần cách nhau {@link #SENSOR_RETRY_DELAY_MILLIS} đủ để vượt một
+     * khoảng mất sóng ngắn khi điện thoại đang đặt trên bàn.
      */
     private static final int SENSOR_RETRY_ATTEMPTS = 3;
 
@@ -60,48 +60,48 @@ public final class StudySessionController {
     private static volatile StudySessionController instance;
 
     private final StudyRepository repository;
-    /** Chung hang doi voi tracker Flashcard / Luyen de / Hoc nhom de lenh toi server dung thu tu. */
+    /** Chung hàng đợi với tracker Flashcard / Luyện đề / Học nhóm để lệnh tới server đúng thứ tự. */
     private final ExecutorService executor = StudySessionTracker.sharedExecutor();
 
-    /** Dang giu cho so voi phien hoc nhom (server chi cho mot phien dang mo). */
+    /** Đang giữ chỗ so với phiên học nhóm (server chỉ cho một phiên đang mở). */
     private boolean holdingGroup;
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
-    /** Phien hien tai; null nghia la khong co phien nao. */
+    /** Phiên hiện tại; null nghĩa là không có phiên nào. */
     private final MutableLiveData<StudySession> session = new MutableLiveData<>(null);
 
-    /** So giay hoc de hien thi, cap nhat moi giay trong luc STUDYING. */
+    /** Số giây học để hiển thị, cập nhật mỗi giây trong lúc STUDYING. */
     private final MutableLiveData<Long> displaySeconds = new MutableLiveData<>(0L);
 
-    /** Loi gan nhat (hien Snackbar/Toast o Fragment). */
+    /** Lỗi gần nhất (hiện Snackbar/Toast ở Fragment). */
     private final MutableLiveData<ApiException> error = new MutableLiveData<>();
 
     private boolean ticking;
     private boolean heartbeatScheduled;
 
-    /** Request {@code start} dang chay. */
+    /** Request {@code start} đang chạy. */
     private boolean starting;
 
     /**
-     * Nguoi dung da up may truoc khi phien ve. Gui {@code face-down} ngay khi
-     * co phien, neu khong dong ho se khong chay du may dang up.
+     * Người dùng đã úp máy trước khi phiên về. Gửi {@code face-down} ngay khi
+     * có phiên, nếu không đồng hồ sẽ không chạy dù máy đang úp.
      */
     private boolean pendingFaceDown;
 
     /**
-     * Nguoi dung bam ket thuc truoc khi request {@code start} xong.
-     * Gui {@code end} ngay khi phien ve, neu khong phien WAITING se nam lai
-     * tren server den khi job quet don.
+     * Người dùng bấm kết thúc trước khi request {@code start} xong.
+     * Gửi {@code end} ngay khi phiên về, nếu không phiên WAITING sẽ nằm lại
+     * trên server đến khi job quét dọn.
      */
     private boolean pendingFinish;
 
     /**
-     * The he cua luong hoc. Tang moi khi bat dau luong moi.
+     * Thế hệ của luồng học. Tăng mỗi khi bắt đầu luồng mới.
      *
-     * <p>Chan ket qua cu ghi de len trang thai moi: vd nguoi dung ket thuc
-     * phien, thoat ra, roi bat dau phien moi rat nhanh — response {@code end}
-     * cua phien cu ve muon se day man hinh ve trang tong ket sai.
+     * <p>Chặn kết quả cũ ghi đè lên trạng thái mới: vd người dùng kết thúc
+     * phiên, thoát ra, rồi bắt đầu phiên mới rất nhanh — response {@code end}
+     * của phiên cũ về muộn sẽ đẩy màn hình về trang tổng kết sai.
      */
     private int generation;
 
@@ -137,7 +137,7 @@ public final class StudySessionController {
         this.repository = repository;
     }
 
-    /** Controller dung chung; can {@code ApiClient} da duoc cai dat. */
+    /** Controller dùng chung; cần {@code ApiClient} đã được cài đặt. */
     @NonNull
     public static StudySessionController get() {
         StudySessionController current = instance;
@@ -153,7 +153,7 @@ public final class StudySessionController {
         return current;
     }
 
-    /** Dung cho test. */
+    /** Dùng cho test. */
     public static void setInstanceForTest(@Nullable StudySessionController controller) {
         instance = controller;
     }
@@ -187,14 +187,14 @@ public final class StudySessionController {
     // ------------------------------------------------------------------ actions
 
     /**
-     * Bat dau phien {@code OUTSIDE_STUDY} (WAITING, chua tinh gio).
+     * Bắt đầu phiên {@code OUTSIDE_STUDY} (WAITING, chưa tính giờ).
      *
-     * <p>Idempotent: bam lien tiep hay vao lai man hinh khong tao hai phien
-     * (server cung chan bang unique index).
+     * <p>Idempotent: bấm liên tiếp hay vào lại màn hình không tạo hai phiên
+     * (server cũng chặn bằng unique index).
      *
-     * <p>Xoa phien cu truoc khi gui request: phien cu da {@code COMPLETED}
-     * nhung van nam trong LiveData, va man hinh "chuan bi" se nhin thay no roi
-     * nhay sang trang tong ket cua phien truoc.
+     * <p>Xóa phiên cũ trước khi gửi request: phiên cũ đã {@code COMPLETED}
+     * nhưng vẫn nằm trong LiveData, và màn hình "chuẩn bị" sẽ nhìn thấy nó rồi
+     * nhảy sang trang tổng kết của phiên trước.
      */
     public void startOutsideStudy() {
         if (!holdingGroup) {
@@ -209,27 +209,27 @@ public final class StudySessionController {
         run(repository.start(StudyActivityType.OUTSIDE_STUDY));
     }
 
-    /** True khi request {@code start} dang chay (chua co phien de thao tac). */
+    /** True khi request {@code start} đang chạy (chưa có phiên để thao tác). */
     public boolean isStarting() {
         return starting;
     }
 
     /**
-     * Lay lai phien dang hoat dong tu server.
+     * Lấy lại phiên đang hoạt động từ server.
      *
-     * <p>Dung khi mo lai app sau khi bi kill: neu van con phien thi vao thang
-     * man hinh dang hoc, khong tao phien moi (server chan 1 phien/user).
+     * <p>Dùng khi mở lại app sau khi bị kill: nếu vẫn còn phiên thì vào thẳng
+     * màn hình đang học, không tạo phiên mới (server chặn 1 phiên/user).
      */
     public void refreshActive() {
         run(repository.activeOutsideStudy());
     }
 
     /**
-     * Lay lai phien chi khi can.
+     * Lấy lại phiên chỉ khi cần.
      *
-     * <p>Man hinh dang hoc goi ham nay trong {@code onResume}: neu phien dang
-     * chay thi khong can hoi server (heartbeat da lam viec do), tranh mot vong
-     * mang moi lan xoay man hinh.
+     * <p>Màn hình đang học gọi hàm này trong {@code onResume}: nếu phiên đang
+     * chạy thì không cần hỏi server (heartbeat đã làm việc đó), tránh một vòng
+     * mạng mỗi lần xoay màn hình.
      */
     public void refreshActiveIfIdle() {
         StudySession current = session.getValue();
@@ -240,15 +240,15 @@ public final class StudySessionController {
     }
 
     /**
-     * Bao server "up may xuong": bat dau/tiep tuc tinh gio.
+     * Báo server "úp máy xuống": bắt đầu/tiếp tục tính giờ.
      *
-     * <p>Neu request {@code start} chua xong (nguoi dung up may rat nhanh),
-     * ghi nho y dinh va gui ngay khi phien ve — neu khong, cam bien bao up
-     * may nhung server khong he biet va dong ho khong chay.
+     * <p>Nếu request {@code start} chưa xong (người dùng úp máy rất nhanh),
+     * ghi nhớ ý định và gửi ngay khi phiên về — nếu không, cảm biến báo úp
+     * máy nhưng server không hề biết và đồng hồ không chạy.
      *
-     * <p>Phien da ket thuc thi bo qua: service co the con nhan su kien cam bien
-     * trong khoang vai trăm mili giay truoc khi {@code stopService} co hieu luc,
-     * va gui lenh cho phien da dong chi tao loi 4xx vo nghia.
+     * <p>Phiên đã kết thúc thì bỏ qua: service có thể còn nhận sự kiện cảm biến
+     * trong khoảng vài trăm mili giây trước khi {@code stopService} có hiệu lực,
+     * và gửi lệnh cho phiên đã đóng chỉ tạo lỗi 4xx vô nghĩa.
      */
     public void faceDown() {
         StudySession current = session.getValue();
@@ -262,7 +262,7 @@ public final class StudySessionController {
         sendSensorCommand(current.getSessionId(), true, SENSOR_RETRY_ATTEMPTS);
     }
 
-    /** Bao server "nhac may len": tam dung, cong don thoi gian. */
+    /** Báo server "nhấc máy lên": tạm dừng, cộng dồn thời gian. */
     public void pickUp() {
         StudySession current = session.getValue();
         if (current == null || current.isFinished()) {
@@ -271,11 +271,11 @@ public final class StudySessionController {
         sendSensorCommand(current.getSessionId(), false, SENSOR_RETRY_ATTEMPTS);
     }
 
-    /** Ket thuc phien va chot so giay. */
+    /** Kết thúc phiên và chốt số giây. */
     public void finish() {
         StudySession current = session.getValue();
         if (current == null) {
-            // Request start chua ve: nho lai de dong phien ngay khi co id.
+            // Request start chưa về: nhớ lại để đóng phiên ngay khi có id.
             pendingFinish = true;
             return;
         }
@@ -285,7 +285,7 @@ public final class StudySessionController {
         run(repository.end(current.getSessionId()));
     }
 
-    /** Dung dong ho va heartbeat (khi roi han luong man hinh). */
+    /** Dừng đồng hồ và heartbeat (khi rời hẳn luồng màn hình). */
     public void stopTimers() {
         ticking = false;
         heartbeatScheduled = false;
@@ -294,18 +294,18 @@ public final class StudySessionController {
     }
 
     /**
-     * Quen phien da ket thuc khi roi han luong man hinh.
+     * Quên phiên đã kết thúc khi rời hẳn luồng màn hình.
      *
-     * <h3>Vi sao phai xoa</h3>
-     * <p>Day la singleton song theo tien trinh. Phien {@code COMPLETED} nam lai
-     * trong {@link #session}, nen lan sau vao luong hoc ngoai app (tu Timing,
-     * hoac mo lai app) man hinh se doc thay phien cu va nhay thang toi trang
-     * tong ket cua phien truoc — nguoi dung tuong minh vua hoc xong du chua bat
-     * dau. Xoa luc thoat la duong chac chan nhat, khong phu thuoc thu tu
+     * <h3>Vì sao phải xóa</h3>
+     * <p>Đây là singleton sống theo tiến trình. Phiên {@code COMPLETED} nằm lại
+     * trong {@link #session}, nên lần sau vào luồng học ngoài app (từ Timing,
+     * hoặc mở lại app) màn hình sẽ đọc thấy phiên cũ và nhảy thẳng tới trang
+     * tổng kết của phiên trước — người dùng tưởng mình vừa học xong dù chưa bắt
+     * đầu. Xóa lúc thoát là đường chắc chắn nhất, không phụ thuộc thứ tự
      * navigation.
      *
-     * <p>Chi xoa khi phien da dong: dang co phien chay ma xoa se lam mat dong
-     * ho va heartbeat cua phien that.
+     * <p>Chỉ xóa khi phiên đã đóng: đang có phiên chạy mà xóa sẽ làm mất đồng
+     * hồ và heartbeat của phiên thật.
      */
     public void clearIfFinished() {
         StudySession current = session.getValue();
@@ -356,20 +356,20 @@ public final class StudySessionController {
     }
 
     /**
-     * Gui {@code face-down}/{@code pick-up} co thu lai.
+     * Gửi {@code face-down}/{@code pick-up} có thử lại.
      *
-     * <h3>Vi sao phai thu lai</h3>
-     * <p>Hai lenh nay **di theo cap**: moi {@code face-down} phai co dung mot
-     * {@code pick-up}. Mat mot lenh la hong so lieu, khong phai chi hien loi:
+     * <h3>Vì sao phải thử lại</h3>
+     * <p>Hai lệnh này **đi theo cặp**: mỗi {@code face-down} phải có đúng một
+     * {@code pick-up}. Mất một lệnh là hỏng số liệu, không phải chỉ hiện lỗi:
      * <ul>
-     *   <li>{@code pick-up} that bai -> server van {@code STUDYING}, dong ho
-     *       chay mai du nguoi dung da nhac may len.</li>
-     *   <li>{@code face-down} that bai -> cam bien tien lai la cam bien
-     *       on-change, no khong bao lai gia tri cu, nen nguoi dung phai nhac
-     *       len roi che lai moi co tac dung — ho se tuong tinh nang hong.</li>
+     *   <li>{@code pick-up} thất bại -> server vẫn {@code STUDYING}, đồng hồ
+     *       chạy mãi dù người dùng đã nhấc máy lên.</li>
+     *   <li>{@code face-down} thất bại -> cảm biến tiệm cận là cảm biến
+     *       on-change, nó không báo lại giá trị cũ, nên người dùng phải nhấc
+     *       lên rồi che lại mới có tác dụng — họ sẽ tưởng tính năng hỏng.</li>
      * </ul>
-     * <p>Loi mang tam thoi la chuyen thuong (dien thoai dang up xuong ban, song
-     * yeu). Vi vay thu lai vai lan truoc khi bao loi.
+     * <p>Lỗi mạng tạm thời là chuyện thường (điện thoại đang úp xuống bàn, sóng
+     * yếu). Vì vậy thử lại vài lần trước khi báo lỗi.
      */
     private void sendSensorCommand(long sessionId, boolean faceDown, int attemptsLeft) {
         int expected = generation;
@@ -406,10 +406,10 @@ public final class StudySessionController {
     }
 
     /**
-     * Loi tam thoi co the thu lai.
+     * Lỗi tạm thời có thể thử lại.
      *
-     * <p>Mang/timeout thi thu lai co y nghia; 401/404/409 thi khong — phien da
-     * khong con hoac token sai, gui lai bao nhieu lan cung vay.
+     * <p>Mạng/timeout thì thử lại có ý nghĩa; 401/404/409 thì không — phiên đã
+     * không còn hoặc token sai, gửi lại bao nhiêu lần cũng vậy.
      */
     private static boolean isRetryable(@NonNull ApiException e) {
         switch (e.getKind()) {
@@ -434,8 +434,8 @@ public final class StudySessionController {
                     }
                 });
             } catch (ApiException e) {
-                // Heartbeat loi mang thi bo qua: lan sau thu lai. Chi bao loi
-                // khi phien da bi server dong (401/404) de UI biet ma thoat.
+                // Heartbeat lỗi mạng thì bỏ qua: lần sau thử lại. Chỉ báo lỗi
+                // khi phiên đã bị server đóng (401/404) để UI biết mà thoát.
                 if (e.getKind() == ApiException.Kind.NOT_FOUND
                         || e.getKind() == ApiException.Kind.UNAUTHORIZED) {
                     mainHandler.post(() -> {
@@ -478,8 +478,8 @@ public final class StudySessionController {
             stopTimers();
         }
 
-        // Nguoi dung da up may trong luc cho {@code start}: gui ngay, neu
-        // khong dong ho se dung o 0 du may dang up.
+        // Người dùng đã úp máy trong lúc chờ {@code start}: gửi ngay, nếu
+        // không đồng hồ sẽ đứng ở 0 dù máy đang úp.
         if (pendingFaceDown) {
             pendingFaceDown = false;
             if (result.getStatus() == com.doan.studyy.data.model.StudySessionStatus.WAITING
@@ -488,8 +488,8 @@ public final class StudySessionController {
             }
         }
 
-        // Nguoi dung da bam ket thuc trong luc cho {@code start}: dong phien
-        // ngay, neu khong phien WAITING nam lai tren server.
+        // Người dùng đã bấm kết thúc trong lúc chờ {@code start}: đóng phiên
+        // ngay, nếu không phiên WAITING nằm lại trên server.
         if (pendingFinish) {
             pendingFinish = false;
             if (!result.isFinished()) {

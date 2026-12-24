@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Trang ket qua tu Spring {@code Page<T>} hoac {@code PagedModel<T>}.
- * Ho tro ca {@code totalElements} o goc lan ben trong {@code page.totalElements}.
+ * Trang kết quả từ Spring {@code Page<T>} hoặc {@code PagedModel<T>}.
+ * Hỗ trợ cả {@code totalElements} ở gốc lẫn bên trong {@code page.totalElements}.
  */
 public final class TestPage<T> {
 

@@ -2,7 +2,7 @@ package com.doan.studyy.features.group.data;
 
 import androidx.annotation.Nullable;
 
-/** Gioi han so thanh vien cua nhom: 2..50 (khop backend). */
+/** Giới hạn số thành viên của nhóm: 2..50 (khớp backend). */
 public final class MemberLimit {
 
     public static final int MIN = 2;
@@ -17,7 +17,7 @@ public final class MemberLimit {
         return value >= MIN && value <= MAX;
     }
 
-    /** Rong -> mac dinh; khong phai so -> -1. */
+    /** Rỗng -> mặc định; không phải số -> -1. */
     public static int parse(@Nullable String text) {
         String t = text == null ? "" : text.trim();
         if (t.isEmpty()) {
@@ -29,7 +29,7 @@ public final class MemberLimit {
         return Integer.parseInt(t);
     }
 
-    /** Tang/giam {@code delta} roi giu trong khoang hop le. */
+    /** Tăng/giảm {@code delta} rồi giữ trong khoảng hợp lệ. */
     public static int step(int current, int delta) {
         return Math.max(MIN, Math.min(MAX, current + delta));
     }

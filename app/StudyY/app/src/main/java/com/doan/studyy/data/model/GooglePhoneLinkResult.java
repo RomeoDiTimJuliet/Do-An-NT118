@@ -6,11 +6,11 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Ket qua buoc 2 cua dang nhap Google ({@code POST /auth/oauth/google/phone}
- * va {@code /phone/resume}).
+ * Kết quả bước 2 của đăng nhập Google ({@code POST /auth/oauth/google/phone}
+ * và {@code /phone/resume}).
  *
- * <p>Tai khoan **chua kich hoat** o buoc nay: app phai ve QR tu
- * {@link #getTotp()} va goi {@code /phone/confirm} thi moi co phien that.
+ * <p>Tài khoản **chưa kích hoạt** ở bước này: app phải vẽ QR từ
+ * {@link #getTotp()} và gọi {@code /phone/confirm} thì mới có phiên thật.
  */
 public final class GooglePhoneLinkResult {
 
@@ -25,7 +25,7 @@ public final class GooglePhoneLinkResult {
     @Nullable
     private TotpSetup totp;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public GooglePhoneLinkResult() {
     }
 

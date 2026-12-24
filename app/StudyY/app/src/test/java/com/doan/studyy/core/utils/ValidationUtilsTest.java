@@ -6,10 +6,10 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 /**
- * Kiem tra {@link ValidationUtils} khop voi rang buoc backend.
+ * Kiểm tra {@link ValidationUtils} khớp với ràng buộc backend.
  *
- * <p>Hai cho de lech nhat: backend nhan **moi** ten mien email (khong chi
- * gmail.com) va so dien thoai phai dung dau so di dong Viet Nam.
+ * <p>Hai chỗ dễ lệch nhất: backend nhận **mọi** tên miền email (không chỉ
+ * gmail.com) và số điện thoại phải đúng đầu số di động Việt Nam.
  */
 public class ValidationUtilsTest {
 
@@ -38,8 +38,8 @@ public class ValidationUtilsTest {
 
     @Test
     public void deprecatedGmailHelperNowAcceptsAnyEmail() {
-        // Ten cu duoc giu lai nhung da noi rong, neu khong nguoi dung co email
-        // cong ty se bi chan o man hinh dang ky.
+        // Tên cũ được giữ lại nhưng đã nới rộng, nếu không người dùng có email
+        // công ty sẽ bị chặn ở màn hình đăng ký.
         assertTrue(ValidationUtils.isValidGmail("an@company.vn"));
     }
 

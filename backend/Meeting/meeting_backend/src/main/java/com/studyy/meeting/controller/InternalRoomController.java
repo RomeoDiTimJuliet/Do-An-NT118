@@ -1,7 +1,7 @@
 package com.studyy.meeting.controller;
 
+import com.studyy.meeting.client.LiveKitRoomClient;
 import com.studyy.meeting.common.ApiResponse;
-import com.studyy.meeting.service.LiveKitRoomClient;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;

@@ -1,4 +1,4 @@
-package com.studyy.meeting.service;
+package com.studyy.meeting.client;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;

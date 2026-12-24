@@ -1,11 +1,11 @@
 package com.studyy.meeting.controller;
 
+import com.studyy.meeting.client.GroupMembershipClient;
 import com.studyy.meeting.common.ApiResponse;
 import com.studyy.meeting.dto.MeetingDTO.Grant;
 import com.studyy.meeting.dto.MeetingDTO.RoomView;
 import com.studyy.meeting.dto.MeetingDTO.TokenRequest;
 import com.studyy.meeting.exception.ForbiddenRoomException;
-import com.studyy.meeting.security.GroupMembershipClient;
 import com.studyy.meeting.service.LiveKitTokenService;
 import com.studyy.meeting.service.RoomPresence;
 

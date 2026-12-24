@@ -1,6 +1,6 @@
 package com.studyy.meeting.controller;
 
-import com.studyy.meeting.exception.GlobalExceptionHandler;
+import com.studyy.meeting.client.GroupMembershipClient;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -11,7 +11,7 @@ import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.studyy.meeting.security.GroupMembershipClient;
+import com.studyy.meeting.exception.GlobalExceptionHandler;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

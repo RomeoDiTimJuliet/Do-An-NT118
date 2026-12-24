@@ -1,4 +1,4 @@
-package com.studyy.meeting.security;
+package com.studyy.meeting.client;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;

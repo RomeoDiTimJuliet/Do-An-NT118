@@ -2,7 +2,7 @@ package com.studyy.test.exception.handler;
 
 import com.studyy.test.common.ApiErrorResponse;
 import com.studyy.test.exception.AuthServiceUnavailableException;
-import com.studyy.test.exception.TestNotFoundException;
+import com.studyy.test.exception.test.TestNotFoundException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

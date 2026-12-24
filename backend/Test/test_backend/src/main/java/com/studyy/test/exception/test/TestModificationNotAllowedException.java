@@ -1,4 +1,4 @@
-package com.studyy.test.exception;
+package com.studyy.test.exception.test;
 
 public class TestModificationNotAllowedException
         extends RuntimeException {

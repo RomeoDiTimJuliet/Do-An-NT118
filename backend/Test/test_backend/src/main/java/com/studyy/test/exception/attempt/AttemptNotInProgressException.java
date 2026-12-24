@@ -1,4 +1,4 @@
-package com.studyy.test.exception;
+package com.studyy.test.exception.attempt;
 
 public class AttemptNotInProgressException
         extends RuntimeException {

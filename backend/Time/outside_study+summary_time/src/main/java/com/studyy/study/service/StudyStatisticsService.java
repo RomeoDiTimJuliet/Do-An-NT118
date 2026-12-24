@@ -1,6 +1,6 @@
 package com.studyy.study.service;
 
-import com.studyy.study.dto.StudyStatisticsResponse;
+import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
 import com.studyy.study.entity.StudySession;
 import com.studyy.study.entity.StudySessionSegment;
 import com.studyy.study.repository.StudySessionSegmentRepository;

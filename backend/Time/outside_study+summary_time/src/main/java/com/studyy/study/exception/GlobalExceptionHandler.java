@@ -1,6 +1,6 @@
 package com.studyy.study.exception;
 
-import com.studyy.study.dto.ApiResponse;
+import com.studyy.study.common.ApiResponse;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;

@@ -1,6 +1,6 @@
 package com.studyy.study.service;
 
-import com.studyy.study.dto.StudySessionResponse;
+import com.studyy.study.dto.StudySessionDTO.StudySessionResponse;
 import com.studyy.study.entity.StudySession;
 import com.studyy.study.enums.StudyActivityType;
 import com.studyy.study.enums.StudyClosedReason;

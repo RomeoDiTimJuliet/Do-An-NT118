@@ -1,6 +1,6 @@
 package com.studyy.study.service;
 
-import com.studyy.study.dto.StudyStatisticsResponse;
+import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
 import com.studyy.study.enums.StudyActivityType;
 
 import java.time.Instant;

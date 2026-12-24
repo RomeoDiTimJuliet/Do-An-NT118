@@ -1,10 +1,10 @@
 package com.studyy.study.service;
 
-import com.studyy.study.dto.DeviceEventRequest;
-import com.studyy.study.dto.DeviceSyncRequest;
-import com.studyy.study.dto.DeviceSyncResponse;
-import com.studyy.study.dto.ScheduleEventRequest;
-import com.studyy.study.dto.ScheduleEventResponse;
+import com.studyy.study.dto.ScheduleEventDTO.DeviceEventRequest;
+import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncRequest;
+import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncResponse;
+import com.studyy.study.dto.ScheduleEventDTO.ScheduleEventRequest;
+import com.studyy.study.dto.ScheduleEventDTO.ScheduleEventResponse;
 import com.studyy.study.enums.ScheduleRecurrence;
 import com.studyy.study.exception.ScheduleEventNotFoundException;
 import com.studyy.study.repository.ScheduleEventRepository;

@@ -1,9 +1,9 @@
 package com.studyy.study.service;
 
-import com.studyy.study.dto.StudyGoalRequest;
-import com.studyy.study.dto.StudyGoalResponse;
-import com.studyy.study.dto.StudyGoalWeekDay;
-import com.studyy.study.dto.UpdateStudyGoalRequest;
+import com.studyy.study.dto.StudyGoalDTO.StudyGoalRequest;
+import com.studyy.study.dto.StudyGoalDTO.StudyGoalResponse;
+import com.studyy.study.dto.StudyGoalDTO.StudyGoalWeekDay;
+import com.studyy.study.dto.StudyGoalDTO.UpdateStudyGoalRequest;
 import com.studyy.study.entity.StudyGoal;
 import com.studyy.study.enums.GoalScope;
 import com.studyy.study.enums.StudyActivityType;

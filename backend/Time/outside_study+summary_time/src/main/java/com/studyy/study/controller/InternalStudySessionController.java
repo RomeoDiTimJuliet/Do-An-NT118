@@ -1,7 +1,7 @@
 package com.studyy.study.controller;
 
-import com.studyy.study.dto.ApiResponse;
-import com.studyy.study.dto.EndActiveSessionRequest;
+import com.studyy.study.common.ApiResponse;
+import com.studyy.study.dto.StudySessionDTO.EndActiveSessionRequest;
 import com.studyy.study.service.StudySessionService;
 
 import jakarta.validation.Valid;

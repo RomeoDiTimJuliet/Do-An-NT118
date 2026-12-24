@@ -1,6 +1,6 @@
 package com.studyy.study.service;
 
-import com.studyy.study.dto.StudyStatisticsResponse;
+import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
 import com.studyy.study.enums.StudyActivityType;
 import com.studyy.study.service.StudyStatisticsCalculator.Interval;
 

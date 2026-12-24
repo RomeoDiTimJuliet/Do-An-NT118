@@ -1,10 +1,10 @@
 package com.studyy.study.controller;
 
-import com.studyy.study.dto.ApiResponse;
-import com.studyy.study.dto.DeviceSyncRequest;
-import com.studyy.study.dto.DeviceSyncResponse;
-import com.studyy.study.dto.ScheduleEventRequest;
-import com.studyy.study.dto.ScheduleEventResponse;
+import com.studyy.study.common.ApiResponse;
+import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncRequest;
+import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncResponse;
+import com.studyy.study.dto.ScheduleEventDTO.ScheduleEventRequest;
+import com.studyy.study.dto.ScheduleEventDTO.ScheduleEventResponse;
 import com.studyy.study.service.ScheduleEventService;
 
 import jakarta.validation.Valid;

@@ -1,4 +1,4 @@
-package com.studyy.group.push;
+package com.studyy.group.client;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

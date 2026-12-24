@@ -21,7 +21,7 @@ APP_DIR=/opt/studyy-study
 AUTH_APP_DIR=/opt/studyy
 DB_NAME=${DB_NAME:-studyy_dtb}
 DB_USER=${DB_USER:-studyy_app}
-SCHEMA_SRC=${SCHEMA_SRC:-$APP_DIR/db/scheme.sql}
+SCHEMA_SRC=${SCHEMA_SRC:-$APP_DIR/db/schema.sql}
 INTERNAL_SECRET="${1:-}"
 
 log() { printf '\n\033[36m==> %s\033[0m\n' "$1"; }

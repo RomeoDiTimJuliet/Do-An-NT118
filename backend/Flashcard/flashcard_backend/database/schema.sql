@@ -1,12 +1,7 @@
--- ==============================================================
--- Migration v9: Study service - flashcard (thu muc, bo the, the,
---               tien trinh, ket qua hoc)
---
---   sudo -u postgres psql -d studyy_dtb -f migrate_v9_flashcards.sql
---
--- IDEMPOTENT: chay lai nhieu lan khong loi. Chi them bang moi,
--- khong dong vao du lieu cu. Khong phu thuoc bang cua Time service.
--- ==============================================================
+-- StudyY Flashcard | PostgreSQL 16
+-- Khoi tao tren database moi, khong dung de nang cap database cu.
+
+BEGIN;
 
 CREATE SCHEMA IF NOT EXISTS study;
 
@@ -43,7 +38,7 @@ CREATE TABLE IF NOT EXISTS study.flashcard_sets (
     description VARCHAR(2000),
 
     -- PRIVATE: chi chu so huu thay. PUBLIC: moi nguoi xem va hoc duoc.
-    visibility VARCHAR(10) NOT NULL DEFAULT 'PRIVATE',
+    visibility VARCHAR(10) NOT NULL DEFAULT 'PUBLIC',
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -137,6 +132,28 @@ CREATE INDEX IF NOT EXISTS idx_flashcard_results_user_set
 CREATE INDEX IF NOT EXISTS idx_flashcard_results_set
     ON study.flashcard_study_results(set_id);
 
+-- Anh mat truoc va mat sau cua the
+CREATE TABLE IF NOT EXISTS study.flashcard_images (
+
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+
+    card_id BIGINT NOT NULL
+        REFERENCES study.flashcards(id) ON DELETE CASCADE,
+
+    side VARCHAR(5) NOT NULL,
+
+    content_type VARCHAR(30) NOT NULL,
+
+    data BYTEA NOT NULL,
+
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_flashcard_images UNIQUE (card_id, side),
+
+    CONSTRAINT chk_flashcard_images_side
+    CHECK ( side IN ('FRONT', 'BACK') )
+);
+
 DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'studyy_app') THEN
@@ -148,3 +165,5 @@ BEGIN
     END IF;
 END
 $$;
+
+COMMIT;

@@ -48,9 +48,10 @@ Lần sau nâng cấp chỉ cần `git -C /srv/Do-An-NT118 pull`.
 
 ## 2. Database (chạy một lần)
 
-Thứ tự quan trọng: **auth trước** vì nó tạo role `studyy_app` và database `studyy_dtb`;
-các schema còn lại (`study`, `test`, `grp`) phải import **bằng role `studyy_app`** để
-bảng thuộc đúng chủ.
+Chỉ thực hiện mục này khi tạo database mới. Các file `database/schema.sql`
+khởi tạo bảng và chỉ mục, không nâng cấp cấu trúc hay chuyển đổi dữ liệu cũ.
+Tạo role và database trước, sau đó nạp cả 5 file bằng role `studyy_app`.
+Meeting không cần file SQL riêng.
 
 ```bash
 DBPASS='<mật-khẩu-mạnh>'          # ghi lại, dùng ở mục 4
@@ -64,13 +65,11 @@ export PGPASSWORD="$DBPASS"
 sql() { psql -h 127.0.0.1 -U studyy_app -d studyy_dtb -v ON_ERROR_STOP=1 -q -f "$1"; }
 
 sql Authentication/authentication_backend/database/schema.sql
-sql "Time/outside_study+summary_time/database/scheme.sql"
+sql "Time/outside_study+summary_time/database/schema.sql"
 sql Test/test_backend/database/schema.sql
 sql Group/group_backend/database/schema.sql
-# Flashcard dùng chung schema "study", chỉ có migration, phải chạy sau scheme.sql của Time
-sql Flashcard/flashcard_backend/database/migrate_v9_flashcards.sql
-sql Flashcard/flashcard_backend/database/migrate_v10_flashcard_images.sql
-sql Flashcard/flashcard_backend/database/migrate_v11_flashcards_public.sql
+# Flashcard và Time dùng chung schema study
+sql Flashcard/flashcard_backend/database/schema.sql
 ```
 
 **Kết quả đúng:** có 27 bảng ở 4 schema (`public`, `study`, `test`, `grp`):

@@ -1192,7 +1192,7 @@ Response thêm `id`, `source` (`APP`, `DEVICE`, `GOOGLE`), `externalId`, `update
 cụ thể, `yyyy-MM-dd`, tối đa 400 ngày, server sắp tăng dần và bỏ trùng) hoặc
 `weekdays` (1–7, kiểu cũ). Khi có `customDates`, sự kiện chỉ xảy ra đúng các ngày đó
 và `weekdays` bị bỏ qua. Với kiểu khác `CUSTOM`, cả hai trường bị xoá.
-Cần chạy `database/migrate_v11_schedule_custom_dates.sql` trước khi dùng `customDates`.
+Trường `customDates` dùng cột `study.schedule_events.custom_dates` đã có trong `backend/Time/outside_study+summary_time/database/schema.sql`.
 
 **Đồng bộ lịch thiết bị** (`POST /sync`, tối đa 500 sự kiện mỗi lần):
 

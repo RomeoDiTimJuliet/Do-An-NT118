@@ -1,6 +1,6 @@
 package com.studyy.group.exception;
 
-import com.studyy.group.dto.ApiResponse;
+import com.studyy.group.common.ApiResponse;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;

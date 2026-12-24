@@ -1,6 +1,7 @@
 package com.studyy.group.controller;
 
-import com.studyy.group.dto.ApiResponse;
+import com.studyy.group.common.ApiResponse;
+import com.studyy.group.dto.InternalRoomDTO.RoomState;
 import com.studyy.group.push.GroupNotifier;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -25,9 +26,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/internal/rooms")
 public class InternalRoomController {
-
-    public record RoomState(List<Long> userIds) {
-    }
 
     private final GroupNotifier notifier;
     private final byte[] secret;

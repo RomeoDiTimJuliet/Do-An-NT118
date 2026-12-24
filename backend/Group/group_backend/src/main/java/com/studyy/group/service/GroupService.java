@@ -1,10 +1,10 @@
 package com.studyy.group.service;
 
-import com.studyy.group.dto.GroupDtos.BlockView;
-import com.studyy.group.dto.GroupDtos.CreateGroupRequest;
-import com.studyy.group.dto.GroupDtos.GroupView;
-import com.studyy.group.dto.GroupDtos.MemberView;
-import com.studyy.group.dto.GroupDtos.MessageView;
+import com.studyy.group.dto.GroupDTO.BlockView;
+import com.studyy.group.dto.GroupDTO.CreateGroupRequest;
+import com.studyy.group.dto.GroupDTO.GroupView;
+import com.studyy.group.dto.GroupDTO.MemberView;
+import com.studyy.group.dto.GroupDTO.MessageView;
 import com.studyy.group.entity.GroupBlock;
 import com.studyy.group.entity.GroupMember;
 import com.studyy.group.entity.GroupMessage;

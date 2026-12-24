@@ -8,11 +8,11 @@ import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
 
-/** Request/response cua Group API, gom mot cho cho gon. */
-public final class GroupDtos {
+public final class GroupDTO {
 
-    private GroupDtos() {
-    }
+    private GroupDTO() {}
+
+    // Groups
 
     public record CreateGroupRequest(
             @NotBlank @Size(max = 100) String name,
@@ -23,26 +23,7 @@ public final class GroupDtos {
     ) {
     }
 
-    public record JoinRequest(
-            @Size(max = 50) String password,
-            @Size(max = 100) String displayName
-    ) {
-    }
-
-    public record JoinByCodeRequest(
-            @NotBlank @Size(max = 16) String code,
-            @Size(max = 50) String password,
-            @Size(max = 100) String displayName
-    ) {
-    }
-
-    public record BlockRequest(@NotNull Long userId) {
-    }
-
-    public record SendMessageRequest(@NotBlank @Size(max = 2000) String content) {
-    }
-
-    /** {@code code} chi tra cho thanh vien; nguoi ngoai khong thay ma moi. */
+    /** Only members receive the invitation code. */
     public record GroupView(
             long id,
             String code,
@@ -59,6 +40,21 @@ public final class GroupDtos {
     ) {
     }
 
+    // Members
+
+    public record JoinRequest(
+            @Size(max = 50) String password,
+            @Size(max = 100) String displayName
+    ) {
+    }
+
+    public record JoinByCodeRequest(
+            @NotBlank @Size(max = 16) String code,
+            @Size(max = 50) String password,
+            @Size(max = 100) String displayName
+    ) {
+    }
+
     public record MemberView(
             long userId,
             String displayName,
@@ -68,7 +64,17 @@ public final class GroupDtos {
     ) {
     }
 
+    // Blocks
+
+    public record BlockRequest(@NotNull Long userId) {
+    }
+
     public record BlockView(long userId, String userName, Instant blockedAt) {
+    }
+
+    // Messages
+
+    public record SendMessageRequest(@NotBlank @Size(max = 2000) String content) {
     }
 
     public record MessageView(
@@ -83,5 +89,10 @@ public final class GroupDtos {
             String attachmentType,
             Integer attachmentSize
     ) {
+    }
+
+    // Devices
+
+    public record DeviceRequest(@NotBlank @Size(max = 512) String token) {
     }
 }

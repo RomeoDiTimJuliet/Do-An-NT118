@@ -1,4 +1,4 @@
-package com.studyy.group.dto;
+package com.studyy.group.common;
 
 public record ApiResponse<T>(
         boolean success,

@@ -13,8 +13,8 @@ import com.studyy.flashcard.dto.FlashcardDTO.FlashcardSetResponse;
 import com.studyy.flashcard.dto.FlashcardDTO.FlashcardSetUpdateRequest;
 import com.studyy.flashcard.dto.FlashcardDTO.FlashcardStatsResponse;
 import com.studyy.flashcard.enums.FlashcardImageSide;
+import com.studyy.flashcard.parser.FlashcardImportParser;
 import com.studyy.flashcard.service.FlashcardFolderService;
-import com.studyy.flashcard.service.FlashcardImportParser;
 import com.studyy.flashcard.service.FlashcardService;
 
 import jakarta.servlet.http.HttpServletRequest;

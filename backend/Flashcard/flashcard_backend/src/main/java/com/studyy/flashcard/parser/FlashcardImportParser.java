@@ -1,4 +1,4 @@
-package com.studyy.flashcard.service;
+package com.studyy.flashcard.parser;
 
 import com.studyy.flashcard.dto.FlashcardDTO.FlashcardInput;
 

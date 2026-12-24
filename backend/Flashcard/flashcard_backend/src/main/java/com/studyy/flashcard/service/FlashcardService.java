@@ -18,6 +18,7 @@ import com.studyy.flashcard.enums.FlashcardImageSide;
 import com.studyy.flashcard.enums.FlashcardProgressStatus;
 import com.studyy.flashcard.enums.FlashcardVisibility;
 import com.studyy.flashcard.exception.FlashcardNotFoundException;
+import com.studyy.flashcard.parser.FlashcardImportParser;
 import com.studyy.flashcard.repository.FlashcardFolderRepository;
 import com.studyy.flashcard.repository.FlashcardImageRepository;
 import com.studyy.flashcard.repository.FlashcardProgressRepository;

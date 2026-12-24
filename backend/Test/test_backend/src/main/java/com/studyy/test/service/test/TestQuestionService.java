@@ -1,4 +1,4 @@
-package com.studyy.test.service;
+package com.studyy.test.service.test;
 
 import com.studyy.test.dto.TestQuestionDTO.BulkCreateQuestionsRequest;
 import com.studyy.test.dto.TestQuestionDTO.BulkOptionRequest;

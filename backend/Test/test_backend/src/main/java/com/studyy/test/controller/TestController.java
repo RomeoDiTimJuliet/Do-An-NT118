@@ -10,7 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import com.studyy.test.security.AuthenticatedUser;
-import com.studyy.test.service.StudyTestService;
+import com.studyy.test.service.test.StudyTestService;
 
 import jakarta.validation.Valid;
 

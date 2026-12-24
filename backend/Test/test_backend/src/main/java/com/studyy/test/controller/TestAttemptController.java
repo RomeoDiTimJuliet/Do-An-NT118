@@ -7,7 +7,7 @@ import com.studyy.test.dto.TestAttemptDTO.AttemptResultResponse;
 import com.studyy.test.dto.TestAttemptDTO.AttemptStartResponse;
 import com.studyy.test.dto.TestAttemptDTO.SaveAnswerRequest;
 import com.studyy.test.security.AuthenticatedUser;
-import com.studyy.test.service.TestAttemptService;
+import com.studyy.test.service.attempt.TestAttemptService;
 
 import jakarta.validation.Valid;
 

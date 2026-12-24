@@ -9,7 +9,7 @@ import com.studyy.test.dto.TestQuestionDTO.QuestionResponse;
 import com.studyy.test.dto.TestQuestionDTO.UpdateOptionRequest;
 import com.studyy.test.dto.TestQuestionDTO.UpdateQuestionRequest;
 import com.studyy.test.security.AuthenticatedUser;
-import com.studyy.test.service.TestQuestionService;
+import com.studyy.test.service.test.TestQuestionService;
 
 import jakarta.validation.Valid;
 

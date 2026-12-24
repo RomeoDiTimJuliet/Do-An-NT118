@@ -1,4 +1,4 @@
-package com.studyy.test.service;
+package com.studyy.test.service.attempt;
 
 import com.studyy.test.dto.TestAttemptDTO.AttemptStartResponse;
 import com.studyy.test.entity.StudyTest;

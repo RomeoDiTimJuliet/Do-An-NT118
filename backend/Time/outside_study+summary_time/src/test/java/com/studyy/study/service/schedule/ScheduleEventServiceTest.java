@@ -1,4 +1,4 @@
-package com.studyy.study.service;
+package com.studyy.study.service.schedule;
 
 import com.studyy.study.dto.ScheduleEventDTO.DeviceEventRequest;
 import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncRequest;

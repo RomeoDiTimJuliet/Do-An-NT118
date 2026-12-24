@@ -1,8 +1,8 @@
-package com.studyy.study.service;
+package com.studyy.study.service.statistics;
 
 import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
 import com.studyy.study.enums.StudyActivityType;
-import com.studyy.study.service.StudyStatisticsCalculator.Interval;
+import com.studyy.study.service.statistics.StudyStatisticsCalculator.Interval;
 
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package com.studyy.study.service;
+package com.studyy.study.service.goal;
 
 import com.studyy.study.dto.StudyGoalDTO.StudyGoalRequest;
 import com.studyy.study.dto.StudyGoalDTO.StudyGoalResponse;

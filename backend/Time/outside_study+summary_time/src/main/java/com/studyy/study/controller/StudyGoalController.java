@@ -5,7 +5,7 @@ import com.studyy.study.dto.StudyGoalDTO.StudyGoalRequest;
 import com.studyy.study.dto.StudyGoalDTO.StudyGoalResponse;
 import com.studyy.study.dto.StudyGoalDTO.StudyGoalWeekDay;
 import com.studyy.study.dto.StudyGoalDTO.UpdateStudyGoalRequest;
-import com.studyy.study.service.StudyGoalService;
+import com.studyy.study.service.goal.StudyGoalService;
 
 import jakarta.validation.Valid;
 

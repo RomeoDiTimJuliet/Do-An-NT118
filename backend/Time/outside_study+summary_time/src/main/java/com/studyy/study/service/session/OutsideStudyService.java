@@ -1,10 +1,11 @@
-package com.studyy.study.service;
+package com.studyy.study.service.session;
 
 import com.studyy.study.dto.StudySessionDTO.StudySessionResponse;
 import com.studyy.study.entity.StudySession;
 import com.studyy.study.enums.StudyActivityType;
 import com.studyy.study.enums.StudyClosedReason;
 import com.studyy.study.enums.StudySessionStatus;
+import com.studyy.study.service.StudyTimePolicy;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

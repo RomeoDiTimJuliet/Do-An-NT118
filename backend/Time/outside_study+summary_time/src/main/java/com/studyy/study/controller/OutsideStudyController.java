@@ -2,7 +2,7 @@ package com.studyy.study.controller;
 
 import com.studyy.study.common.ApiResponse;
 import com.studyy.study.dto.StudySessionDTO.StudySessionResponse;
-import com.studyy.study.service.OutsideStudyService;
+import com.studyy.study.service.session.OutsideStudyService;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;

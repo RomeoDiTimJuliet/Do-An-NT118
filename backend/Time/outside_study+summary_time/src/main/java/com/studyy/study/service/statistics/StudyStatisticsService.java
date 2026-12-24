@@ -1,9 +1,10 @@
-package com.studyy.study.service;
+package com.studyy.study.service.statistics;
 
 import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
 import com.studyy.study.entity.StudySession;
 import com.studyy.study.entity.StudySessionSegment;
 import com.studyy.study.repository.StudySessionSegmentRepository;
+import com.studyy.study.service.StudyTimePolicy;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

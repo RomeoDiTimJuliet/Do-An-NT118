@@ -1,4 +1,4 @@
-package com.studyy.study.service;
+package com.studyy.study.service.statistics;
 
 import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
 import com.studyy.study.enums.StudyActivityType;

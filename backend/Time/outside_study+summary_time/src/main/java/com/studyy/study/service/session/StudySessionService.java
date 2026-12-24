@@ -1,4 +1,4 @@
-package com.studyy.study.service;
+package com.studyy.study.service.session;
 
 import com.studyy.study.dto.StudySessionDTO.StudySessionResponse;
 import com.studyy.study.entity.StudySession;
@@ -9,6 +9,7 @@ import com.studyy.study.enums.StudySessionStatus;
 import com.studyy.study.exception.StudySessionNotFoundException;
 import com.studyy.study.repository.StudySessionRepository;
 import com.studyy.study.repository.StudySessionSegmentRepository;
+import com.studyy.study.service.StudyTimePolicy;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;

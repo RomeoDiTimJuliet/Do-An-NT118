@@ -5,7 +5,7 @@ import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncRequest;
 import com.studyy.study.dto.ScheduleEventDTO.DeviceSyncResponse;
 import com.studyy.study.dto.ScheduleEventDTO.ScheduleEventRequest;
 import com.studyy.study.dto.ScheduleEventDTO.ScheduleEventResponse;
-import com.studyy.study.service.ScheduleEventService;
+import com.studyy.study.service.schedule.ScheduleEventService;
 
 import jakarta.validation.Valid;
 

@@ -1,4 +1,4 @@
-package com.studyy.study.service;
+package com.studyy.study.service.session;
 
 import com.studyy.study.dto.StudySessionDTO.StudySessionResponse;
 import com.studyy.study.entity.StudySession;

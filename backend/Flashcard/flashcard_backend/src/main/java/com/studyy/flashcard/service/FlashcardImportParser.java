@@ -1,6 +1,6 @@
 package com.studyy.flashcard.service;
 
-import com.studyy.flashcard.dto.FlashcardInput;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardInput;
 
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;

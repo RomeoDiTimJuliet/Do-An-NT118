@@ -1,6 +1,6 @@
 package com.studyy.flashcard.service;
 
-import com.studyy.flashcard.dto.FlashcardFolderResponse;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardFolderResponse;
 import com.studyy.flashcard.entity.FlashcardFolder;
 import com.studyy.flashcard.exception.FlashcardNotFoundException;
 import com.studyy.flashcard.repository.FlashcardFolderRepository;

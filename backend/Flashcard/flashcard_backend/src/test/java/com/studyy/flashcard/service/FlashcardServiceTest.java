@@ -1,14 +1,14 @@
 package com.studyy.flashcard.service;
 
-import com.studyy.flashcard.dto.FlashcardFolderResponse;
-import com.studyy.flashcard.dto.FlashcardInput;
-import com.studyy.flashcard.dto.FlashcardPage;
-import com.studyy.flashcard.dto.FlashcardResponse;
-import com.studyy.flashcard.dto.FlashcardResultRequest;
-import com.studyy.flashcard.dto.FlashcardSetRequest;
-import com.studyy.flashcard.dto.FlashcardSetResponse;
-import com.studyy.flashcard.dto.FlashcardSetUpdateRequest;
-import com.studyy.flashcard.dto.FlashcardStatsResponse;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardFolderResponse;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardInput;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardPage;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardResponse;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardResultRequest;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardSetRequest;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardSetResponse;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardSetUpdateRequest;
+import com.studyy.flashcard.dto.FlashcardDTO.FlashcardStatsResponse;
 import com.studyy.flashcard.enums.FlashcardImageSide;
 import com.studyy.flashcard.enums.FlashcardVisibility;
 import com.studyy.flashcard.exception.FlashcardNotFoundException;

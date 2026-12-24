@@ -1,4 +1,4 @@
-package com.studyy.flashcard.dto;
+package com.studyy.flashcard.common;
 
 public record ApiResponse<T>(
         boolean success,

@@ -8,7 +8,7 @@ import com.studyy.test.entity.StudyTest;
 import com.studyy.test.entity.TestQuestion;
 import com.studyy.test.entity.TestQuestionOption;
 import com.studyy.test.enums.TestStatus;
-import com.studyy.test.exception.TestNotFoundException;
+import com.studyy.test.exception.test.TestNotFoundException;
 import com.studyy.test.repository.StudyTestRepository;
 import com.studyy.test.repository.TestQuestionOptionRepository;
 import com.studyy.test.repository.TestQuestionRepository;

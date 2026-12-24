@@ -1,7 +1,17 @@
 package com.studyy.test.exception.handler;
 
 import com.studyy.test.common.ApiErrorResponse;
-import com.studyy.test.exception.*;
+import com.studyy.test.exception.AuthServiceUnavailableException;
+import com.studyy.test.exception.attempt.AttemptExpiredException;
+import com.studyy.test.exception.attempt.AttemptNotFoundException;
+import com.studyy.test.exception.attempt.AttemptNotInProgressException;
+import com.studyy.test.exception.attempt.AttemptNotSubmittedException;
+import com.studyy.test.exception.question.OptionNotFoundException;
+import com.studyy.test.exception.question.QuestionNotFoundException;
+import com.studyy.test.exception.test.TestAccessDeniedException;
+import com.studyy.test.exception.test.TestModificationNotAllowedException;
+import com.studyy.test.exception.test.TestNotFoundException;
+import com.studyy.test.exception.test.TestPublishValidationException;
 
 import org.springframework.dao.DataIntegrityViolationException;
 

@@ -1,4 +1,4 @@
-package com.studyy.test.exception;
+package com.studyy.test.exception.question;
 
 public class QuestionNotFoundException extends RuntimeException {
 

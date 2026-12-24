@@ -1,15 +1,16 @@
 package com.studyy.group.controller;
 
-import com.studyy.group.dto.ApiResponse;
-import com.studyy.group.dto.GroupDtos.BlockRequest;
-import com.studyy.group.dto.GroupDtos.BlockView;
-import com.studyy.group.dto.GroupDtos.CreateGroupRequest;
-import com.studyy.group.dto.GroupDtos.GroupView;
-import com.studyy.group.dto.GroupDtos.JoinByCodeRequest;
-import com.studyy.group.dto.GroupDtos.JoinRequest;
-import com.studyy.group.dto.GroupDtos.MemberView;
-import com.studyy.group.dto.GroupDtos.MessageView;
-import com.studyy.group.dto.GroupDtos.SendMessageRequest;
+import com.studyy.group.common.ApiResponse;
+import com.studyy.group.dto.GroupDTO.BlockRequest;
+import com.studyy.group.dto.GroupDTO.BlockView;
+import com.studyy.group.dto.GroupDTO.CreateGroupRequest;
+import com.studyy.group.dto.GroupDTO.DeviceRequest;
+import com.studyy.group.dto.GroupDTO.GroupView;
+import com.studyy.group.dto.GroupDTO.JoinByCodeRequest;
+import com.studyy.group.dto.GroupDTO.JoinRequest;
+import com.studyy.group.dto.GroupDTO.MemberView;
+import com.studyy.group.dto.GroupDTO.MessageView;
+import com.studyy.group.dto.GroupDTO.SendMessageRequest;
 import com.studyy.group.service.GroupService;
 import com.studyy.group.service.DeviceService;
 
@@ -43,10 +44,6 @@ public class GroupController {
     public GroupController(GroupService service, DeviceService devices) {
         this.service = service;
         this.devices = devices;
-    }
-
-    public record DeviceRequest(@jakarta.validation.constraints.NotBlank
-                                @jakarta.validation.constraints.Size(max = 512) String token) {
     }
 
     /** Đăng ký token FCM của thiết bị này cho tài khoản đang đăng nhập. */

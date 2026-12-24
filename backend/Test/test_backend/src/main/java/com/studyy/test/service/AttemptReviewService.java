@@ -1,8 +1,8 @@
 package com.studyy.test.service;
 
-import com.studyy.test.dto.response.AttemptReviewOptionResponse;
-import com.studyy.test.dto.response.AttemptReviewQuestionResponse;
-import com.studyy.test.dto.response.AttemptReviewResponse;
+import com.studyy.test.dto.AttemptReviewDTO.AttemptReviewOptionResponse;
+import com.studyy.test.dto.AttemptReviewDTO.AttemptReviewQuestionResponse;
+import com.studyy.test.dto.AttemptReviewDTO.AttemptReviewResponse;
 import com.studyy.test.entity.TestAttempt;
 import com.studyy.test.entity.TestAttemptAnswer;
 import com.studyy.test.entity.TestQuestion;

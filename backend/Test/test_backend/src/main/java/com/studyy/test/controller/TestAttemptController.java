@@ -1,11 +1,11 @@
 package com.studyy.test.controller;
 
-import com.studyy.test.dto.ApiResponse;
-import com.studyy.test.dto.request.SaveAnswerRequest;
-import com.studyy.test.dto.response.AttemptAnswerResponse;
-import com.studyy.test.dto.response.AttemptResultResponse;
-import com.studyy.test.dto.response.AttemptStartResponse;
-import com.studyy.test.dto.response.AttemptMineItemResponse;
+import com.studyy.test.common.ApiResponse;
+import com.studyy.test.dto.TestAttemptDTO.AttemptAnswerResponse;
+import com.studyy.test.dto.TestAttemptDTO.AttemptMineItemResponse;
+import com.studyy.test.dto.TestAttemptDTO.AttemptResultResponse;
+import com.studyy.test.dto.TestAttemptDTO.AttemptStartResponse;
+import com.studyy.test.dto.TestAttemptDTO.SaveAnswerRequest;
 import com.studyy.test.security.AuthenticatedUser;
 import com.studyy.test.service.TestAttemptService;
 

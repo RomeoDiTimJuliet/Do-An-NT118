@@ -1,6 +1,6 @@
 package com.studyy.test.service;
 
-import com.studyy.test.dto.response.AttemptStartResponse;
+import com.studyy.test.dto.TestAttemptDTO.AttemptStartResponse;
 import com.studyy.test.entity.StudyTest;
 import com.studyy.test.entity.TestQuestion;
 import com.studyy.test.enums.TestStatus;

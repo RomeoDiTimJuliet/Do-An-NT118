@@ -1,4 +1,4 @@
-package com.studyy.test.dto.response;
+package com.studyy.test.common;
 
 import java.time.Instant;
 import java.util.Map;

@@ -1,9 +1,9 @@
 package com.studyy.test.controller;
 
-import com.studyy.test.dto.ApiResponse;
-import com.studyy.test.dto.request.CreateTestRequest;
-import com.studyy.test.dto.request.UpdateTestRequest;
-import com.studyy.test.dto.response.StudyTestResponse;
+import com.studyy.test.common.ApiResponse;
+import com.studyy.test.dto.TestDTO.CreateTestRequest;
+import com.studyy.test.dto.TestDTO.StudyTestResponse;
+import com.studyy.test.dto.TestDTO.UpdateTestRequest;
 import com.studyy.test.enums.TestStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

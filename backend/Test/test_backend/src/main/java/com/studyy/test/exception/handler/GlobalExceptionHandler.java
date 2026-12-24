@@ -1,6 +1,6 @@
 package com.studyy.test.exception.handler;
 
-import com.studyy.test.dto.response.ApiErrorResponse;
+import com.studyy.test.common.ApiErrorResponse;
 import com.studyy.test.exception.*;
 
 import org.springframework.dao.DataIntegrityViolationException;

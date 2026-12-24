@@ -1,4 +1,4 @@
-package com.studyy.meeting.dto;
+package com.studyy.meeting.common;
 
 public record ApiResponse<T>(
         boolean success,

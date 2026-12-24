@@ -1,5 +1,7 @@
 package com.studyy.meeting.service;
 
+import com.studyy.meeting.dto.MeetingDTO.Grant;
+
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 
@@ -39,9 +41,6 @@ public class LiveKitTokenService {
         this.url = url;
         this.apiKey = apiKey;
         this.ttlSeconds = ttlSeconds;
-    }
-
-    public record Grant(String url, String token, String room, String identity) {
     }
 
     public Grant grant(Long userId, String room, String displayName) {

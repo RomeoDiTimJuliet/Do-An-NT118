@@ -1,4 +1,4 @@
-package com.studyy.test.service;
+package com.studyy.test.service.test;
 
 import com.studyy.test.dto.TestDTO.CreateTestRequest;
 import com.studyy.test.dto.TestDTO.StudyTestResponse;

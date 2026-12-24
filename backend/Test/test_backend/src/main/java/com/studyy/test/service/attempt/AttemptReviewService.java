@@ -1,4 +1,4 @@
-package com.studyy.test.service;
+package com.studyy.test.service.attempt;
 
 import com.studyy.test.dto.AttemptReviewDTO.AttemptReviewOptionResponse;
 import com.studyy.test.dto.AttemptReviewDTO.AttemptReviewQuestionResponse;

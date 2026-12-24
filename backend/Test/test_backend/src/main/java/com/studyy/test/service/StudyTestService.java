@@ -1,8 +1,8 @@
 package com.studyy.test.service;
 
-import com.studyy.test.dto.request.CreateTestRequest;
-import com.studyy.test.dto.request.UpdateTestRequest;
-import com.studyy.test.dto.response.StudyTestResponse;
+import com.studyy.test.dto.TestDTO.CreateTestRequest;
+import com.studyy.test.dto.TestDTO.StudyTestResponse;
+import com.studyy.test.dto.TestDTO.UpdateTestRequest;
 import com.studyy.test.entity.StudyTest;
 import com.studyy.test.entity.TestQuestion;
 import com.studyy.test.enums.TestStatus;

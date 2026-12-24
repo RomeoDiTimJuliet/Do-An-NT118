@@ -1,6 +1,6 @@
 package com.studyy.test.security;
 
-import com.studyy.test.dto.response.ApiErrorResponse;
+import com.studyy.test.common.ApiErrorResponse;
 import com.studyy.test.exception.AuthServiceUnavailableException;
 
 import io.jsonwebtoken.JwtException;

@@ -1,13 +1,13 @@
 package com.studyy.test.controller;
 
-import com.studyy.test.dto.ApiResponse;
-import com.studyy.test.dto.request.CreateOptionRequest;
-import com.studyy.test.dto.request.BulkCreateQuestionsRequest;
-import com.studyy.test.dto.request.CreateQuestionRequest;
-import com.studyy.test.dto.request.UpdateOptionRequest;
-import com.studyy.test.dto.request.UpdateQuestionRequest;
-import com.studyy.test.dto.response.OptionResponse;
-import com.studyy.test.dto.response.QuestionResponse;
+import com.studyy.test.common.ApiResponse;
+import com.studyy.test.dto.TestQuestionDTO.BulkCreateQuestionsRequest;
+import com.studyy.test.dto.TestQuestionDTO.CreateOptionRequest;
+import com.studyy.test.dto.TestQuestionDTO.CreateQuestionRequest;
+import com.studyy.test.dto.TestQuestionDTO.OptionResponse;
+import com.studyy.test.dto.TestQuestionDTO.QuestionResponse;
+import com.studyy.test.dto.TestQuestionDTO.UpdateOptionRequest;
+import com.studyy.test.dto.TestQuestionDTO.UpdateQuestionRequest;
 import com.studyy.test.security.AuthenticatedUser;
 import com.studyy.test.service.TestQuestionService;
 

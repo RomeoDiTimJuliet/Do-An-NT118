@@ -1,9 +1,9 @@
 package com.studyy.test.service;
 
-import com.studyy.test.dto.response.PublicOptionResponse;
-import com.studyy.test.dto.response.PublicQuestionResponse;
-import com.studyy.test.dto.response.PublicTestDetailResponse;
-import com.studyy.test.dto.response.TestSummaryResponse;
+import com.studyy.test.dto.PublicTestDTO.PublicOptionResponse;
+import com.studyy.test.dto.PublicTestDTO.PublicQuestionResponse;
+import com.studyy.test.dto.PublicTestDTO.PublicTestDetailResponse;
+import com.studyy.test.dto.PublicTestDTO.TestSummaryResponse;
 import com.studyy.test.entity.StudyTest;
 import com.studyy.test.entity.TestQuestion;
 import com.studyy.test.entity.TestQuestionOption;

@@ -1,12 +1,12 @@
 package com.studyy.test.service;
 
-import com.studyy.test.dto.request.UpdateOptionRequest;
-import com.studyy.test.dto.request.UpdateQuestionRequest;
-import com.studyy.test.dto.request.UpdateTestRequest;
-import com.studyy.test.dto.response.PublicTestDetailResponse;
-import com.studyy.test.dto.response.QuestionResponse;
-import com.studyy.test.dto.response.StudyTestResponse;
-import com.studyy.test.dto.response.TestSummaryResponse;
+import com.studyy.test.dto.PublicTestDTO.PublicTestDetailResponse;
+import com.studyy.test.dto.PublicTestDTO.TestSummaryResponse;
+import com.studyy.test.dto.TestDTO.StudyTestResponse;
+import com.studyy.test.dto.TestDTO.UpdateTestRequest;
+import com.studyy.test.dto.TestQuestionDTO.QuestionResponse;
+import com.studyy.test.dto.TestQuestionDTO.UpdateOptionRequest;
+import com.studyy.test.dto.TestQuestionDTO.UpdateQuestionRequest;
 import com.studyy.test.entity.StudyTest;
 import com.studyy.test.entity.TestQuestion;
 import com.studyy.test.entity.TestQuestionOption;

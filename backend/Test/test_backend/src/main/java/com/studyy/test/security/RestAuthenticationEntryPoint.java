@@ -1,6 +1,6 @@
 package com.studyy.test.security;
 
-import com.studyy.test.dto.response.ApiErrorResponse;
+import com.studyy.test.common.ApiErrorResponse;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

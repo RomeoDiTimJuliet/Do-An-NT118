@@ -3,6 +3,7 @@ package com.studyy.meeting.service;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.studyy.meeting.client.LiveKitRoomClient;
 import com.sun.net.httpserver.HttpServer;
 
 import org.junit.jupiter.api.AfterEach;
@@ -94,11 +95,5 @@ class RoomPresenceTest {
         assertEquals(List.of("/internal/rooms/7", "/internal/rooms/7", "/internal/rooms/8"), paths);
         assertTrue(presence.inRoom(7L).isEmpty());
         assertEquals(Set.of(2L), presence.inRoom(8L));
-    }
-
-    @Test
-    void liveKitUrlIsConvertedToHttp() {
-        assertEquals("https://x.example", LiveKitRoomClient.toHttp("wss://x.example"));
-        assertEquals("http://127.0.0.1:7880", LiveKitRoomClient.toHttp("ws://127.0.0.1:7880"));
     }
 }

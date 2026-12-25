@@ -1,6 +1,6 @@
 package com.studyy.flashcard.exception;
 
-import com.studyy.flashcard.dto.ApiResponse;
+import com.studyy.flashcard.common.ApiResponse;
 
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.OptimisticLockingFailureException;

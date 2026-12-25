@@ -1,14 +1,15 @@
 package com.studyy.meeting.controller;
 
-import com.studyy.meeting.dto.ApiResponse;
+import com.studyy.meeting.client.GroupMembershipClient;
+import com.studyy.meeting.common.ApiResponse;
+import com.studyy.meeting.dto.MeetingDTO.Grant;
+import com.studyy.meeting.dto.MeetingDTO.RoomView;
+import com.studyy.meeting.dto.MeetingDTO.TokenRequest;
 import com.studyy.meeting.exception.ForbiddenRoomException;
-import com.studyy.meeting.security.GroupMembershipClient;
 import com.studyy.meeting.service.LiveKitTokenService;
 import com.studyy.meeting.service.RoomPresence;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -24,12 +25,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/meetings")
 public class MeetingController {
 
-    public record TokenRequest(
-            @NotBlank @Size(max = 64) String room,
-            @Size(max = 100) String displayName
-    ) {
-    }
-
     private static final java.util.regex.Pattern GROUP_ROOM =
             java.util.regex.Pattern.compile("group-([0-9]{1,18})");
 
@@ -41,9 +36,6 @@ public class MeetingController {
         this.tokens = tokens;
         this.groups = groups;
         this.presence = presence;
-    }
-
-    public record RoomView(int count, java.util.List<Long> userIds) {
     }
 
     /** Số người đang ở trong phòng họp của nhóm (trễ tối đa vài giây); chỉ thành viên nhóm xem được. */
@@ -62,7 +54,7 @@ public class MeetingController {
 
     /** Cap token vao phong LiveKit cua nhom; chi thanh vien nhom moi duoc cap. */
     @PostMapping("/token")
-    public ResponseEntity<ApiResponse<LiveKitTokenService.Grant>> token(
+    public ResponseEntity<ApiResponse<Grant>> token(
             Authentication authentication,
             @RequestHeader("Authorization") String authorization,
             @Valid @RequestBody TokenRequest request

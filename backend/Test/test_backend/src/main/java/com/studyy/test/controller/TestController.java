@@ -1,16 +1,16 @@
 package com.studyy.test.controller;
 
-import com.studyy.test.dto.ApiResponse;
-import com.studyy.test.dto.request.CreateTestRequest;
-import com.studyy.test.dto.request.UpdateTestRequest;
-import com.studyy.test.dto.response.StudyTestResponse;
+import com.studyy.test.common.ApiResponse;
+import com.studyy.test.dto.TestDTO.CreateTestRequest;
+import com.studyy.test.dto.TestDTO.StudyTestResponse;
+import com.studyy.test.dto.TestDTO.UpdateTestRequest;
 import com.studyy.test.enums.TestStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import com.studyy.test.security.AuthenticatedUser;
-import com.studyy.test.service.StudyTestService;
+import com.studyy.test.service.test.StudyTestService;
 
 import jakarta.validation.Valid;
 

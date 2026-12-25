@@ -1,9 +1,9 @@
 package com.studyy.test.controller;
 
-import com.studyy.test.dto.ApiResponse;
-import com.studyy.test.dto.response.PublicTestDetailResponse;
-import com.studyy.test.dto.response.TestSummaryResponse;
-import com.studyy.test.service.PublicTestService;
+import com.studyy.test.common.ApiResponse;
+import com.studyy.test.dto.PublicTestDTO.PublicTestDetailResponse;
+import com.studyy.test.dto.PublicTestDTO.TestSummaryResponse;
+import com.studyy.test.service.test.PublicTestService;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

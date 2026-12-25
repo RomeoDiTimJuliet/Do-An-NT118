@@ -1,6 +1,6 @@
 package com.studyy.meeting.exception;
 
-import com.studyy.meeting.dto.ApiResponse;
+import com.studyy.meeting.common.ApiResponse;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

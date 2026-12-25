@@ -1,9 +1,9 @@
 package com.studyy.test.controller;
 
-import com.studyy.test.dto.ApiResponse;
-import com.studyy.test.dto.response.AttemptReviewResponse;
+import com.studyy.test.common.ApiResponse;
+import com.studyy.test.dto.AttemptReviewDTO.AttemptReviewResponse;
 import com.studyy.test.security.AuthenticatedUser;
-import com.studyy.test.service.AttemptReviewService;
+import com.studyy.test.service.attempt.AttemptReviewService;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 

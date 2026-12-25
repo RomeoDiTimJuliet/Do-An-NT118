@@ -1,12 +1,12 @@
 package com.studyy.study.controller;
 
-import com.studyy.study.dto.ApiResponse;
-import com.studyy.study.dto.StartStudySessionRequest;
-import com.studyy.study.dto.StudySessionResponse;
-import com.studyy.study.dto.StudyStatisticsResponse;
-import com.studyy.study.service.OutsideStudyService;
-import com.studyy.study.service.StudySessionService;
-import com.studyy.study.service.StudyStatisticsService;
+import com.studyy.study.common.ApiResponse;
+import com.studyy.study.dto.StudySessionDTO.StartStudySessionRequest;
+import com.studyy.study.dto.StudySessionDTO.StudySessionResponse;
+import com.studyy.study.dto.StudySessionDTO.StudyStatisticsResponse;
+import com.studyy.study.service.session.OutsideStudyService;
+import com.studyy.study.service.session.StudySessionService;
+import com.studyy.study.service.statistics.StudyStatisticsService;
 
 import jakarta.validation.Valid;
 

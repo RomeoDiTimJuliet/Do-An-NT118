@@ -1,6 +1,6 @@
 package com.studyy.study.scheduler;
 
-import com.studyy.study.service.StudySessionService;
+import com.studyy.study.service.session.StudySessionService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

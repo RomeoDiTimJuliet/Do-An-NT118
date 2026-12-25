@@ -1,5 +1,6 @@
 package com.studyy.group.push;
 
+import com.studyy.group.client.MeetingKicker;
 import com.studyy.group.entity.DeviceToken;
 import com.studyy.group.entity.GroupMember;
 import com.studyy.group.repository.DeviceTokenRepository;

@@ -22,16 +22,16 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Kiem tra {@code assets/screen_registry.json} — nguon du lieu ma
- * {@link ScreenRegistry#load(android.content.Context)} doc luc chay.
+ * Kiểm tra {@code assets/screen_registry.json} — nguồn dữ liệu mà
+ * {@link ScreenRegistry#load(android.content.Context)} đọc lúc chạy.
  *
- * <p>Truoc day test nay goi mot API {@code ScreenRegistry} cu
- * ({@code Spec}, {@code Route}, {@code resourceName()}) da bi thay the, khien
- * {@code testDebugUnitTest} khong compile duoc. Ban hien tai kiem tra dung
- * du lieu that su duoc nap, va chay duoc tren JVM khong can thiet bi.
+ * <p>Trước đây test này gọi một API {@code ScreenRegistry} cũ
+ * ({@code Spec}, {@code Route}, {@code resourceName()}) đã bị thay thế, khiến
+ * {@code testDebugUnitTest} không compile được. Bản hiện tại kiểm tra đúng
+ * dữ liệu thật sự được nạp, và chạy được trên JVM không cần thiết bị.
  *
- * <p>File duoc doc truc tiep tu dia thay vi qua {@code Context} de giu test
- * la unit test thuan (khong can Robolectric hay emulator).
+ * <p>File được đọc trực tiếp từ đĩa thay vì qua {@code Context} để giữ test
+ * là unit test thuần (không cần Robolectric hay emulator).
  */
 public class ScreenRegistryTest {
 
@@ -62,30 +62,30 @@ public class ScreenRegistryTest {
             assertTrue("designWidth/Height phai duong: " + id,
                     screen.getInt("designWidth") > 0 && screen.getInt("designHeight") > 0);
         }
-        // 21 man hinh auth + home + study + statistics, cong 42 man hinh moi
-        // cua cac module flashcard/test/group/calendar/mission/state/message/
-        // meeting/notifications, cong 1 man doi mat khau, cong 1 man xac minh so
-        // dien thoai (bat buoc sau dang ky), cong 1 man hoan tat tai khoan Google,
-        // cong 1 man tai khoan lien ket, tru 1 spec bi loai
-        // (cl_flashcard_set_root la card trong danh sach, khong phai man hinh)
-        // va tru 1 spec trung lap (sv_auth_profile_edit_root dung chung layout
-        // voi sv_auth_profile_root).
+        // 21 màn hình auth + home + study + statistics, cộng 42 màn hình mới
+        // của các module flashcard/test/group/calendar/mission/state/message/
+        // meeting/notifications, cộng 1 màn đổi mật khẩu, cộng 1 màn xác minh số
+        // điện thoại (bắt buộc sau đăng ký), cộng 1 màn hoàn tất tài khoản Google,
+        // cộng 1 màn tài khoản liên kết, trừ 1 spec bị loại
+        // (cl_flashcard_set_root là card trong danh sách, không phải màn hình)
+        // và trừ 1 spec trùng lặp (sv_auth_profile_edit_root dùng chung layout
+        // với sv_auth_profile_root).
         //
-        // Man "Cau duoc danh dau" da bo (nut o man ket qua duoc thay bang "Lam lai"): tru 1.
-        // Man "Muc tieu" la ngan keo (GoalsSheetFragment), khong con la man hinh trong registry: tru 1.
+        // Màn "Câu được đánh dấu" đã bỏ (nút ở màn kết quả được thay bằng "Làm lại"): trừ 1.
+        // Màn "Mục tiêu" là ngăn kéo (GoalsSheetFragment), không còn là màn hình trong registry: trừ 1.
         //
-        // Con so nay co y la hang so: no la "chot" de phat hien mot spec bi
-        // xoa nham khi sua registry. Moi lan them man hinh that thi tang len.
-        // Man hinh "Bi chan / bi khoa" (cl_banned_root): cong 1.
+        // Con số này cố ý là hằng số: nó là "chốt" để phát hiện một spec bị
+        // xóa nhầm khi sửa registry. Mỗi lần thêm màn hình thật thì tăng lên.
+        // Màn hình "Bị chặn / bị khóa" (cl_banned_root): cộng 1.
         assertEquals(61, ids.size());
     }
 
     /**
-     * Moi spec phai tro toi mot layout co that trong {@code res/layout}.
+     * Mỗi spec phải trỏ tới một layout có thật trong {@code res/layout}.
      *
-     * <p>Loi nay rat de xay ra khi sinh hang loat: go sai ten layout thi
-     * {@code BaseScreenFragment} nem IllegalArgumentException luc mo man hinh,
-     * va chi phat hien khi bam vao dung man hinh do.
+     * <p>Lỗi này rất dễ xảy ra khi sinh hàng loạt: gõ sai tên layout thì
+     * {@code BaseScreenFragment} ném IllegalArgumentException lúc mở màn hình,
+     * và chỉ phát hiện khi bấm vào đúng màn hình đó.
      */
     @Test
     public void everySpecLayoutFileExists() throws Exception {
@@ -124,9 +124,9 @@ public class ScreenRegistryTest {
                     String target = route.optString("target", "");
                     assertTrue("route navigate thieu target: " + screenId + "/" + view,
                             !target.trim().isEmpty());
-                    // Target co the la man hinh trong module khac (vi du
-                    // btn_auth_login -> cl_home_root), nen chi kiem tra
-                    // khong tro ve chinh no.
+                    // Target có thể là màn hình trong module khác (ví dụ
+                    // btn_auth_login -> cl_home_root), nên chỉ kiểm tra
+                    // không trỏ về chính nó.
                     assertTrue("route tu tro ve chinh no: " + screenId,
                             !target.equals(screenId));
                 }

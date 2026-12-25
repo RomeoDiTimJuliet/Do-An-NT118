@@ -7,7 +7,7 @@ import com.doan.studyy.data.model.StudyGoal;
 
 import java.util.Locale;
 
-/** Chu hien thi cua muc tieu, dung chung cho Trang chu va man Muc tieu. */
+/** Chữ hiển thị của mục tiêu, dùng chung cho Trang chủ và màn Mục tiêu. */
 public final class GoalLabels {
 
     private GoalLabels() {

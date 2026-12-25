@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code PUT /users/me/phone}: so moi va ma TOTP hien tai. */
+/** Body của {@code PUT /users/me/phone}: số mới và mã TOTP hiện tại. */
 public final class ChangePhoneBody {
 
     @SerializedName("newPhone")

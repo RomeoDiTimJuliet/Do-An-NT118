@@ -6,10 +6,10 @@ import com.google.gson.annotations.SerializedName;
 import com.doan.studyy.data.model.StudyActivityType;
 
 /**
- * Body cua {@code POST /study-sessions/start}.
+ * Body của {@code POST /study-sessions/start}.
  *
- * <p>{@code OUTSIDE_STUDY} tao phien {@code WAITING} (chua tinh gio, cho nguoi
- * dung up dien thoai). Cac loai con lai tao phien {@code STUDYING} va mo
+ * <p>{@code OUTSIDE_STUDY} tạo phiên {@code WAITING} (chưa tính giờ, chờ người
+ * dùng úp điện thoại). Các loại còn lại tạo phiên {@code STUDYING} và mở
  * segment ngay.
  */
 public final class StartStudySessionBody {

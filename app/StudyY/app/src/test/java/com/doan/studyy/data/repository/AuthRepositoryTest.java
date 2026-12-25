@@ -29,8 +29,8 @@ import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
 
 /**
- * Kiem tra {@link AuthRepository} — noi duy nhat quyet dinh khi nao luu va xoa
- * phien dang nhap.
+ * Kiểm tra {@link AuthRepository} — nơi duy nhất quyết định khi nào lưu và xóa
+ * phiên đăng nhập.
  */
 public class AuthRepositoryTest {
 
@@ -74,9 +74,9 @@ public class AuthRepositoryTest {
     }
 
     /**
-     * Backend phan giai dinh danh bang cach kiem tra co '@' hay khong, nen
-     * repository phai gui dung truong: gui nham {@code phoneNumber} cho mot
-     * email thi backend tra 400 "So dien thoai khong hop le".
+     * Backend phân giải định danh bằng cách kiểm tra có '@' hay không, nên
+     * repository phải gửi đúng trường: gửi nhầm {@code phoneNumber} cho một
+     * email thì backend trả 400 "Số điện thoại không hợp lệ".
      */
     @Test
     public void loginWithEmailSendsEmailField() throws Exception {
@@ -121,8 +121,8 @@ public class AuthRepositoryTest {
     // ---------------------------------------------------------------- register
 
     /**
-     * Thieu {@code email} thi backend tra 400, nen bug nay phai bi bat o day
-     * chu khong phai o man hinh dang ky.
+     * Thiếu {@code email} thì backend trả 400, nên bug này phải bị bắt ở đây
+     * chứ không phải ở màn hình đăng ký.
      */
     @Test
     public void registerSendsEmailAlongWithOtherFields() throws Exception {
@@ -176,8 +176,8 @@ public class AuthRepositoryTest {
     }
 
     /**
-     * Nguoi dung bam "Dang xuat" thi phai thoat du server loi — neu khong
-     * app se ket o trang thai da dang xuat nhung van con token.
+     * Người dùng bấm "Đăng xuất" thì phải thoát dù server lỗi — nếu không
+     * app sẽ kẹt ở trạng thái đã đăng xuất nhưng vẫn còn token.
      */
     @Test
     public void logoutClearsSessionEvenWhenServerFails() {
@@ -189,7 +189,7 @@ public class AuthRepositoryTest {
         try {
             repository.logout().execute();
         } catch (ApiException ignored) {
-            // loi duoc bao cho UI, nhung phien van phai bi xoa
+            // lỗi được báo cho UI, nhưng phiên vẫn phải bị xóa
         }
 
         assertTrue(tokenStore.cleared);
@@ -230,7 +230,7 @@ public class AuthRepositoryTest {
         assertEquals("NA", user.getInitials());
     }
 
-    // ------------------------------------------------------------- mat khau
+    // ------------------------------------------------------------- mật khẩu
 
     @Test
     public void changePasswordClearsSessionBecauseServerRevokesAllTokens() throws Exception {
@@ -325,7 +325,7 @@ public class AuthRepositoryTest {
         assertEquals("g-refresh", tokenStore.refreshToken);
     }
 
-    // -------------------------------------------------------------- trang thai
+    // -------------------------------------------------------------- trạng thái
 
     @Test
     public void isLoggedInFollowsTokenStore() {
@@ -353,7 +353,7 @@ public class AuthRepositoryTest {
                 .setBody("{\"success\":true,\"message\":\"ok\",\"data\":{" + dataBody + "}}");
     }
 
-    /** Response thanh cong voi {@code data = null} (endpoint khong tra du lieu). */
+    /** Response thành công với {@code data = null} (endpoint không trả dữ liệu). */
     private static MockResponse okNullData() {
         return new MockResponse()
                 .setResponseCode(200)

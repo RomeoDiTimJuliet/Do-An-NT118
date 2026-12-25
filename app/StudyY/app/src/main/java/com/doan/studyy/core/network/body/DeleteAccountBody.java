@@ -6,10 +6,10 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code DELETE /users/me}.
+ * Body của {@code DELETE /users/me}.
  *
- * <p>Backend luon doc truong {@code password}; voi tai khoan Google chua dat
- * mat khau thi gui chuoi rong thay vi bo han truong.
+ * <p>Backend luôn đọc trường {@code password}; với tài khoản Google chưa đặt
+ * mật khẩu thì gửi chuỗi rỗng thay vì bỏ hẳn trường.
  */
 public final class DeleteAccountBody {
 

@@ -21,7 +21,7 @@ WRITE = "--write" in sys.argv
 sys.path.insert(0, r"D:\temp\fe-connect\app\StudyY\tools")
 from gen_screens import SCREENS, ROUTES, EXTRA_ROUTES_ON_EXISTING, EXISTING_CLASS, MODULES
 
-# spec id -> (ten hien thi day du, primary)
+# spec id -> (tên hiển thị đầy đủ, primary)
 NAMES = {sid: label for sid, lay, mod, label in SCREENS}
 
 
@@ -48,7 +48,7 @@ def build():
         }
         added += 1
 
-    # route: gop voi route da co, khong ghi de route cu cung view
+    # route: gộp với route đã có, không ghi đè route cũ cùng view
     route_changed = 0
     for sid, pairs in ROUTES.items():
         if sid not in by_id:
@@ -98,7 +98,7 @@ def main():
     print(f"tong   : {len(data)}")
     print(f"route moi: {route_changed}")
 
-    # kiem tra target co ton tai
+    # kiểm tra target có tồn tại
     ids = {s["id"] for s in data}
     bad = []
     for s in data:

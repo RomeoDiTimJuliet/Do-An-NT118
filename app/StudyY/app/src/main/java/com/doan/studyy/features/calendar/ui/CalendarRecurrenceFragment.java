@@ -29,27 +29,27 @@ import java.util.TreeSet;
 import java.util.function.Consumer;
 
 /**
- * Man hinh chon kieu lap (module 6).
+ * Màn hình chọn kiểu lặp (module 6).
  *
  * <p>Ba tab:
  * <ul>
- *   <li>Hang ngay: lap moi ngay tu ngay bat dau den ngay ket thuc (hoac khong ket thuc).</li>
- *   <li>Hang tuan: chon cac thu trong tuan, kem ngay bat dau / ket thuc.</li>
- *   <li>Tuy chon: bam tung ngay cu the tren lich thang.</li>
+ *   <li>Hàng ngày: lặp mỗi ngày từ ngày bắt đầu đến ngày kết thúc (hoặc không kết thúc).</li>
+ *   <li>Hàng tuần: chọn các thứ trong tuần, kèm ngày bắt đầu / kết thúc.</li>
+ *   <li>Tùy chọn: bấm từng ngày cụ thể trên lịch tháng.</li>
  * </ul>
  *
- * <p>Ngay bat dau cua hang ngay / hang tuan duoc phep o qua khu. Ngay da qua
- * chi bi chan o kieu "tuy chon" (lich thang).
+ * <p>Ngày bắt đầu của hàng ngày / hàng tuần được phép ở quá khứ. Ngày đã qua
+ * chỉ bị chặn ở kiểu "tùy chọn" (lịch tháng).
  *
- * <p>Su kien cu lap theo thu o kieu {@code CUSTOM} ({@code weekdays}) van duoc
- * giu nguyen neu nguoi dung khong chon ngay cu the nao.
+ * <p>Sự kiện cũ lặp theo thứ ở kiểu {@code CUSTOM} ({@code weekdays}) vẫn được
+ * giữ nguyên nếu người dùng không chọn ngày cụ thể nào.
  *
- * <p>Ket qua tra ve man hinh truoc qua {@code savedStateHandle} cua
+ * <p>Kết quả trả về màn hình trước qua {@code savedStateHandle} của
  * {@code previousBackStackEntry}.
  */
 public final class CalendarRecurrenceFragment extends BaseScreenFragment {
 
-    /** Key luu lua chon khi view bi tao lai (xoay man hinh, doi theme). */
+    /** Key lưu lựa chọn khi view bị tạo lại (xoay màn hình, đổi theme). */
     private static final String STATE_MODE = "recurrenceMode";
     private static final String STATE_DATES = "recurrenceDates";
     private static final String STATE_WEEKDAYS = "recurrenceWeekdays";
@@ -59,21 +59,21 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
 
     private S06CalendarRecurrenceFragmentBinding binding;
 
-    /** Cac ngay cu the dang chon (kieu tuy chon). */
+    /** Các ngày cụ thể đang chọn (kiểu tùy chọn). */
     private final Set<LocalDate> selectedDates = new TreeSet<>();
 
-    /** Cac thu dang chon (kieu hang tuan), 1 = thu 2 ... 7 = chu nhat. */
+    /** Các thứ đang chọn (kiểu hàng tuần), 1 = thứ 2 ... 7 = chủ nhật. */
     private final Set<Integer> selectedWeekdays = new TreeSet<>();
 
-    /** Thu cu cua su kien lap theo thu kieu CUSTOM; giu nguyen neu khong chon ngay moi. */
+    /** Thứ cũ của sự kiện lặp theo thứ kiểu CUSTOM; giữ nguyên nếu không chọn ngày mới. */
     private int[] legacyWeekdays = new int[0];
 
     private CalendarEvent.Recurrence mode = CalendarEvent.Recurrence.NONE;
 
-    /** Ngay bat dau chuoi lap (hang ngay / hang tuan); duoc phep o qua khu. */
+    /** Ngày bắt đầu chuỗi lặp (hàng ngày / hàng tuần); được phép ở quá khứ. */
     private LocalDate startDate = LocalDate.now();
 
-    /** Ngay ket thuc chuoi lap; null = khong ket thuc. */
+    /** Ngày kết thúc chuỗi lặp; null = không kết thúc. */
     @Nullable
     private LocalDate endDate;
 
@@ -174,10 +174,10 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
     }
 
     /**
-     * Gia tri dau khi mot kieu lap duoc chon ma chua co lua chon nao: hang tuan
-     * lay thu cua ngay bat dau; tuy chon lay ngay bat dau (hoac hom nay neu ngay
-     * bat dau da qua, vi lich thang khong cho bam ngay da qua nen se khong bo
-     * chon duoc).
+     * Giá trị đầu khi một kiểu lặp được chọn mà chưa có lựa chọn nào: hàng tuần
+     * lấy thứ của ngày bắt đầu; tùy chọn lấy ngày bắt đầu (hoặc hôm nay nếu ngày
+     * bắt đầu đã qua, vì lịch tháng không cho bấm ngày đã qua nên sẽ không bỏ
+     * chọn được).
      */
     private void seedSelection() {
         if (mode == CalendarEvent.Recurrence.WEEKLY && selectedWeekdays.isEmpty()) {
@@ -197,10 +197,10 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
     }
 
     /**
-     * Doc lua chon dang do khi view bi tao lai.
+     * Đọc lựa chọn dang dở khi view bị tạo lại.
      *
-     * <p>Arguments chi phan anh trang thai luc **mo** man hinh; neu nguoi dung da
-     * doi kieu lap roi xoay may, arguments van la gia tri cu.
+     * <p>Arguments chỉ phản ánh trạng thái lúc **mở** màn hình; nếu người dùng đã
+     * đổi kiểu lặp rồi xoay máy, arguments vẫn là giá trị cũ.
      */
     private void restoreState() {
         if (handle == null) {
@@ -284,8 +284,8 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
     }
 
     /**
-     * An khu "dieu chinh thoi gian" con sot lai tu layout Figma; no khong con
-     * tac dung o man hinh nay.
+     * Ẩn khu "điều chỉnh thời gian" còn sót lại từ layout Figma; nó không còn
+     * tác dụng ở màn hình này.
      */
     private void hideStaticViews() {
         int gone = View.GONE;
@@ -332,8 +332,8 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
         binding.tvCalendarRepeatStart.setOnClickListener(v ->
                 pickDate(startDate, picked -> {
                     startDate = picked;
-                    // Ngay bat dau doi sang sau ngay ket thuc: keo ngay ket thuc
-                    // theo de khong phai sua hai lan.
+                    // Ngày bắt đầu đổi sang sau ngày kết thúc: kéo ngày kết thúc
+                    // theo để không phải sửa hai lần.
                     if (endDate != null && endDate.isBefore(picked)) {
                         endDate = picked;
                     }
@@ -366,7 +366,7 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
         });
     }
 
-    /** Hop chon ngay; khong chan ngay trong qua khu. */
+    /** Hộp chọn ngày; không chặn ngày trong quá khứ. */
     private void pickDate(@NonNull LocalDate initial, @NonNull Consumer<LocalDate> onPicked) {
         new DatePickerDialog(
                 requireContext(),
@@ -382,7 +382,7 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
         ).show();
     }
 
-    /** Luoi ngay cua thang dang xem; bam vao mot ngay la chon / bo chon ngay do. */
+    /** Lưới ngày của tháng đang xem; bấm vào một ngày là chọn / bỏ chọn ngày đó. */
     private void setupMonthCalendar() {
         monthAdapter = new CalendarWeekdayMonthAdapter(month, selectedDates);
         monthAdapter.setListener(this::toggleDate);
@@ -428,17 +428,17 @@ public final class CalendarRecurrenceFragment extends BaseScreenFragment {
     }
 
     /**
-     * Bat/tat mot ngay.
+     * Bật/tắt một ngày.
      *
-     * <p>Bam ngay khi dang o kieu khac se chuyen sang "tuy chon" luon, vi nguoi
-     * dung ro rang dang muon chon ngay cu the.
+     * <p>Bấm ngày khi đang ở kiểu khác sẽ chuyển sang "tùy chọn" luôn, vì người
+     * dùng rõ ràng đang muốn chọn ngày cụ thể.
      */
     private void toggleDate(@NonNull LocalDate date) {
         if (mode != CalendarEvent.Recurrence.CUSTOM) {
             mode = CalendarEvent.Recurrence.CUSTOM;
         }
 
-        // Da chon ngay cu the thi khong con giu lich cu theo thu.
+        // Đã chọn ngày cụ thể thì không còn giữ lịch cũ theo thứ.
         legacyWeekdays = new int[0];
 
         if (!selectedDates.remove(date)) {

@@ -33,9 +33,9 @@ import livekit.org.webrtc.RendererCommon
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * Cau noi giua UI (Java) va LiveKit (Kotlin, coroutine). Giu mot [Room] duy nhat
- * song ngoai vong doi Fragment: mo Menu / Thiet bi se huy view cua phong goi,
- * nhung cuoc goi phai tiep tuc. Chi [leave] moi ngat cuoc goi.
+ * Cầu nối giữa UI (Java) và LiveKit (Kotlin, coroutine). Giữ một [Room] duy nhất
+ * sống ngoài vòng đời Fragment: mở Menu / Thiết bị sẽ hủy view của phòng gọi,
+ * nhưng cuộc gọi phải tiếp tục. Chỉ [leave] mới ngắt cuộc gọi.
  */
 object MeetingClient {
 
@@ -60,16 +60,16 @@ object MeetingClient {
     private var roomName: String? = null
     private var listener: Listener? = null
 
-    /** Nguoi nghe trang thai chung (vd. banner "dang trong cuoc goi" o MainActivity). */
+    /** Người nghe trạng thái chung (vd. banner "đang trong cuộc gọi" ở MainActivity). */
     private val stateListeners = CopyOnWriteArrayList<Runnable>()
 
-    // Cai dat cua nguoi dung, giu trong suot cuoc goi.
+    // Cài đặt của người dùng, giữ trong suốt cuộc gọi.
     private var shareAudio = false
     private var deafened = false
     private var quality = QUALITY_HIGH
     private var screenAudio: ScreenAudioCapturer? = null
 
-    /** Callback khong tron them gi, dung de thay cho bo thu am thanh man hinh da giai phong. */
+    /** Callback không trộn thêm gì, dùng để thay cho bộ thu âm thanh màn hình đã giải phóng. */
     private val NO_AUDIO_MIX = object : io.livekit.android.audio.AudioBufferCallback {
         override fun onBuffer(
             buffer: java.nio.ByteBuffer,
@@ -97,7 +97,7 @@ object MeetingClient {
         listener = value
     }
 
-    /** Chi go listener neu slot van la cua [value]; man hinh moi co the da dang ky truoc khi man cu bi huy. */
+    /** Chỉ gỡ listener nếu slot vẫn là của [value]; màn hình mới có thể đã đăng ký trước khi màn cũ bị hủy. */
     @JvmStatic
     fun clearListener(value: Listener) {
         if (listener === value) listener = null
@@ -113,7 +113,7 @@ object MeetingClient {
         stateListeners.remove(value)
     }
 
-    /** Bao cho UI ve lai (vd. khi vao/ra cua so PiP). */
+    /** Báo cho UI vẽ lại (vd. khi vào/ra cửa sổ PiP). */
     @JvmStatic
     fun notifyState() = fire()
 
@@ -122,7 +122,7 @@ object MeetingClient {
         for (s in stateListeners) s.run()
     }
 
-    /** Vao phong. Neu dang o dung phong nay thi bo qua (mo lai man hinh sau khi vao Menu). */
+    /** Vào phòng. Nếu đang ở đúng phòng này thì bỏ qua (mở lại màn hình sau khi vào Menu). */
     @JvmStatic
     fun join(context: Context, url: String, token: String, name: String) {
         if (room != null && roomName == name) {
@@ -182,7 +182,7 @@ object MeetingClient {
     private fun toPerson(p: Participant, local: Boolean): Person {
         val id = p.identity?.value ?: ""
         val name = p.name?.takeIf { it.isNotBlank() } ?: id
-        // Dang chia se = con ban publish man hinh va chua bi tat/muted; het chia se thi o dong ngay.
+        // Đang chia sẻ = còn bản publish màn hình và chưa bị tắt/muted; hết chia sẻ thì ô đóng ngay.
         val screen = p.getTrackPublication(Track.Source.SCREEN_SHARE)
         val sharing = screen != null && !screen.muted
         return Person(id, name, local, p.isSpeaking, p.isMicrophoneEnabled, p.isCameraEnabled, sharing)
@@ -212,7 +212,7 @@ object MeetingClient {
         }
     }
 
-    /** Doi camera truoc/sau cua chinh minh (chi co tac dung khi camera dang bat). */
+    /** Đổi camera trước/sau của chính mình (chỉ có tác dụng khi camera đang bật). */
     @JvmStatic
     fun flipCamera() {
         val r = room ?: return
@@ -221,7 +221,7 @@ object MeetingClient {
         val next = if (track.options.position == CameraPosition.BACK) CameraPosition.FRONT
         else CameraPosition.BACK
         track.switchCamera(null, next)
-        // Vi tri moi chi cap nhat sau khi camera mo xong; ve lai de cap nhat guong soi.
+        // Vị trí mới chỉ cập nhật sau khi camera mở xong; vẽ lại để cập nhật gương soi.
         scope?.launch {
             delay(700)
             fire()
@@ -231,7 +231,7 @@ object MeetingClient {
     @JvmStatic
     fun isScreenSharing(): Boolean = room?.localParticipant?.isScreenShareEnabled ?: false
 
-    /** Bat chia se man hinh; [permissionData] la Intent tra ve tu MediaProjection. */
+    /** Bật chia sẻ màn hình; [permissionData] là Intent trả về từ MediaProjection. */
     @JvmStatic
     fun startScreenShare(permissionData: android.content.Intent) {
         val r = room ?: return
@@ -259,7 +259,7 @@ object MeetingClient {
         }
     }
 
-    /** Tron am thanh he thong (media) vao luong mic; can Android 10+ va mic dang co track. */
+    /** Trộn âm thanh hệ thống (media) vào luồng mic; cần Android 10+ và mic đang có track. */
     private fun attachScreenAudio(r: Room) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             listener?.onShareFailed("Chia sẻ kèm âm thanh cần Android 10 trở lên.")
@@ -285,7 +285,7 @@ object MeetingClient {
     }
 
     private fun releaseScreenAudio() {
-        // Thao callback khoi mic truoc, neu khong mic van goi vao bo thu da giai phong.
+        // Tháo callback khỏi mic trước, nếu không mic vẫn gọi vào bộ thu đã giải phóng.
         val r = room
         val mic = r?.localParticipant?.getTrackPublication(Track.Source.MICROPHONE)?.track as? LocalAudioTrack
         runCatching { mic?.setAudioBufferCallback(NO_AUDIO_MIX) }
@@ -296,7 +296,7 @@ object MeetingClient {
         screenAudio = null
     }
 
-    // ---- Cai dat ----------------------------------------------------------------------
+    // ---- Cài đặt ----------------------------------------------------------------------
 
     @JvmStatic
     fun isShareAudio(): Boolean = shareAudio
@@ -309,7 +309,7 @@ object MeetingClient {
     @JvmStatic
     fun isDeafened(): Boolean = deafened
 
-    /** Tat nghe: dat am luong moi nguoi khac ve 0 (mic cua minh khong doi). */
+    /** Tắt nghe: đặt âm lượng mọi người khác về 0 (mic của mình không đổi). */
     @JvmStatic
     fun setDeafened(value: Boolean) {
         deafened = value
@@ -335,8 +335,8 @@ object MeetingClient {
         quality = level
         val r = room ?: return
         applyQuality(r)
-        // Chi khi camera dang bat moi khoi dong lai (khong tu bat lai camera da tat), giu
-        // nguyen huong truoc/sau dang dung.
+        // Chỉ khi camera đang bật mới khởi động lại (không tự bật lại camera đã tắt), giữ
+        // nguyên hướng trước/sau đang dùng.
         if (!r.localParticipant.isCameraEnabled) return
         val track = r.localParticipant.getTrackPublication(Track.Source.CAMERA)?.track as? LocalVideoTrack
             ?: return
@@ -356,12 +356,12 @@ object MeetingClient {
             r.localParticipant.videoTrackCaptureDefaults.copy(captureParams = params)
     }
 
-    /** Ten hien thi cua cac thiet bi am thanh dau ra (loa trong, loa ngoai, bluetooth, tai nghe). */
+    /** Tên hiển thị của các thiết bị âm thanh đầu ra (loa trong, loa ngoài, bluetooth, tai nghe). */
     @JvmStatic
     fun audioOutputs(): List<String> =
         room?.audioSwitchHandler?.availableAudioDevices?.map { label(it) } ?: emptyList()
 
-    /** Vi tri thiet bi dang dung trong [audioOutputs]; -1 neu chua biet. */
+    /** Vị trí thiết bị đang dùng trong [audioOutputs]; -1 nếu chưa biết. */
     @JvmStatic
     fun currentAudioOutput(): Int {
         val h = room?.audioSwitchHandler ?: return -1
@@ -386,21 +386,21 @@ object MeetingClient {
 
     // ---- Video ------------------------------------------------------------------------
 
-    // View nao da duoc initVideoRenderer (chi duoc goi mot lan tren moi view).
+    // View nào đã được initVideoRenderer (chỉ được gọi một lần trên mỗi view).
     private val ready: MutableSet<TextureViewRenderer> =
         java.util.Collections.newSetFromMap(java.util.WeakHashMap())
 
     /**
-     * Gan video cua [identity] vao [view]: man hinh chia se neu co, khong thi camera.
-     * Goi lai nhieu lan an toan: cung track thi khong lam gi. Tra ve true khi co track de ve.
+     * Gắn video của [identity] vào [view]: màn hình chia sẻ nếu có, không thì camera.
+     * Gọi lại nhiều lần an toàn: cùng track thì không làm gì. Trả về true khi có track để vẽ.
      */
     @JvmStatic
     fun bindVideo(view: TextureViewRenderer, identity: String): Boolean =
         bindVideo(view, identity, true)
 
     /**
-     * [screen] = true chi lay man hinh chia se (o "man hinh cua X"), false chi lay camera.
-     * Track dang tat (muted) coi nhu khong co: o tro ve avatar thay vi giu khung hinh cuoi.
+     * [screen] = true chỉ lấy màn hình chia sẻ (ô "màn hình của X"), false chỉ lấy camera.
+     * Track đang tắt (muted) coi như không có: ô trở về avatar thay vì giữ khung hình cuối.
      */
     @JvmStatic
     fun bindVideo(view: TextureViewRenderer, identity: String, screen: Boolean): Boolean {
@@ -429,7 +429,7 @@ object MeetingClient {
         return true
     }
 
-    /** Go sink va giai phong renderer; goi khi view bi huy hoac ve lai tile. */
+    /** Gỡ sink và giải phóng renderer; gọi khi view bị hủy hoặc vẽ lại tile. */
     @JvmStatic
     fun releaseVideo(view: TextureViewRenderer) {
         (view.getTag(R.id.trv_meeting_video) as? VideoTrack)?.removeRenderer(view)

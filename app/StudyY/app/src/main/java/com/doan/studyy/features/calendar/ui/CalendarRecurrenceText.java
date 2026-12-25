@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 /**
- * Chuoi mo ta kieu lap hien tren man tao / dieu chinh su kien.
+ * Chuỗi mô tả kiểu lặp hiện trên màn tạo / điều chỉnh sự kiện.
  */
 final class CalendarRecurrenceText {
 
@@ -25,9 +25,9 @@ final class CalendarRecurrenceText {
     }
 
     /**
-     * @param weekdays    cac thu da chon (1..7), dung cho kieu hang tuan
-     * @param customCount so ngay cu the da chon, dung cho kieu tuy chon
-     * @param end         ngay ket thuc chuoi lap; null = khong ket thuc
+     * @param weekdays    các thứ đã chọn (1..7), dùng cho kiểu hàng tuần
+     * @param customCount số ngày cụ thể đã chọn, dùng cho kiểu tùy chọn
+     * @param end         ngày kết thúc chuỗi lặp; null = không kết thúc
      */
     @NonNull
     static String describe(
@@ -64,7 +64,7 @@ final class CalendarRecurrenceText {
                 base, DATE_FORMAT.format(end));
     }
 
-    /** "T2, T4, CN" theo thu tu tuan. */
+    /** "T2, T4, CN" theo thứ tự tuần. */
     @NonNull
     static String weekdayNames(@NonNull Context context, @NonNull int[] weekdays) {
         int[] names = {

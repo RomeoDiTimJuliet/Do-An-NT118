@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body tao hoac doi ten thu muc: {@code POST/PUT /flashcards/folders}. */
+/** Body tạo hoặc đổi tên thư mục: {@code POST/PUT /flashcards/folders}. */
 public final class FlashcardFolderBody {
 
     @SerializedName("name")

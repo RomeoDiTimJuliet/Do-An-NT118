@@ -32,7 +32,7 @@ public final class GroupState {
 
     public static void set(@Nullable GroupRemote group) {
         current = group;
-        // Chon nhom moi thi het ngu canh quay lai cua banner.
+        // Chọn nhóm mới thì hết ngữ cảnh quay lại của banner.
         returnTo = null;
     }
 

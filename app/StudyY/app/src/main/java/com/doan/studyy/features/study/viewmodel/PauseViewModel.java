@@ -5,9 +5,9 @@ import androidx.annotation.NonNull;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
- * Man hinh "Tam dung / Roi app": nguoi dung vua nhac may len.
+ * Màn hình "Tạm dừng / Rời app": người dùng vừa nhấc máy lên.
  *
- * <p>Dong ho dung yen o so giay server da chot; up lai may thi tiep tuc.
+ * <p>Đồng hồ đứng yên ở số giây server đã chốt; úp lại máy thì tiếp tục.
  */
 public final class PauseViewModel extends StudyViewModel {
 

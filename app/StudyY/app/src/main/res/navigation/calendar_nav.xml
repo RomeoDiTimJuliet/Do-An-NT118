@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
-  danh sach man hinh trong SCREENS.
+  Sinh từ tools gen_screens.py — đừng sửa tay, chạy lại script sau khi đổi
+  danh sách màn hình trong SCREENS.
 
-  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
-  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
-  nen du lieu hien thi la mau tinh.
+  Mỗi màn hình là một fragment rỗng kế thừa BaseScreenFragment: layout lấy từ
+  assets/screen_registry.json, route cũng lấy từ đó. Module chưa có API backend
+  nên dữ liệu hiển thị là mẫu tĩnh.
 
-  Ghi chu module 6: cac fragment lich da duoc lam that (du lieu luu offline
-  trong SharedPreferences). Cac <argument> duoi day chi mo ta tham so ma man
-  hinh do nhan; khong doi ten id / class nao.
+  Ghi chú module 6: các fragment lịch đã được làm thật (dữ liệu lưu offline
+  trong SharedPreferences). Các <argument> dưới đây chỉ mô tả tham số mà màn
+  hình đó nhận; không đổi tên id / class nào.
 -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -23,12 +23,12 @@
     <fragment
         android:id="@+id/cl_calendar_create_event_root"
         android:name="com.doan.studyy.features.calendar.ui.CalendarCreateEventFragment">
-        <!-- Ngay nguoi dung dang chon o man lich (epoch day), de su kien moi roi
-             dung ngay do. -1 = hom nay.
+        <!-- Ngày người dùng đang chọn ở màn lịch (epoch day), để sự kiện mới rơi
+             đúng ngày đó. -1 = hôm nay.
 
-             Phai viet "-1L": NavInflater doc defaultValue theo kieu literal cua
-             XML, "-1" la Integer nen khong khop argType="long" va nem
-             XmlPullParserException ngay khi inflate graph -> app crash luc mo. -->
+             Phải viết "-1L": NavInflater đọc defaultValue theo kiểu literal của
+             XML, "-1" là Integer nên không khớp argType="long" và ném
+             XmlPullParserException ngay khi inflate graph -> app crash lúc mở. -->
         <argument
             android:name="dayEpochDay"
             android:defaultValue="-1L"
@@ -38,8 +38,8 @@
     <fragment
         android:id="@+id/cl_calendar_adjust_root"
         android:name="com.doan.studyy.features.calendar.ui.CalendarAdjustFragment">
-        <!-- Id su kien can sua. Nullable: man hinh hien thi trang thai rong neu
-             thieu, khong crash. -->
+        <!-- Id sự kiện cần sửa. Nullable: màn hình hiển thị trạng thái rỗng nếu
+             thiếu, không crash. -->
         <argument
             android:name="eventId"
             android:defaultValue="@null"

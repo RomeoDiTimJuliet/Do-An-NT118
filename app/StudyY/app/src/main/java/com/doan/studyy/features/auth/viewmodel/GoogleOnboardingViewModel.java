@@ -13,29 +13,29 @@ import com.doan.studyy.data.model.GoogleRegisterResult;
 import com.doan.studyy.data.repository.AuthRepository;
 
 /**
- * Dieu khien luong dang nhap Google gom 3 buoc.
+ * Điều khiển luồng đăng nhập Google gồm 3 bước.
  *
  * <pre>
- *  1. POST /auth/oauth/google              -> co phien? xong : linkToken + nextStep
- *  2. POST /auth/oauth/google/phone        -> gan so, nhan QR TOTP
- *  3. POST /auth/oauth/google/phone/confirm -> co phien that
+ *  1. POST /auth/oauth/google              -> có phiên? xong : linkToken + nextStep
+ *  2. POST /auth/oauth/google/phone        -> gắn số, nhận QR TOTP
+ *  3. POST /auth/oauth/google/phone/confirm -> có phiên thật
  * </pre>
  *
- * <p>Tai khoan Google **moi** luon phai qua du 3 buoc: backend bat buoc co so
- * dien thoai va TOTP da kich hoat truoc khi cap phien. Tai khoan da hoan tat
- * thi buoc 1 tra phien ngay va khong vao man hinh nay.
+ * <p>Tài khoản Google <strong>mới</strong> luôn phải qua đủ 3 bước: backend bắt buộc có số
+ * điện thoại và TOTP đã kích hoạt trước khi cấp phiên. Tài khoản đã hoàn tất
+ * thì bước 1 trả phiên ngay và không vào màn hình này.
  */
 public class GoogleOnboardingViewModel extends BaseViewModel {
 
-    /** Buoc hien tai cua man hinh. */
+    /** Bước hiện tại của màn hình. */
     public enum Step {
-        /** Dang cho ket qua buoc 1. */
+        /** Đang chờ kết quả bước 1. */
         LOADING,
-        /** Nhap so dien thoai. */
+        /** Nhập số điện thoại. */
         PHONE,
-        /** Quet QR + nhap ma 6 so. */
+        /** Quét QR + nhập mã 6 số. */
         TOTP,
-        /** Xong, da co phien. */
+        /** Xong, đã có phiên. */
         DONE
     }
 
@@ -46,7 +46,7 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
     private final MutableLiveData<Resource<GoogleRegisterResult>> confirmState =
             new MutableLiveData<>();
 
-    /** linkToken tu buoc 1 hoac 2; giu lai de goi confirm. */
+    /** linkToken từ bước 1 hoặc 2; giữ lại để gọi confirm. */
     @Nullable
     private String linkToken;
 
@@ -76,17 +76,17 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
     }
 
     /**
-     * Buoc 1 — doi Google ID token thanh phien (tai khoan cu) hoac linkToken.
+     * Bước 1 — đổi Google ID token thành phiên (tài khoản cũ) hoặc linkToken.
      *
-     * <p>Ket qua nam o {@link #getLoginState()}; Fragment quyet dinh chuyen buoc
-     * dua vao {@code hasSession()} / {@code needsPhoneLink()}.
+     * <p>Kết quả nằm ở {@link #getLoginState()}; Fragment quyết định chuyển bước
+     * dựa vào {@code hasSession()} / {@code needsPhoneLink()}.
      */
     public void loginWithGoogle(@NonNull String idToken) {
         step.setValue(Step.LOADING);
         execute(AuthRepository.get().loginWithGoogle(idToken), loginState);
     }
 
-    /** Ghi nho linkToken va buoc tiep theo, goi tu Fragment khi buoc 1 xong. */
+    /** Ghi nhớ linkToken và bước tiếp theo, gọi từ Fragment khi bước 1 xong. */
     public void applyLoginResult(@NonNull GoogleLoginResult result) {
 
         if (result.hasSession()) {
@@ -101,10 +101,10 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
     }
 
     /**
-     * Buoc 2 — gan so dien thoai, nhan QR.
+     * Bước 2 — gắn số điện thoại, nhận QR.
      *
-     * @param lastName  ten dem lay tu Google, co the null
-     * @param firstName ten lay tu Google, co the null
+     * @param lastName  tên đệm lấy từ Google, có thể null
+     * @param firstName tên lấy từ Google, có thể null
      */
     public void linkPhone(
             @NonNull String phoneNumber,
@@ -113,8 +113,8 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
     ) {
 
         if (linkToken == null || linkToken.isEmpty()) {
-            // Khong con phien lien ket (da het han 15 phut). Quay lai buoc 1
-            // bang cach bao Fragment dang nhap Google lai.
+            // Không còn phiên liên kết (đã hết hạn 15 phút). Quay lại bước 1
+            // bằng cách báo Fragment đăng nhập Google lại.
             step.setValue(Step.LOADING);
             return;
         }
@@ -125,12 +125,12 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
         );
     }
 
-    /** Sau khi buoc 2 xong: da co QR, chuyen sang buoc 3. */
+    /** Sau khi bước 2 xong: đã có QR, chuyển sang bước 3. */
     public void showTotpStep() {
         step.setValue(Step.TOTP);
     }
 
-    /** Lay lai QR khi linkToken con hieu luc (vi du xoay man hinh). */
+    /** Lấy lại QR khi linkToken còn hiệu lực (ví dụ xoay màn hình). */
     public void resumeTotp() {
 
         if (linkToken == null || linkToken.isEmpty()) {
@@ -140,7 +140,7 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
         execute(AuthRepository.get().resumeGooglePhoneLink(linkToken), phoneState);
     }
 
-    /** Buoc 3 — xac nhan ma 6 so, nhan phien that. */
+    /** Bước 3 — xác nhận mã 6 số, nhận phiên thật. */
     public void confirmCode(@NonNull String code) {
 
         if (linkToken == null || linkToken.isEmpty()) {
@@ -150,7 +150,7 @@ public class GoogleOnboardingViewModel extends BaseViewModel {
         execute(AuthRepository.get().confirmGooglePhoneLink(linkToken, code), confirmState);
     }
 
-    /** Da co phien sau buoc 3. */
+    /** Đã có phiên sau bước 3. */
     public void markDone() {
         step.setValue(Step.DONE);
     }

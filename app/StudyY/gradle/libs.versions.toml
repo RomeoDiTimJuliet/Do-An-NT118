@@ -43,9 +43,9 @@ recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version
 sdp = { group = "com.intuit.sdp", name = "sdp-android", version.ref = "sdp" }
 ssp = { group = "com.intuit.ssp", name = "ssp-android", version.ref = "ssp" }
 annotation = {group = "androidx.annotation", name = "annotation", version.ref = "annotation"}
-# Transformations/MediatorLiveData nam o artifact lifecycle-livedata (KHONG phai
-# lifecycle-livedata-core ma fragment keo vao). Thieu artifact nay thi
-# androidx.lifecycle.Transformations khong bien dich duoc tren lifecycle 2.11.
+# Transformations/MediatorLiveData nằm ở artifact lifecycle-livedata (KHÔNG phải
+# lifecycle-livedata-core mà fragment kéo vào). Thiếu artifact này thì
+# androidx.lifecycle.Transformations không biên dịch được trên lifecycle 2.11.
 lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "lifecycleLivedata" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 mockwebserver = { group = "com.squareup.okhttp3", name = "mockwebserver", version.ref = "okhttp" }

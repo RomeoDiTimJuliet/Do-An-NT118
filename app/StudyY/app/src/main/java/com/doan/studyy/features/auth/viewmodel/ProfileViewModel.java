@@ -109,7 +109,7 @@ public class ProfileViewModel extends AuthViewModel {
     /**
      * Lưu tên mới lên server ({@code PUT /users/me}).
      *
-     * <p>Màn hồ sơ chỉ có **một** ô tên, còn backend lưu hai trường họ và tên.
+     * <p>Màn hồ sơ chỉ có <strong>một</strong> ô tên, còn backend lưu hai trường họ và tên.
      * Tách theo từ đầu tiên: {@code "Nguyễn Văn An"} → họ {@code "Nguyễn"},
      * tên {@code "Văn An"}. Ghép lại đúng bằng chuỗi ban đầu nên sửa nhiều lần
      * liên tiếp không làm tên bị trôi.

@@ -32,27 +32,27 @@ REGISTRY = os.path.join(MAIN, "assets", "screen_registry.json")
 
 WRITE = "--write" in sys.argv
 
-# --- 1. route moi, khong can sua layout
+# --- 1. route mới, không cần sửa layout
 NEW = [
     ("cl_group_details_root", "btn_group_join", "cl_group_join_pass_root"),
     ("cl_flashcard_set_root", "cl_flashcard_set_root", "cl_flashcard_front_root"),
 ]
 
-# --- 2. view can bat clickable
+# --- 2. view cần bật clickable
 CLICKABLE = [
     ("s04_test_settings_fragment.xml", "node_422_2885"),
 ]
 
-# --- 3. spec trung lap
+# --- 3. spec trùng lặp
 DROP = ["sv_auth_profile_edit_root"]
 
-# --- 4. route can DOI dich (tu man cu sang man moi)
+# --- 4. route cần ĐỔI đích (từ màn cũ sang màn mới)
 RETARGET = [
-    # Bang "Chinh sua bo kiem tra" mo tu dong trang thai nhap.
+    # Bang "Chỉnh sửa bộ kiểm tra" mở từ dòng trạng thái nháp.
     ("cl_test_settings_root", "node_422_2885", "cl_test_edit_settings_root"),
-    # Nut "Tham gia" o man chi tiet nhom phai di tiep sang buoc nhap mat khau
-    # phong (Figma: 422:1389 -> 422:1764). Truoc day no tro nguoc ve danh sach
-    # nhom, nen man nhap mat khau khong co duong vao nao.
+    # Nút "Tham gia" ở màn chi tiết nhóm phải đi tiếp sang bước nhập mật khẩu
+    # phòng (Figma: 422:1389 -> 422:1764). Trước đây nó trỏ ngược về danh sách
+    # nhóm, nên màn nhập mật khẩu không có đường vào nào.
     ("cl_group_details_root", "btn_group_join", "cl_group_join_pass_root"),
 ]
 
@@ -69,7 +69,7 @@ def main():
         if n != 1:
             print(f"CANH BAO: {view} co {n} view id {path} (can dung 1)")
             continue
-        # Them clickable ngay sau dong id
+        # Thêm clickable ngay sau dòng id
         pattern = re.compile(
             r'(android:id="@\+id/' + re.escape(path) + r'")(\s*\n\s*)')
         s2, cnt = pattern.subn(r'\1\2android:clickable="true"\2'

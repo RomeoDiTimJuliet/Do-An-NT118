@@ -9,11 +9,11 @@ import com.google.gson.annotations.SerializedName;
 import org.json.JSONObject;
 
 /**
- * Ket qua {@code POST /auth/register}.
+ * Kết quả {@code POST /auth/register}.
  *
- * <p>Tai khoan luc nay **chua kich hoat** ({@code phoneVerified=false},
- * {@code verificationRequired=true}). App phai ve QR tu {@link #getTotp()}
- * va goi {@code /auth/totp/confirm} thi moi dang nhap duoc.
+ * <p>Tài khoản lúc này **chưa kích hoạt** ({@code phoneVerified=false},
+ * {@code verificationRequired=true}). App phải vẽ QR từ {@link #getTotp()}
+ * và gọi {@code /auth/totp/confirm} thì mới đăng nhập được.
  */
 public final class RegisterResult {
 
@@ -31,7 +31,7 @@ public final class RegisterResult {
     @SerializedName("phoneVerified")
     private boolean phoneVerified;
 
-    /** Mac dinh true: thieu truong nay thi chua the coi la da kich hoat. */
+    /** Mặc định true: thiếu trường này thì chưa thể coi là đã kích hoạt. */
     @SerializedName("verificationRequired")
     private boolean verificationRequired = true;
 
@@ -39,7 +39,7 @@ public final class RegisterResult {
     @Nullable
     private TotpSetup totp;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public RegisterResult() {
     }
 
@@ -90,12 +90,12 @@ public final class RegisterResult {
         return phoneVerified;
     }
 
-    /** True khi con phai goi {@code /auth/totp/confirm}. */
+    /** True khi còn phải gọi {@code /auth/totp/confirm}. */
     public boolean isVerificationRequired() {
         return verificationRequired;
     }
 
-    /** Secret + URI de ve QR; null neu backend khong tra ve. */
+    /** Secret + URI để vẽ QR; null nếu backend không trả về. */
     @Nullable
     public TotpSetup getTotp() {
         return totp;

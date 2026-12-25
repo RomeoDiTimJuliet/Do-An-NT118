@@ -80,7 +80,7 @@
             android:paddingTop="@dimen/_16sdp"
             android:paddingBottom="@dimen/_24sdp">
 
-            <!-- So dien thoai dang xac minh, dien tu response dang ky -->
+            <!-- Số điện thoại đang xác minh, điền từ response đăng ký -->
             <TextView
                 android:id="@+id/tv_verify_phone"
                 android:layout_width="0dp"
@@ -100,7 +100,7 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Buoc quet QR. An khi khong lay duoc secret (xin lai that bai). -->
+            <!-- Bước quét QR. Ẩn khi không lấy được secret (xin lại thất bại). -->
             <LinearLayout
                 android:id="@+id/ll_verify_qr"
                 android:layout_width="0dp"

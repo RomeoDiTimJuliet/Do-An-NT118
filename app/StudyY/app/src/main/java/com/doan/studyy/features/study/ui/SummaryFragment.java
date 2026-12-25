@@ -15,14 +15,14 @@ import com.doan.studyy.features.study.tracking.StudyTrackingService;
 import com.doan.studyy.features.study.viewmodel.SummaryViewModel;
 
 /**
- * Man hinh 5/5: tong ket phien hoc ngoai app.
+ * Màn hình 5/5: tổng kết phiên học ngoài app.
  *
- * <p>Chi hien so giay server da chot ({@code totalActiveSeconds}); phien da
- * ket thuc nen khong tick them.
+ * <p>Chỉ hiện số giây server đã chốt ({@code totalActiveSeconds}); phiên đã
+ * kết thúc nên không tick thêm.
  *
- * <p>Man hinh nay chi ghi nhan thoi gian **hoc ngoai app**. Phan "Trong ứng
- * dụng" thuoc module khac (Flashcard / Luyện đề), nen o day hien "Chưa có dữ
- * liệu" thay vi 00:00:00 — so 0 se bi hieu la "khong hoc gi trong app".
+ * <p>Màn hình này chỉ ghi nhận thời gian **học ngoài app**. Phần "Trong ứng
+ * dụng" thuộc module khác (Flashcard / Luyện đề), nên ở đây hiện "Chưa có dữ
+ * liệu" thay vì 00:00:00 — số 0 sẽ bị hiểu là "không học gì trong app".
  */
 public final class SummaryFragment extends StudyFragment {
 
@@ -39,8 +39,8 @@ public final class SummaryFragment extends StudyFragment {
         binding = S08StudyoutSummaryFragmentBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(SummaryViewModel.class);
 
-        // Da ket thuc: khong con gi de tick hay heartbeat, va khong duoc de
-        // service tiep tuc giu cam bien + wakelock.
+        // Đã kết thúc: không còn gì để tick hay heartbeat, và không được để
+        // service tiếp tục giữ cảm biến + wakelock.
         viewModel.settleAfterFinish();
         StudyTrackingService.stop(requireContext());
 

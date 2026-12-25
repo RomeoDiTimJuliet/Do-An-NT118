@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /tests} ({@code CreateTestRequest}). */
+/** Body của {@code POST /tests} ({@code CreateTestRequest}). */
 public final class CreateTestBody {
 
     @SerializedName("title")

@@ -6,11 +6,11 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Tai khoan Google da duoc backend xac minh.
+ * Tài khoản Google đã được backend xác minh.
  *
- * <p>Dung de hien thi o man hinh lien ket so dien thoai: ten, email va anh
- * dai dien lay tu Google nen nguoi dung thay ngay minh dang dang nhap bang
- * tai khoan nao.
+ * <p>Dùng để hiển thị ở màn hình liên kết số điện thoại: tên, email và ảnh
+ * đại diện lấy từ Google nên người dùng thấy ngay mình đang đăng nhập bằng
+ * tài khoản nào.
  */
 public final class GoogleAccount {
 
@@ -33,7 +33,7 @@ public final class GoogleAccount {
     @Nullable
     private String avatarUrl;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public GoogleAccount() {
     }
 
@@ -65,7 +65,7 @@ public final class GoogleAccount {
         return email;
     }
 
-    /** Null khi tai khoan Google chua lien ket so dien thoai. */
+    /** Null khi tài khoản Google chưa liên kết số điện thoại. */
     @Nullable
     public String getPhoneNumber() {
         return phoneNumber;

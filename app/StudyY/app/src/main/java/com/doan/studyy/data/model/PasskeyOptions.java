@@ -6,12 +6,12 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Yeu cau tao / dung ma khoa do server cap
+ * Yêu cầu tạo / dùng mã khóa do server cấp
  * ({@code POST /auth/passkeys/login/options} va {@code /register/options}).
  *
- * <p>{@link #getOptions()} la chuoi JSON dua thang cho Credential Manager.
- * {@link #getRequestId()} phai gui lai nguyen ven o buoc finish; server chi
- * chap nhan mot lan va het han sau vai phut.
+ * <p>{@link #getOptions()} là chuỗi JSON đưa thẳng cho Credential Manager.
+ * {@link #getRequestId()} phải gửi lại nguyên vẹn ở bước finish; server chỉ
+ * chấp nhận một lần và hết hạn sau vài phút.
  */
 public final class PasskeyOptions {
 
@@ -23,7 +23,7 @@ public final class PasskeyOptions {
     @Nullable
     private String options;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public PasskeyOptions() {
     }
 
@@ -42,7 +42,7 @@ public final class PasskeyOptions {
         return options == null ? "" : options;
     }
 
-    /** True khi du hai truong de goi Credential Manager. */
+    /** True khi đủ hai trường để gọi Credential Manager. */
     public boolean isUsable() {
         return !getRequestId().isEmpty() && !getOptions().isEmpty();
     }
@@ -50,7 +50,7 @@ public final class PasskeyOptions {
     @NonNull
     @Override
     public String toString() {
-        // Khong in challenge ra log.
+        // Không in challenge ra log.
         return "PasskeyOptions{requestId=" + (getRequestId().isEmpty() ? "<empty>" : "<hidden>") + '}';
     }
 }

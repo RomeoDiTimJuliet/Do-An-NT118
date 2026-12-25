@@ -30,9 +30,9 @@ import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
 
 /**
- * Kiem thu {@link ApiClient} (Retrofit + Gson) bang {@link MockWebServer}:
- * khong can emulator, khong goi mang that, va kiem tra duoc ca phan refresh
- * token — phan de sai nhat cua tang network.
+ * Kiểm thử {@link ApiClient} (Retrofit + Gson) bằng {@link MockWebServer}:
+ * không cần emulator, không gọi mạng thật, và kiểm tra được cả phần refresh
+ * token — phần dễ sai nhất của tầng network.
  */
 public class ApiClientTest {
 
@@ -57,8 +57,8 @@ public class ApiClientTest {
         try {
             server.shutdown();
         } catch (IOException ignored) {
-            // MockWebServer co the khong dong duoc khi test timeout co y de
-            // body delay treo ket noi. Khong anh huong ket qua test.
+            // MockWebServer có thể không đóng được khi test timeout cố ý để
+            // body delay treo kết nối. Không ảnh hưởng kết quả test.
         }
     }
 
@@ -233,8 +233,8 @@ public class ApiClientTest {
 
     @Test
     public void unparseableDataIsParseErrorInsteadOfCrash() {
-        // "id" phai la so nhung server tra chuoi: Gson nem JsonSyntaxException
-        // ngay trong Retrofit converter, khong phai IOException.
+        // "id" phải là số nhưng server trả chuỗi: Gson ném JsonSyntaxException
+        // ngay trong Retrofit converter, không phải IOException.
         server.enqueue(new MockResponse().setResponseCode(200)
                 .setBody("{\"success\":true,\"data\":{\"id\":\"khong-phai-so\"}}"));
 
@@ -251,7 +251,7 @@ public class ApiClientTest {
         try {
             server.shutdown();
         } catch (IOException ignored) {
-            // da dong o tearDown
+            // đã đóng ở tearDown
         }
 
         try {
@@ -294,7 +294,7 @@ public class ApiClientTest {
             try {
                 slowServer.shutdown();
             } catch (IOException ignored) {
-                // Server co body delay co y treo ket noi; bo qua loi dong server.
+                // Server có body delay cố ý treo kết nối; bỏ qua lỗi đóng server.
             }
         }
     }
@@ -329,12 +329,12 @@ public class ApiClientTest {
         tokenStore.accessToken = "old";
         tokenStore.refreshToken = "refresh-1";
 
-        // Lan goi dau: 401.
+        // Lần gọi đầu: 401.
         server.enqueue(unauthorized("Access Token không hợp lệ hoặc đã hết hạn"));
-        // Refresh: cap token moi.
+        // Refresh: cấp token mới.
         server.enqueue(ok("{\"accessToken\":\"new\",\"refreshToken\":\"refresh-2\","
                 + "\"tokenType\":\"Bearer\",\"expiresInSeconds\":900}"));
-        // Retry voi token moi: thanh cong.
+        // Retry với token mới: thành công.
         server.enqueue(ok("{\"id\":12}"));
 
         User user = client.execute(callMe());
@@ -365,7 +365,7 @@ public class ApiClientTest {
         }
         server.enqueue(ok("{\"accessToken\":\"new\",\"refreshToken\":\"refresh-2\","
                 + "\"expiresInSeconds\":900}"));
-        // Ba request goi lai sau khi co token moi deu can response.
+        // Ba request gọi lại sau khi có token mới đều cần response.
         for (int i = 0; i < 3; i++) {
             server.enqueue(ok("{\"id\":12}"));
         }
@@ -388,9 +388,9 @@ public class ApiClientTest {
             thread.join(TimeUnit.SECONDS.toMillis(20));
         }
 
-        // Server chi nhan dung mot request /auth/refresh. Retry sau do 401 lai
-        // (vi khong con response trong hang doi) nen co the co them request,
-        // nhung quan trong la refresh khong duoc goi qua mot lan.
+        // Server chỉ nhận đúng một request /auth/refresh. Retry sau đó 401 lại
+        // (vì không còn response trong hàng đợi) nên có thể có thêm request,
+        // nhưng quan trọng là refresh không được gọi quá một lần.
         int refreshCalls = 0;
         RecordedRequest request;
         while ((request = server.takeRequest(1, TimeUnit.SECONDS)) != null) {
@@ -463,7 +463,7 @@ public class ApiClientTest {
             client.execute(callMe());
             fail();
         } catch (ApiException ignored) {
-            // mong doi
+            // mong đợi
         }
 
         assertEquals("Phiên chết phải báo UI để về màn đăng nhập", 1, calls[0]);
@@ -484,7 +484,7 @@ public class ApiClientTest {
             client.execute(callMe());
             fail();
         } catch (ApiException ignored) {
-            // mong doi
+            // mong đợi
         }
 
         assertEquals("Mất mạng không được đăng xuất người dùng", 0, calls[0]);
@@ -588,7 +588,7 @@ public class ApiClientTest {
             client.execute(callMe());
             fail();
         } catch (ApiException ignored) {
-            // mong doi
+            // mong đợi
         }
 
         assertNull(server.takeRequest().getHeader("Authorization"));
@@ -636,7 +636,7 @@ public class ApiClientTest {
 
     // --------------------------------------------------------------- test double
 
-    /** Token store in-memory, thay cho SharedPreferences tren JVM. */
+    /** Token store in-memory, thay cho SharedPreferences trên JVM. */
     static final class FakeTokenStore implements TokenStore {
         @Nullable String accessToken;
         @Nullable String refreshToken;

@@ -8,11 +8,11 @@ import com.doan.studyy.features.auth.data.PendingVerification;
 import org.junit.Test;
 
 /**
- * Logic cua man "Xac minh so dien thoai".
+ * Logic của màn "Xác minh số điện thoại".
  *
- * <p>Hai ham nay quyet dinh man hinh co ve duoc QR hay khong va co gui request
- * di khong, nen sai o day khong nem exception — no chi lam nut bam "khong co
- * tac dung", thu kho lan ra nhat.
+ * <p>Hai hàm này quyết định màn hình có vẽ được QR hay không và có gửi request
+ * đi không, nên sai ở đây không ném exception — nó chỉ làm nút bấm "không có
+ * tác dụng", thứ khó lần ra nhất.
  */
 public class VerifyPhoneLogicTest {
 
@@ -48,7 +48,7 @@ public class VerifyPhoneLogicTest {
 
     @Test
     public void thieuSecretHoacUriThiKhongVeQr() {
-        // Tai khoan dang ky tu truoc: chi co so + mat khau, phai xin secret moi.
+        // Tài khoản đăng ký từ trước: chỉ có số + mật khẩu, phải xin secret mới.
         assertFalse(VerifyPhoneViewModel.hasTotp(
                 new PendingVerification.Entry("0901234567", "Matkhau123", null, null)));
 
@@ -72,8 +72,8 @@ public class VerifyPhoneLogicTest {
         PendingVerification.Entry renewed = entry.withSecret(
                 "NEW", "otpauth://totp/StudyY:x?secret=NEW");
 
-        // Doi secret khong duoc lam mat so/mat khau — mat khau la thu duy nhat
-        // de xin secret tiep neu nguoi dung con lam mat QR.
+        // Đổi secret không được làm mất số/mật khẩu — mật khẩu là thứ duy nhất
+        // để xin secret tiếp nếu người dùng còn làm mất QR.
         assertTrue("0901234567".equals(renewed.getPhoneNumber()));
         assertTrue("Matkhau123".equals(renewed.getPassword()));
         assertTrue("NEW".equals(renewed.getSecret()));

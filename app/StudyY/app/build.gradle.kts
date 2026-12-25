@@ -14,16 +14,16 @@ val studyyApiBaseUrl: String = (providers.gradleProperty("studyyApiBaseUrl").orN
 // Google Web Client ID. Override at build time with:
 //   -PstudyyGoogleClientId=xxxx.apps.googleusercontent.com
 //
-// Day la Client ID dang "Web application" (khong phai Android client). Server
-// dung chinh gia tri nay lam audience khi kiem tra ID token, va Credential
-// Manager dung no lam serverClientId de xin ID token co audience dung.
+// Đây là Client ID dạng "Web application" (không phải Android client). Server
+// dùng chính giá trị này làm audience khi kiểm tra ID token, và Credential
+// Manager dùng nó làm serverClientId để xin ID token có audience đúng.
 //
-// Khong phai secret: no nam trong APK va duoc gui kem moi request dang nhap
-// Google duoi dang audience cua JWT.
+// Không phải secret: nó nằm trong APK và được gửi kèm mỗi request đăng nhập
+// Google dưới dạng audience của JWT.
 //
-// Mac dinh la Client ID dang "Web application" cua du an StudyY — cung gia tri
-// backend VPS dung lam audience, nen build khong kem co gi van dang nhap Google
-// duoc. Truyen -PstudyyGoogleClientId=... de doi khi can.
+// Mặc định là Client ID dạng "Web application" của dự án StudyY — cùng giá trị
+// backend VPS dùng làm audience, nên build không kèm cờ gì vẫn đăng nhập Google
+// được. Truyền -PstudyyGoogleClientId=... để đổi khi cần.
 val studyyGoogleClientId: String =
     providers.gradleProperty("studyyGoogleClientId").orNull
         ?: "130966022738-n4g0crjj8fpv6q45ul6fflk97up9po5o.apps.googleusercontent.com"
@@ -102,8 +102,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
-    // MeetingClient.kt dung Kotlin 2.2 cua AGP, con thu vien Firebase (BoM 35) bien dich bang Kotlin 2.4:
-    // bo kiem tra phien ban metadata de doc duoc ma van bien dich dung.
+    // MeetingClient.kt dùng Kotlin 2.2 của AGP, còn thư viện Firebase (BoM 35) biên dịch bằng Kotlin 2.4:
+    // bỏ kiểm tra phiên bản metadata để đọc được mà vẫn biên dịch đúng.
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
     }
@@ -150,11 +150,11 @@ dependencies {
     implementation(libs.credentials)
     implementation(libs.credentials.play.services.auth)
     implementation(libs.googleid)
-    // Google Sign-In SDK cu: duong du phong khi provider Credential Manager
-    // cua he dieu hanh bi kill (may vivo). Di thang qua GMS, khong qua OEM.
+    // Google Sign-In SDK cũ: đường dự phòng khi provider Credential Manager
+    // của hệ điều hành bị kill (máy vivo). Đi thẳng qua GMS, không qua OEM.
     implementation(libs.play.services.auth)
     implementation(libs.zxing)
-    // Phong goi: WebRTC qua LiveKit (server tu host o lk.finnvnoi.top).
+    // Phòng gọi: WebRTC qua LiveKit (server tự host ở lk.finnvnoi.top).
     implementation(libs.livekit)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation("io.github.chaosleung:pinview:1.4.4")

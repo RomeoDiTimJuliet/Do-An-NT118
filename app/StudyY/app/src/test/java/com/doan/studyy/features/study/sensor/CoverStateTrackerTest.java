@@ -10,20 +10,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Bat bien cua viec bao server khi cam bien bi che / khong bi che.
+ * Bất biến của việc báo server khi cảm biến bị che / không bị che.
  *
- * <h3>Loi that da xay ra</h3>
- * <p>Ban dau {@code StudySensorCoordinator} co y dinh "loc doan ngan hon 1
- * giay" de segment khong bi cat vun. Nhung no gui {@code face-down} ngay roi
- * moi loc luc nhac len: doan 500ms -> gui face-down, bo qua pick-up. Phien
- * ket o {@code STUDYING} vinh vien, dong ho chay mai, tong gio hoc phong len.
+ * <h3>Lỗi thật đã xảy ra</h3>
+ * <p>Ban đầu {@code StudySensorCoordinator} có ý định "lọc đoạn ngắn hơn 1
+ * giây" để segment không bị cắt vụn. Nhưng nó gửi {@code face-down} ngay rồi
+ * mới lọc lúc nhấc lên: đoạn 500ms -> gửi face-down, bỏ qua pick-up. Phiên
+ * kẹt ở {@code STUDYING} vĩnh viễn, đồng hồ chạy mãi, tổng giờ học phồng lên.
  *
- * <p>Test o day khoa lai: **moi face-down phai co dung mot pick-up**, va khong
- * co lenh nao duoc gui khi trang thai khong doi.
+ * <p>Test ở đây khóa lại: **mỗi face-down phải có đúng một pick-up**, và không
+ * có lệnh nào được gửi khi trạng thái không đổi.
  */
 public class CoverStateTrackerTest {
 
-    /** Ghi lai thu tu lenh de kiem tra cap face-down/pick-up. */
+    /** Ghi lại thứ tự lệnh để kiểm tra cặp face-down/pick-up. */
     private static final class RecordingSink implements CoverStateTracker.Sink {
 
         final List<String> calls = new ArrayList<>();
@@ -56,7 +56,7 @@ public class CoverStateTrackerTest {
         RecordingSink sink = new RecordingSink();
 
         tracker.update(true, sink);
-        // Cam bien on-change co the ban lai cung gia tri khi roi man hinh.
+        // Cảm biến on-change có thể bắn lại cùng giá trị khi rời màn hình.
         for (int i = 0; i < 5; i++) {
             assertFalse(tracker.update(true, sink));
         }
@@ -96,7 +96,7 @@ public class CoverStateTrackerTest {
         CoverStateTracker tracker = new CoverStateTracker();
         RecordingSink sink = new RecordingSink();
 
-        // Chuoi thao tac that: dat xuong, nhac len, dat xuong, nhac len.
+        // Chuỗi thao tác thật: đặt xuống, nhấc lên, đặt xuống, nhấc lên.
         boolean[] readings = {
                 true, true, false, false, true, false, false, true, true, false
         };
@@ -113,7 +113,7 @@ public class CoverStateTrackerTest {
         assertEquals("up", sink.calls.get(5));
         assertEquals(6, sink.calls.size());
 
-        // Cân bằng: khong co face-down nao bi bo lai khong dong.
+        // Cân bằng: không có face-down nào bị bỏ lại không đóng.
         assertEquals(count(sink.calls, "down"), count(sink.calls, "up"));
     }
 
@@ -125,8 +125,8 @@ public class CoverStateTrackerTest {
         tracker.update(true, sink);
         tracker.reset();
 
-        // Sau reset, bao "bi che" lai phai gui lenh: nguoi dung co the da nhac
-        // may len trong luc service khong chay.
+        // Sau reset, báo "bị che" lại phải gửi lệnh: người dùng có thể đã nhấc
+        // máy lên trong lúc service không chạy.
         assertTrue(tracker.update(true, sink));
         assertEquals(2, sink.calls.size());
     }

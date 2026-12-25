@@ -12,32 +12,32 @@ import java.util.TreeSet;
 import java.util.UUID;
 
 /**
- * Mot su kien / muc tieu trong lich (module 6).
+ * Một sự kiện / mục tiêu trong lịch (module 6).
  *
- * <p>Luu offline bang {@link CalendarRepository} duoi dang JSON (Gson), nen
- * truong phai don gian: kieu nguyen thuy, String, enum va danh sach so nguyen.
- * Constructor rong de Gson tao duoc doi tuong khi doc lai.
+ * <p>Lưu offline bằng {@link CalendarRepository} dưới dạng JSON (Gson), nên
+ * trường phải đơn giản: kiểu nguyên thủy, String, enum và danh sách số nguyên.
+ * Constructor rỗng để Gson tạo được đối tượng khi đọc lại.
  *
- * <p>Thoi gian luu bang epoch milliseconds ({@code startMillis},
- * {@code endMillis}) de khong phu thuoc mui gio khi ghi file; khi hien thi moi
- * doi sang {@link java.time.LocalDate} theo mui gio cua may.
+ * <p>Thời gian lưu bằng epoch milliseconds ({@code startMillis},
+ * {@code endMillis}) để không phụ thuộc múi giờ khi ghi file; khi hiển thị mới
+ * đổi sang {@link java.time.LocalDate} theo múi giờ của máy.
  */
 public final class CalendarEvent {
 
-    /** Kieu lap cua su kien. */
+    /** Kiểu lặp của sự kiện. */
     public enum Recurrence {
-        /** Chi dien ra dung ngay bat dau. */
+        /** Chỉ diễn ra đúng ngày bắt đầu. */
         NONE,
-        /** Lap moi ngay ke tu ngay bat dau. */
+        /** Lặp mỗi ngày kể từ ngày bắt đầu. */
         DAILY,
         /**
-         * Lap hang tuan vao cac thu trong {@link #weekdays}; danh sach rong thi
-         * lap theo dung thu cua ngay bat dau (su kien cu / lich may).
+         * Lặp hàng tuần vào các thứ trong {@link #weekdays}; danh sách rỗng thì
+         * lặp theo đúng thứ của ngày bắt đầu (sự kiện cũ / lịch máy).
          */
         WEEKLY,
         /**
-         * Lap theo cac ngay cu the nguoi dung chon ({@link #customDates}); su kien
-         * cu khong co ngay cu the thi lap theo danh sach thu ({@link #weekdays}).
+         * Lặp theo các ngày cụ thể người dùng chọn ({@link #customDates}); sự kiện
+         * cũ không có ngày cụ thể thì lặp theo danh sách thứ ({@link #weekdays}).
          */
         CUSTOM
     }
@@ -48,30 +48,30 @@ public final class CalendarEvent {
     private String note;
     private long startMillis;
     private long endMillis;
-    /** Mau danh dau su kien; hien tai chi dung chi so bang mau co san. */
+    /** Màu đánh dấu sự kiện; hiện tại chỉ dùng chỉ số bảng màu có sẵn. */
     private int colorKey;
     @Nullable
     private Recurrence recurrence;
     @Nullable
     private List<Integer> weekdays;
     /**
-     * Cac ngay cu the cua kieu {@code CUSTOM}, dang ISO {@code yyyy-MM-dd}. Rong
-     * (hoac thieu trong JSON cu) thi {@code CUSTOM} lap theo {@link #weekdays}.
+     * Các ngày cụ thể của kiểu {@code CUSTOM}, dạng ISO {@code yyyy-MM-dd}. Rỗng
+     * (hoặc thiếu trong JSON cũ) thì {@code CUSTOM} lặp theo {@link #weekdays}.
      */
     @Nullable
     private List<String> customDates;
     /**
-     * Ngay cuoi cung (tinh ca ngay do) su kien lap con dien ra, dang ISO
-     * {@code yyyy-MM-dd}. Null = lap khong gioi han (UNTIL/COUNT cua lich may).
+     * Ngày cuối cùng (tính cả ngày đó) sự kiện lặp còn diễn ra, dạng ISO
+     * {@code yyyy-MM-dd}. Null = lặp không giới hạn (UNTIL/COUNT của lịch máy).
      */
     @Nullable
     private String repeatUntil;
-    /** Id su kien trong CalendarProvider cua thiet bi; null neu chi ton tai trong app. */
+    /** Id sự kiện trong CalendarProvider của thiết bị; null nếu chỉ tồn tại trong app. */
     @Nullable
     private String deviceEventId;
-    /** True khi su kien duoc nhap tu lich thiet bi (khong tao trong app). */
+    /** True khi sự kiện được nhập từ lịch thiết bị (không tạo trong app). */
     private boolean fromDevice;
-    /** True khi la su kien rieng tu/bao mat tren may: hien trong app nhung khong len server. */
+    /** True khi là sự kiện riêng tư/bảo mật trên máy: hiện trong app nhưng không lên server. */
     private boolean localOnly;
 
     /** Nhắc trước giờ bắt đầu bao nhiêu phút; null = không nhắc. Chỉ lưu trong app. */
@@ -84,7 +84,7 @@ public final class CalendarEvent {
         this.weekdays = new ArrayList<>();
     }
 
-    /** Tao su kien moi voi id ngau nhien. */
+    /** Tạo sự kiện mới với id ngẫu nhiên. */
     @NonNull
     public static CalendarEvent create(
             @NonNull String title,
@@ -101,11 +101,11 @@ public final class CalendarEvent {
     }
 
     /**
-     * Ban sao giu nguyen id.
+     * Bản sao giữ nguyên id.
      *
-     * <p>Dung khi tra ve "ban sao" cua mot su kien lap roi vao mot ngay khac
-     * ngay bat dau: man hinh hien thi can dung gio cua ngay do, nhung khi nguoi
-     * dung bam vao van phai mo dung su kien goc (xem
+     * <p>Dùng khi trả về "bản sao" của một sự kiện lặp rơi vào một ngày khác
+     * ngày bắt đầu: màn hình hiển thị cần đúng giờ của ngày đó, nhưng khi người
+     * dùng bấm vào vẫn phải mở đúng sự kiện gốc (xem
      * {@link CalendarRepository#getForDay}).
      */
     @NonNull
@@ -213,7 +213,7 @@ public final class CalendarEvent {
         this.colorKey = colorKey;
     }
 
-    /** Khong bao gio null: gia tri thieu trong JSON duoc coi la {@code NONE}. */
+    /** Không bao giờ null: giá trị thiếu trong JSON được coi là {@code NONE}. */
     @NonNull
     public Recurrence getRecurrence() {
         return recurrence == null ? Recurrence.NONE : recurrence;
@@ -224,8 +224,8 @@ public final class CalendarEvent {
     }
 
     /**
-     * Cac thu duoc chon cho kieu {@code CUSTOM} (1 = thu 2 ... 7 = chu nhat).
-     * Khong bao gio null; gia tri ngoai 1..7 bi bo qua.
+     * Các thứ được chọn cho kiểu {@code CUSTOM} (1 = thứ 2 ... 7 = chủ nhật).
+     * Không bao giờ null; giá trị ngoài 1..7 bị bỏ qua.
      */
     @NonNull
     public List<Integer> getWeekdays() {
@@ -245,8 +245,8 @@ public final class CalendarEvent {
     }
 
     /**
-     * Cac ngay cu the cua kieu {@code CUSTOM}, tang dan, khong trung. Khong bao
-     * gio null; gia tri khong doc duoc bi bo qua.
+     * Các ngày cụ thể của kiểu {@code CUSTOM}, tăng dần, không trùng. Không bao
+     * giờ null; giá trị không đọc được bị bỏ qua.
      */
     @NonNull
     public List<LocalDate> getCustomDates() {
@@ -259,7 +259,7 @@ public final class CalendarEvent {
                 try {
                     sorted.add(LocalDate.parse(text));
                 } catch (DateTimeParseException e) {
-                    // Du lieu hong/sua tay: bo qua ngay do.
+                    // Dữ liệu hỏng/sửa tay: bỏ qua ngày đó.
                 }
             }
         }
@@ -278,7 +278,7 @@ public final class CalendarEvent {
         this.customDates = texts;
     }
 
-    /** Ngay cuoi cung cua chuoi lap (gom ca ngay do); null neu lap mai mai. */
+    /** Ngày cuối cùng của chuỗi lặp (gồm cả ngày đó); null nếu lặp mãi mãi. */
     @Nullable
     public LocalDate getRepeatUntil() {
         if (repeatUntil == null) {

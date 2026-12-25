@@ -2,7 +2,7 @@ package com.doan.studyy.core.network.body;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code PUT /study-goals/{id}}. Truong null thi server giu nguyen. */
+/** Body của {@code PUT /study-goals/{id}}. Trường null thì server giữ nguyên. */
 public final class UpdateStudyGoalBody {
 
     @SerializedName("targetSeconds")

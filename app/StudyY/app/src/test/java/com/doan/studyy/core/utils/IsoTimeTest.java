@@ -9,11 +9,11 @@ import org.junit.Test;
 import java.util.TimeZone;
 
 /**
- * Kiem tra parser ISO-8601 cua Study Service.
+ * Kiểm tra parser ISO-8601 của Study Service.
  *
- * <p>Backend tra {@code Instant.toString()}, tuc la co the co 9 chu so le giay
- * ({@code 2026-11-09T07:14:41.910061175Z}). {@code java.time} khong dung duoc
- * vi {@code minSdk} 24, nen parser nay phai tu xu ly phan le.
+ * <p>Backend trả {@code Instant.toString()}, tức là có thể có 9 chữ số lẻ giây
+ * ({@code 2026-11-09T07:14:41.910061175Z}). {@code java.time} không dùng được
+ * vì {@code minSdk} 24, nên parser này phải tự xử lý phần lẻ.
  */
 public class IsoTimeTest {
 
@@ -32,7 +32,7 @@ public class IsoTimeTest {
 
     @Test
     public void parsesOneDigitFractionAsHundredsOfMillis() {
-        // "…41.5Z" la 500 ms, khong phai 5 ms.
+        // "…41.5Z" là 500 ms, không phải 5 ms.
         assertEquals(Long.valueOf(1_794_208_481_500L),
                 IsoTime.parseMillis("2026-11-09T07:14:41.5Z"));
     }
@@ -72,8 +72,8 @@ public class IsoTimeTest {
     }
 
     /**
-     * Ket qua khong duoc phu thuoc mui gio may: neu parser dung gio he thong
-     * thi cung mot chuoi se cho ra gia tri khac nhau tren may cua nguoi dung.
+     * Kết quả không được phụ thuộc múi giờ máy: nếu parser dùng giờ hệ thống
+     * thì cùng một chuỗi sẽ cho ra giá trị khác nhau trên máy của người dùng.
      */
     @Test
     public void resultIsIndependentOfDeviceTimeZone() {
@@ -93,8 +93,8 @@ public class IsoTimeTest {
     }
 
     /**
-     * Gia tri phai co y nghia khi doi nguoc: cong them 75 giay phai ra dung
-     * moc, day la thu ma dong ho dem su dung.
+     * Giá trị phải có ý nghĩa khi đổi ngược: cộng thêm 75 giây phải ra đúng
+     * mốc, đây là thứ mà đồng hồ đếm sử dụng.
      */
     @Test
     public void addingSecondsMovesClockForward() {

@@ -12,13 +12,13 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
 
 /**
- * Lay Google ID token qua `play-services-auth` (Google Sign-In SDK cu).
+ * Lấy Google ID token qua {@code play-services-auth} (Google Sign-In SDK cũ).
  *
- * <h3>Vi sao van can duong nay</h3>
- * <p>Credential Manager (xem {@link GoogleSignInClient}) la API hien dai, nhung
- * tren Android 14+ no **uy thac** cho dich vu chon tai khoan cua he dieu hanh.
- * May vivo (OriginOS) cai `com.vivo.credentialmanager` lam provider mac dinh,
- * va tren may nguoi dung tien trinh do bi he thong kill ngay khi khoi dong:
+ * <h2>Vì sao vẫn cần đường này</h2>
+ * <p>Credential Manager (xem {@link GoogleSignInClient}) là API hiện đại, nhưng
+ * trên Android 14+ nó <strong>ủy thác</strong> cho dịch vụ chọn tài khoản của hệ điều hành.
+ * Máy vivo (OriginOS) cài {@code com.vivo.credentialmanager} làm provider mặc định,
+ * và trên máy người dùng tiến trình đó bị hệ thống kill ngay khi khởi động:
  *
  * <pre>
  * wm_create_activity: [...com.vivo.credentialmanager/.CredentialSelectorActivity...]
@@ -26,32 +26,32 @@ import com.google.android.gms.common.api.ApiException;
  * am_kill: [0,21494,com.vivo.credentialmanager,0,error during init]
  * </pre>
  *
- * <p>Dich vu chet truoc khi co ket qua nen `getCredentialAsync` khong bao gio
- * goi callback: khong co bang chon tai khoan, khong co loi, nut Google bi
- * disable vinh vien. Loi cua OEM, nhung app phai chiu duoc.
+ * <p>Dịch vụ chết trước khi có kết quả nên {@code getCredentialAsync} không bao giờ
+ * gọi callback: không có bảng chọn tài khoản, không có lỗi, nút Google bị
+ * disable vĩnh viễn. Lỗi của OEM, nhưng app phải chịu được.
  *
- * <h3>Vi sao duong nay tranh duoc loi do</h3>
- * <p>Google Sign-In cu noi thang voi Google Play Services
- * (`com.google.android.gms`) bang intent
- * `com.google.android.gms.auth.api.signin.ui.SignInActivity`, khong di qua
- * provider credential cua OEM. Tren may co GMS that thi day la duong on dinh
- * nhat.
+ * <h2>Vì sao đường này tránh được lỗi đó</h2>
+ * <p>Google Sign-In cũ nói thẳng với Google Play Services
+ * ({@code com.google.android.gms}) bằng intent
+ * {@code com.google.android.gms.auth.api.signin.ui.SignInActivity}, không đi qua
+ * provider credential của OEM. Trên máy có GMS thật thì đây là đường ổn định
+ * nhất.
  *
- * <h3>Dieu kien cau hinh</h3>
- * <p>Giong Credential Manager: can mot **OAuth client dang Android** trong
- * Google Cloud Console, khai bao dung `applicationId` ({@code com.doan.studyy})
- * va SHA-1 cua khoa ky APK. Thieu SHA-1 thi Google tra status 10
- * ({@code DEVELOPER_ERROR}) — {@link #describeStatus(int)} noi ro viec phai lam.
+ * <h2>Điều kiện cấu hình</h2>
+ * <p>Giống Credential Manager: cần một <strong>OAuth client dạng Android</strong> trong
+ * Google Cloud Console, khai báo đúng {@code applicationId} ({@code com.doan.studyy})
+ * và SHA-1 của khóa ký APK. Thiếu SHA-1 thì Google trả status 10
+ * ({@code DEVELOPER_ERROR}) — {@link #describeStatus(int)} nói rõ việc phải làm.
  */
 public final class LegacyGoogleSignIn {
 
-    /** Nguoi dung dong bang chon tai khoan. Khong phai loi. */
+    /** Người dùng đóng bảng chọn tài khoản. Không phải lỗi. */
     public static final int STATUS_CANCELLED = 12501;
 
-    /** Cau hinh OAuth trong Google Cloud Console chua dung (thuong la thieu SHA-1). */
+    /** Cấu hình OAuth trong Google Cloud Console chưa đúng (thường là thiếu SHA-1). */
     public static final int STATUS_DEVELOPER_ERROR = 10;
 
-    /** May khong co Google Play Services, hoac qua cu. */
+    /** Máy không có Google Play Services, hoặc quá cũ. */
     public static final int STATUS_SERVICE_MISSING = 1;
     public static final int STATUS_SERVICE_VERSION_UPDATE_REQUIRED = 2;
 
@@ -60,11 +60,11 @@ public final class LegacyGoogleSignIn {
     }
 
     /**
-     * Intent mo bang chon tai khoan Google.
+     * Intent mở bảng chọn tài khoản Google.
      *
-     * <p>`requestIdToken(Web Client ID)` de ID token tra ve co `aud` dung voi
-     * cau hinh `app.google.client-id` cua backend. Dung Client ID dang
-     * "Android" se bi server tu choi.
+     * <p>{@code requestIdToken(Web Client ID)} để ID token trả về có {@code aud} đúng với
+     * cấu hình {@code app.google.client-id} của backend. Dùng Client ID dạng
+     * "Android" sẽ bị server từ chối.
      */
     @NonNull
     public static Intent signInIntent(@NonNull Context context) {
@@ -84,11 +84,11 @@ public final class LegacyGoogleSignIn {
     }
 
     /**
-     * Doc ID token tu ket qua tra ve cua {@code SignInActivity}.
+     * Đọc ID token từ kết quả trả về của {@code SignInActivity}.
      *
-     * <p>Goi tren main thread: {@code GoogleSignIn.getSignedInAccountFromIntent}
-     * tra ve {@code Task}, va cac listener mac dinh chay tren main thread —
-     * dung nhu moi callback Android khac.
+     * <p>Gọi trên main thread: {@code GoogleSignIn.getSignedInAccountFromIntent}
+     * trả về {@code Task}, và các listener mặc định chạy trên main thread —
+     * đúng như mọi callback Android khác.
      */
     @NonNull
     public static com.google.android.gms.tasks.Task<com.google.android.gms.auth.api.signin.GoogleSignInAccount>
@@ -97,10 +97,10 @@ public final class LegacyGoogleSignIn {
     }
 
     /**
-     * Ma status cua {@link ApiException}.
+     * Mã status của {@link ApiException}.
      *
-     * <p>Tra 0 khi ngoai le khong phai {@code ApiException} (loi khac: intent
-     * hong, GMS tra ve du lieu la...).
+     * <p>Trả 0 khi ngoại lệ không phải {@code ApiException} (lỗi khác: intent
+     * hỏng, GMS trả về dữ liệu lạ...).
      */
     public static int statusOf(@NonNull Exception error) {
         if (error instanceof ApiException) {
@@ -110,11 +110,11 @@ public final class LegacyGoogleSignIn {
     }
 
     /**
-     * Cau thong bao cho nguoi dung theo ma status.
+     * Câu thông báo cho người dùng theo mã status.
      *
-     * <p>Tach khoi Fragment de test duoc tren JVM — xem
-     * {@code LegacyGoogleSignInTest}. Cau chu phai noi **viec phai lam**, khong
-     * chi "da xay ra loi".
+     * <p>Tách khỏi Fragment để test được trên JVM — xem
+     * {@code LegacyGoogleSignInTest}. Câu chữ phải nói <strong>việc phải làm</strong>, không
+     * chỉ "đã xảy ra lỗi".
      */
     @NonNull
     public static String describeStatus(int status) {
@@ -140,7 +140,7 @@ public final class LegacyGoogleSignIn {
         }
     }
 
-    /** True khi loi nay co the do cau hinh/GMS chu khong phai nguoi dung huy. */
+    /** True khi lỗi này có thể do cấu hình/GMS chứ không phải người dùng hủy. */
     public static boolean isRecoverableByOtherProvider(int status) {
         return status != STATUS_CANCELLED;
     }

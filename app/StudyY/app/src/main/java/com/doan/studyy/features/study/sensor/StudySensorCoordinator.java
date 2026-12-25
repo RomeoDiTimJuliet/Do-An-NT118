@@ -14,36 +14,36 @@ import com.doan.studyy.data.model.StudySession;
 import com.doan.studyy.features.study.data.StudySessionController;
 
 /**
- * Giu cam bien song **ngoai vong doi Fragment** trong suot phien hoc.
+ * Giữ cảm biến sống **ngoài vòng đời Fragment** trong suốt phiên học.
  *
- * <h3>Loi da xay ra tren may that</h3>
- * <p>Bon man hinh cua luong hoc ngoai app deu dang ky cam bien trong
- * {@code onResume} va huy trong {@code onPause}. Nhung khi man hinh tat,
- * activity bi day xuong background, {@code onPause} huy dang ky cam bien,
- * va tu do **khong con gi biet may da duoc nhac len**.
+ * <h3>Lỗi đã xảy ra trên máy thật</h3>
+ * <p>Bốn màn hình của luồng học ngoài app đều đăng ký cảm biến trong
+ * {@code onResume} và hủy trong {@code onPause}. Nhưng khi màn hình tắt,
+ * activity bị đẩy xuống background, {@code onPause} hủy đăng ký cảm biến,
+ * và từ đó **không còn gì biết máy đã được nhấc lên**.
  *
- * <h3>Cach sua</h3>
- * <p>Doi tuong nay song trong {@code StudyTrackingService} (foreground service
- * + partial wake lock), khong phu thuoc Fragment. No lang nghe cam bien va tu
- * goi {@code face-down}/{@code pick-up} len {@link StudySessionController}.
- * Fragment chi con hien thi trang thai va dieu huong.
+ * <h3>Cách sửa</h3>
+ * <p>Đối tượng này sống trong {@code StudyTrackingService} (foreground service
+ * + partial wake lock), không phụ thuộc Fragment. Nó lắng nghe cảm biến và tự
+ * gọi {@code face-down}/{@code pick-up} lên {@link StudySessionController}.
+ * Fragment chỉ còn hiển thị trạng thái và điều hướng.
  *
- * <p>Vong doi gan voi **phien hoc**, khong phai man hinh: bat dau khi vao
- * luong hoc ngoai app, dung khi phien ket thuc hoac nguoi dung thoat han.
+ * <p>Vòng đời gắn với **phiên học**, không phải màn hình: bắt đầu khi vào
+ * luồng học ngoài app, dừng khi phiên kết thúc hoặc người dùng thoát hẳn.
  *
- * <h3>Vi sao khong loc "doan qua ngan"</h3>
- * <p>Ban dau co y dinh bo qua doan ngan hon 1 giay de segment khong bi cat
- * vun. Nhung {@code face-down} da gui len server truoc do, nen bo qua
- * {@code pick-up} se de phien **ket o STUDYING vinh vien** — dong ho chay mai
- * du nguoi dung da nhac may. Chong rung da nam o
- * {@link FaceDownDetector#MIN_STATE_HOLD_MILLIS}, nen moi cap lenh gui di deu
- * la thay doi that.
+ * <h3>Vì sao không lọc "đoạn quá ngắn"</h3>
+ * <p>Ban đầu có ý định bỏ qua đoạn ngắn hơn 1 giây để segment không bị cắt
+ * vụn. Nhưng {@code face-down} đã gửi lên server trước đó, nên bỏ qua
+ * {@code pick-up} sẽ để phiên **kẹt ở STUDYING vĩnh viễn** — đồng hồ chạy mãi
+ * dù người dùng đã nhấc máy. Chống rung đã nằm ở
+ * {@link FaceDownDetector#MIN_STATE_HOLD_MILLIS}, nên mỗi cặp lệnh gửi đi đều
+ * là thay đổi thật.
  */
 public final class StudySensorCoordinator {
 
     private static final String TAG = "StudySensor";
 
-    /** Chu ky doi chieu trang thai cam bien voi server. */
+    /** Chu kỳ đối chiếu trạng thái cảm biến với server. */
     private static final long RESYNC_INTERVAL_MILLIS = 60_000L;
 
     private static volatile StudySensorCoordinator instance;
@@ -57,22 +57,22 @@ public final class StudySensorCoordinator {
     private boolean started;
 
     /**
-     * Quyet dinh gui face-down/pick-up, tach rieng de test duoc tren JVM.
+     * Quyết định gửi face-down/pick-up, tách riêng để test được trên JVM.
      */
     private final CoverStateTracker tracker = new CoverStateTracker();
 
     /**
-     * Chu ky doi chieu trang thai cam bien voi trang thai server.
+     * Chu kỳ đối chiếu trạng thái cảm biến với trạng thái server.
      *
-     * <p>Chu ky doi chieu trang thai cam bien voi server.
+     * <p>Chu kỳ đối chiếu trạng thái cảm biến với server.
      *
-     * <p>Accelerometer tren mot so may (vivo, oppo...) bi dong bang khi man hinh
-     * tat. Khi mot su kien bi mat, khong co gi bao lai: dong ho co the chay mai
-     * du may da duoc nhac len, hoac dung mai du may dang up — ca hai deu lam sai
-     * so gio hoc ma nguoi dung khong biet.
+     * <p>Accelerometer trên một số máy (vivo, oppo...) bị đóng băng khi màn hình
+     * tắt. Khi một sự kiện bị mất, không có gì báo lại: đồng hồ có thể chạy mãi
+     * dù máy đã được nhấc lên, hoặc đứng mãi dù máy đang úp — cả hai đều làm sai
+     * số giờ học mà người dùng không biết.
      *
-     * <p>Moi lan chay: dang ky lai cam bien roi so trang thai server voi trang thai
-     * vua doc. Lech thi gui lai lenh — server idempotent nen gui lai vo hai.
+     * <p>Mỗi lần chạy: đăng ký lại cảm biến rồi so trạng thái server với trạng thái
+     * vừa đọc. Lệch thì gửi lại lệnh — server idempotent nên gửi lại vô hại.
      */
     private final Runnable resyncTask = new Runnable() {
         @Override
@@ -111,13 +111,13 @@ public final class StudySensorCoordinator {
         return current;
     }
 
-    /** Dung cho test. */
+    /** Dùng cho test. */
     public static void setInstanceForTest(@Nullable StudySensorCoordinator coordinator) {
         instance = coordinator;
     }
 
     /**
-     * True khi may co cam bien dung duoc de biet may da up xuong.
+     * True khi máy có cảm biến dùng được để biết máy đã úp xuống.
      */
     public static boolean hasCoverSensor(@NonNull Context context) {
 
@@ -138,19 +138,19 @@ public final class StudySensorCoordinator {
     }
 
     /**
-     * True khi lan doc cam bien gan nhat bao "up xuong".
+     * True khi lần đọc cảm biến gần nhất báo "úp xuống".
      *
-     * <p>UI dung co nay de hien trang thai that thay vi doan theo status cua
-     * phien (hai thu co the lech nhau trong vai trăm mili giay).
+     * <p>UI dùng cờ này để hiện trạng thái thật thay vì đoán theo status của
+     * phiên (hai thứ có thể lệch nhau trong vài trăm mili giây).
      */
     public boolean isCovered() {
         return tracker.isCovered();
     }
 
     /**
-     * Bat dau theo doi cam bien cho phien hien tai.
+     * Bắt đầu theo dõi cảm biến cho phiên hiện tại.
      *
-     * <p>Idempotent: goi lai khong dang ky them.
+     * <p>Idempotent: gọi lại không đăng ký thêm.
      */
     public void start(@NonNull Context context) {
 
@@ -173,9 +173,9 @@ public final class StudySensorCoordinator {
             @Override
             public void onReading(float value, float maxRange,
                                   boolean covered, boolean fromProximity) {
-                // Log moi lan doc: day la bang chung duy nhat cho biet cam bien
-                // co hoat dong tren may that hay khong (xem logcat tag
-                // StudySensor khi kiem chung).
+                // Log mỗi lần đọc: đây là bằng chứng duy nhất cho biết cảm biến
+                // có hoạt động trên máy thật hay không (xem logcat tag
+                // StudySensor khi kiểm chứng).
                 Log.d(TAG, (fromProximity ? "proximity=" : "orientation=") + value
                         + " max=" + maxRange + " covered=" + covered
                         + " fromProximity=" + fromProximity);
@@ -194,20 +194,20 @@ public final class StudySensorCoordinator {
                 + (detector.usesMotionStability()
                 ? " (accelerometer)" : " (orientation)"));
 
-        // Dong bo dinh ky: xem {@link #resyncTask}.
+        // Đồng bộ định kỳ: xem {@link #resyncTask}.
         mainHandler.postDelayed(resyncTask, RESYNC_INTERVAL_MILLIS);
     }
 
     /**
-     * Dung theo doi khi phien ket thuc hoac nguoi dung thoat han luong.
+     * Dừng theo dõi khi phiên kết thúc hoặc người dùng thoát hẳn luồng.
      *
-     * <p>**Khong** goi tu {@code onPause} cua Fragment: do chinh la loi cu.
+     * <p>**Không** gọi từ {@code onPause} của Fragment: đó chính là lỗi cũ.
      */
     public void stop() {
 
-        // Dang bao "up xuong" ma dung theo doi: phai dong segment truoc khi quen
-        // trang thai. Neu khong, server van STUDYING va dong ho chay mai —
-        // dung bat bien ma {@link CoverStateTracker} bao ve.
+        // Đang báo "úp xuống" mà dừng theo dõi: phải đóng segment trước khi quên
+        // trạng thái. Nếu không, server vẫn STUDYING và đồng hồ chạy mãi —
+        // đúng bất biến mà {@link CoverStateTracker} bảo vệ.
         if (started && tracker.isCovered()) {
             controller.pickUp();
         }
@@ -223,21 +223,21 @@ public final class StudySensorCoordinator {
     }
 
     /**
-     * Doi chieu trang thai server voi trang thai cam bien da bao gan nhat.
+     * Đối chiếu trạng thái server với trạng thái cảm biến đã báo gần nhất.
      *
-     * <p>Lech nghia la mot trong hai lenh {@code face-down}/{@code pick-up}
-     * khong den duoc server (mat song dung luc dat may xuong ban). Gui lai
-     * dung lenh con thieu; server idempotent nen khong tao segment trung.
+     * <p>Lệch nghĩa là một trong hai lệnh {@code face-down}/{@code pick-up}
+     * không đến được server (mất sóng đúng lúc đặt máy xuống bàn). Gửi lại
+     * đúng lệnh còn thiếu; server idempotent nên không tạo segment trùng.
      *
-     * <p>Chi chay moi {@link #RESYNC_INTERVAL_MILLIS} giay, nen khong tao vong
-     * mang lap trong khoang thoi gian server dang xu ly lenh truoc.
+     * <p>Chỉ chạy mỗi {@link #RESYNC_INTERVAL_MILLIS} giây, nên không tạo vòng
+     * mạng lặp trong khoảng thời gian server đang xử lý lệnh trước.
      */
     private void reconcileWithServer() {
 
         StudySession session = controller.currentSession();
 
-        // Khong co phien hoac phien da dong: khong con gi de dong bo, va gui
-        // lenh luc nay chi tao loi 4xx vo nghia.
+        // Không có phiên hoặc phiên đã đóng: không còn gì để đồng bộ, và gửi
+        // lệnh lúc này chỉ tạo lỗi 4xx vô nghĩa.
         if (session == null || session.isFinished()) {
             return;
         }
@@ -260,10 +260,10 @@ public final class StudySensorCoordinator {
     }
 
     /**
-     * Chuyen trang thai cam bien thanh lenh cho server.
+     * Chuyển trạng thái cảm biến thành lệnh cho server.
      *
-     * <p>Phan quyet dinh nam o {@link CoverStateTracker} de test duoc tren JVM;
-     * o day chi con noi vao controller that va ghi log chan doan.
+     * <p>Phần quyết định nằm ở {@link CoverStateTracker} để test được trên JVM;
+     * ở đây chỉ còn nối vào controller thật và ghi log chẩn đoán.
      */
     private void handleCovered(boolean covered) {
 

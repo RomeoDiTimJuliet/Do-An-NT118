@@ -3,11 +3,11 @@ package com.doan.studyy.core.utils;
 import com.doan.studyy.BuildConfig;
 
 /**
- * Hang so dung chung: dia chi backend, timeout, key SharedPreferences va
- * duong dan cac endpoint.
+ * Hằng số dùng chung: địa chỉ backend, timeout, key SharedPreferences và
+ * đường dẫn các endpoint.
  *
- * <p>{@link #BASE_URL} lay tu {@code BuildConfig.API_BASE_URL}, tuc la co the
- * doi khi build ma khong sua code:
+ * <p>{@link #BASE_URL} lấy từ {@code BuildConfig.API_BASE_URL}, tức là có thể
+ * đổi khi build mà không sửa code:
  * <pre>
  * .\tools\build.ps1 -Tasks @('assembleDebug') `
  *     -GradleArgs @('-PstudyyApiBaseUrl=http://10.0.2.2:8081/api/v1/')
@@ -15,12 +15,12 @@ import com.doan.studyy.BuildConfig;
  */
 public final class Constants {
 
-    /** Dia chi backend, luon ket thuc bang '/'. */
+    /** Địa chỉ backend, luôn kết thúc bằng '/'. */
     public static final String BASE_URL = BuildConfig.API_BASE_URL;
 
     /**
-     * Google Web Client ID (audience cua ID token). De trong khi chua cau hinh
-     * — nut Google se bao ro thay vi gui request chac chan bi tu choi.
+     * Google Web Client ID (audience của ID token). Để trống khi chưa cấu hình
+     * — nút Google sẽ báo rõ thay vì gửi request chắc chắn bị từ chối.
      */
     public static final String GOOGLE_WEB_CLIENT_ID = BuildConfig.GOOGLE_WEB_CLIENT_ID;
 
@@ -42,15 +42,15 @@ public final class Constants {
     public static final String KEY_USER_ID = "pref_user_id";
 
     /**
-     * Ten hien thi va chu viet tat cua nguoi dang dang nhap.
+     * Tên hiển thị và chữ viết tắt của người đang đăng nhập.
      *
-     * <p>Luu lai de avatar o header moi tab hien dung ngay khi mo man hinh, ma
-     * khong phai goi {@code GET /auth/me} lai cho tung tab. Duoc cap nhat moi
-     * lan server tra ve ho so (dang nhap, {@code /auth/me}, {@code PUT /users/me}).
+     * <p>Lưu lại để avatar ở header mỗi tab hiện đúng ngay khi mở màn hình, mà
+     * không phải gọi {@code GET /auth/me} lại cho từng tab. Được cập nhật mỗi
+     * lần server trả về hồ sơ (đăng nhập, {@code /auth/me}, {@code PUT /users/me}).
      */
     public static final String KEY_USER_NAME = "pref_user_name";
     public static final String KEY_USER_INITIALS = "pref_user_initials";
-    /** Phien ban anh dai dien tai len cua chinh minh (0 = chua co). */
+    /** Phiên bản ảnh đại diện tải lên của chính mình (0 = chưa có). */
     public static final String KEY_USER_AVATAR_VERSION = "pref_user_avatar_version";
 
     // --------------------------------------------------------------- endpoint

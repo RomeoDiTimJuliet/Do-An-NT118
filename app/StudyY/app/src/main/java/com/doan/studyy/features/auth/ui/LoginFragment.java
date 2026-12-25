@@ -28,12 +28,10 @@ import com.doan.studyy.features.auth.viewmodel.LoginViewModel;
 
 public final class LoginFragment extends AuthFragment {
 
-    /**
-     * Khoá arguments chứa resource id của thông báo cần hiện một lần.
+    /**Khoá arguments chứa resource id của thông báo cần hiện một lần.
      *
      * <p>Màn đổi mật khẩu đặt giá trị này khi quay về, để người dùng biết vì sao
-     * mình bị đăng xuất thay vì tưởng app lỗi.
-     */
+     * mình bị đăng xuất thay vì tưởng app lỗi.*/
     public static final String ARG_MESSAGE_RES = "messageRes";
 
     private S01AuthLoginFragmentBinding binding;
@@ -41,15 +39,15 @@ public final class LoginFragment extends AuthFragment {
     private boolean isPasswordVisible = false;
 
     /**
-     * Dang cho ket qua ma khoa hay khong — de khong mo hai bang chon ma khoa
-     * cung luc khi nguoi dung bam lien tiep.
+     * Đang chờ kết quả mã khóa hay không — để không mở hai bảng chọn mã khóa
+     * cùng lúc khi người dùng bấm liên tiếp.
      */
     private boolean passkeyInFlight;
 
-    /** Dang cho bang chon tai khoan Google; chan bam lien tiep. */
+    /** Đang chờ bảng chọn tài khoản Google; chặn bấm liên tiếp. */
     private boolean googleInFlight;
 
-    /** Duong du phong khi Credential Manager cua may khong tra ket qua. */
+    /** Đường dự phòng khi Credential Manager của máy không trả kết quả. */
     private final ActivityResultLauncher<Intent> legacyGoogleLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
                     result -> handleLegacyGoogleResult(result.getData()));
@@ -89,8 +87,8 @@ public final class LoginFragment extends AuthFragment {
 
             if (resource.isSuccess()) {
                 setLoginLoading(false);
-                // Dang nhap xong quay lai khong duoc thay man hinh dang nhap,
-                // nhung home_nav la nested graph nen phai qua NavRoutes.
+                // Đăng nhập xong quay lại không được thấy màn hình đăng nhập,
+                // nhưng home_nav là nested graph nên phải qua NavRoutes.
                 goHome(navController);
             } else if (resource.isError()) {
                 setLoginLoading(false);
@@ -102,10 +100,10 @@ public final class LoginFragment extends AuthFragment {
                 }
 
                 if (isPhoneNotVerified(resource.getError())) {
-                    // Tai khoan dung mat khau nhung chua kich hoat: dang ky xong
-                    // roi bo qua man xac minh, hoac xac minh that bai truoc do.
-                    // Dua sang man xac minh thay vi de nguoi dung gap lai dung
-                    // loi nay moi lan dang nhap.
+                    // Tài khoản đúng mật khẩu nhưng chưa kích hoạt: đăng ký xong
+                    // rồi bỏ qua màn xác minh, hoặc xác minh thất bại trước đó.
+                    // Đưa sang màn xác minh thay vì để người dùng gặp lại đúng
+                    // lỗi này mỗi lần đăng nhập.
                     goToVerification(navController);
                     return;
                 }
@@ -131,8 +129,8 @@ public final class LoginFragment extends AuthFragment {
 
         // Gửi thông tin username và password sang ViewModel khi nhấn nút đăng nhập
         binding.btnAuthLogin.setOnClickListener(v -> {
-            // Xoa thong bao cua lan truoc: nguoi dung vua sua du lieu, de nguyen
-            // dong loi cu se gay hieu nham la lan nay cung sai.
+            // Xóa thông báo của lần trước: người dùng vừa sửa dữ liệu, để nguyên
+            // dòng lỗi cũ sẽ gây hiểu nhầm là lần này cũng sai.
             showFormError(null);
             String username = getText(binding.etAuthEmailPhone);
             String password = getText(binding.etAuthPassword);
@@ -143,10 +141,10 @@ public final class LoginFragment extends AuthFragment {
     }
 
     /**
-     * Theo doi hai buoc goi server cua dang nhap bang ma khoa.
+     * Theo dõi hai bước gọi server của đăng nhập bằng mã khóa.
      *
-     * <p>Buoc giua (bang chon ma khoa) khong qua ViewModel: {@link PasskeyClient}
-     * can Activity va tra ket qua bang callback tren main thread.
+     * <p>Bước giữa (bảng chọn mã khóa) không qua ViewModel: {@link PasskeyClient}
+     * cần Activity và trả kết quả bằng callback trên main thread.
      */
     private void observePasskey(@NonNull NavController navController) {
 
@@ -166,7 +164,7 @@ public final class LoginFragment extends AuthFragment {
                 return;
             }
 
-            // Chi giao mot lan: observe lai sau khi xoay man hinh se nhan null.
+            // Chỉ giao một lần: observe lại sau khi xoay màn hình sẽ nhận null.
             PasskeyOptions options = loginViewModel.takePasskeyOptions();
 
             if (options == null) {
@@ -228,7 +226,7 @@ public final class LoginFragment extends AuthFragment {
 
             @Override
             public void onCancelled() {
-                // Nguoi dung dong bang chon ma khoa — khong phai loi.
+                // Người dùng đóng bảng chọn mã khóa — không phải lỗi.
                 endPasskeyAttempt();
             }
 
@@ -290,7 +288,7 @@ public final class LoginFragment extends AuthFragment {
                 this::isResumed);
     }
 
-    /** Credential Manager khong dung duoc: mo bang chon cua Google Play Services. */
+    /** Credential Manager không dùng được: mở bảng chọn của Google Play Services. */
     private void launchLegacyGoogle() {
 
         if (!isAdded()) {
@@ -341,8 +339,8 @@ public final class LoginFragment extends AuthFragment {
     }
 
     /**
-     * Chuyen sang man hoan tat: man do doi ID token lay phien, va chi hien form
-     * so dien thoai / TOTP khi tai khoan Google la tai khoan moi.
+     * Chuyển sang màn hoàn tất: màn đó đổi ID token lấy phiên, và chỉ hiện form
+     * số điện thoại / TOTP khi tài khoản Google là tài khoản mới.
      */
     private void openGoogleOnboarding(@NonNull NavController navController,
                                       @NonNull String idToken) {
@@ -364,7 +362,7 @@ public final class LoginFragment extends AuthFragment {
         setLoginLoading(false);
     }
 
-    /** Ket thuc mot lan dang nhap ma khoa (thanh cong, loi hoac huy). */
+    /** Kết thúc một lần đăng nhập mã khóa (thành công, lỗi hoặc hủy). */
     private void endPasskeyAttempt() {
         passkeyInFlight = false;
         setLoginLoading(false);
@@ -416,8 +414,8 @@ public final class LoginFragment extends AuthFragment {
     }
 
     private void goHome(@NonNull NavController navController) {
-        // Dang nhap xong quay lai khong duoc thay man hinh dang nhap, nhung
-        // home_nav la nested graph nen phai qua NavRoutes.
+        // Đăng nhập xong quay lại không được thấy màn hình đăng nhập, nhưng
+        // home_nav là nested graph nên phải qua NavRoutes.
         NavOptions options = new NavOptions.Builder()
                 .setPopUpTo(R.id.auth_nav, true)
                 .build();
@@ -426,15 +424,15 @@ public final class LoginFragment extends AuthFragment {
     }
 
     /**
-     * True khi backend tu choi vi so dien thoai chua xac minh (403).
+     * True khi backend từ chối vì số điện thoại chưa xác minh (403).
      *
-     * <p>Khong so sanh chuoi thong bao (backend co the doi cau chu): dung
-     * {@code ApiException.Kind}, thu duoc tu ma HTTP.
+     * <p>Không so sánh chuỗi thông báo (backend có thể đổi câu chữ): dùng
+     * {@code ApiException.Kind}, thu được từ mã HTTP.
      *
-     * <p>Chi chuyen sang man xac minh khi nguoi dung dang nhap bang **so dien
-     * thoai**: man do can so de goi {@code /auth/totp/setup}. Tai khoan dang
-     * nhap bang email thi khong co cach nao lay so tu day (chua co token), nen
-     * giu nguyen thong bao loi thay vi dua ho vao mot man hinh khong lam gi duoc.
+     * <p>Chỉ chuyển sang màn xác minh khi người dùng đăng nhập bằng <strong>số điện
+     * thoại</strong>: màn đó cần số để gọi {@code /auth/totp/setup}. Tài khoản đăng
+     * nhập bằng email thì không có cách nào lấy số từ đây (chưa có token), nên
+     * giữ nguyên thông báo lỗi thay vì đưa họ vào một màn hình không làm gì được.
      */
     private boolean isPhoneNotVerified(@Nullable ApiException error) {
         return error != null
@@ -444,16 +442,16 @@ public final class LoginFragment extends AuthFragment {
     }
 
     /**
-     * Dua nguoi dung sang man xac minh so dien thoai, mang theo dinh danh va
-     * mat khau vua nhap de ho khong phai go lai.
+     * Đưa người dùng sang màn xác minh số điện thoại, mang theo định danh và
+     * mật khẩu vừa nhập để họ không phải gõ lại.
      */
     private void goToVerification(@NonNull NavController navController) {
 
         String identifier = getText(binding.etAuthEmailPhone);
         String password = getText(binding.etAuthPassword);
 
-        // Khong co secret (tai khoan co tu truoc): man xac minh se goi
-        // /auth/totp/setup de xin secret moi bang chinh mat khau nay.
+        // Không có secret (tài khoản có từ trước): màn xác minh sẽ gọi
+        // /auth/totp/setup để xin secret mới bằng chính mật khẩu này.
         PendingVerification.put(new PendingVerification.Entry(
                 identifier,
                 password,
@@ -467,7 +465,7 @@ public final class LoginFragment extends AuthFragment {
     /**
      * Hiện lỗi thành một dòng chữ đỏ dưới ô mật khẩu.
      *
-     * <p>{@code EditText.setError()} chỉ vẽ **icon đỏ** khi ô đang không có
+     * <p>{@code EditText.setError()} chỉ vẽ <strong>icon đỏ</strong> khi ô đang không có
      * focus, và trên màn này thường không có ô nào focus (người dùng vừa bấm
      * nút). Người dùng chỉ thấy một chấm đỏ, không biết sai ở đâu — nên cần
      * thêm dòng chữ. {@code tv_auth_false_case} là ô chữ đỏ có sẵn trong

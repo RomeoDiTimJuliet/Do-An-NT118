@@ -7,10 +7,10 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Body cua {@code POST /schedule-events/sync}: su kien tu lich thiet bi. */
+/** Body của {@code POST /schedule-events/sync}: sự kiện từ lịch thiết bị. */
 public final class DeviceSyncBody {
 
-    /** Mot su kien cua lich thiet bi; {@code externalId} la id trong CalendarProvider. */
+    /** Một sự kiện của lịch thiết bị; {@code externalId} là id trong CalendarProvider. */
     public static final class Item {
 
         @SerializedName("externalId")

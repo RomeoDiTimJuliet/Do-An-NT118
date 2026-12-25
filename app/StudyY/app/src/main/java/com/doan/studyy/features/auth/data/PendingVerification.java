@@ -4,18 +4,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Du lieu ngan han cua buoc "xac minh so dien thoai" ngay sau khi dang ky.
+ * Dữ liệu ngắn hạn của bước "xác minh số điện thoại" ngay sau khi đăng ký.
  *
- * <h3>Vi sao khong truyen qua {@code Bundle} arguments</h3>
- * <p>Man hinh xac minh can mat khau de xin lai secret khi nguoi dung lam mat QR
- * ({@code POST /auth/totp/setup}). Neu nhet mat khau vao arguments thi
- * {@code FragmentManager} se ghi no xuong dia trong saved state khi tien trinh
- * bi huy — mat khau nam trong file khong ma hoa. Giu trong bo nho thi mat khi
- * tien trinh chet, va man hinh xac minh khi do quay ve man dang nhap kem thong
- * bao, dung nhu mong doi.
+ * <h2>Vì sao không truyền qua {@code Bundle} arguments</h2>
+ * <p>Màn hình xác minh cần mật khẩu để xin lại secret khi người dùng làm mất QR
+ * ({@code POST /auth/totp/setup}). Nếu nhét mật khẩu vào arguments thì
+ * {@code FragmentManager} sẽ ghi nó xuống đĩa trong saved state khi tiến trình
+ * bị hủy — mật khẩu nằm trong file không mã hóa. Giữ trong bộ nhớ thì mất khi
+ * tiến trình chết, và màn hình xác minh khi đó quay về màn đăng nhập kèm thông
+ * báo, đúng như mong đợi.
  *
- * <p>Khong phai cach luu tru: du lieu bi xoa ngay khi xac minh xong hoac khi
- * nguoi dung roi luong nay.
+ * <p>Không phải cách lưu trữ: dữ liệu bị xóa ngay khi xác minh xong hoặc khi
+ * người dùng rời luồng này.
  */
 public final class PendingVerification {
 
@@ -25,7 +25,7 @@ public final class PendingVerification {
     private PendingVerification() {
     }
 
-    /** Mot lan dang ky vua xong, chua xac minh so dien thoai. */
+    /** Một lần đăng ký vừa xong, chưa xác minh số điện thoại. */
     public static final class Entry {
 
         @NonNull
@@ -72,7 +72,7 @@ public final class PendingVerification {
             return otpauthUri;
         }
 
-        /** Thay secret sau khi xin lai tu {@code /auth/totp/setup}. */
+        /** Thay secret sau khi xin lại từ {@code /auth/totp/setup}. */
         @NonNull
         public Entry withSecret(@Nullable String newSecret, @Nullable String newUri) {
             return new Entry(phoneNumber, password, newSecret, newUri);
@@ -88,7 +88,7 @@ public final class PendingVerification {
         return current;
     }
 
-    /** Xoa khi da xac minh xong hoac khi luong bi bo. */
+    /** Xóa khi đã xác minh xong hoặc khi luồng bị bỏ. */
     public static void clear() {
         current = null;
     }

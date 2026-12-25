@@ -5,13 +5,13 @@ import androidx.annotation.NonNull;
 import java.util.Locale;
 
 /**
- * Dinh dang thoi luong de hien thi len man hinh hoc.
+ * Định dạng thời lượng để hiển thị lên màn hình học.
  *
- * <p>Ba kieu duoc dung trong module Study:
+ * <p>Ba kiểu được dùng trong module Study:
  * <ul>
- *   <li>{@link #clock(long)} — "01:23:45" cho dong ho dem dang chay.</li>
- *   <li>{@link #shortDuration(long)} — "1 giờ 05 phút" cho the tom tat.</li>
- *   <li>{@link #summaryDuration(long)} — "00:00:30" cho man hinh ket thuc.</li>
+ *   <li>{@link #clock(long)} — "01:23:45" cho đồng hồ đếm đang chạy.</li>
+ *   <li>{@link #shortDuration(long)} — "1 giờ 05 phút" cho thẻ tóm tắt.</li>
+ *   <li>{@link #summaryDuration(long)} — "00:00:30" cho màn hình kết thúc.</li>
  * </ul>
  */
 public final class DurationFormat {
@@ -21,9 +21,9 @@ public final class DurationFormat {
     }
 
     /**
-     * {@code HH:MM:SS} (gio khong gioi han o 24).
+     * {@code HH:MM:SS} (giờ không giới hạn ở 24).
      *
-     * <p>Am hoac am duoc coi la 0: dong ho khong bao gio hien "-00:01".
+     * <p>Âm hoặc âm được coi là 0: đồng hồ không bao giờ hiện "-00:01".
      */
     @NonNull
     public static String clock(long totalSeconds) {
@@ -35,10 +35,10 @@ public final class DurationFormat {
     }
 
     /**
-     * "1 giờ 05 phút" — bo phan gio khi bang 0.
+     * "1 giờ 05 phút" — bỏ phần giờ khi bằng 0.
      *
-     * <p>Duoi mot phut hien "dưới 1 phút" thay vi "0 phút", vi nguoi dung vua
-     * hoc 20 giay ma thay "0 phút" se tuong ung dung bi loi.
+     * <p>Dưới một phút hiện "dưới 1 phút" thay vì "0 phút", vì người dùng vừa
+     * học 20 giây mà thấy "0 phút" sẽ tưởng ứng dụng bị lỗi.
      */
     @NonNull
     public static String shortDuration(long totalSeconds) {
@@ -55,7 +55,7 @@ public final class DurationFormat {
         return "dưới 1 phút";
     }
 
-    /** {@code HH:MM:SS} dung cho man hinh tong ket (cung dinh dang voi dong ho). */
+    /** {@code HH:MM:SS} dùng cho màn hình tổng kết (cùng định dạng với đồng hồ). */
     @NonNull
     public static String summaryDuration(long totalSeconds) {
         return clock(totalSeconds);

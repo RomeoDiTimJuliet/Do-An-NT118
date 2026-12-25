@@ -8,10 +8,10 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Ket qua {@code POST /schedule-events/sync}, khop {@code DeviceSyncResponse}. */
+/** Kết quả {@code POST /schedule-events/sync}, khớp {@code DeviceSyncResponse}. */
 public final class DeviceSyncResult {
 
-    /** Anh xa id lich thiet bi sang id su kien tren server. */
+    /** Ánh xạ id lịch thiết bị sang id sự kiện trên server. */
     public static final class Mapping {
 
         @SerializedName("externalId")

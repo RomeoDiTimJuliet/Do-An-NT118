@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /auth/password/forgot}. */
+/** Body của {@code POST /auth/password/forgot}. */
 public final class ForgotPasswordBody {
 
     @SerializedName("phoneNumber")

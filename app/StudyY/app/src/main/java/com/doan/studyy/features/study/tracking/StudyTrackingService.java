@@ -29,18 +29,18 @@ import com.doan.studyy.features.study.sensor.StudySensorCoordinator;
 import com.doan.studyy.features.notifications.data.NotificationPrefs;
 
 /**
- * Giu phien hoc ngoai app song khi man hinh tat.
+ * Giữ phiên học ngoài app sống khi màn hình tắt.
  *
- * <h3>Vi sao can mot foreground service</h3>
- * <p>Khi man hinh tat, activity bi day xuong background va tien trinh co
- * the bi he thong dong bang. Luc do cam bien khong con duoc doc va heartbeat
- * dung chay. Foreground service + {@code PARTIAL_WAKE_LOCK} giu tien trinh
- * song, nen cam bien va heartbeat tiep tuc chay du man hinh tat.
+ * <h3>Vì sao cần một foreground service</h3>
+ * <p>Khi màn hình tắt, activity bị đẩy xuống background và tiến trình có
+ * thể bị hệ thống đóng băng. Lúc đó cảm biến không còn được đọc và heartbeat
+ * dừng chạy. Foreground service + {@code PARTIAL_WAKE_LOCK} giữ tiến trình
+ * sống, nên cảm biến và heartbeat tiếp tục chạy dù màn hình tắt.
  *
- * <h3>Khong phai service "chay mai"</h3>
- * <p>Service chi song trong luc con phien hoc dang mo. Man hinh nao cung goi
- * {@link #start(Context)} khi thay phien chua ket thuc va
- * {@link #stop(Context)} khi phien ket thuc hoac nguoi dung thoat luong.
+ * <h3>Không phải service "chạy mãi"</h3>
+ * <p>Service chỉ sống trong lúc còn phiên học đang mở. Màn hình nào cũng gọi
+ * {@link #start(Context)} khi thấy phiên chưa kết thúc và
+ * {@link #stop(Context)} khi phiên kết thúc hoặc người dùng thoát luồng.
  */
 public final class StudyTrackingService extends Service {
 
@@ -53,17 +53,17 @@ public final class StudyTrackingService extends Service {
     public static final String ACTION_START = "com.doan.studyy.action.STUDY_TRACKING_START";
 
     /**
-     * Service dang song (hoac dang duoc yeu cau khoi dong).
+     * Service đang sống (hoặc đang được yêu cầu khởi động).
      *
-     * <p>Static vi {@code StudyFragment} goi {@link #start(Context)} moi lan
-     * LiveData phat: khong the {@code startForegroundService} lap lai moi giay.
+     * <p>Static vì {@code StudyFragment} gọi {@link #start(Context)} mỗi lần
+     * LiveData phát: không thể {@code startForegroundService} lặp lại mỗi giây.
      */
     private static volatile boolean running;
 
     /**
-     * Instance dang song, de {@code onDestroy} cua mot instance cu khong xoa
-     * trang thai cua instance moi (Android co the dispatch destroy cham hon
-     * mot lenh start moi).
+     * Instance đang sống, để {@code onDestroy} của một instance cũ không xóa
+     * trạng thái của instance mới (Android có thể dispatch destroy chậm hơn
+     * một lệnh start mới).
      */
     @Nullable private static volatile StudyTrackingService current;
 
@@ -76,20 +76,20 @@ public final class StudyTrackingService extends Service {
     private boolean observingCheckpoints;
 
     /**
-     * Doi khoa man hinh theo trang thai phien.
+     * Đổi khóa màn hình theo trạng thái phiên.
      *
-     * <p>Chi giu khoa khi phien dang {@code STUDYING}: do la luc nguoi dung da
-     * dat may xuong. Giu khoa ca luc cho ({@code WAITING}) hay tam dung se lam
-     * man hinh tat bat ngo.
+     * <p>Chỉ giữ khóa khi phiên đang {@code STUDYING}: đó là lúc người dùng đã
+     * đặt máy xuống. Giữ khóa cả lúc chờ ({@code WAITING}) hay tạm dừng sẽ làm
+     * màn hình tắt bất ngờ.
      */
     private final Observer<StudySession> sessionObserver = session -> {
 
         updateProximityLock(session != null && session.getStatus().isCounting());
 
-        // Phien da dong o server (nguoi dung bam ket thuc, hoac job quet dong
-        // vi app chet): khong con gi de dem. Tu dung o day thay vi tin vao
-        // Fragment — man hinh co the dang tat hoac da bi huy, va mot service
-        // con giu cam bien + wake lock se lam man hinh tiep tuc tat bat thuong.
+        // Phiên đã đóng ở server (người dùng bấm kết thúc, hoặc job quét đóng
+        // vì app chết): không còn gì để đếm. Tự dừng ở đây thay vì tin vào
+        // Fragment — màn hình có thể đang tắt hoặc đã bị hủy, và một service
+        // còn giữ cảm biến + wake lock sẽ làm màn hình tiếp tục tắt bất thường.
         if (session != null && session.isFinished()) {
             teardown();
         } else if (session != null && session.isCounting()) {
@@ -101,12 +101,12 @@ public final class StudyTrackingService extends Service {
     };
 
     /**
-     * Bat dau theo doi. Goi khi phien {@code OUTSIDE_STUDY} con mo.
+     * Bắt đầu theo dõi. Gọi khi phiên {@code OUTSIDE_STUDY} còn mở.
      *
-     * <p>Goi tu main thread khi app dang hien (nguoi dung vua bam nut) — dung
-     * dieu kien de khoi dong foreground service tren Android 12+. Goi tu
-     * background thi bi chan va duoc bo qua: cam bien van chay khi app con
-     * hien, chi mat phan "man hinh tat van tinh".
+     * <p>Gọi từ main thread khi app đang hiện (người dùng vừa bấm nút) — đúng
+     * điều kiện để khởi động foreground service trên Android 12+. Gọi từ
+     * background thì bị chặn và được bỏ qua: cảm biến vẫn chạy khi app còn
+     * hiện, chỉ mất phần "màn hình tắt vẫn tính".
      */
     public static void start(@NonNull Context context) {
 
@@ -127,15 +127,15 @@ public final class StudyTrackingService extends Service {
     }
 
     /**
-     * Dung theo doi khi phien ket thuc hoac nguoi dung thoat han luong.
+     * Dừng theo dõi khi phiên kết thúc hoặc người dùng thoát hẳn luồng.
      *
-     * <p>Dung {@code stopService} chu khong gui intent: neu service dang chay,
-     * he thong goi {@code onDestroy} ngay; neu no khong chay thi khong lam gi.
+     * <p>Dùng {@code stopService} chứ không gửi intent: nếu service đang chạy,
+     * hệ thống gọi {@code onDestroy} ngay; nếu nó không chạy thì không làm gì.
      *
-     * <p>Khong dung {@code startForegroundService} cho lenh dung: Android bat
-     * service da khoi dong bang {@code startForegroundService} phai goi
-     * {@code startForeground} trong 5 giay, neu khong se nem
-     * {@code RemoteServiceException}. Lenh dung khong co gi de hien thi.
+     * <p>Không dùng {@code startForegroundService} cho lệnh dừng: Android bắt
+     * service đã khởi động bằng {@code startForegroundService} phải gọi
+     * {@code startForeground} trong 5 giây, nếu không sẽ ném
+     * {@code RemoteServiceException}. Lệnh dừng không có gì để hiển thị.
      */
     public static void stop(@NonNull Context context) {
 
@@ -169,10 +169,10 @@ public final class StudyTrackingService extends Service {
         running = true;
 
         if (!startForegroundCompat(startId)) {
-            // Khong vao duoc foreground: khong the chay tiep. Android da arm
-            // han 5 giay ke tu startForegroundService, va khong goi
-            // startForeground se nem ForegroundServiceDidNotStartInTimeException
-            // o chuong trinh chinh sau vai giay. Dung ngay thay vi chay mu.
+            // Không vào được foreground: không thể chạy tiếp. Android đã arm
+            // hạn 5 giây kể từ startForegroundService, và không gọi
+            // startForeground sẽ ném ForegroundServiceDidNotStartInTimeException
+            // ở chương trình chính sau vài giây. Dừng ngay thay vì chạy mù.
             return START_NOT_STICKY;
         }
 
@@ -184,8 +184,8 @@ public final class StudyTrackingService extends Service {
         observeCheckpoints();
         StudyDnd.enter(this);
 
-        // Khong START_STICKY: neu he thong kill service thi phien da bi server
-        // dong sau 2 phut khong heartbeat, khoi dong lai chi tao trang thai mo ho.
+        // Không START_STICKY: nếu hệ thống kill service thì phiên đã bị server
+        // đóng sau 2 phút không heartbeat, khởi động lại chỉ tạo trạng thái mơ hồ.
         return START_NOT_STICKY;
     }
 
@@ -202,10 +202,10 @@ public final class StudyTrackingService extends Service {
     }
 
     /**
-     * Nguoi dung vuot app khoi danh sach gan day: dung theo doi.
+     * Người dùng vuốt app khỏi danh sách gần đây: dừng theo dõi.
      *
-     * <p>Khong co ham nay thi service + wake lock + cam bien song theo tien
-     * trinh, va man hinh van tat moi khi che cam bien du nguoi dung da roi app.
+     * <p>Không có hàm này thì service + wake lock + cảm biến sống theo tiến
+     * trình, và màn hình vẫn tắt mỗi khi che cảm biến dù người dùng đã rời app.
      */
     @Override
     public void onTaskRemoved(@Nullable Intent rootIntent) {
@@ -213,11 +213,11 @@ public final class StudyTrackingService extends Service {
         super.onTaskRemoved(rootIntent);
     }
 
-    /** Dung moi thu mot lan, an toan khi goi nhieu lan. */
+    /** Dừng mọi thứ một lần, an toàn khi gọi nhiều lần. */
     private void teardown() {
 
-        // Instance cu bi huy sau khi instance moi da start: khong duoc xoa
-        // trang thai dung chung cua instance moi.
+        // Instance cũ bị hủy sau khi instance mới đã start: không được xóa
+        // trạng thái dùng chung của instance mới.
         boolean isCurrent = (current == this);
         if (isCurrent) {
             current = null;
@@ -246,9 +246,9 @@ public final class StudyTrackingService extends Service {
     // ------------------------------------------------------------ foreground
 
     /**
-     * Vao foreground.
+     * Vào foreground.
      *
-     * @return true khi da vao duoc; false thi service phai dung ngay (xem
+     * @return true khi đã vào được; false thì service phải dừng ngay (xem
      *         {@link #onStartCommand}).
      */
     private boolean startForegroundCompat(int startId) {
@@ -274,11 +274,11 @@ public final class StudyTrackingService extends Service {
             foregroundStarted = true;
             return true;
         } catch (RuntimeException e) {
-            // Khong vao duoc foreground (thieu quyen, OEM chan, thong bao
-            // khong hop le). Android da arm han 5 giay tu
-            // startForegroundService: khong goi duoc startForeground thi ca
-            // tien trinh se bi nem ForegroundServiceDidNotStartInTimeException.
-            // Dung gon thay vi chay mu.
+            // Không vào được foreground (thiếu quyền, OEM chặn, thông báo
+            // không hợp lệ). Android đã arm hạn 5 giây từ
+            // startForegroundService: không gọi được startForeground thì cả
+            // tiến trình sẽ bị ném ForegroundServiceDidNotStartInTimeException.
+            // Dừng gọn thay vì chạy mù.
             Log.w(TAG, "khong vao duoc foreground, dung service", e);
 
             if (current == this) {
@@ -293,10 +293,10 @@ public final class StudyTrackingService extends Service {
     // ------------------------------------------------------------- session
 
     /**
-     * Theo doi trang thai phien de giu khoa "tat man hinh khi bi che" dung luc.
+     * Theo dõi trạng thái phiên để giữ khóa "tắt màn hình khi bị che" đúng lúc.
      *
-     * <p>Dung {@code observeForever}: service khong co lifecycle, va vong doi
-     * cua no chinh la vong doi cua phien hoc.
+     * <p>Dùng {@code observeForever}: service không có lifecycle, và vòng đời
+     * của nó chính là vòng đời của phiên học.
      */
     private void observeSession() {
         if (observingSession) {
@@ -440,10 +440,10 @@ public final class StudyTrackingService extends Service {
     // --------------------------------------------------------------- locks
 
     /**
-     * Giu CPU thuc de cam bien va heartbeat chay khi man hinh tat.
+     * Giữ CPU thức để cảm biến và heartbeat chạy khi màn hình tắt.
      *
-     * <p>Day la khoa **quan trong nhat**: thieu no thi tien trinh bi dong bang
-     * khi man hinh tat va ca tinh nang ngung hoat dong.
+     * <p>Đây là khóa **quan trọng nhất**: thiếu nó thì tiến trình bị đóng băng
+     * khi màn hình tắt và cả tính năng ngừng hoạt động.
      */
     private void acquireCpuLock() {
 
@@ -467,7 +467,7 @@ public final class StudyTrackingService extends Service {
     }
 
     /**
-     * Bat/tat khoa man hinh.
+     * Bật/tắt khóa màn hình.
      *
      * <p>Do not use PROXIMITY_SCREEN_OFF_WAKE_LOCK on any device. Several
      * OEMs freeze sensor callbacks when proximity turns the display off;
@@ -525,12 +525,12 @@ public final class StudyTrackingService extends Service {
         releaseProximityLock();
     }
 
-    /** Dung cho test/chan doan: service nay co dang giu khoa khong. */
+    /** Dùng cho test/chẩn đoán: service này có đang giữ khóa không. */
     boolean holdsCpuLock() {
         return cpuLock != null && cpuLock.isHeld();
     }
 
-    /** Dung cho test: dat lai co "dang chay" giua cac test. */
+    /** Dùng cho test: đặt lại cờ "đang chạy" giữa các test. */
     static void resetRunningForTest(boolean value) {
         running = value;
     }

@@ -1,19 +1,19 @@
 package com.doan.studyy.data.model;
 
 /**
- * Duong nao da dong phien hoc, khop voi {@code StudyClosedReason} cua backend.
+ * Đường nào đã đóng phiên học, khớp với {@code StudyClosedReason} của backend.
  *
- * <p>Ba gia tri nay thay cho viec truoc day cung mot hanh dong cho ra hai ket
- * qua khac nhau (COMPLETED o {@code /end} va CANCELLED o logout).
+ * <p>Ba giá trị này thay cho việc trước đây cùng một hành động cho ra hai kết
+ * quả khác nhau (COMPLETED ở {@code /end} và CANCELLED ở logout).
  */
 public enum StudyClosedReason {
 
-    /** Nguoi dung chu dong bam ket thuc. */
+    /** Người dùng chủ động bấm kết thúc. */
     MANUAL,
 
-    /** Auth service dong khi nguoi dung dang xuat. */
+    /** Auth service đóng khi người dùng đăng xuất. */
     LOGOUT,
 
-    /** Job quet phat hien app da chet (qua han heartbeat). */
+    /** Job quét phát hiện app đã chết (quá hạn heartbeat). */
     STALE
 }

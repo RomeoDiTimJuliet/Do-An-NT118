@@ -15,21 +15,21 @@ import com.doan.studyy.core.base.BaseScreenFragment;
 import com.doan.studyy.databinding.S06CalendarAdjustTimeItemBinding;
 
 /**
- * Man hinh chon gio (module 6).
+ * Màn hình chọn giờ (module 6).
  *
- * <p>Layout goc la ba cot "cuon" (gio / phut / giay) voi so o tren va duoi. Thay
- * vi chi hien thi so tinh, moi cot bam duoc: bam vao so dang chon de mo
- * {@link android.app.TimePickerDialog} cua he dieu hanh, con hai so lan can
- * bam de tang/giam nhanh mot don vi.
+ * <p>Layout gốc là ba cột "cuộn" (giờ / phút / giây) với số ở trên và dưới. Thay
+ * vì chỉ hiển thị số tĩnh, mỗi cột bấm được: bấm vào số đang chọn để mở
+ * {@link android.app.TimePickerDialog} của hệ điều hành, còn hai số lân cận
+ * bấm để tăng/giảm nhanh một đơn vị.
  *
- * <p>Ket qua duoc tra ve man hinh truoc qua
- * {@code previousBackStackEntry.savedStateHandle}, kem theo truong thoi gian
- * ({@link CalendarNavArgs#RESULT_TIME_TARGET}) de man nhan biet day la gio bat
- * dau hay gio ket thuc. Sau khi ghi ket qua thi pop back stack.
+ * <p>Kết quả được trả về màn hình trước qua
+ * {@code previousBackStackEntry.savedStateHandle}, kèm theo trường thời gian
+ * ({@link CalendarNavArgs#RESULT_TIME_TARGET}) để màn nhận biết đây là giờ bắt
+ * đầu hay giờ kết thúc. Sau khi ghi kết quả thì pop back stack.
  */
 public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
 
-    /** Key luu trang thai banh xe khi view bi tao lai (xoay man hinh, doi theme). */
+    /** Key lưu trạng thái bánh xe khi view bị tạo lại (xoay màn hình, đổi theme). */
     private static final String STATE_HOUR = "wheelHour";
     private static final String STATE_MINUTE = "wheelMinute";
     private static final String STATE_SECOND = "wheelSecond";
@@ -77,7 +77,7 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
 
     // ------------------------------------------------------------------- state
 
-    /** Doc lai gio dang chinh khi view bi tao lai; arguments chi la gia tri dau. */
+    /** Đọc lại giờ đang chỉnh khi view bị tạo lại; arguments chỉ là giá trị đầu. */
     private void restoreState() {
         if (handle == null) {
             return;
@@ -145,7 +145,7 @@ public final class CalendarAdjustTimeFragment extends BaseScreenFragment {
     // ---------------------------------------------------------------- result
 
     /**
-     * Ghi gio vua chon vao {@code savedStateHandle} cua man hinh truoc roi lui.
+     * Ghi giờ vừa chọn vào {@code savedStateHandle} của màn hình trước rồi lùi.
      */
     private void deliverResult() {
         NavController navController = NavHostFragment.findNavController(this);

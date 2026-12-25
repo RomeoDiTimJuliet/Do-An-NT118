@@ -19,15 +19,15 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Luoi thang o man "Lap lai": bam vao mot ngay de chon / bo chon ngay cu the.
+ * Lưới tháng ở màn "Lặp lại": bấm vào một ngày để chọn / bỏ chọn ngày cụ thể.
  *
- * <p>Du lieu la tap cac {@link LocalDate} (ngay/thang/nam), nen chon 20/11 khong
- * keo theo cac thu hai khac. Ngay da qua bi lam mo va khong bam duoc.
+ * <p>Dữ liệu là tập các {@link LocalDate} (ngày/tháng/năm), nên chọn 20/11 không
+ * kéo theo các thứ hai khác. Ngày đã qua bị làm mờ và không bấm được.
  */
 public final class CalendarWeekdayMonthAdapter
         extends RecyclerView.Adapter<CalendarWeekdayMonthAdapter.DayHolder> {
 
-    /** Callback khi nguoi dung bam mot ngay. */
+    /** Callback khi người dùng bấm một ngày. */
     public interface OnDateClickListener {
         void onDateClick(@NonNull LocalDate date);
     }
@@ -45,7 +45,7 @@ public final class CalendarWeekdayMonthAdapter
     @Nullable
     private OnDateClickListener listener;
 
-    /** Coi lua chon co hieu luc hay khong (chi khi kieu lap la "tuy chon"). */
+    /** Coi lựa chọn có hiệu lực hay không (chỉ khi kiểu lặp là "tùy chọn"). */
     private boolean highlightEnabled;
 
     public CalendarWeekdayMonthAdapter(
@@ -56,7 +56,7 @@ public final class CalendarWeekdayMonthAdapter
         rebuild(month);
     }
 
-    /** Dung lai luoi cho thang khac. */
+    /** Dùng lại lưới cho tháng khác. */
     public void rebuild(@NonNull YearMonth month) {
         cells.clear();
 
@@ -81,7 +81,7 @@ public final class CalendarWeekdayMonthAdapter
         }
     }
 
-    /** Ve lai khi tap ngay da chon thay doi. */
+    /** Vẽ lại khi tập ngày đã chọn thay đổi. */
     public void refreshSelection() {
         notifyDataSetChanged();
     }

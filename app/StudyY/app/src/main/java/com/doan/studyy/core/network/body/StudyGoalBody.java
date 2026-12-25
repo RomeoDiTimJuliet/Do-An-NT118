@@ -6,7 +6,7 @@ import androidx.annotation.Nullable;
 import com.doan.studyy.data.model.StudyActivityType;
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /study-goals}. */
+/** Body của {@code POST /study-goals}. */
 public final class StudyGoalBody {
 
     @SerializedName("scope")
@@ -52,7 +52,7 @@ public final class StudyGoalBody {
         this.repeatInDay = repeatInDay;
     }
 
-    /** Muc tieu cho mot ngay cu the ({@code yyyy-MM-dd}). */
+    /** Mục tiêu cho một ngày cụ thể ({@code yyyy-MM-dd}). */
     @NonNull
     public static StudyGoalBody daily(
             @NonNull String date,
@@ -64,7 +64,7 @@ public final class StudyGoalBody {
         return new StudyGoalBody("DAILY", date, null, type, targetSeconds, targetCount, repeatInDay);
     }
 
-    /** Muc tieu lap hang tuan theo thu (1 = thu 2 ... 7 = chu nhat). */
+    /** Mục tiêu lặp hàng tuần theo thứ (1 = thứ 2 ... 7 = chủ nhật). */
     @NonNull
     public static StudyGoalBody weekly(
             int weekday,

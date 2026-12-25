@@ -24,98 +24,98 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import java.util.concurrent.Executor;
 
 /**
- * Lay Google ID token bang Credential Manager (Android 4.4+, khong can
- * {@code GoogleSignInClient} cu).
+ * Lấy Google ID token bằng Credential Manager (Android 4.4+, không cần
+ * {@code GoogleSignInClient} cũ).
  *
- * <p>ID token tra ve co {@code aud} = Web Client ID. Backend kiem tra chu ky
- * bang JWKS cua Google va so {@code aud} voi cau hinh
- * {@code app.google.client-id}, nen **bat buoc** truyen dung Web Client ID —
- * dung Client ID dang "Android" se bi tu choi.
+ * <p>ID token trả về có {@code aud} = Web Client ID. Backend kiểm tra chữ ký
+ * bằng JWKS của Google và so {@code aud} với cấu hình
+ * {@code app.google.client-id}, nên <strong>bắt buộc</strong> truyền đúng Web Client ID —
+ * dùng Client ID dạng "Android" sẽ bị từ chối.
  *
- * <p>Day la lop duy nhat cham vao Credential Manager. Ket qua tra ve qua
- * {@link Callback} tren main thread, giong moi callback Android khac.
+ * <p>Đây là lớp duy nhất chạm vào Credential Manager. Kết quả trả về qua
+ * {@link Callback} trên main thread, giống mọi callback Android khác.
  *
- * <h3>Vi sao phai co watchdog</h3>
- * <p>Credential Manager tren Android 14+ **uy thac** viec chon tai khoan cho
- * dich vu cua he dieu hanh. May vivo cai {@code com.vivo.credentialmanager}
- * lam provider mac dinh, va tien trinh do bi he thong kill ngay khi khoi dong
- * ({@code am_kill: ... error during init}). Khi dich vu chet truoc khi tra ket
- * qua, {@code getCredentialAsync} **khong bao gio** goi callback — khong ket
- * qua, khong loi. Neu khong co watchdog thi nut Google bi disable vinh vien va
- * nguoi dung khong nhan duoc bat ky phan hoi nao.
+ * <h2>Vì sao phải có watchdog</h2>
+ * <p>Credential Manager trên Android 14+ <strong>ủy thác</strong> việc chọn tài khoản cho
+ * dịch vụ của hệ điều hành. Máy vivo cài {@code com.vivo.credentialmanager}
+ * làm provider mặc định, và tiến trình đó bị hệ thống kill ngay khi khởi động
+ * ({@code am_kill: ... error during init}). Khi dịch vụ chết trước khi trả kết
+ * quả, {@code getCredentialAsync} <strong>không bao giờ</strong> gọi callback — không kết
+ * quả, không lỗi. Nếu không có watchdog thì nút Google bị disable vĩnh viễn và
+ * người dùng không nhận được bất kỳ phản hồi nào.
  *
- * <p>Watchdog chi bao "provider khong phan hoi" khi **app dang o foreground**:
- * neu bang chon tai khoan that su dang mo thi activity cua app da bi pause, va
- * watchdog chi cho them thay vi bao loi oan.
+ * <p>Watchdog chỉ báo "provider không phản hồi" khi <strong>app đang ở foreground</strong>:
+ * nếu bảng chọn tài khoản thật sự đang mở thì activity của app đã bị pause, và
+ * watchdog chỉ chờ thêm thay vì báo lỗi oan.
  */
 public final class GoogleSignInClient {
 
     private static final String TAG = "GoogleSignIn";
 
     /**
-     * Cho provider toi da bao lau khi app van dang o foreground.
+     * Chờ provider tối đa bao lâu khi app vẫn đang ở foreground.
      *
-     * <p>Bang chon tai khoan that su hien ra trong khoang ~1 giay; 4 giay la
-     * du de loai bo do tre mang va van du ngan de nguoi dung khong phai cho.
+     * <p>Bảng chọn tài khoản thật sự hiện ra trong khoảng ~1 giây; 4 giây là
+     * đủ để loại bỏ độ trễ mạng và vẫn đủ ngắn để người dùng không phải chờ.
      */
     private static final long PROVIDER_TIMEOUT_MILLIS = 4_000L;
 
-    /** Chu ky kiem tra lai trang thai foreground. */
+    /** Chu kỳ kiểm tra lại trạng thái foreground. */
     private static final long PROVIDER_POLL_MILLIS = 1_000L;
 
     /**
-     * Cho them bao lau sau khi bang chon da dong ma chua co ket qua.
+     * Chờ thêm bao lâu sau khi bảng chọn đã đóng mà chưa có kết quả.
      *
-     * <p>Callback cua Credential Manager va su kien activity resume khong den
-     * cung mot luc; 1,5 giay du de khong cat ngang mot ket qua hop le.
+     * <p>Callback của Credential Manager và sự kiện activity resume không đến
+     * cùng một lúc; 1,5 giây đủ để không cắt ngang một kết quả hợp lệ.
      */
     private static final long PROVIDER_CLOSE_GRACE_MILLIS = 1_500L;
 
     /**
-     * Tong thoi gian toi da cho mot lan chon tai khoan.
+     * Tổng thời gian tối đa cho một lần chọn tài khoản.
      *
-     * <p>Provider con song thi activity cua app bi pause, watchdog chi cho
-     * tiep. Con so nay chi de khong cho vo han khi may roi vao trang thai la.
+     * <p>Provider còn sống thì activity của app bị pause, watchdog chỉ chờ
+     * tiếp. Con số này chỉ để không chờ vô hạn khi máy rơi vào trạng thái lạ.
      */
     private static final long PROVIDER_MAX_WAIT_MILLIS = 90_000L;
 
-    /** Ket qua tra ve cho Fragment. */
+    /** Kết quả trả về cho Fragment. */
     public interface Callback {
 
-        /** Co ID token de doi sang phien StudyY. */
+        /** Có ID token để đổi sang phiên StudyY. */
         void onToken(@NonNull String idToken);
 
         /**
-         * Nguoi dung dong bang chon tai khoan. Khong phai loi — khong hien
-         * thong bao do.
+         * Người dùng đóng bảng chọn tài khoản. Không phải lỗi — không hiện
+         * thông báo đỏ.
          */
         void onCancelled();
 
-        /** Loi that: chua cau hinh, may khong co Google Play Services, ... */
+        /** Lỗi thật: chưa cấu hình, máy không có Google Play Services, ... */
         void onError(@NonNull String message);
 
         /**
-         * Credential Manager khong tra ve ket qua nao.
+         * Credential Manager không trả về kết quả nào.
          *
-         * <p>Dau hieu cua provider bi he thong kill (xem javadoc lop). Nguoi
-         * goi nen chuyen sang duong khac — {@link LegacyGoogleSignIn} — thay vi
-         * bao loi.
+         * <p>Dấu hiệu của provider bị hệ thống kill (xem javadoc lớp). Người
+         * gọi nên chuyển sang đường khác — {@link LegacyGoogleSignIn} — thay vì
+         * báo lỗi.
          *
-         * <p>Mac dinh bao loi de lop cu van bien dich va hanh xu an toan.
+         * <p>Mặc định báo lỗi để lớp cũ vẫn biên dịch và hành xử an toàn.
          */
         default void onProviderUnavailable() {
             onError("Không mở được bảng chọn tài khoản Google. Vui lòng thử lại.");
         }
     }
 
-    /** Cach biet app con o foreground (bang chon tai khoan chua mo). */
+    /** Cách biết app còn ở foreground (bảng chọn tài khoản chưa mở). */
     public interface Visibility {
 
-        /** True khi activity cua app dang hien. */
+        /** True khi activity của app đang hiện. */
         boolean isAppVisible();
     }
 
-    /** Executor chay callback: main thread, vi Fragment cap nhat view trong do. */
+    /** Executor chạy callback: main thread, vì Fragment cập nhật view trong đó. */
     private final Executor callbackExecutor;
 
     private final Context appContext;
@@ -127,30 +127,30 @@ public final class GoogleSignInClient {
         this.callbackExecutor = ContextCompat.getMainExecutor(appContext);
     }
 
-    /** True khi da build kem Web Client ID. */
+    /** True khi đã build kèm Web Client ID. */
     public static boolean isConfigured() {
         return Constants.GOOGLE_WEB_CLIENT_ID != null
                 && !Constants.GOOGLE_WEB_CLIENT_ID.trim().isEmpty();
     }
 
     /**
-     * Mo bang chon tai khoan Google.
+     * Mở bảng chọn tài khoản Google.
      *
-     * <p>Goi tu main thread. Callback duoc goi **dung mot lan**, tren main
+     * <p>Gọi từ main thread. Callback được gọi <strong>đúng một lần</strong>, trên main
      * thread.
      *
-     * <p>Khong co thong tin ve foreground: watchdog coi nhu app van hien, phu
-     * hop khi goi tu mot Fragment dang resumed.
+     * <p>Không có thông tin về foreground: watchdog coi như app vẫn hiện, phù
+     * hợp khi gọi từ một Fragment đang resumed.
      */
     public void requestIdToken(@NonNull Callback callback) {
         requestIdToken(callback, () -> true);
     }
 
     /**
-     * Mo bang chon tai khoan Google, co watchdog biet app con hien hay khong.
+     * Mở bảng chọn tài khoản Google, có watchdog biết app còn hiện hay không.
      *
-     * @param visibility dung de phan biet "provider chet" voi "bang chon dang
-     *                   mo" — xem javadoc lop.
+     * @param visibility dùng để phân biệt "provider chết" với "bảng chọn đang
+     *                   mở" — xem javadoc lớp.
      */
     public void requestIdToken(@NonNull Callback callback,
                                @NonNull Visibility visibility) {
@@ -166,8 +166,8 @@ public final class GoogleSignInClient {
     }
 
     /**
-     * Mot lan xin token: gui request, chay watchdog, va dam bao callback chi
-     * ban mot lan.
+     * Một lần xin token: gửi request, chạy watchdog, và đảm bảo callback chỉ
+     * bắn một lần.
      */
     private final class Attempt implements CredentialManagerCallback<
             GetCredentialResponse, GetCredentialException> {
@@ -177,15 +177,15 @@ public final class GoogleSignInClient {
 
         private final long startedAt = System.currentTimeMillis();
 
-        /** Da tra ket qua hay chua; chan callback ban hai lan. */
+        /** Đã trả kết quả hay chưa; chặn callback bắn hai lần. */
         private boolean delivered;
 
-        /** Thoi diem app bi day xuong background; 0 = chua tung. */
+        /** Thời điểm app bị đẩy xuống background; 0 = chưa từng. */
         private long hiddenAt;
 
         /**
-         * Thoi diem bat dau cho phep ket luan "bang chon da dong ma khong tra
-         * ket qua"; 0 = chua len lich.
+         * Thời điểm bắt đầu cho phép kết luận "bảng chọn đã đóng mà không trả
+         * kết quả"; 0 = chưa lên lịch.
          */
         private long closeGraceFrom;
 
@@ -198,10 +198,10 @@ public final class GoogleSignInClient {
 
             CredentialManager manager = CredentialManager.create(appContext);
 
-            // "Sign in with Google": bang chon tai khoan day du cua Google
-            // (moi tai khoan tren may + "Them tai khoan khac"), giong nut
-            // "Tiep tuc voi Google" cua cac app lon. Khac GetGoogleIdOption, no
-            // khong phu thuoc vao viec tai khoan da tung cap quyen cho app.
+            // "Sign in with Google": bảng chọn tài khoản đầy đủ của Google
+            // (mọi tài khoản trên máy + "Thêm tài khoản khác"), giống nút
+            // "Tiếp tục với Google" của các app lớn. Khác GetGoogleIdOption, nó
+            // không phụ thuộc vào việc tài khoản đã từng cấp quyền cho app.
             GetSignInWithGoogleOption option = new GetSignInWithGoogleOption.Builder(
                     Constants.GOOGLE_WEB_CLIENT_ID).build();
 
@@ -221,24 +221,24 @@ public final class GoogleSignInClient {
         }
 
         /**
-         * Theo doi ba tinh huong, moi tinh huong co han rieng:
+         * Theo dõi ba tình huống, mỗi tình huống có hạn riêng:
          *
          * <ol>
-         *   <li>Bang chon **khong bao gio mo**: sau {@link #PROVIDER_TIMEOUT_MILLIS}
-         *       van con o foreground — chuyen sang Google Sign-In cu ngay.</li>
-         *   <li>Bang chon **mo roi dong ma khong tra ket qua**: app bi day
-         *       xuong background roi quay lai foreground. Day la ca cua vivo:
-         *       `com.vivo.credentialmanager` bi kill ngay sau khi khoi dong nen
-         *       activity cua no hien ra roi bien mat, khong co callback nao.
-         *       Chi cho them {@link #PROVIDER_CLOSE_GRACE_MILLIS} de bat mot
-         *       ket qua ve muon, roi chuyen sang duong du phong.</li>
-         *   <li>Bang chon dang mo that va nguoi dung dang chon: chi cat sau
+         *   <li>Bảng chọn <strong>không bao giờ mở</strong>: sau {@link #PROVIDER_TIMEOUT_MILLIS}
+         *       vẫn còn ở foreground — chuyển sang Google Sign-In cũ ngay.</li>
+         *   <li>Bảng chọn <strong>mở rồi đóng mà không trả kết quả</strong>: app bị đẩy
+         *       xuống background rồi quay lại foreground. Đây là ca của vivo:
+         *       {@code com.vivo.credentialmanager} bị kill ngay sau khi khởi động nên
+         *       activity của nó hiện ra rồi biến mất, không có callback nào.
+         *       Chỉ chờ thêm {@link #PROVIDER_CLOSE_GRACE_MILLIS} để bắt một
+         *       kết quả về muộn, rồi chuyển sang đường dự phòng.</li>
+         *   <li>Bảng chọn đang mở thật và người dùng đang chọn: chỉ cắt sau
          *       {@link #PROVIDER_MAX_WAIT_MILLIS}.</li>
          * </ol>
          *
-         * <p>Truoc day tinh huong 2 cung bi xu ly nhu tinh huong 3 (cho 90
-         * giay), nen tren vivo nguoi dung bam "Dang nhap voi Google" va khong
-         * thay gi xay ra suot hon mot phut.
+         * <p>Trước đây tình huống 2 cũng bị xử lý như tình huống 3 (chờ 90
+         * giây), nên trên vivo người dùng bấm "Đăng nhập với Google" và không
+         * thấy gì xảy ra suốt hơn một phút.
          */
         private final Runnable watchdog = new Runnable() {
             @Override
@@ -257,8 +257,8 @@ public final class GoogleSignInClient {
                         hiddenAt = now;
                     }
                 } else if (hiddenAt != 0 && closeGraceFrom == 0) {
-                    // Vua quay lai foreground ma chua co ket qua: bang chon da
-                    // dong. Cho mot nhip ngan cho callback ve muon.
+                    // Vừa quay lại foreground mà chưa có kết quả: bảng chọn đã
+                    // đóng. Chờ một nhịp ngắn cho callback về muộn.
                     closeGraceFrom = now;
                 }
 
@@ -347,8 +347,8 @@ public final class GoogleSignInClient {
             callback.onToken(idToken);
 
         } catch (RuntimeException e) {
-            // createFrom nem IllegalArgumentException khi payload khong dung
-            // dinh dang. Log lai de con dau vet khi debug.
+            // createFrom ném IllegalArgumentException khi payload không đúng
+            // định dạng. Log lại để còn dấu vết khi debug.
             Log.w(TAG, "khong doc duoc GoogleIdTokenCredential", e);
             callback.onError("Không đọc được thông tin tài khoản Google.");
         }
@@ -365,18 +365,18 @@ public final class GoogleSignInClient {
         }
 
         if (e instanceof NoCredentialException) {
-            // Khong duoc ket luan ngay la may khong co tai khoan Google.
+            // Không được kết luận ngay là máy không có tài khoản Google.
             //
-            // Tren mot so may vivo/OriginOS, Credential Manager uy thac cho
-            // provider OEM. Provider co the tra NoCredentialException du tai
-            // khoan Google van ton tai va Google Play Services van san sang.
-            // Neu hien thong bao ngay tai day, nguoi dung se khong bao gio
-            // duoc chuyen sang man chon account quen thuoc cua Google.
+            // Trên một số máy vivo/OriginOS, Credential Manager ủy thác cho
+            // provider OEM. Provider có thể trả NoCredentialException dù tài
+            // khoản Google vẫn tồn tại và Google Play Services vẫn sẵn sàng.
+            // Nếu hiện thông báo ngay tại đây, người dùng sẽ không bao giờ
+            // được chuyển sang màn chọn account quen thuộc của Google.
             //
-            // Bao cho LoginFragment dung duong Google Sign-In cu. Duong nay
-            // noi truc tiep voi Google Play Services va se tu mo account
-            // picker; neu GMS thuc su thieu/loi, callback legacy se tra ma
-            // status cu the (1, 2, 10...) de hien thong bao dung.
+            // Báo cho LoginFragment dùng đường Google Sign-In cũ. Đường này
+            // nói trực tiếp với Google Play Services và sẽ tự mở account
+            // picker; nếu GMS thực sự thiếu/lỗi, callback legacy sẽ trả mã
+            // status cụ thể (1, 2, 10...) để hiện thông báo đúng.
             callback.onProviderUnavailable();
             return;
         }

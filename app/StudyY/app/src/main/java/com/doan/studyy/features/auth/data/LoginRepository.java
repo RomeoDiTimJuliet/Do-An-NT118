@@ -18,7 +18,7 @@ public class LoginRepository extends BaseRepository {
      * {@code identifier} có thể là số điện thoại hoặc email — backend tự phân
      * giải, nên màn hình đăng nhập chỉ cần một ô nhập.
      *
-     * <p>Nếu đúng tài khoản & mật khẩu, {@link AuthRepository} tự lưu
+     * <p>Nếu đúng tài khoản &amp; mật khẩu, {@link AuthRepository} tự lưu
      * accessToken/refreshToken vào SessionManager.
      */
     @NonNull

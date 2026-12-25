@@ -52,7 +52,7 @@ def main():
     print(f"+ {SOURCE}  {VIEW} -> {TARGET}")
     print(f"tong route cua {SOURCE}: {len(spec['routes'])}")
 
-    # Bat clickable cho <include> trong layout home
+    # Bật clickable cho <include> trong layout home
     path = os.path.join(LAYOUT_DIR, "s02_home_fragment.xml")
     s = io.open(path, encoding="utf-8", errors="replace").read()
 

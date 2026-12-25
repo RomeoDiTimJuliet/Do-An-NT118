@@ -8,17 +8,17 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 /**
- * Thong ke thoi gian hoc, khop voi {@code StudyStatisticsResponse} cua backend.
+ * Thống kê thời gian học, khớp với {@code StudyStatisticsResponse} của backend.
  *
- * <h3>Vi sao khong tu tinh tu danh sach phien</h3>
- * <p>App khong co endpoint liet ke toan bo phien, va ke ca co thi cung khong
- * nen tu cong: mot phien bat dau 23:50 phai chia cho hai ngay theo mui gio
- * nguoi dung, con {@code totalActiveSeconds} chi la mot con so. Server da cat
- * san theo {@code zone} va tra ve dung nhung gi man hinh can.
+ * <h3>Vì sao không tự tính từ danh sách phiên</h3>
+ * <p>App không có endpoint liệt kê toàn bộ phiên, và kể cả có thì cũng không
+ * nên tự cộng: một phiên bắt đầu 23:50 phải chia cho hai ngày theo múi giờ
+ * người dùng, còn {@code totalActiveSeconds} chỉ là một con số. Server đã cắt
+ * sẵn theo {@code zone} và trả về đúng những gì màn hình cần.
  *
- * <h3>Don vi</h3>
- * <p>Moi truong {@code ...Seconds} la giay. Khong co truong nao la chuoi da
- * dinh dang — dinh dang la viec cua tang UI, va tieng Viet co dau khong nen di
+ * <h3>Đơn vị</h3>
+ * <p>Mọi trường {@code ...Seconds} là giây. Không có trường nào là chuỗi đã
+ * định dạng — định dạng là việc của tầng UI, và tiếng Việt có dấu không nên đi
  * qua JSON.
  */
 public final class StudyStatistics {
@@ -227,25 +227,25 @@ public final class StudyStatistics {
         return zone;
     }
 
-    /** Thang duoc thong ke, dang {@code yyyy-MM}. */
+    /** Tháng được thống kê, dạng {@code yyyy-MM}. */
     @Nullable
     public String getMonth() {
         return month;
     }
 
-    /** 24 phan tu: giay hoc trong thang rơi vao tung gio 0..23. Khong bao gio null. */
+    /** 24 phần tử: giây học trong tháng rơi vào từng giờ 0..23. Không bao giờ null. */
     @NonNull
     public long[] getMonthHourSeconds() {
         return toArray(monthHourSeconds, 24);
     }
 
-    /** 7 phan tu: giay hoc moi ngay, tu 6 ngay truoc den hom nay. Khong bao gio null. */
+    /** 7 phần tử: giây học mỗi ngày, từ 6 ngày trước đến hôm nay. Không bao giờ null. */
     @NonNull
     public long[] getLast7DaysSeconds() {
         return toArray(last7DaysSeconds, 7);
     }
 
-    /** Trung binh giay hoc moi ngay trong 7 ngay gan nhat. */
+    /** Trung bình giây học mỗi ngày trong 7 ngày gần nhất. */
     public long getLast7DaysAverageSeconds() {
         long total = 0L;
         for (long value : getLast7DaysSeconds()) {
@@ -267,12 +267,12 @@ public final class StudyStatistics {
     }
 
     /**
-     * Trung binh giay hoc moi ngay trong thang.
+     * Trung bình giây học mỗi ngày trong tháng.
      *
-     * <p>Tinh o client thay vi doc them mot truong: server da tra ca tu so
-     * ({@code monthTotalSeconds}) lan mau so ({@code monthElapsedDays}), nen
-     * mot phep chia khong the lech. Khi chua troi qua ngay nao thi tra 0 de
-     * tranh chia cho 0.
+     * <p>Tính ở client thay vì đọc thêm một trường: server đã trả cả tử số
+     * ({@code monthTotalSeconds}) lẫn mẫu số ({@code monthElapsedDays}), nên
+     * một phép chia không thể lệch. Khi chưa trôi qua ngày nào thì trả 0 để
+     * tránh chia cho 0.
      */
     public long getWeeklyAverageSeconds() {
         if (monthElapsedDays <= 0) {
@@ -288,7 +288,7 @@ public final class StudyStatistics {
         return Math.round((double) monthTotalSeconds / monthElapsedDays);
     }
 
-    /** True khi nguoi dung chua hoc gi trong thang — UI hien "chưa có dữ liệu". */
+    /** True khi người dùng chưa học gì trong tháng — UI hiện "chưa có dữ liệu". */
     public boolean isEmpty() {
         return monthTotalSeconds <= 0L;
     }

@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code PATCH /tests/{id}/questions/{qid}} ({@code UpdateQuestionRequest}). */
+/** Body của {@code PATCH /tests/{id}/questions/{qid}} ({@code UpdateQuestionRequest}). */
 public final class UpdateQuestionBody {
 
     @SerializedName("content")

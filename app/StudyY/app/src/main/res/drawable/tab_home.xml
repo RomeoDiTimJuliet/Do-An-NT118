@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icon tab Trang chu. Mau lay tu tint dat luc chay (ScreenNavigator):
-     #8794A9 khi khong chon, #6158EF khi dang chon — do tren anh Figma
-     422_2507.png / 422_1251.png. De mau trung tinh o day de tint an toan. -->
+<!-- Icon tab Trang chủ. Màu lấy từ tint đặt lúc chạy (ScreenNavigator):
+     #8794A9 khi không chọn, #6158EF khi đang chọn — đo trên ảnh Figma
+     422_2507.png / 422_1251.png. Để màu trung tính ở đây để tint an toàn. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"

@@ -71,7 +71,7 @@ public final class TotalTimeFragment extends StatisticsFragment {
             binding.tvStatisticsOutsideTime.setText(time);
         });
 
-        // Loi khi tai so lieu: hien Toast thay vi de "--" vo nghia tren man hinh.
+        // Lỗi khi tải số liệu: hiện Toast thay vì để "--" vô nghĩa trên màn hình.
         totalTimeViewModel.getError().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
                 Toast.makeText(
@@ -83,7 +83,7 @@ public final class TotalTimeFragment extends StatisticsFragment {
             }
         });
 
-        // So lieu that tu server; truoc day sau o nay la chuoi mau.
+        // Số liệu thật từ server; trước đây sáu ô này là chuỗi mẫu.
         totalTimeViewModel.load();
     }
 

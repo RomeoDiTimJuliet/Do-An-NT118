@@ -40,10 +40,10 @@ MODULES = {
 }
 
 # ---------------------------------------------------------------------------
-# Man hinh: (spec_id, layout, module, ten hien thi)
+# Màn hình: (spec_id, layout, module, tên hiển thị)
 #
-# Chi liet ke man hinh THAT SU dieu huong duoc (page). Cac layout item/dialog
-# khong nam trong danh sach nay.
+# Chỉ liệt kê màn hình THẬT SỰ điều hướng được (page). Các layout item/dialog
+# không nằm trong danh sách này.
 # ---------------------------------------------------------------------------
 SCREENS = [
     # ---- 3. Flashcard -----------------------------------------------------
@@ -103,8 +103,8 @@ SCREENS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Route: view id -> spec id dich. Chi khai bao nut co y nghia dieu huong that.
-# Nut chua co man hinh dich se do BaseScreenFragment bo qua (khong gan listener).
+# Route: view id -> spec id đích. Chỉ khai báo nút có ý nghĩa điều hướng thật.
+# Nút chưa có màn hình đích sẽ do BaseScreenFragment bỏ qua (không gắn listener).
 # ---------------------------------------------------------------------------
 ROUTES = {
     "cl_flashcard_lib_root": [
@@ -205,8 +205,8 @@ ROUTES = {
     ],
 }
 
-# Man hinh co them route tu Home (khong nam trong file nay vi home da duoc
-# viet tay). Ghi de o day de ro rang:
+# Màn hình có thêm route từ Home (không nằm trong file này vì home đã được
+# viết tay). Ghi đè ở đây để rõ ràng:
 EXTRA_ROUTES_ON_EXISTING = {
     "cl_home_root": [
         ("btn_home_avatar", "sv_auth_profile_root"),
@@ -243,7 +243,7 @@ EXTRA_ROUTES_ON_EXISTING = {
     ],
 }
 
-# Man hinh da co Fragment viet tay -> khong sinh class moi
+# Màn hình đã có Fragment viết tay -> không sinh class mới
 EXISTING_CLASS = {
     "cl_home_root": "com.doan.studyy.features.home.ui.HomeFragment",
     "cl_home_view_all_root": "com.doan.studyy.features.home.ui.AllFragment",
@@ -297,7 +297,7 @@ def main():
     print(f"\n{len(generated)} fragment se sinh, "
           f"{len(SCREENS) - len(generated)} da co san")
 
-    # ---- kiem tra moi layout ton tai
+    # ---- kiểm tra mọi layout tồn tại
     print("\n=== kiem tra layout")
     missing = []
     for sid, lay, mod, label in SCREENS:
@@ -305,7 +305,7 @@ def main():
             missing.append(lay)
     print("  thieu:", missing if missing else "khong")
 
-    # ---- kiem tra id goc cua layout co trung voi spec id
+    # ---- kiểm tra id gốc của layout có trùng với spec id
     print("=== kiem tra id goc")
     bad = []
     for sid, lay, mod, label in SCREENS:
@@ -365,7 +365,7 @@ public final class {g["cls"]} extends BaseScreenFragment {{
     for g in generated:
         by_graph.setdefault(g["graph"], (g["gfile"], []))[1].append(g)
 
-    # them man hinh viet tay vao graph cua no
+    # thêm màn hình viết tay vào graph của nó
     MANUAL = {
         "cl_home_root": ("home_nav", "home_nav.xml", 2, "Trang chủ"),
         "cl_home_view_all_root": ("home_nav", "home_nav.xml", 2, "Tất cả tính năng"),

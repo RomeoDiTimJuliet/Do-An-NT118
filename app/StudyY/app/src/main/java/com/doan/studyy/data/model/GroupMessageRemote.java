@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Tin nhan nhom, khop {@code MessageView}. */
+/** Tin nhắn nhóm, khớp {@code MessageView}. */
 public final class GroupMessageRemote {
 
     @SerializedName("id")
@@ -30,7 +30,7 @@ public final class GroupMessageRemote {
     @SerializedName("senderUserId")
     private long senderUserId;
 
-    /** Da bi nguoi gui thu hoi: noi dung rong, khong con tep. */
+    /** Đã bị người gửi thu hồi: nội dung rỗng, không còn tệp. */
     @SerializedName("deleted")
     private boolean deleted;
 

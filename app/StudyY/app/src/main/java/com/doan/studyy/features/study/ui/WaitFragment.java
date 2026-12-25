@@ -15,11 +15,11 @@ import com.doan.studyy.features.study.sensor.StudySensorCoordinator;
 import com.doan.studyy.features.study.viewmodel.WaitViewModel;
 
 /**
- * Man hinh 2/5: cho nguoi dung che phan tren dien thoai de bat dau.
+ * Màn hình 2/5: chờ người dùng che phần trên điện thoại để bắt đầu.
  *
- * <p>Cam bien do {@code StudyTrackingService} giu — xem {@link StudyFragment}.
- * Man hinh nay chi: dam bao co phien {@code WAITING}, va roi sang man hinh
- * tuong ung khi server bao trang thai da doi.
+ * <p>Cảm biến do {@code StudyTrackingService} giữ — xem {@link StudyFragment}.
+ * Màn hình này chỉ: đảm bảo có phiên {@code WAITING}, và rồi sang màn hình
+ * tương ứng khi server báo trạng thái đã đổi.
  */
 public final class WaitFragment extends StudyFragment {
 
@@ -36,8 +36,8 @@ public final class WaitFragment extends StudyFragment {
         binding = S08StudyoutWaitFragmentBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(WaitViewModel.class);
 
-        // Dam bao co phien WAITING: neu vao thang man hinh nay (back, hoac mo
-        // lai app) thi van phai co phien de goi face-down.
+        // Đảm bảo có phiên WAITING: nếu vào thẳng màn hình này (back, hoặc mở
+        // lại app) thì vẫn phải có phiên để gọi face-down.
         viewModel.prepare();
 
         observeSession();
@@ -71,15 +71,15 @@ public final class WaitFragment extends StudyFragment {
             return R.id.cl_studyout_studying_root;
         }
         if (status == StudySessionStatus.PAUSED) {
-            // Da hoc duoc mot doan roi nhac may len: man hinh tam dung moi la
-            // dung cho, khong phai man hinh "chuan bi".
+            // Đã học được một đoạn rồi nhấc máy lên: màn hình tạm dừng mới là
+            // đúng chỗ, không phải màn hình "chuẩn bị".
             return R.id.cl_studyout_pause_root;
         }
         if (status == StudySessionStatus.COMPLETED
                 || status == StudySessionStatus.CANCELLED) {
             return R.id.cl_studyout_summary_root;
         }
-        // WAITING: o lai cho nguoi dung che cam bien.
+        // WAITING: ở lại chờ người dùng che cảm biến.
         return 0;
     }
 }

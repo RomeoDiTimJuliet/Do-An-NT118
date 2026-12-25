@@ -428,7 +428,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Button 0: Vao phong goi (chi hien khi da tham gia nhom) -->
+        <!-- Button 0: Vào phòng gọi (chỉ hiện khi đã tham gia nhóm) -->
         <TextView
             android:id="@+id/btn_group_call"
             android:layout_width="match_parent"

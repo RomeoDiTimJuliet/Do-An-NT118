@@ -1,47 +1,47 @@
 package com.doan.studyy.features.calendar.ui;
 
 /**
- * Ten key dung khi truyen du lieu giua cac man hinh trong module 6.
+ * Tên key dùng khi truyền dữ liệu giữa các màn hình trong module 6.
  *
- * <p>Gom mot cho de khong go sai chuoi o Fragment gui va Fragment nhan. Cac key
- * "result" duoc dat vao {@code savedStateHandle} cua
- * {@code previousBackStackEntry} — man hinh dich khong can biet nguoi goi la ai,
- * va ket qua khong bi mat khi man hinh bi tao lai.
+ * <p>Gom một chỗ để không gõ sai chuỗi ở Fragment gửi và Fragment nhận. Các key
+ * "result" được đặt vào {@code savedStateHandle} của
+ * {@code previousBackStackEntry} — màn hình đích không cần biết người gọi là ai,
+ * và kết quả không bị mất khi màn hình bị tạo lại.
  */
 final class CalendarNavArgs {
 
     // ------------------------------------------------------------ arguments
 
-    /** Id su kien can dieu chinh (String). */
+    /** Id sự kiện cần điều chỉnh (String). */
     static final String ARG_EVENT_ID = "eventId";
 
-    /** Ngay nguoi dung dang chon o man lich, epoch day (long); -1 = hom nay. */
+    /** Ngày người dùng đang chọn ở màn lịch, epoch day (long); -1 = hôm nay. */
     static final String ARG_DAY_EPOCH = "dayEpochDay";
 
-    /** Truong thoi gian dang duoc chon: {@link #TIME_TARGET_START} / {@link #TIME_TARGET_END}. */
+    /** Trường thời gian đang được chọn: {@link #TIME_TARGET_START} / {@link #TIME_TARGET_END}. */
     static final String ARG_TIME_TARGET = "timeTarget";
 
-    /** Gia tri ban dau cua bang chon gio (int). */
+    /** Giá trị ban đầu của bảng chọn giờ (int). */
     static final String ARG_HOUR = "hour";
     static final String ARG_MINUTE = "minute";
     static final String ARG_SECOND = "second";
 
-    /** Kieu lap hien tai: ten enum {@link #RECURRENCE_NONE}... (String). */
+    /** Kiểu lặp hiện tại: tên enum {@link #RECURRENCE_NONE}... (String). */
     static final String ARG_RECURRENCE = "recurrenceMode";
 
-    /** Cac thu dang chon cho kieu tuy chon (int[], 1..7). */
+    /** Các thứ đang chọn cho kiểu tùy chọn (int[], 1..7). */
     static final String ARG_WEEKDAYS = "weekdays";
 
-    /** Cac ngay cu the da chon cho kieu tuy chon (long[], epoch day). */
+    /** Các ngày cụ thể đã chọn cho kiểu tùy chọn (long[], epoch day). */
     static final String ARG_CUSTOM_DATES = "customDates";
 
-    /** Ngay bat dau cua chuoi lap (hang ngay / hang tuan), epoch day (long). */
+    /** Ngày bắt đầu của chuỗi lặp (hàng ngày / hàng tuần), epoch day (long). */
     static final String ARG_START_EPOCH = "startEpochDay";
 
-    /** Ngay ket thuc cua chuoi lap, epoch day (long); {@link #NO_DATE} = khong ket thuc. */
+    /** Ngày kết thúc của chuỗi lặp, epoch day (long); {@link #NO_DATE} = không kết thúc. */
     static final String ARG_END_EPOCH = "endEpochDay";
 
-    /** Gia tri "chua co ngay" cho cac key epoch day. */
+    /** Giá trị "chưa có ngày" cho các key epoch day. */
     static final long NO_DATE = Long.MIN_VALUE;
 
     static final String TIME_TARGET_START = "start";
@@ -49,28 +49,28 @@ final class CalendarNavArgs {
 
     // --------------------------------------------------------------- results
 
-    /** Gio/phut/giay nguoi dung vua chon o man chon gio (int). */
+    /** Giờ/phút/giây người dùng vừa chọn ở màn chọn giờ (int). */
     static final String RESULT_HOUR = "pickedHour";
     static final String RESULT_MINUTE = "pickedMinute";
     static final String RESULT_SECOND = "pickedSecond";
 
-    /** Truong thoi gian ma ket qua gio ap dung vao (String). */
+    /** Trường thời gian mà kết quả giờ áp dụng vào (String). */
     static final String RESULT_TIME_TARGET = "pickedTimeTarget";
 
-    /** Kieu lap nguoi dung vua chon o man lap lai (String). */
+    /** Kiểu lặp người dùng vừa chọn ở màn lặp lại (String). */
     static final String RESULT_RECURRENCE = "pickedRecurrence";
 
-    /** Cac thu nguoi dung vua chon (int[]). */
+    /** Các thứ người dùng vừa chọn (int[]). */
     static final String RESULT_WEEKDAYS = "pickedWeekdays";
 
-    /** Cac ngay cu the nguoi dung vua chon (long[], epoch day). */
+    /** Các ngày cụ thể người dùng vừa chọn (long[], epoch day). */
     static final String RESULT_CUSTOM_DATES = "pickedCustomDates";
 
-    /** Ngay bat dau / ket thuc chuoi lap nguoi dung vua chon (long, {@link #NO_DATE} = khong co). */
+    /** Ngày bắt đầu / kết thúc chuỗi lặp người dùng vừa chọn (long, {@link #NO_DATE} = không có). */
     static final String RESULT_REPEAT_START = "pickedRepeatStart";
     static final String RESULT_REPEAT_END = "pickedRepeatEnd";
 
-    /** Dat true o man tao/sua de man lich biet can doc lai du lieu (Boolean). */
+    /** Đặt true ở màn tạo/sửa để màn lịch biết cần đọc lại dữ liệu (Boolean). */
     static final String RESULT_RELOAD = "calendarReload";
 
     private CalendarNavArgs() {

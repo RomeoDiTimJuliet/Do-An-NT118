@@ -21,16 +21,16 @@ import com.doan.studyy.data.model.TotpSetup;
 import com.doan.studyy.features.auth.viewmodel.GoogleOnboardingViewModel;
 
 /**
- * Hoan tat tai khoan Google moi: gan so dien thoai roi kich hoat TOTP.
+ * Hoàn tất tài khoản Google mới: gắn số điện thoại rồi kích hoạt TOTP.
  *
- * <p>Man hinh dung chung cho hai buoc, an/hien hai nhom view theo
- * {@link GoogleOnboardingViewModel.Step}. Nhan {@code idToken} tu Bundle (do
- * {@code LoginFragment} truyen sang) de khong phai mo bang chon tai khoan lan
- * nua — nguoi dung vua chon xong.
+ * <p>Màn hình dùng chung cho hai bước, ẩn/hiện hai nhóm view theo
+ * {@link GoogleOnboardingViewModel.Step}. Nhận {@code idToken} từ Bundle (do
+ * {@code LoginFragment} truyền sang) để không phải mở bảng chọn tài khoản lần
+ * nữa — người dùng vừa chọn xong.
  */
 public final class GoogleOnboardingFragment extends AuthFragment {
 
-    /** Khoa Bundle chua Google ID token, do LoginFragment truyen sang. */
+    /** Khóa Bundle chứa Google ID token, do LoginFragment truyền sang. */
     public static final String ARG_ID_TOKEN = "arg_google_id_token";
 
     private S01AuthGoogleOnboardingFragmentBinding binding;
@@ -57,9 +57,9 @@ public final class GoogleOnboardingFragment extends AuthFragment {
 
         binding.btnGoogleTotpConfirm.setOnClickListener(v -> submitTotpCode());
 
-        // Chi goi buoc 1 mot lan. Xoay man hinh se tao lai Fragment nhung
-        // ViewModel con giu state, nen khong goi lai (tranh ton them mot lan
-        // xac minh token va co the lam hong linkToken dang dung).
+        // Chỉ gọi bước 1 một lần. Xoay màn hình sẽ tạo lại Fragment nhưng
+        // ViewModel còn giữ state, nên không gọi lại (tránh tốn thêm một lần
+        // xác minh token và có thể làm hỏng linkToken đang dùng).
         if (savedInstanceState == null && viewModel.getStep().getValue()
                 == GoogleOnboardingViewModel.Step.LOADING) {
 
@@ -130,8 +130,8 @@ public final class GoogleOnboardingFragment extends AuthFragment {
 
             viewModel.applyLoginResult(result);
 
-            // Tai khoan da co SDT nhung chua TOTP: khong con QR nao duoc luu,
-            // phai xin lai tu server.
+            // Tài khoản đã có SĐT nhưng chưa TOTP: không còn QR nào được lưu,
+            // phải xin lại từ server.
             if (result.needsTotpConfirm()) {
                 viewModel.resumeTotp();
             }
@@ -198,8 +198,8 @@ public final class GoogleOnboardingFragment extends AuthFragment {
 
         binding.ivGoogleTotpQr.setContent(totp.getOtpauthUri());
 
-        // Hien secret de nhap tay khi camera khong quet duoc. Nhom 4 ky tu cho
-        // de doc.
+        // Hiện secret để nhập tay khi camera không quét được. Nhóm 4 ký tự cho
+        // dễ đọc.
         binding.tvGoogleTotpSecret.setText(totp.getFormattedSecret());
     }
 
@@ -216,7 +216,7 @@ public final class GoogleOnboardingFragment extends AuthFragment {
 
         hidePhoneError();
 
-        // Backend tu lay ten tu Google; de null de khong ghi de.
+        // Backend tự lấy tên từ Google; để null để không ghi đè.
         viewModel.linkPhone(phone, null, null);
     }
 
@@ -254,7 +254,7 @@ public final class GoogleOnboardingFragment extends AuthFragment {
                 ? "Đã xảy ra lỗi. Vui lòng thử lại."
                 : message;
 
-        // Loi o buoc nao thi hien o buoc do; dang o TOTP thi hien o o ma.
+        // Lỗi ở bước nào thì hiện ở bước đó; đang ở TOTP thì hiện ở ô mã.
         if (viewModel.getStep().getValue() == GoogleOnboardingViewModel.Step.TOTP) {
             showTotpError(text);
         } else if (viewModel.getStep().getValue() == GoogleOnboardingViewModel.Step.PHONE) {

@@ -41,15 +41,15 @@ import java.time.YearMonth;
 import java.util.List;
 
 /**
- * Man hinh lich chinh (module 6): luoi thang + danh sach su kien cua ngay dang chon.
+ * Màn hình lịch chính (module 6): lưới tháng + danh sách sự kiện của ngày đang chọn.
  *
- * <p>Du lieu doc tu {@link com.doan.studyy.features.calendar.data.CalendarRepository}
- * qua {@link CalendarViewModel}; khong con layout tinh tu Figma.
+ * <p>Dữ liệu đọc từ {@link com.doan.studyy.features.calendar.data.CalendarRepository}
+ * qua {@link CalendarViewModel}; không còn layout tĩnh từ Figma.
  *
- * <p>Man hinh nay duoc tao lai moi lan quay ve tu man tao/sua (xem
- * {@code goBackToCalendar()}), nen khong can co che reload phuc tap. Co che
- * {@code calendarReload} trong arguments van duoc doc de phong truong hop man
- * hinh duoc giu lai trong back stack.
+ * <p>Màn hình này được tạo lại mỗi lần quay về từ màn tạo/sửa (xem
+ * {@code goBackToCalendar()}), nên không cần cơ chế reload phức tạp. Cơ chế
+ * {@code calendarReload} trong arguments vẫn được đọc đề phòng trường hợp màn
+ * hình được giữ lại trong back stack.
  */
 public final class CalendarEventsFragment extends BaseScreenFragment {
 
@@ -59,7 +59,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     private final CalendarDayAdapter dayAdapter = new CalendarDayAdapter();
     private final CalendarEventAdapter eventAdapter = new CalendarEventAdapter();
 
-    /** Chi hoi quyen mot lan moi lan chay app, de khong lam phien khi quay lai man hinh. */
+    /** Chỉ hỏi quyền một lần mỗi lần chạy app, để không làm phiền khi quay lại màn hình. */
     private static boolean permissionAsked;
     private boolean enableDeviceSyncAfterPermission;
 
@@ -80,7 +80,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
                         syncDeviceCalendar();
                     });
 
-    /** Gioi han file .ics doc vao; lich ca nhan khong can lon hon. */
+    /** Giới hạn file .ics đọc vào; lịch cá nhân không cần lớn hơn. */
     private static final int MAX_ICS_BYTES = 2 * 1024 * 1024;
 
     private final ActivityResultLauncher<String> exportLauncher =
@@ -96,7 +96,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     public CalendarEventsFragment() {
     }
 
-    /** Xuat toan bo lich trong app ra file .ics do nguoi dung chon noi luu. */
+    /** Xuất toàn bộ lịch trong app ra file .ics do người dùng chọn nơi lưu. */
     private void setupExportImport() {
         binding.btnCalendarExport.setOnClickListener(v -> {
             if (CalendarRepository.get(requireContext()).getAll().isEmpty()) {
@@ -179,7 +179,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
         }, "ics-import").start();
     }
 
-    /** Doc file thanh chuoi UTF-8; null khi loi hoac file qua lon. */
+    /** Đọc file thành chuỗi UTF-8; null khi lỗi hoặc file quá lớn. */
     @Nullable
     private static String readText(
             @NonNull android.content.Context context, @NonNull android.net.Uri uri) {
@@ -229,8 +229,8 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     public void onResume() {
         super.onResume();
 
-        // Quay lai tu man tao/sua/xoa: doc lai su kien. Du lieu nam tren may nen
-        // doc lai rat re, khong can co che thong bao phuc tap.
+        // Quay lại từ màn tạo/sửa/xóa: đọc lại sự kiện. Dữ liệu nằm trên máy nên
+        // đọc lại rất rẻ, không cần cơ chế thông báo phức tạp.
         refreshSources();
         consumeReloadFlag();
 
@@ -240,7 +240,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
         }
     }
 
-    /** Giai thich vi sao can quyen lich truoc khi hien hop thoai he thong. */
+    /** Giải thích vì sao cần quyền lịch trước khi hiện hộp thoại hệ thống. */
     private void explainThenRequestPermission() {
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.dlg_calendar_permission_title)
@@ -254,13 +254,13 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
                 .show();
     }
 
-    /** Cong tat gui lich may len tai khoan: mac dinh tat, bat can xac nhan. */
+    /** Công tắc gửi lịch máy lên tài khoản: mặc định tắt, bật cần xác nhận. */
     private void setupSyncSwitch() {
         setSyncSwitch(CalendarRepository.get(requireContext()).isDeviceSyncEnabled());
         binding.swCalendarSyncDevice.setOnCheckedChangeListener(syncListener);
     }
 
-    /** Dat trang thai cong tat ma khong kich hoat {@link #syncListener}. */
+    /** Đặt trạng thái công tắc mà không kích hoạt {@link #syncListener}. */
     private void setSyncSwitch(boolean checked) {
         if (binding == null) {
             return;
@@ -286,7 +286,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             return;
         }
 
-        // Chua dong y thi tra cong tat ve vi tri cu, khong gui gi len server.
+        // Chưa đồng ý thì trả công tắc về vị trí cũ, không gửi gì lên server.
         setSyncSwitch(false);
 
         new AlertDialog.Builder(requireContext())
@@ -313,7 +313,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
         refreshSources();
     }
 
-    /** Doc lich thiet bi, gop vao kho cuc bo roi ve lai man hinh. */
+    /** Đọc lịch thiết bị, gộp vào kho cục bộ rồi về lại màn hình. */
     private void syncDeviceCalendar() {
         if (!isAdded()) {
             return;
@@ -383,16 +383,16 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     }
 
     /**
-     * Nut quay lai va nut tao su kien.
+     * Nút quay lại và nút tạo sự kiện.
      *
-     * <p>Ghi de listener do {@code BaseScreenFragment} gan tu
-     * {@code screen_registry.json}: route tinh khong mang duoc ngay dang chon,
-     * nen phai tu di kem {@code dayEpochDay}.
+     * <p>Ghi đè listener do {@code BaseScreenFragment} gắn từ
+     * {@code screen_registry.json}: route tĩnh không mang được ngày đang chọn,
+     * nên phải tự đi kèm {@code dayEpochDay}.
      */
     private void setupBackAndCreate(@NonNull NavController navController) {
         binding.btnBack.setOnClickListener(v -> {
-            // Man lich co the duoc mo tu trang chu (pop la dung) hoac la man hinh
-            // goc cua graph (pop khong con gi) — khi do di ve trang chu.
+            // Màn lịch có thể được mở từ trang chủ (pop là đúng) hoặc là màn hình
+            // gốc của graph (pop không còn gì) — khi đó đi về trang chủ.
             if (!navController.popBackStack()) {
                 NavRoutes.navigate(navController, R.id.cl_home_root);
             }
@@ -430,11 +430,11 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     }
 
     /**
-     * Day trang thai thang/ngay/su kien sang luoi.
+     * Đẩy trạng thái tháng/ngày/sự kiện sang lưới.
      *
-     * <p>Ba LiveData thay doi doc lap (doi thang, chon ngay, them su kien) nen
-     * moi lan mot trong so chung doi lai ve lai ca luoi tu du lieu hien tai;
-     * adapter khong tu ghep trang thai.
+     * <p>Ba LiveData thay đổi độc lập (đổi tháng, chọn ngày, thêm sự kiện) nên
+     * mỗi lần một trong số chúng đổi lại vẽ lại cả lưới từ dữ liệu hiện tại;
+     * adapter không tự ghép trạng thái.
      */
     private void submitGrid() {
         YearMonth month = viewModel.getMonth().getValue();
@@ -463,9 +463,9 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             return;
         }
 
-        // Dung so thang thay vi ten thang lay tu ICU: tieng Viet cua ICU la
-        // "thang 11" nen ghep voi chu "Thang" trong string se bi lap
-        // ("Thang Thang 11"). So thang on dinh tren moi phien ban Android.
+        // Dùng số tháng thay vì tên tháng lấy từ ICU: tiếng Việt của ICU là
+        // "tháng 11" nên ghép với chữ "Tháng" trong string sẽ bị lặp
+        // ("Tháng Tháng 11"). Số tháng ổn định trên mọi phiên bản Android.
         String label = getString(
                 R.string.tv_calendar_month_title_format,
                 month.getMonthValue(),
@@ -487,8 +487,8 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             return;
         }
 
-        // Hom nay: "Hien chua co su kien nao"; ngay khac: "Ngay nay chua co su
-        // kien" — nguoi dung biet ngay do trong du lieu chu khong phai app loi.
+        // Hôm nay: "Hiện chưa có sự kiện nào"; ngày khác: "Ngày này chưa có sự
+        // kiện" — người dùng biết ngày đó trống dữ liệu chứ không phải app lỗi.
         LocalDate selected = viewModel.getSelectedDayValue();
         boolean isToday = selected == null || selected.equals(LocalDate.now());
         binding.tvCalendarEmptyEvents.setText(isToday
@@ -498,7 +498,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
 
     // ---------------------------------------------------------------- routing
 
-    /** Mo man dieu chinh voi id cua su kien duoc bam. */
+    /** Mở màn điều chỉnh với id của sự kiện được bấm. */
     private void openAdjustScreen(
             @NonNull NavController navController,
             @NonNull CalendarEvent event
@@ -515,8 +515,8 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
     }
 
     /**
-     * Doc co {@code calendarReload} do man tao/sua dat vao {@code savedStateHandle}
-     * cua chinh man hinh nay. Chi la luoi an toan: {@link #onResume()} da refresh.
+     * Đọc cờ {@code calendarReload} do màn tạo/sửa đặt vào {@code savedStateHandle}
+     * của chính màn hình này. Chỉ là lưới an toàn: {@link #onResume()} đã refresh.
      */
     private void consumeReloadFlag() {
         NavController navController = NavHostFragment.findNavController(this);

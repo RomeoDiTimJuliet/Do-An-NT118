@@ -9,15 +9,15 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 
 /**
- * Logic thuan cho su kien lap, khong phu thuoc Android / {@code SharedPreferences}.
+ * Logic thuần cho sự kiện lặp, không phụ thuộc Android / {@code SharedPreferences}.
  *
- * <p>Tach ra khoi {@link CalendarRepository} de unit test JVM chay duoc: phan
- * con lai cua repository chi doc/ghi JSON, con "su kien nay co roi vao ngay kia
- * khong" la ham thuan tinh o day.
+ * <p>Tách ra khỏi {@link CalendarRepository} để unit test JVM chạy được: phần
+ * còn lại của repository chỉ đọc/ghi JSON, còn "sự kiện này có rơi vào ngày kia
+ * không" là hàm thuần tính ở đây.
  *
- * <p>Quy uoc thu: 1 = thu 2 ... 7 = chu nhat, khop voi
- * {@link DayOfWeek#getValue()} cua {@code java.time} (khac {@code Calendar} cu
- * co chu nhat = 1).
+ * <p>Quy ước thứ: 1 = thứ 2 ... 7 = chủ nhật, khớp với
+ * {@link DayOfWeek#getValue()} của {@code java.time} (khác {@code Calendar} cũ
+ * có chủ nhật = 1).
  */
 public final class CalendarRecurrence {
 
@@ -26,7 +26,7 @@ public final class CalendarRecurrence {
     }
 
     /**
-     * Ngay (theo mui gio he thong) cua mot moc epoch milliseconds.
+     * Ngày (theo múi giờ hệ thống) của một mốc epoch milliseconds.
      */
     @NonNull
     public static LocalDate dateOf(long millis) {
@@ -36,7 +36,7 @@ public final class CalendarRecurrence {
     }
 
     /**
-     * Ngay cua {@code millis} theo mot mui gio cu the (dung trong test).
+     * Ngày của {@code millis} theo một múi giờ cụ thể (dùng trong test).
      */
     @NonNull
     public static LocalDate dateOf(long millis, @NonNull ZoneId zone) {
@@ -44,14 +44,14 @@ public final class CalendarRecurrence {
     }
 
     /**
-     * Su kien co dien ra trong {@code day} khong.
+     * Sự kiện có diễn ra trong {@code day} không.
      *
-     * <p>Khong bao gio tra {@code true} cho ngay truoc ngay bat dau: nguoi dung
-     * dat lich tu hom nay thi khong duoc thay no o cac ngay da qua.
+     * <p>Không bao giờ trả {@code true} cho ngày trước ngày bắt đầu: người dùng
+     * đặt lịch từ hôm nay thì không được thấy nó ở các ngày đã qua.
      *
-     * @param event       su kien goc (chi doc)
-     * @param day         ngay dang xet
-     * @param startDate   ngay bat dau cua su kien (theo cung mui gio voi {@code day})
+     * @param event       sự kiện gốc (chỉ đọc)
+     * @param day         ngày đang xét
+     * @param startDate   ngày bắt đầu của sự kiện (theo cùng múi giờ với {@code day})
      */
     public static boolean occursOn(
             @NonNull CalendarEvent event,
@@ -59,7 +59,7 @@ public final class CalendarRecurrence {
             @NonNull LocalDate startDate
     ) {
 
-        // Chuoi lap da ket thuc: tu ngay sau ngay cuoi tro di khong con xuat hien.
+        // Chuỗi lặp đã kết thúc: từ ngày sau ngày cuối trở đi không còn xuất hiện.
         LocalDate until = event.getRepeatUntil();
         if (until != null && event.isRecurring() && day.isAfter(until)) {
             return false;
@@ -68,7 +68,7 @@ public final class CalendarRecurrence {
         if (event.getRecurrence() == CalendarEvent.Recurrence.CUSTOM) {
             java.util.List<LocalDate> dates = event.getCustomDates();
             if (!dates.isEmpty()) {
-                // Ngay cu the do nguoi dung chon: chi dung cac ngay do.
+                // Ngày cụ thể do người dùng chọn: chỉ dùng các ngày đó.
                 return dates.contains(day);
             }
         }
@@ -84,8 +84,8 @@ public final class CalendarRecurrence {
             case WEEKLY: {
                 java.util.List<Integer> weekdays = event.getWeekdays();
                 if (weekdays.isEmpty()) {
-                    // Su kien cu / lich may khong co danh sach thu: cung thu
-                    // trong tuan voi ngay bat dau.
+                    // Sự kiện cũ / lịch máy không có danh sách thứ: cùng thứ
+                    // trong tuần với ngày bắt đầu.
                     return day.getDayOfWeek() == startDate.getDayOfWeek();
                 }
                 return weekdays.contains(day.getDayOfWeek().getValue());
@@ -94,9 +94,9 @@ public final class CalendarRecurrence {
             case CUSTOM: {
                 java.util.List<Integer> weekdays = event.getWeekdays();
                 if (weekdays.isEmpty()) {
-                    // Nguoi dung chon "tuy chon" nhung khong tick thu nao: coi
-                    // nhu su kien chi dien ra dung ngay bat dau, thay vi bien
-                    // mat khoi lich ma khong co thong bao.
+                    // Người dùng chọn "tùy chọn" nhưng không tick thứ nào: coi
+                    // như sự kiện chỉ diễn ra đúng ngày bắt đầu, thay vì biến
+                    // mất khỏi lịch mà không có thông báo.
                     return day.isEqual(startDate);
                 }
                 return weekdays.contains(day.getDayOfWeek().getValue());
@@ -109,11 +109,11 @@ public final class CalendarRecurrence {
     }
 
     /**
-     * Ban sao cua {@code event} da doi sang {@code day} nhung giu nguyen gio
-     * trong ngay va do dai.
+     * Bản sao của {@code event} đã đổi sang {@code day} nhưng giữ nguyên giờ
+     * trong ngày và độ dài.
      *
-     * <p>Nho vay mot su kien lap "9:00-10:00" hien thi dung 9:00-10:00 o moi
-     * ngay no xay ra, va bam vao ban sao van mo dung su kien goc (cung id).
+     * <p>Nhờ vậy một sự kiện lặp "9:00-10:00" hiển thị đúng 9:00-10:00 ở mỗi
+     * ngày nó xảy ra, và bấm vào bản sao vẫn mở đúng sự kiện gốc (cùng id).
      */
     @NonNull
     public static CalendarEvent copyOn(
@@ -135,9 +135,9 @@ public final class CalendarRecurrence {
         long startOfNextDay = day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli();
         long dayLength = startOfNextDay - startOfDay;
 
-        // Cong gio vao nua dem cua ngay dich; neu gio ket thuc nho hon gio bat
-        // dau thi su kien vat qua nua dem (vi du 23:00-01:00), nen cong them
-        // mot ngay cho moc ket thuc.
+        // Cộng giờ vào nửa đêm của ngày đích; nếu giờ kết thúc nhỏ hơn giờ bắt
+        // đầu thì sự kiện vắt qua nửa đêm (ví dụ 23:00-01:00), nên cộng thêm
+        // một ngày cho mốc kết thúc.
         long start = startOfDay + startTime.toNanoOfDay() / 1_000_000L;
         long end = startOfDay + endTime.toNanoOfDay() / 1_000_000L;
         if (end < start) {
@@ -150,11 +150,11 @@ public final class CalendarRecurrence {
     }
 
     /**
-     * Ngay dau tien tu {@code from} (tinh ca {@code from}) roi vao mot trong cac
-     * thu da chon; {@code from} neu danh sach thu rong.
+     * Ngày đầu tiên từ {@code from} (tính cả {@code from}) rơi vào một trong các
+     * thứ đã chọn; {@code from} nếu danh sách thứ rỗng.
      *
-     * <p>Ngay bat dau luu cua su kien lap theo tuan phai la mot lan dien ra that
-     * (lich may coi DTSTART la lan dau), nen man hinh luu dung ham nay.
+     * <p>Ngày bắt đầu lưu của sự kiện lặp theo tuần phải là một lần diễn ra thật
+     * (lịch máy coi DTSTART là lần đầu), nên màn hình lưu dùng hàm này.
      */
     @NonNull
     public static LocalDate firstWeeklyDay(
@@ -174,20 +174,20 @@ public final class CalendarRecurrence {
     }
 
     /**
-     * Thu (1..7) cua mot ngay, dung quy uoc cua {@link CalendarEvent#getWeekdays()}.
+     * Thứ (1..7) của một ngày, đúng quy ước của {@link CalendarEvent#getWeekdays()}.
      */
     public static int weekdayValue(@NonNull LocalDate day) {
         return day.getDayOfWeek().getValue();
     }
 
     /**
-     * Thu cua mot moc thoi gian, theo mui gio he thong.
+     * Thứ của một mốc thời gian, theo múi giờ hệ thống.
      */
     public static int weekdayValueOf(long millis) {
         return weekdayValue(dateOf(millis));
     }
 
-    /** True khi danh sach thu co chua {@code day}. */
+    /** True khi danh sách thứ có chứa {@code day}. */
     public static boolean weekdaysContain(
             @Nullable java.util.List<Integer> weekdays,
             @NonNull LocalDate day

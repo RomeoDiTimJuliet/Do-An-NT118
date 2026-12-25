@@ -17,16 +17,16 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Trang thai man hinh lich chinh: thang dang xem, ngay dang chon va su kien cua
- * ngay do.
+ * Trạng thái màn hình lịch chính: tháng đang xem, ngày đang chọn và sự kiện của
+ * ngày đó.
  *
- * <p>ViewModel chi giu du lieu da tinh san (LiveData) de Fragment chi viec ve;
- * phep tinh "su kien nao roi vao ngay nao" nam trong
- * {@link com.doan.studyy.features.calendar.data.CalendarRecurrence} va duoc
- * {@link CalendarRepository} goi, nen o day khong lap lai logic do.
+ * <p>ViewModel chỉ giữ dữ liệu đã tính sẵn (LiveData) để Fragment chỉ việc vẽ;
+ * phép tính "sự kiện nào rơi vào ngày nào" nằm trong
+ * {@link com.doan.studyy.features.calendar.data.CalendarRecurrence} và được
+ * {@link CalendarRepository} gọi, nên ở đây không lặp lại logic đó.
  *
- * <p>Ke thua {@link AndroidViewModel} de tu lay {@code Application} lam
- * {@code Context} cho repository — khong giu tham chieu Activity.
+ * <p>Kế thừa {@link AndroidViewModel} để tự lấy {@code Application} làm
+ * {@code Context} cho repository — không giữ tham chiếu Activity.
  */
 public final class CalendarViewModel extends AndroidViewModel {
 
@@ -69,7 +69,7 @@ public final class CalendarViewModel extends AndroidViewModel {
         return markedDays;
     }
 
-    /** Chon mot ngay trong luoi; doi thang neu ngay do khac thang dang xem. */
+    /** Chọn một ngày trong lưới; đổi tháng nếu ngày đó khác tháng đang xem. */
     public void selectDay(@NonNull LocalDate day) {
         YearMonth target = YearMonth.from(day);
         if (!target.equals(month.getValue())) {
@@ -79,12 +79,12 @@ public final class CalendarViewModel extends AndroidViewModel {
         refresh();
     }
 
-    /** Chuyen sang thang truoc, giu ngay duoc chon trong pham vi thang moi. */
+    /** Chuyển sang tháng trước, giữ ngày được chọn trong phạm vi tháng mới. */
     public void previousMonth() {
         shiftMonth(-1);
     }
 
-    /** Chuyen sang thang sau. */
+    /** Chuyển sang tháng sau. */
     public void nextMonth() {
         shiftMonth(1);
     }
@@ -94,8 +94,8 @@ public final class CalendarViewModel extends AndroidViewModel {
         YearMonth target = (current == null ? YearMonth.now() : current).plusMonths(delta);
         month.setValue(target);
 
-        // Ngay duoc chon phai nam trong thang dang xem, neu khong danh sach su
-        // kien se noi ve mot ngay khong con tren luoi.
+        // Ngày được chọn phải nằm trong tháng đang xem, nếu không danh sách sự
+        // kiện sẽ nói về một ngày không còn trên lưới.
         LocalDate selected = selectedDay.getValue();
         int day = selected == null ? 1 : Math.min(selected.getDayOfMonth(), target.lengthOfMonth());
         selectedDay.setValue(target.atDay(day));
@@ -103,7 +103,7 @@ public final class CalendarViewModel extends AndroidViewModel {
         refresh();
     }
 
-    /** Doc lai tu repository (sau khi tao/sua/xoa o man khac). */
+    /** Đọc lại từ repository (sau khi tạo/sửa/xóa ở màn khác). */
     public void refresh() {
         LocalDate day = selectedDay.getValue();
         YearMonth currentMonth = month.getValue();
@@ -124,7 +124,7 @@ public final class CalendarViewModel extends AndroidViewModel {
         }
     }
 
-    /** Ngay dang chon, null neu chua khoi tao (dung trong Fragment). */
+    /** Ngày đang chọn, null nếu chưa khởi tạo (dùng trong Fragment). */
     @Nullable
     public LocalDate getSelectedDayValue() {
         return selectedDay.getValue();

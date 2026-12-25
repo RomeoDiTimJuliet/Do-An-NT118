@@ -30,9 +30,9 @@ REGISTRY = os.path.join(MAIN, "assets", "screen_registry.json")
 
 WRITE = "--write" in sys.argv
 
-# Cac man hinh DA co code that: khong dong toi android:text cua chung.
-#   - home / auth / study / statistics: co ViewModel goi API that
-#   - calendar: agent dang lam, dung du lieu that tu SharedPreferences
+# Các màn hình ĐÃ có code thật: không động tới android:text của chúng.
+#   - home / auth / study / statistics: có ViewModel gọi API thật
+#   - calendar: agent đang làm, dùng dữ liệu thật từ SharedPreferences
 REAL_PREFIXES = ("s01_", "s02_", "s06_", "s08_", "s10_")
 
 
@@ -58,7 +58,7 @@ def fill(path):
     s = io.open(path, encoding="utf-8", errors="replace").read()
     filled = [0]
 
-    # Khong xu ly trong comment (co the chua chuoi giong the that)
+    # Không xử lý trong comment (có thể chứa chuỗi giống thẻ thật)
     def repl(m):
         tag = m.group(0)
         t = re.search(r'android:text="([^"]*)"', tag)
@@ -67,7 +67,7 @@ def fill(path):
             return tag
         if not tl.group(1).strip():
             return tag
-        # Gia tri tu tools:text da dung dinh dang XML nen chep nguyen van.
+        # Giá trị từ tools:text đã đúng định dạng XML nên chép nguyên văn.
         filled[0] += 1
         return tag.replace('android:text=""', 'android:text="' + tl.group(1) + '"', 1)
 

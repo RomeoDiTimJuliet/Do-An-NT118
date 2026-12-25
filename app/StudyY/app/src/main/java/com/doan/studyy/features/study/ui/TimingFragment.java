@@ -23,29 +23,29 @@ import com.doan.studyy.databinding.S08StudyoutTimingFragmentBinding;
 import com.doan.studyy.features.study.viewmodel.TimingViewModel;
 
 /**
- * Man hinh 1/5: giai thich cach ghi nhan thoi gian.
+ * Màn hình 1/5: giải thích cách ghi nhận thời gian.
  *
- * <p>Nut "Bắt đầu học ngoài app" tao phien {@code OUTSIDE_STUDY} o trang thai
- * {@code WAITING} (chua tinh giay nao) roi sang man hinh cho up may.
+ * <p>Nút "Bắt đầu học ngoài app" tạo phiên {@code OUTSIDE_STUDY} ở trạng thái
+ * {@code WAITING} (chưa tính giây nào) rồi sang màn hình chờ úp máy.
  */
 public final class TimingFragment extends StudyFragment {
 
-    /** Da hien hop thoai giai thich quyen thong bao hay chua. */
+    /** Đã hiện hộp thoại giải thích quyền thông báo hay chưa. */
     private static final String KEY_NOTIF_ASKED = "pref_notif_permission_asked";
 
     private S08StudyoutTimingFragmentBinding binding;
     private TimingViewModel viewModel;
 
     /**
-     * Xin quyen hien thong bao.
+     * Xin quyền hiện thông báo.
      *
-     * <p>Phien hoc ngoai app chay trong mot foreground service. Tren Android
-     * 13+, khong co quyen nay thi thong bao cua service bi an: nguoi dung
-     * khong biet phien dang chay va khong co duong nao de dung no ngoai viec
-     * mo lai app.
+     * <p>Phiên học ngoài app chạy trong một foreground service. Trên Android
+     * 13+, không có quyền này thì thông báo của service bị ẩn: người dùng
+     * không biết phiên đang chạy và không có đường nào để dừng nó ngoài việc
+     * mở lại app.
      *
-     * <p>Xin luc vao man hinh nay chu khong luc bam nut, de hop thoai khong
-     * chen ngang dung luc phien vua bat dau.
+     * <p>Xin lúc vào màn hình này chứ không lúc bấm nút, để hộp thoại không
+     * chen ngang đúng lúc phiên vừa bắt đầu.
      */
     @Nullable
     private ActivityResultLauncher<String> notificationPermissionLauncher;
@@ -60,7 +60,7 @@ public final class TimingFragment extends StudyFragment {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             notificationPermissionLauncher = registerForActivityResult(
                     new ActivityResultContracts.RequestPermission(),
-                    // Tu choi cung khong sao: service van chay, chi an thong bao.
+                    // Từ chối cũng không sao: service vẫn chạy, chỉ ẩn thông báo.
                     granted -> { }
             );
         }
@@ -73,14 +73,14 @@ public final class TimingFragment extends StudyFragment {
         binding = S08StudyoutTimingFragmentBinding.bind(view);
         viewModel = new ViewModelProvider(this).get(TimingViewModel.class);
 
-        // Quan sat tu day de service theo doi duoc bat ngay khi phien vua tao
-        // (nguoi dung sap che cam bien), khong phai doi sang man hinh sau.
+        // Quan sát từ đây để service theo dõi được bật ngay khi phiên vừa tạo
+        // (người dùng sắp che cảm biến), không phải đợi sang màn hình sau.
         observeSession();
 
         requestNotificationPermissionIfNeeded();
 
-        // Ghi de listener cua ScreenRegistry: van phai dieu huong sang man
-        // hinh cho up may, nhung dong thoi tao phien o server.
+        // Ghi đè listener của ScreenRegistry: vẫn phải điều hướng sang màn
+        // hình chờ úp máy, nhưng đồng thời tạo phiên ở server.
         binding.btnStudyoutStart.setOnClickListener(v -> {
             viewModel.startOutsideStudy();
             goTo(R.id.cl_studyout_root);
@@ -110,19 +110,19 @@ public final class TimingFragment extends StudyFragment {
             return;
         }
 
-        // Xin quyen mot cach tuong minh: hop thoai giai thich ly do truoc, roi
-        // moi den hop thoai cua he dieu hanh.
+        // Xin quyền một cách tường minh: hộp thoại giải thích lý do trước, rồi
+        // mới đến hộp thoại của hệ điều hành.
         //
-        // Xin ngam (goi thang launcher) tung lam nguoi dung thay mot hop thoai
-        // quyen khong ro ly do, va neu ho tu choi thi khong bao gio duoc nhac
-        // lai. Chi hoi mot lan cho moi lan cai dat de khong lam phien.
+        // Xin ngầm (gọi thẳng launcher) từng làm người dùng thấy một hộp thoại
+        // quyền không rõ lý do, và nếu họ từ chối thì không bao giờ được nhắc
+        // lại. Chỉ hỏi một lần cho mỗi lần cài đặt để không làm phiền.
         SharedPreferences prefs = requireContext()
                 .getSharedPreferences(Constants.PREF_NAME, Context.MODE_PRIVATE);
 
         boolean asked = prefs.getBoolean(KEY_NOTIF_ASKED, false);
 
         if (asked) {
-            // Da hoi truoc do: chi xin lai khi nguoi dung chua tu choi han.
+            // Đã hỏi trước đó: chỉ xin lại khi người dùng chưa từ chối hẳn.
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
             return;
         }

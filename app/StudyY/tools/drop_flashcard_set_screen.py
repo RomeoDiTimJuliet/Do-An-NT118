@@ -42,7 +42,7 @@ def main():
 
     print(f"registry: {before} -> {len(data)} spec (xoa {removed})")
 
-    # Xoa moi route tro toi spec vua xoa (khong de lai dich chet)
+    # Xóa mọi route trỏ tới spec vừa xóa (không để lại đích chết)
     dangling = 0
     ids = {s["id"] for s in data}
     for s in data:
@@ -57,7 +57,7 @@ def main():
 
     print(f"bo {dangling} route tro toi dich khong con")
 
-    # Xoa fragment trong nav graph
+    # Xóa fragment trong nav graph
     nav = io.open(NAV, encoding="utf-8", errors="replace").read()
     pattern = re.compile(
         r"\n\s*<fragment\s*\n\s*android:id=\"@\+id/" + re.escape(SPEC_ID)

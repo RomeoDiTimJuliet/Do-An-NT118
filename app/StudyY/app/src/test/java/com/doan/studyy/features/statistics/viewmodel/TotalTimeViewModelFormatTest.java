@@ -5,11 +5,11 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Test;
 
 /**
- * Khoa cach hien so giay tren man "Tong thoi gian hoc".
+ * Khóa cách hiện số giây trên màn "Tổng thời gian học".
  *
- * <p>Diem de sai nhat: 0 giay. {@code DurationFormat.shortDuration(0)} tra
- * "duới 1 phút" — dung cho dong ho dang chay, nhung sai o day: nguoi dung moi
- * chua hoc gi ma thay "duới 1 phút" se tuong minh da hoc duoc mot chut.
+ * <p>Điểm dễ sai nhất: 0 giây. {@code DurationFormat.shortDuration(0)} trả
+ * "duới 1 phút" — dùng cho đồng hồ đang chạy, nhưng sai ở đây: người dùng mới
+ * chưa học gì mà thấy "duới 1 phút" sẽ tưởng mình đã học được một chút.
  */
 public class TotalTimeViewModelFormatTest {
 
@@ -20,7 +20,7 @@ public class TotalTimeViewModelFormatTest {
 
     @Test
     public void negativeSecondsShowsPlaceholder() {
-        // Du lieu am chi den tu bug; hien "--" con hon hien so vo nghia.
+        // Dữ liệu âm chỉ đến từ bug; hiện "--" còn hơn hiện số vô nghĩa.
         assertEquals("--", TotalTimeViewModel.format(-30L));
     }
 

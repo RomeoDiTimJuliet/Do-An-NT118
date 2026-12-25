@@ -17,11 +17,11 @@ import java.io.IOException;
 import java.io.InputStream;
 
 /**
- * Thu nho va nen anh nguoi dung chon thanh JPEG de gui len server.
+ * Thu nhỏ và nén ảnh người dùng chọn thành JPEG để gửi lên server.
  *
- * <p>Server nhan toi da 1 MB moi anh; o day nen xuong duoi {@link #MAX_BYTES}
- * va ha canh dai nhat xuong {@link #MAX_SIDE} px. Anh trong suot (PNG) duoc ve
- * len nen trang, anh chup bang may duoc xoay theo EXIF.
+ * <p>Server nhận tối đa 1 MB mỗi ảnh; ở đây nén xuống dưới {@link #MAX_BYTES}
+ * và hạ cạnh dài nhất xuống {@link #MAX_SIDE} px. Ảnh trong suốt (PNG) được vẽ
+ * lên nền trắng, ảnh chụp bằng máy được xoay theo EXIF.
  */
 public final class ImageCompressor {
 
@@ -35,8 +35,8 @@ public final class ImageCompressor {
     }
 
     /**
-     * He so thu nho khi doc anh (luy thua cua 2) sao cho canh dai nhat sau khi
-     * doc van {@code >= maxSide}; phan con lai duoc thu nho chinh xac sau.
+     * Hệ số thu nhỏ khi đọc ảnh (lũy thừa của 2) sao cho cạnh dài nhất sau khi
+     * đọc vẫn {@code >= maxSide}; phần còn lại được thu nhỏ chính xác sau.
      */
     static int sampleSize(int width, int height, int maxSide) {
         int size = 1;
@@ -47,7 +47,7 @@ public final class ImageCompressor {
         return size;
     }
 
-    /** JPEG da nen, hoac null khi khong doc duoc anh hoac khong nen du nho. */
+    /** JPEG đã nén, hoặc null khi không đọc được ảnh hoặc không nén đủ nhỏ. */
     @Nullable
     public static byte[] compress(@NonNull ContentResolver resolver, @NonNull Uri uri) {
         try {
@@ -84,8 +84,8 @@ public final class ImageCompressor {
     }
 
     /**
-     * Doc anh de hien thi/cat (thu nho canh dai nhat xuong {@link #MAX_SIDE}, xoay theo EXIF),
-     * chua nen. Null khi khong doc duoc.
+     * Đọc ảnh để hiển thị/cắt (thu nhỏ cạnh dài nhất xuống {@link #MAX_SIDE}, xoay theo EXIF),
+     * chưa nén. Null khi không đọc được.
      */
     @Nullable
     public static Bitmap decode(@NonNull ContentResolver resolver, @NonNull Uri uri) {
@@ -130,7 +130,7 @@ public final class ImageCompressor {
         }
     }
 
-    /** Nen mot bitmap da co san (vi du anh vua cat) thanh JPEG; null khi khong nen du nho. */
+    /** Nén một bitmap đã có sẵn (ví dụ ảnh vừa cắt) thành JPEG; null khi không nén đủ nhỏ. */
     @Nullable
     public static byte[] compress(@NonNull Bitmap bitmap) {
         try {

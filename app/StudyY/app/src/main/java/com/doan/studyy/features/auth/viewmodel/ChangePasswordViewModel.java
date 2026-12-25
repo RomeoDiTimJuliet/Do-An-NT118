@@ -12,7 +12,7 @@ import com.doan.studyy.features.auth.data.ProfileRepository;
 /**
  * Màn "Đổi mật khẩu".
  *
- * <p>Hai che do, quyet dinh boi {@link User#hasPassword()}:
+ * <p>Hai chế độ, quyết định bởi {@link User#hasPassword()}:
  * <ul>
  *   <li><b>Đổi mật khẩu</b>: tài khoản đã có mật khẩu, bắt buộc nhập mật khẩu
  *       hiện tại. Sai mật khẩu hiện tại thì backend trả 400 — đúng như mong đợi,
@@ -22,7 +22,7 @@ import com.doan.studyy.features.auth.data.ProfileRepository;
  *       hẳn trường), backend hiểu là lần đặt đầu tiên.</li>
  * </ul>
  *
- * <p>Thành công thì backend thu hồi **mọi phiên** — người dùng phải đăng nhập
+ * <p>Thành công thì backend thu hồi <strong>mọi phiên</strong> — người dùng phải đăng nhập
  * lại. Vì vậy {@link com.doan.studyy.features.auth.data.ProfileRepository}
  * xoá token cục bộ ngay trong chuỗi gọi, không phải chờ Fragment làm.
  */
@@ -36,14 +36,14 @@ public final class ChangePasswordViewModel extends AuthViewModel {
 
     private final ProfileRepository repository = new ProfileRepository();
 
-    /** Tai khoan hien tai; null khi chua tai xong. */
+    /** Tài khoản hiện tại; null khi chưa tải xong. */
     private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
 
     private final MutableLiveData<Resource<User>> loadState = new MutableLiveData<>();
 
     private final MutableLiveData<Resource<Void>> submitState = new MutableLiveData<>();
 
-    /** Loi kiem tra phia client, hien ngay duoi o mat khau. */
+    /** Lỗi kiểm tra phía client, hiện ngay dưới ô mật khẩu. */
     private final MutableLiveData<Integer> localError = new MutableLiveData<>();
 
     @NonNull
@@ -61,19 +61,19 @@ public final class ChangePasswordViewModel extends AuthViewModel {
         return submitState;
     }
 
-    /** Resource string cua loi client; null khi khong co. */
+    /** Resource string của lỗi client; null khi không có. */
     @NonNull
     public LiveData<Integer> getLocalError() {
         return localError;
     }
 
-    /** True khi tai khoan da co mat khau (phai nhap mat khau hien tai). */
+    /** True khi tài khoản đã có mật khẩu (phải nhập mật khẩu hiện tại). */
     public boolean requiresCurrentPassword() {
         User user = userLiveData.getValue();
         return user == null || user.hasPassword();
     }
 
-    /** Tai ho so de biet tai khoan da co mat khau chua. */
+    /** Tải hồ sơ để biết tài khoản đã có mật khẩu chưa. */
     public void load() {
         if (userLiveData.getValue() != null) {
             return;
@@ -85,7 +85,7 @@ public final class ChangePasswordViewModel extends AuthViewModel {
         }), loadState);
     }
 
-    /** Xoa loi client khi nguoi dung bat dau go lai. */
+    /** Xóa lỗi client khi người dùng bắt đầu gõ lại. */
     public void clearLocalError() {
         if (localError.getValue() != null) {
             localError.setValue(null);
@@ -93,10 +93,10 @@ public final class ChangePasswordViewModel extends AuthViewModel {
     }
 
     /**
-     * Kiem tra va gui yeu cau doi mat khau.
+     * Kiểm tra và gửi yêu cầu đổi mật khẩu.
      *
-     * <p>Kiem tra phia client chi de bao loi ngay, khong thay the kiem tra cua
-     * backend: quy tac do dai va "khac mat khau cu" van do server quyet dinh.
+     * <p>Kiểm tra phía client chỉ để báo lỗi ngay, không thay thế kiểm tra của
+     * backend: quy tắc độ dài và "khác mật khẩu cũ" vẫn do server quyết định.
      */
     public void submit(
             @Nullable String currentPassword,
@@ -116,8 +116,8 @@ public final class ChangePasswordViewModel extends AuthViewModel {
 
         String current = requiresCurrentPassword() ? currentPassword : null;
 
-        // Tai khoan Google chua co mat khau phai kem ma TOTP; tai khoan da co
-        // mat khau thi da xac thuc bang mat khau hien tai.
+        // Tài khoản Google chưa có mật khẩu phải kèm mã TOTP; tài khoản đã có
+        // mật khẩu thì đã xác thực bằng mật khẩu hiện tại.
         String totp = requiresCurrentPassword() || totpCode == null ? null : totpCode.trim();
 
         execute(repository.changePassword(newPassword, confirmPassword, current, totp),
@@ -125,7 +125,7 @@ public final class ChangePasswordViewModel extends AuthViewModel {
     }
 
     /**
-     * Tra ve resource string cua loi dau tien, hoac null neu hop le.
+     * Trả về resource string của lỗi đầu tiên, hoặc null nếu hợp lệ.
      */
     @Nullable
     private Integer validate(
@@ -139,13 +139,13 @@ public final class ChangePasswordViewModel extends AuthViewModel {
     }
 
     /**
-     * Quy tac kiem tra phia client, tach rieng de test duoc khong can Android.
+     * Quy tắc kiểm tra phía client, tách riêng để test được không cần Android.
      *
-     * <p>Chi de bao loi ngay khi nguoi dung bam Luu. Quy tac that van o backend:
-     * server moi biet mat khau cu dung hay khong, va moi kiem tra do manh cua
-     * mat khau (neu sau nay doi chinh sach, app khong phai phat hanh lai).
+     * <p>Chỉ để báo lỗi ngay khi người dùng bấm Lưu. Quy tắc thật vẫn ở backend:
+     * server mới biết mật khẩu cũ đúng hay không, và mới kiểm tra độ mạnh của
+     * mật khẩu (nếu sau này đổi chính sách, app không phải phát hành lại).
      *
-     * @return resource id cua loi, hoac {@code null} neu du dieu kien gui di
+     * @return resource id của lỗi, hoặc {@code null} nếu đủ điều kiện gửi đi
      */
     @Nullable
     static Integer validationError(
@@ -160,7 +160,7 @@ public final class ChangePasswordViewModel extends AuthViewModel {
             return com.doan.studyy.R.string.msg_auth_current_password_required;
         }
 
-        // Dat mat khau lan dau (tai khoan Google): bat buoc ma TOTP 6 so.
+        // Đặt mật khẩu lần đầu (tài khoản Google): bắt buộc mã TOTP 6 số.
         if (!requiresCurrent && (totpCode == null || !totpCode.trim().matches("\\d{6}"))) {
             return com.doan.studyy.R.string.msg_auth_linked_code_invalid;
         }

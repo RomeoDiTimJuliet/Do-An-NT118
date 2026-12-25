@@ -20,21 +20,21 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Luoi ngay cua mot thang, 7 cot, bat dau tu thu 2.
+ * Lưới ngày của một tháng, 7 cột, bắt đầu từ thứ 2.
  *
- * <p>O khong thuoc thang dang xem thi de trong (khong ve so) — giong cach cac
- * app lich native thuong lam, va tranh nguoi dung bam nham sang thang khac.
+ * <p>Ô không thuộc tháng đang xem thì để trống (không vẽ số) — giống cách các
+ * app lịch native thường làm, và tránh người dùng bấm nhầm sang tháng khác.
  *
- * <p>Danh dau bang background/textStyle dong thay vi them drawable moi:
+ * <p>Đánh dấu bằng background/textStyle động thay vì thêm drawable mới:
  * <ul>
- *   <li>hom nay: nen tron xanh dam, chu trang dam;</li>
- *   <li>ngay dang chon: nen xanh nhat, chu xanh dam;</li>
- *   <li>ngay co su kien: chu dam, mau dam hon ngay thuong.</li>
+ *   <li>hôm nay: nền tròn xanh đậm, chữ trắng đậm;</li>
+ *   <li>ngày đang chọn: nền xanh nhạt, chữ xanh đậm;</li>
+ *   <li>ngày có sự kiện: chữ đậm, màu đậm hơn ngày thường.</li>
  * </ul>
  */
 public final class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAdapter.DayHolder> {
 
-    /** Callback khi nguoi dung bam mot ngay hop le. */
+    /** Callback khi người dùng bấm một ngày hợp lệ. */
     public interface OnDayClickListener {
         void onDayClick(@NonNull LocalDate day);
     }
@@ -54,9 +54,9 @@ public final class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAd
     private OnDayClickListener listener;
 
     /**
-     * Dung lai luoi cho {@code month}.
+     * Dùng lại lưới cho {@code month}.
      *
-     * @param markedDays ngay co su kien (chi cac ngay cua thang nay)
+     * @param markedDays ngày có sự kiện (chỉ các ngày của tháng này)
      */
     public void submit(
             @NonNull YearMonth month,
@@ -69,7 +69,7 @@ public final class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAd
         marked.addAll(markedDays);
         selected = selectedDay;
 
-        // Thang bat dau tu thu 2: cot 0 = thu 2 ... cot 6 = chu nhat.
+        // Tháng bắt đầu từ thứ 2: cột 0 = thứ 2 ... cột 6 = chủ nhật.
         int leadingBlanks = month.atDay(1).getDayOfWeek().getValue() - 1;
         for (int i = 0; i < leadingBlanks; i++) {
             cells.add(null);
@@ -156,10 +156,10 @@ public final class CalendarDayAdapter extends RecyclerView.Adapter<CalendarDayAd
         }
 
         /**
-         * Nen bo goc tron hoan toan (cao bang rong ~ 32dp nen hinh tron).
+         * Nền bo góc tròn hoàn toàn (cao bằng rộng ~ 32dp nên hình tròn).
          *
-         * <p>Dung {@link GradientDrawable} dong thay vi them drawable XML moi:
-         * mau phu thuoc trang thai (hom nay / dang chon), va chi co 2 trang thai.
+         * <p>Dùng {@link GradientDrawable} động thay vì thêm drawable XML mới:
+         * màu phụ thuộc trạng thái (hôm nay / đang chọn), và chỉ có 2 trạng thái.
          */
         private GradientDrawable pill(int color) {
             GradientDrawable drawable = new GradientDrawable();

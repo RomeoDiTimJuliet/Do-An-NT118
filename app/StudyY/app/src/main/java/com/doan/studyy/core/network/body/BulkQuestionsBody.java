@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Body cua {@code POST /tests/{id}/questions/bulk} ({@code BulkCreateQuestionsRequest}). */
+/** Body của {@code POST /tests/{id}/questions/bulk} ({@code BulkCreateQuestionsRequest}). */
 public final class BulkQuestionsBody {
 
     @SerializedName("questions")

@@ -17,7 +17,7 @@ import com.doan.studyy.features.auth.viewmodel.ChangePasswordViewModel;
 /**
  * Màn "Đổi mật khẩu" — gọi thật {@code POST /auth/password/change}.
  *
- * <p>Backend thu hồi **toàn bộ phiên** sau khi đổi thành công (đó là hành vi
+ * <p>Backend thu hồi <strong>toàn bộ phiên</strong> sau khi đổi thành công (đó là hành vi
  * đúng: mật khẩu đổi thì mọi thiết bị phải đăng nhập lại), nên ở đây chỉ việc
  * xoá back stack của auth và đưa người dùng về màn đăng nhập kèm thông báo.
  */
@@ -176,7 +176,7 @@ public final class ChangePasswordFragment extends AuthFragment {
     private void goToLogin(@NonNull NavController navController, int messageRes) {
 
         Bundle args = new Bundle();
-        // Khoa duoc khai bao trong LoginFragment de hai man khong lech nhau.
+        // Khóa được khai báo trong LoginFragment để hai màn không lệch nhau.
         args.putInt(LoginFragment.ARG_MESSAGE_RES, messageRes);
 
         navController.navigate(R.id.sv_auth_login_root, args, NavRoutes.clearAll());
@@ -203,7 +203,7 @@ public final class ChangePasswordFragment extends AuthFragment {
     }
 
     /**
-     * Mật khẩu **không** trim: khoảng trắng là ký tự hợp lệ trong mật khẩu, và
+     * Mật khẩu <strong>không</strong> trim: khoảng trắng là ký tự hợp lệ trong mật khẩu, và
      * backend băm nguyên chuỗi. Trim ở client sẽ làm người dùng đặt mật khẩu có
      * space đầu/cuối rồi không đăng nhập lại được.
      */

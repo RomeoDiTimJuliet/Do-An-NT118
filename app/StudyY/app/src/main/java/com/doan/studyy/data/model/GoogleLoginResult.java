@@ -6,20 +6,20 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Ket qua buoc 1 cua dang nhap Google ({@code POST /auth/oauth/google}).
+ * Kết quả bước 1 của đăng nhập Google ({@code POST /auth/oauth/google}).
  *
- * <p>Co dung hai kha nang, khong bao gio ca hai cung luc:
+ * <p>Có đúng hai khả năng, không bao giờ cả hai cùng lúc:
  * <ul>
- *   <li>Tai khoan da hoan tat: {@link #isOnboardingRequired()} = false,
- *       {@link #getSession()} khac null — dang nhap duoc ngay.</li>
- *   <li>Tai khoan chua hoan tat: {@code onboardingRequired} = true,
- *       {@link #getLinkToken()} khac null, {@code session} = null —
- *       phai di tiep theo {@link #getNextStep()}.</li>
+ *   <li>Tài khoản đã hoàn tất: {@link #isOnboardingRequired()} = false,
+ *       {@link #getSession()} khác null — đăng nhập được ngay.</li>
+ *   <li>Tài khoản chưa hoàn tất: {@code onboardingRequired} = true,
+ *       {@link #getLinkToken()} khác null, {@code session} = null —
+ *       phải đi tiếp theo {@link #getNextStep()}.</li>
  * </ul>
  */
 public final class GoogleLoginResult {
 
-    /** Buoc tiep theo cho tai khoan Google chua hoan tat. */
+    /** Bước tiếp theo cho tài khoản Google chưa hoàn tất. */
     public static final String STEP_PHONE = "PHONE";
     public static final String STEP_TOTP = "TOTP";
     public static final String STEP_DONE = "DONE";
@@ -46,7 +46,7 @@ public final class GoogleLoginResult {
     @Nullable
     private AuthSession session;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public GoogleLoginResult() {
     }
 
@@ -84,7 +84,7 @@ public final class GoogleLoginResult {
         return STEP_TOTP.equals(getNextStep());
     }
 
-    /** Phien lien ket song 15 phut; null khi tai khoan da hoan tat. */
+    /** Phiên liên kết sống 15 phút; null khi tài khoản đã hoàn tất. */
     @Nullable
     public String getLinkToken() {
         return linkToken;
@@ -94,19 +94,19 @@ public final class GoogleLoginResult {
         return linkTokenExpiresInSeconds;
     }
 
-    /** Thong tin hien thi o man hinh lien ket so dien thoai. */
+    /** Thông tin hiển thị ở màn hình liên kết số điện thoại. */
     @Nullable
     public GoogleAccount getAccount() {
         return account;
     }
 
-    /** Chi khac null khi tai khoan da hoan tat va dang nhap duoc. */
+    /** Chỉ khác null khi tài khoản đã hoàn tất và đăng nhập được. */
     @Nullable
     public AuthSession getSession() {
         return session;
     }
 
-    /** True khi co the luu token va vao thang man hinh chinh. */
+    /** True khi có thể lưu token và vào thẳng màn hình chính. */
     public boolean hasSession() {
         return session != null && !session.isEmpty();
     }

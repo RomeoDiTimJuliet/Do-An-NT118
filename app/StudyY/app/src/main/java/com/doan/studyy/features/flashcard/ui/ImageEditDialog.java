@@ -21,8 +21,8 @@ import androidx.core.view.WindowInsetsCompat;
 import com.doan.studyy.R;
 
 /**
- * Man sua anh cua mot mat the: khung cat, nut "Bo" (dong, giu nguyen anh),
- * "Thay anh moi" (chon anh khac) va "Cat anh" (ap dung vung dang chon).
+ * Màn sửa ảnh của một mặt thẻ: khung cắt, nút "Bỏ" (đóng, giữ nguyên ảnh),
+ * "Thay ảnh mới" (chọn ảnh khác) và "Cắt ảnh" (áp dụng vùng đang chọn).
  */
 final class ImageEditDialog {
 

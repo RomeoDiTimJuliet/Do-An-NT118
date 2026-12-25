@@ -29,13 +29,13 @@ import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
 
 /**
- * Kiem tra {@link ApiService} gui dung method, duong dan va body cho tung
- * endpoint — hop dong duoc mo ta trong {@code docs/API.md} va
+ * Kiểm tra {@link ApiService} gửi đúng method, đường dẫn và body cho từng
+ * endpoint — hợp đồng được mô tả trong {@code docs/API.md} và
  * {@code docs/API-STUDY.md}.
  *
- * <p>Test nay bat loi go sai ten field JSON hoac sai duong dan, nhung thu ma
- * trinh bien dich khong the phat hien: Retrofit chi kiem tra chuoi trong
- * annotation luc chay.
+ * <p>Test này bắt lỗi gõ sai tên field JSON hoặc sai đường dẫn, những thứ mà
+ * trình biên dịch không thể phát hiện: Retrofit chỉ kiểm tra chuỗi trong
+ * annotation lúc chạy.
  */
 public class ApiServiceTest {
 
@@ -64,11 +64,11 @@ public class ApiServiceTest {
         try {
             server.shutdown();
         } catch (IOException ignored) {
-            // khong anh huong ket qua
+            // không ảnh hưởng kết quả
         }
     }
 
-    // --------------------------------------------------------------- dang ky
+    // --------------------------------------------------------------- đăng ký
 
     @Test
     public void registerSendsEmailAndAllRequiredFields() throws Exception {
@@ -118,7 +118,7 @@ public class ApiServiceTest {
         assertEquals("123456", body.getString("code"));
     }
 
-    // ------------------------------------------------------------- dang nhap
+    // ------------------------------------------------------------- đăng nhập
 
     @Test
     public void loginByPhoneSendsOnlyPhoneNumber() throws Exception {
@@ -172,7 +172,7 @@ public class ApiServiceTest {
         assertEquals("Bearer token-1", request.getHeader("Authorization"));
     }
 
-    // --------------------------------------------------------------- mat khau
+    // --------------------------------------------------------------- mật khẩu
 
     @Test
     public void forgotPasswordSendsPhone() throws Exception {
@@ -211,8 +211,8 @@ public class ApiServiceTest {
 
         JSONObject body = new JSONObject(request.getBody().readUtf8());
         assertEquals("Moi123", body.getString("newPassword"));
-        // Tai khoan Google chua dat mat khau: gui currentPassword:null se bi
-        // backend hieu la "doi mat khau sai mat khau hien tai".
+        // Tài khoản Google chưa đặt mật khẩu: gửi currentPassword:null sẽ bị
+        // backend hiểu là "đổi mật khẩu sai mật khẩu hiện tại".
         assertFalse(body.has("currentPassword"));
     }
 
@@ -279,7 +279,7 @@ public class ApiServiceTest {
         assertEquals("123456", body.getString("code"));
     }
 
-    // ------------------------------------------------------------- tai khoan
+    // ------------------------------------------------------------- tài khoản
 
     @Test
     public void deleteAccountSendsPassword() throws Exception {
@@ -421,7 +421,7 @@ public class ApiServiceTest {
         assertEquals("/api/v1/study-sessions/active/outside-study", request.getPath());
     }
 
-    /** Duong dan phai duoc ghep dung khi base co '/' cuoi (nhu BuildConfig). */
+    /** Đường dẫn phải được ghép đúng khi base có '/' cuối (như BuildConfig). */
     @Test
     public void trailingSlashInBaseUrlDoesNotDoubleSlash() throws Exception {
         enqueueOk("{\"status\":\"UP\"}");

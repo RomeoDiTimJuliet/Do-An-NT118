@@ -20,8 +20,8 @@
         android:id="@+id/sv_auth_otp_reset_root"
         android:name="com.doan.studyy.features.auth.ui.OtpFragment" />
 
-    <!-- Xac minh so dien thoai: bat buoc ngay sau dang ky, truoc khi dang nhap
-         duoc (backend chi bat phone_verified khi xac nhan ma TOTP dau tien). -->
+    <!-- Xác minh số điện thoại: bắt buộc ngay sau đăng ký, trước khi đăng nhập
+         được (backend chỉ bật phone_verified khi xác nhận mã TOTP đầu tiên). -->
     <fragment
         android:id="@+id/sv_auth_verify_phone_root"
         android:name="com.doan.studyy.features.auth.ui.VerifyPhoneFragment" />
@@ -35,12 +35,12 @@
         android:id="@+id/sv_auth_change_password_root"
         android:name="com.doan.studyy.features.auth.ui.ChangePasswordFragment" />
 
-    <!-- Tai khoan lien ket: doi so dien thoai (TOTP) va lien ket Google. -->
+    <!-- Tài khoản liên kết: đổi số điện thoại (TOTP) và liên kết Google. -->
     <fragment
         android:id="@+id/sv_auth_linked_accounts_root"
         android:name="com.doan.studyy.features.auth.ui.LinkedAccountsFragment" />
 
-    <!-- Hoan tat tai khoan Google moi (gan so + kich hoat TOTP). -->
+    <!-- Hoàn tất tài khoản Google mới (gắn số + kích hoạt TOTP). -->
     <fragment
         android:id="@+id/cl_auth_google_onboarding_root"
         android:name="com.doan.studyy.features.auth.ui.GoogleOnboardingFragment" />

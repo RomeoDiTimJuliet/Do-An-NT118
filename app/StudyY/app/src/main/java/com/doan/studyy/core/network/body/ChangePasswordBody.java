@@ -6,11 +6,11 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Body cua {@code POST /auth/password/change}.
+ * Body của {@code POST /auth/password/change}.
  *
- * <p>{@code currentPassword} de {@code null} voi tai khoan Google chua dat mat
- * khau: Gson bo han truong null khoi JSON, nen backend hieu day la lan dat mat
- * khau dau tien thay vi doi mat khau sai.
+ * <p>{@code currentPassword} để {@code null} với tài khoản Google chưa đặt mật
+ * khẩu: Gson bỏ hẳn trường null khỏi JSON, nên backend hiểu đây là lần đặt mật
+ * khẩu đầu tiên thay vì đổi mật khẩu sai.
  */
 public final class ChangePasswordBody {
 
@@ -26,7 +26,7 @@ public final class ChangePasswordBody {
     @NonNull
     private final String confirmPassword;
 
-    /** Chi gui khi tai khoan Google dat mat khau lan dau; null thi Gson bo truong. */
+    /** Chỉ gửi khi tài khoản Google đặt mật khẩu lần đầu; null thì Gson bỏ trường. */
     @SerializedName("totpCode")
     @Nullable
     private final String totpCode;

@@ -15,15 +15,15 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Doc/ghi tep iCalendar ({@code .ics}, RFC 5545) cho nut Xuat lich / Nhap lich.
+ * Đọc/ghi tệp iCalendar ({@code .ics}, RFC 5545) cho nút Xuất lịch / Nhập lịch.
  *
- * <p>Chi ho tro phan app dung duoc: VEVENT voi SUMMARY, DESCRIPTION,
- * DTSTART, DTEND/DURATION va RRULE (DAILY, WEEKLY, BYDAY). Su kien bi huy,
- * ban ngoai le cua chuoi lap va su kien ngoai nam 1970-2100 bi bo qua.
+ * <p>Chỉ hỗ trợ phần app dùng được: VEVENT với SUMMARY, DESCRIPTION,
+ * DTSTART, DTEND/DURATION và RRULE (DAILY, WEEKLY, BYDAY). Sự kiện bị hủy,
+ * bản ngoại lệ của chuỗi lặp và sự kiện ngoài năm 1970-2100 bị bỏ qua.
  */
 public final class IcsCodec {
 
-    /** Ket qua nhap: cac su kien doc duoc va so su kien bi bo qua. */
+    /** Kết quả nhập: các sự kiện đọc được và số sự kiện bị bỏ qua. */
     public static final class Result {
         @NonNull
         public final List<CalendarEvent> events;
@@ -78,7 +78,7 @@ public final class IcsCodec {
             }
             String rdate = DeviceCalendar.rdateOf(event);
             if (rdate != null) {
-                // rdateOf tra "TZID;gia_tri": doi sang cu phap RDATE;TZID=...:gia_tri.
+                // rdateOf trả "TZID;gia_tri": đổi sang cú pháp RDATE;TZID=...:gia_tri.
                 int semi = rdate.indexOf(';');
                 line(out, "RDATE;TZID=" + rdate.substring(0, semi) + ":" + rdate.substring(semi + 1));
             }
@@ -141,7 +141,7 @@ public final class IcsCodec {
         return sb.toString();
     }
 
-    /** Ghi mot dong, gap o 75 byte UTF-8 (dong tiep bat dau bang dau cach). */
+    /** Ghi một dòng, gấp ở 75 byte UTF-8 (dòng tiếp bắt đầu bằng dấu cách). */
     private static void line(@NonNull StringBuilder out, @NonNull String text) {
         int octets = 0;
         int limit = 75;
@@ -160,7 +160,7 @@ public final class IcsCodec {
         out.append(CRLF);
     }
 
-    // ------------------------------------------------------------------ doc
+    // ------------------------------------------------------------------ đọc
 
     @NonNull
     public static Result parse(@Nullable String text) {
@@ -317,7 +317,7 @@ public final class IcsCodec {
                 && !params.toUpperCase(Locale.ROOT).contains("VALUE=DATE-TIME"));
     }
 
-    /** Epoch millis, hoac -1 khi khong doc duoc. */
+    /** Epoch millis, hoặc -1 khi không đọc được. */
     static long parseTime(@NonNull String value, @Nullable String params) {
         try {
             if (isDate(value, params)) {
@@ -353,7 +353,7 @@ public final class IcsCodec {
         return ZoneId.systemDefault();
     }
 
-    /** Vi tri dau hai cham dau tien nam ngoai dau nhay kep. */
+    /** Vị trí dấu hai chấm đầu tiên nằm ngoài dấu nháy kép. */
     private static int colonIndex(@NonNull String line) {
         boolean quoted = false;
         for (int i = 0; i < line.length(); i++) {
@@ -367,7 +367,7 @@ public final class IcsCodec {
         return -1;
     }
 
-    /** Noi cac dong bi gap (dong tiep bat dau bang dau cach hoac tab). */
+    /** Nối các dòng bị gấp (dòng tiếp bắt đầu bằng dấu cách hoặc tab). */
     @NonNull
     private static List<String> unfold(@NonNull String text) {
         List<String> lines = new ArrayList<>();

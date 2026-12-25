@@ -71,16 +71,16 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Facade cua tang network: moi phuong thuc tao mot {@link ApiCall} da cau hinh
- * san nhung chua gui.
+ * Facade của tầng network: mỗi phương thức tạo một {@link ApiCall} đã cấu hình
+ * sẵn nhưng chưa gửi.
  *
- * <p>Vi sao can lop nay thay vi goi thang {@link StudyYApi}: {@link ApiCall}
- * can biet endpoint nao can token va endpoint nao **phai** co {@code data},
- * de phan biet "server khong tra du lieu" (loi) voi "endpoint khong co du lieu
- * tra ve" (binh thuong, vi du {@code /study-sessions/active} tra 204).
+ * <p>Vì sao cần lớp này thay vì gọi thẳng {@link StudyYApi}: {@link ApiCall}
+ * cần biết endpoint nào cần token và endpoint nào <strong>phải</strong> có {@code data},
+ * để phân biệt "server không trả dữ liệu" (lỗi) với "endpoint không có dữ liệu
+ * trả về" (bình thường, ví dụ {@code /study-sessions/active} trả 204).
  *
- * <p>ViewModel chi lam viec voi lop nay, khong goi {@link StudyYApi} truc tiep,
- * de quy tac "dang nhap thi luu token, dang xuat thi xoa token" nam o mot cho.
+ * <p>ViewModel chỉ làm việc với lớp này, không gọi {@link StudyYApi} trực tiếp,
+ * để quy tắc "đăng nhập thì lưu token, đăng xuất thì xóa token" nằm ở một chỗ.
  */
 public final class ApiService {
 
@@ -90,9 +90,9 @@ public final class ApiService {
         this.api = api;
     }
 
-    // ================================================================ dang ky
+    // ================================================================ đăng ký
 
-    /** {@code POST /auth/register} — tra ve secret TOTP de ve QR. */
+    /** {@code POST /auth/register} — trả về secret TOTP để vẽ QR. */
     @NonNull
     public ApiCall<RegisterResult> register(@NonNull RegisterBody body) {
         return call(
@@ -103,7 +103,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/totp/setup} — cap lai secret khi chua kich hoat. */
+    /** {@code POST /auth/totp/setup} — cấp lại secret khi chưa kích hoạt. */
     @NonNull
     public ApiCall<TotpSetup> setupTotp(@NonNull String phoneNumber, @NonNull String password) {
         TotpSetupBody body = new TotpSetupBody(phoneNumber, password);
@@ -115,7 +115,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/totp/confirm} — kich hoat tai khoan, nhan ma khoi phuc. */
+    /** {@code POST /auth/totp/confirm} — kích hoạt tài khoản, nhận mã khôi phục. */
     @NonNull
     public ApiCall<TotpConfirmResult> confirmTotp(@NonNull String phoneNumber, @NonNull String code) {
         TotpConfirmBody body = new TotpConfirmBody(phoneNumber, code);
@@ -127,19 +127,20 @@ public final class ApiService {
         );
     }
 
-    // ============================================================== dang nhap
+    // ============================================================== đăng nhập
 
     /**
-     * {@code POST /auth/login} bang so dien thoai.
+     * {@code POST /auth/login} bằng số điện thoại.
      *
-     * <p>Neu nguoi dung nhap email, dung {@link #loginByEmail(String, String)}.
+     * <p>Nếu người dùng nhập email, tạo body bằng {@link LoginBody#byEmail(String, String)}
+     * rồi gọi {@link #login(LoginBody)}.
      */
     @NonNull
     public ApiCall<AuthSession> login(@NonNull String phoneNumber, @NonNull String password) {
         return login(LoginBody.byPhone(phoneNumber, password));
     }
 
-    /** {@code POST /auth/login} voi body bat ky (email hoac so). */
+    /** {@code POST /auth/login} với body bất kỳ (email hoặc số). */
     @NonNull
     public ApiCall<AuthSession> login(@NonNull LoginBody body) {
         return call(
@@ -150,7 +151,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/refresh} — doi refresh token lay cap moi. */
+    /** {@code POST /auth/refresh} — đổi refresh token lấy cặp mới. */
     @NonNull
     public ApiCall<AuthSession> refresh(@NonNull String refreshToken) {
         RefreshTokenBody body = new RefreshTokenBody(refreshToken);
@@ -163,10 +164,10 @@ public final class ApiService {
     }
 
     /**
-     * {@code POST /auth/logout} — thu hoi refresh token.
+     * {@code POST /auth/logout} — thu hồi refresh token.
      *
-     * <p>Khong can Bearer: endpoint xac dinh phien bang chinh refresh token
-     * trong body, nen dang xuat van chay khi access token da het han.
+     * <p>Không cần Bearer: endpoint xác định phiên bằng chính refresh token
+     * trong body, nên đăng xuất vẫn chạy khi access token đã hết hạn.
      */
     @NonNull
     public ApiCall<Void> logout(@NonNull String refreshToken) {
@@ -179,7 +180,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /auth/me} — ho so nguoi dung dang dang nhap. */
+    /** {@code GET /auth/me} — hồ sơ người dùng đang đăng nhập. */
     @NonNull
     public ApiCall<User> me() {
         return call(
@@ -190,9 +191,9 @@ public final class ApiService {
         );
     }
 
-    // ================================================================ mat khau
+    // ================================================================ mật khẩu
 
-    /** {@code POST /auth/password/forgot} — luon 200, khong lo tai khoan. */
+    /** {@code POST /auth/password/forgot} — luôn 200, không lộ tài khoản. */
     @NonNull
     public ApiCall<Void> forgotPassword(@NonNull String phoneNumber) {
         ForgotPasswordBody body = new ForgotPasswordBody(phoneNumber);
@@ -204,7 +205,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/password/reset} — dat lai bang ma TOTP / ma khoi phuc. */
+    /** {@code POST /auth/password/reset} — đặt lại bằng mã TOTP / mã khôi phục. */
     @NonNull
     public ApiCall<Void> resetPassword(
             @NonNull String phoneNumber,
@@ -222,7 +223,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/password/change} — doi (hoac dat lan dau) mat khau. */
+    /** {@code POST /auth/password/change} — đổi (hoặc đặt lần đầu) mật khẩu. */
     @NonNull
     public ApiCall<Void> changePassword(
             @NonNull String newPassword,
@@ -242,7 +243,7 @@ public final class ApiService {
 
     // ================================================================== google
 
-    /** {@code POST /auth/oauth/google} — doi Google ID token thanh phien StudyY. */
+    /** {@code POST /auth/oauth/google} — đổi Google ID token thành phiên StudyY. */
     @NonNull
     public ApiCall<GoogleLoginResult> loginWithGoogle(@NonNull String idToken) {
         GoogleLoginBody body = new GoogleLoginBody(idToken);
@@ -254,7 +255,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/oauth/google/phone} — gan so dien thoai, nhan QR. */
+    /** {@code POST /auth/oauth/google/phone} — gắn số điện thoại, nhận QR. */
     @NonNull
     public ApiCall<GooglePhoneLinkResult> linkGooglePhone(
             @NonNull String linkToken,
@@ -272,7 +273,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/oauth/google/phone/resume} — lay lai QR. */
+    /** {@code POST /auth/oauth/google/phone/resume} — lấy lại QR. */
     @NonNull
     public ApiCall<GooglePhoneLinkResult> resumeGooglePhoneLink(@NonNull String linkToken) {
         GooglePhoneLinkBody body = GooglePhoneLinkBody.resume(linkToken);
@@ -284,7 +285,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/oauth/google/phone/confirm} — xac nhan ma, nhan phien. */
+    /** {@code POST /auth/oauth/google/phone/confirm} — xác nhận mã, nhận phiên. */
     @NonNull
     public ApiCall<GoogleRegisterResult> confirmGooglePhoneLink(
             @NonNull String linkToken,
@@ -301,7 +302,7 @@ public final class ApiService {
 
     // ================================================================== passkey
 
-    /** {@code POST /auth/passkeys/login/options} - xin challenge dang nhap. */
+    /** {@code POST /auth/passkeys/login/options} - xin challenge đăng nhập. */
     @NonNull
     public ApiCall<PasskeyOptions> passkeyLoginOptions() {
         return call(
@@ -312,7 +313,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/passkeys/login/finish} - gui ket qua, nhan phien. */
+    /** {@code POST /auth/passkeys/login/finish} - gửi kết quả, nhận phiên. */
     @NonNull
     public ApiCall<AuthSession> passkeyLoginFinish(
             @NonNull String requestId,
@@ -327,7 +328,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/passkeys/register/options} - can dang nhap. */
+    /** {@code POST /auth/passkeys/register/options} - cần đăng nhập. */
     @NonNull
     public ApiCall<PasskeyOptions> passkeyRegisterOptions() {
         return call(
@@ -338,7 +339,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /auth/passkeys/register/finish} - can dang nhap. */
+    /** {@code POST /auth/passkeys/register/finish} - cần đăng nhập. */
     @NonNull
     public ApiCall<PasskeyInfo> passkeyRegisterFinish(
             @NonNull String requestId,
@@ -354,13 +355,13 @@ public final class ApiService {
         );
     }
 
-    // =============================================================== tai khoan
+    // =============================================================== tài khoản
 
     /**
-     * {@code PUT /users/me} — sua ho va ten.
+     * {@code PUT /users/me} — sửa họ và tên.
      *
-     * <p>Chi ho va ten: so dien thoai/email la dinh danh dang nhap nen phai xac
-     * minh lai (chua co luong do), con mat khau co {@code /auth/password/change}.
+     * <p>Chỉ họ và tên: số điện thoại/email là định danh đăng nhập nên phải xác
+     * minh lại (chưa có luồng đó), còn mật khẩu có {@code /auth/password/change}.
      */
     @NonNull
     public ApiCall<User> updateProfile(@NonNull String lastName, @NonNull String firstName) {
@@ -373,7 +374,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PUT /users/me/phone} — doi so dien thoai, can ma TOTP hien tai. */
+    /** {@code PUT /users/me/phone} — đổi số điện thoại, cần mã TOTP hiện tại. */
     @NonNull
     public ApiCall<User> changePhone(@NonNull String newPhone, @NonNull String code) {
         ChangePhoneBody body = new ChangePhoneBody(newPhone, code);
@@ -385,7 +386,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /users/me/google} — lien ket Google, chi lam duoc mot lan. */
+    /** {@code POST /users/me/google} — liên kết Google, chỉ làm được một lần. */
     @NonNull
     public ApiCall<User> linkGoogle(@NonNull String idToken) {
         LinkGoogleBody body = new LinkGoogleBody(idToken);
@@ -397,7 +398,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /users/me} — xoa vinh vien tai khoan. */
+    /** {@code DELETE /users/me} — xóa vĩnh viễn tài khoản. */
     @NonNull
     public ApiCall<Void> deleteAccount(@Nullable String password) {
         DeleteAccountBody body = new DeleteAccountBody(password);
@@ -409,7 +410,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /health} — kiem tra API con song. */
+    /** {@code GET /health} — kiểm tra API còn sống. */
     @NonNull
     public ApiCall<Map<String, Object>> health() {
         return call(
@@ -422,14 +423,14 @@ public final class ApiService {
 
     // ================================================================== study
     //
-    // Tat ca di qua proxy cua auth service, cung Bearer token voi auth.
-    // Study service tu xac thuc token bang cach goi nguoc lai /auth/me.
+    // Tất cả đi qua proxy của auth service, cùng Bearer token với auth.
+    // Study service tự xác thực token bằng cách gọi ngược lại /auth/me.
 
     /**
-     * {@code POST /study-sessions/start} — bat dau phien.
+     * {@code POST /study-sessions/start} — bắt đầu phiên.
      *
-     * <p>Idempotent: da co phien dang hoat dong thi server tra lai chinh phien
-     * do, khong tao phien moi. Double-tap an toan.
+     * <p>Idempotent: đã có phiên đang hoạt động thì server trả lại chính phiên
+     * đó, không tạo phiên mới. Double-tap an toàn.
      */
     @NonNull
     public ApiCall<StudySession> startStudySession(@NonNull StudyActivityType type) {
@@ -442,7 +443,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /study-sessions/{id}/end} — ket thuc phien, chot so giay. */
+    /** {@code POST /study-sessions/{id}/end} — kết thúc phiên, chốt số giây. */
     @NonNull
     public ApiCall<StudySession> endStudySession(long sessionId) {
         return call(
@@ -454,11 +455,11 @@ public final class ApiService {
     }
 
     /**
-     * {@code POST /study-sessions/{id}/heartbeat} — bao "toi van dang hoc".
+     * {@code POST /study-sessions/{id}/heartbeat} — báo "tôi vẫn đang học".
      *
-     * <p>Goi moi 45 giay khi app con mo. Khong co heartbeat thi server khong
-     * phan biet duoc app bi kill voi nguoi dung dang hoc va se chot thoi gian
-     * sai (hoac phong to len hang gio).
+     * <p>Gọi mỗi 45 giây khi app còn mở. Không có heartbeat thì server không
+     * phân biệt được app bị kill với người dùng đang học và sẽ chốt thời gian
+     * sai (hoặc phóng to lên hàng giờ).
      */
     @NonNull
     public ApiCall<StudySession> heartbeat(long sessionId) {
@@ -471,11 +472,11 @@ public final class ApiService {
     }
 
     /**
-     * {@code POST /study-sessions/active/heartbeat} — heartbeat cho phien dang
-     * hoat dong khi app khong nho id.
+     * {@code POST /study-sessions/active/heartbeat} — heartbeat cho phiên đang
+     * hoạt động khi app không nhớ id.
      *
-     * <p>Tra {@code null} khi khong co phien (204) — do la trang thai binh
-     * thuong, khong phai loi.
+     * <p>Trả {@code null} khi không có phiên (204) — đó là trạng thái bình
+     * thường, không phải lỗi.
      */
     @NonNull
     public ApiCall<StudySession> heartbeatActive() {
@@ -488,12 +489,12 @@ public final class ApiService {
     }
 
     /**
-     * {@code GET /study-sessions/active} — phien dang hoat dong, {@code null}
-     * khi khong co (204).
+     * {@code GET /study-sessions/active} — phiên đang hoạt động, {@code null}
+     * khi không có (204).
      *
-     * <p>Neu phien da treo qua han heartbeat, server tu dong dong phien va tra
-     * ve {@code COMPLETED} voi {@code closedReason = STALE} — van la du lieu,
-     * khong phai null.
+     * <p>Nếu phiên đã treo quá hạn heartbeat, server tự động đóng phiên và trả
+     * về {@code COMPLETED} với {@code closedReason = STALE} — vẫn là dữ liệu,
+     * không phải null.
      */
     @NonNull
     public ApiCall<StudySession> activeStudySession() {
@@ -506,11 +507,11 @@ public final class ApiService {
     }
 
     /**
-     * {@code POST /study-sessions/{id}/face-down} — up dien thoai xuong, bat
-     * dau tinh gio.
+     * {@code POST /study-sessions/{id}/face-down} — úp điện thoại xuống, bắt
+     * đầu tính giờ.
      *
-     * <p>{@code WAITING}/{@code PAUSED} chuyen sang {@code STUDYING} va mo
-     * segment moi. Dang {@code STUDYING} thi tra lai trang thai (idempotent).
+     * <p>{@code WAITING}/{@code PAUSED} chuyển sang {@code STUDYING} và mở
+     * segment mới. Đang {@code STUDYING} thì trả lại trạng thái (idempotent).
      */
     @NonNull
     public ApiCall<StudySession> faceDown(long sessionId) {
@@ -523,10 +524,10 @@ public final class ApiService {
     }
 
     /**
-     * {@code POST /study-sessions/{id}/pick-up} — nhac dien thoai len, tam dung.
+     * {@code POST /study-sessions/{id}/pick-up} — nhấc điện thoại lên, tạm dừng.
      *
-     * <p>{@code STUDYING} dong segment va cong don thoi gian. Dang
-     * {@code PAUSED} tra lai trang thai (idempotent).
+     * <p>{@code STUDYING} đóng segment và cộng dồn thời gian. Đang
+     * {@code PAUSED} trả lại trạng thái (idempotent).
      */
     @NonNull
     public ApiCall<StudySession> pickUp(long sessionId) {
@@ -539,8 +540,8 @@ public final class ApiService {
     }
 
     /**
-     * {@code GET /study-sessions/active/outside-study} - phien
-     * {@code OUTSIDE_STUDY} dang hoat dong, {@code null} khi khong co (204).
+     * {@code GET /study-sessions/active/outside-study} - phiên
+     * {@code OUTSIDE_STUDY} đang hoạt động, {@code null} khi không có (204).
      */
     @NonNull
     public ApiCall<StudySession> activeOutsideStudy() {
@@ -553,11 +554,11 @@ public final class ApiService {
     }
 
     /**
-     * {@code GET /study-sessions/statistics} - thoi gian hoc that.
+     * {@code GET /study-sessions/statistics} - thời gian học thật.
      *
-     * <p>So lieu do server tinh tu segment, cat theo mui gio cua nguoi dung,
-     * nen man Trang chu va man Tong thoi gian hoc dung chung mot nguon va
-     * khong bao gio lech nhau.
+     * <p>Số liệu do server tính từ segment, cắt theo múi giờ của người dùng,
+     * nên màn Trang chủ và màn Tổng thời gian học dùng chung một nguồn và
+     * không bao giờ lệch nhau.
      */
     @NonNull
     public ApiCall<StudyStatistics> studyStatistics() {
@@ -567,8 +568,8 @@ public final class ApiService {
     }
 
     /**
-     * Nhu {@link #studyStatistics()} nhung cho thang {@code month}
-     * ({@code yyyy-MM}) va mui gio {@code timeZone} do nguoi dung chon.
+     * Như {@link #studyStatistics()} nhưng cho tháng {@code month}
+     * ({@code yyyy-MM}) và múi giờ {@code timeZone} do người dùng chọn.
      */
     @NonNull
     public ApiCall<StudyStatistics> studyStatistics(
@@ -598,9 +599,9 @@ public final class ApiService {
         );
     }
 
-    // ============================================================== muc tieu
+    // ============================================================== mục tiêu
 
-    /** {@code GET /study-goals} - muc tieu hieu luc cua {@code date} (yyyy-MM-dd). */
+    /** {@code GET /study-goals} - mục tiêu hiệu lực của {@code date} (yyyy-MM-dd). */
     @NonNull
     public ApiCall<List<StudyGoal>> studyGoals(@NonNull String date, @NonNull String timeZone) {
         return call(
@@ -611,7 +612,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /study-goals/week} - 7 ngay bat dau tu {@code start}. */
+    /** {@code GET /study-goals/week} - 7 ngày bắt đầu từ {@code start}. */
     @NonNull
     public ApiCall<List<StudyGoalWeekDay>> studyGoalWeek(
             @NonNull String start,
@@ -625,7 +626,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /study-goals} - tao muc tieu. */
+    /** {@code POST /study-goals} - tạo mục tiêu. */
     @NonNull
     public ApiCall<StudyGoal> createStudyGoal(
             @NonNull StudyGoalBody body,
@@ -639,7 +640,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PUT /study-goals/{id}} - sua chi so. */
+    /** {@code PUT /study-goals/{id}} - sửa chỉ số. */
     @NonNull
     public ApiCall<StudyGoal> updateStudyGoal(
             long id,
@@ -654,7 +655,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /study-goals/{id}} - xoa; server tra 204 khong body. */
+    /** {@code DELETE /study-goals/{id}} - xóa; server trả 204 không body. */
     @NonNull
     public ApiCall<Void> deleteStudyGoal(long id) {
         return call(
@@ -665,9 +666,9 @@ public final class ApiService {
         );
     }
 
-    // ================================================================== lich
+    // ================================================================== lịch
 
-    /** {@code GET /schedule-events} - {@code from}/{@code to} la ISO-8601 UTC, toi da 92 ngay. */
+    /** {@code GET /schedule-events} - {@code from}/{@code to} là ISO-8601 UTC, tối đa 92 ngày. */
     @NonNull
     public ApiCall<List<ScheduleEventRemote>> scheduleEvents(
             @NonNull String from,
@@ -681,7 +682,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PUT /schedule-events/{id}} - idempotent, goi lai an toan khi mang chap chon. */
+    /** {@code PUT /schedule-events/{id}} - idempotent, gọi lại an toàn khi mạng chập chờn. */
     @NonNull
     public ApiCall<ScheduleEventRemote> upsertScheduleEvent(
             @NonNull String id,
@@ -695,7 +696,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /schedule-events/{id}} - server tra 204 khong body. */
+    /** {@code DELETE /schedule-events/{id}} - server trả 204 không body. */
     @NonNull
     public ApiCall<Void> deleteScheduleEvent(@NonNull String id) {
         return call(
@@ -706,7 +707,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /schedule-events/sync} - toi da 500 su kien moi lan. */
+    /** {@code POST /schedule-events/sync} - tối đa 500 sự kiện mỗi lần. */
     @NonNull
     public ApiCall<DeviceSyncResult> syncScheduleEvents(@NonNull DeviceSyncBody body) {
         return call(
@@ -746,7 +747,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /flashcards/sets/import} - {@code content} la byte tho cua tep (toi da 5 MB). */
+    /** {@code POST /flashcards/sets/import} - {@code content} là byte thô của tệp (tối đa 5 MB). */
     @NonNull
     public ApiCall<FlashcardSetRemote> importFlashcardSet(
             @NonNull String filename,
@@ -895,7 +896,7 @@ public final class ApiService {
 
     // =================================================================== test
 
-    /** {@code GET /public/tests} — danh sach de thi cong khai, khong can Bearer. */
+    /** {@code GET /public/tests} — danh sách đề thi công khai, không cần Bearer. */
     @NonNull
     public ApiCall<TestPage<TestSummaryRemote>> publicTests(
             @Nullable String query,
@@ -910,7 +911,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /public/tests/{id}} — chi tiet de thi cong khai kem cau hoi. */
+    /** {@code GET /public/tests/{id}} — chi tiết đề thi công khai kèm câu hỏi. */
     @NonNull
     public ApiCall<TestDetailRemote> publicTest(long id) {
         return call(
@@ -921,7 +922,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /public/tests/code/{code}} — tim de thi cong khai theo ma. */
+    /** {@code GET /public/tests/code/{code}} — tìm đề thi công khai theo mã. */
     @NonNull
     public ApiCall<TestDetailRemote> publicTestByCode(@NonNull String code) {
         return call(
@@ -932,7 +933,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /tests/mine} — danh sach de thi cua toi (status co the null). */
+    /** {@code GET /tests/mine} — danh sách đề thi của tôi (status có thể null). */
     @NonNull
     public ApiCall<TestPage<TestSummaryRemote>> myTests(
             @Nullable String status,
@@ -947,7 +948,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /tests} — tao de thi moi o trang thai DRAFT. */
+    /** {@code POST /tests} — tạo đề thi mới ở trạng thái DRAFT. */
     @NonNull
     public ApiCall<TestSummaryRemote> createTest(@NonNull CreateTestBody body) {
         return call(
@@ -958,7 +959,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /tests/{id}} — thong tin de thi cua chu so huu. */
+    /** {@code GET /tests/{id}} — thông tin đề thi của chủ sở hữu. */
     @NonNull
     public ApiCall<TestSummaryRemote> ownedTest(long id) {
         return call(
@@ -969,7 +970,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PATCH /tests/{id}} — cap nhat thong tin de thi DRAFT. */
+    /** {@code PATCH /tests/{id}} — cập nhật thông tin đề thi DRAFT. */
     @NonNull
     public ApiCall<TestSummaryRemote> updateTest(long id, @NonNull UpdateTestBody body) {
         return call(
@@ -980,7 +981,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /tests/{id}} — xoa de thi, server tra 204. */
+    /** {@code DELETE /tests/{id}} — xóa đề thi, server trả 204. */
     @NonNull
     public ApiCall<Void> deleteTest(long id) {
         return call(
@@ -991,7 +992,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /tests/{id}/questions} — danh sach cau hoi cua chu so huu. */
+    /** {@code GET /tests/{id}/questions} — danh sách câu hỏi của chủ sở hữu. */
     @NonNull
     public ApiCall<List<OwnerQuestionRemote>> ownedTestQuestions(long id) {
         return call(
@@ -1002,7 +1003,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /tests/{id}/questions/bulk} — them hang loat cau hoi vao de DRAFT. */
+    /** {@code POST /tests/{id}/questions/bulk} — thêm hàng loạt câu hỏi vào đề DRAFT. */
     @NonNull
     public ApiCall<List<OwnerQuestionRemote>> addQuestionsBulk(
             long testId,
@@ -1016,7 +1017,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PATCH /tests/{id}/questions/{qid}} — sua noi dung cau hoi. */
+    /** {@code PATCH /tests/{id}/questions/{qid}} — sửa nội dung câu hỏi. */
     @NonNull
     public ApiCall<JsonElement> updateQuestion(
             long testId,
@@ -1031,7 +1032,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /tests/{id}/questions/{qid}} — xoa cau hoi (de DRAFT). */
+    /** {@code DELETE /tests/{id}/questions/{qid}} — xóa câu hỏi (đề DRAFT). */
     @NonNull
     public ApiCall<Void> deleteQuestion(long testId, long questionId) {
         return call(
@@ -1042,7 +1043,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PATCH /tests/{id}/questions/{qid}/options/{oid}} — sua dap an. */
+    /** {@code PATCH /tests/{id}/questions/{qid}/options/{oid}} — sửa đáp án. */
     @NonNull
     public ApiCall<JsonElement> updateOption(
             long testId,
@@ -1058,7 +1059,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /tests/{id}/publish} — xuat ban de thi DRAFT. */
+    /** {@code POST /tests/{id}/publish} — xuất bản đề thi DRAFT. */
     @NonNull
     public ApiCall<TestSummaryRemote> publishTest(long testId) {
         return call(
@@ -1069,7 +1070,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /tests/{id}/attempts} — bat dau hoac tiep tuc luot lam bai. */
+    /** {@code POST /tests/{id}/attempts} — bắt đầu hoặc tiếp tục lượt làm bài. */
     @NonNull
     public ApiCall<TestAttemptRemote> startTestAttempt(long testId) {
         return call(
@@ -1080,7 +1081,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code PUT /attempts/{id}/answer} — luu dap an cho mot cau hoi. */
+    /** {@code PUT /attempts/{id}/answer} — lưu đáp án cho một câu hỏi. */
     @NonNull
     public ApiCall<JsonElement> saveTestAnswer(
             long attemptId,
@@ -1096,7 +1097,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /attempts/{id}/answer?questionId=} — bo chon dap an. */
+    /** {@code DELETE /attempts/{id}/answer?questionId=} — bỏ chọn đáp án. */
     @NonNull
     public ApiCall<JsonElement> clearTestAnswer(long attemptId, long questionId) {
         return call(
@@ -1107,7 +1108,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code POST /attempts/{id}/submit} — nop bai va cham diem. */
+    /** {@code POST /attempts/{id}/submit} — nộp bài và chấm điểm. */
     @NonNull
     public ApiCall<TestAttemptRemote> submitTestAttempt(long attemptId) {
         return call(
@@ -1118,7 +1119,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /attempts/{id}/result} — ket qua luot lam bai da nop. */
+    /** {@code GET /attempts/{id}/result} — kết quả lượt làm bài đã nộp. */
     @NonNull
     public ApiCall<TestAttemptRemote> testAttemptResult(long attemptId) {
         return call(
@@ -1129,7 +1130,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /attempts/mine} — danh sach luot lam bai da hoan thanh. */
+    /** {@code GET /attempts/mine} — danh sách lượt làm bài đã hoàn thành. */
     @NonNull
     public ApiCall<TestPage<TestAttemptMineRemote>> myTestAttempts(int page, int size) {
         return call(
@@ -1140,7 +1141,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code GET /attempts/{id}/review} — xem lai dap an luot lam bai. */
+    /** {@code GET /attempts/{id}/review} — xem lại đáp án lượt làm bài. */
     @NonNull
     public ApiCall<TestReviewRemote> reviewTestAttempt(
             long attemptId,
@@ -1156,7 +1157,7 @@ public final class ApiService {
 
     // ================================================================= helper
 
-    /** {@code PUT /flashcards/cards/{id}/images/{side}} - {@code side}: front|back; server tra 204. */
+    /** {@code PUT /flashcards/cards/{id}/images/{side}} - {@code side}: front|back; server trả 204. */
     @NonNull
     public ApiCall<Void> putFlashcardImage(long cardId, @NonNull String side, @NonNull byte[] jpeg) {
         return call(
@@ -1168,7 +1169,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /flashcards/cards/{id}/images/{side}} - server tra 204. */
+    /** {@code DELETE /flashcards/cards/{id}/images/{side}} - server trả 204. */
     @NonNull
     public ApiCall<Void> deleteFlashcardImage(long cardId, @NonNull String side) {
         return call(
@@ -1180,10 +1181,10 @@ public final class ApiService {
     }
 
     /**
-     * {@code GET /flashcards/cards/{id}/images/{side}} - blocking, goi tu luong nen.
+     * {@code GET /flashcards/cards/{id}/images/{side}} - blocking, gọi từ luồng nền.
      *
-     * <p>Tra ve null khi the khong co anh hoac co loi: anh chi de minh hoa nen
-     * khong dung duong refresh token cua {@link ApiCall}.
+     * <p>Trả về null khi thẻ không có ảnh hoặc có lỗi: ảnh chỉ để minh họa nên
+     * không dùng đường refresh token của {@link ApiCall}.
      */
     @Nullable
     public byte[] flashcardImageBytes(long cardId, @NonNull String side) {
@@ -1207,7 +1208,7 @@ public final class ApiService {
 
     // ================================================================ avatar
 
-    /** {@code PUT /users/me/avatar} - body la byte anh, tra ve ho so moi. */
+    /** {@code PUT /users/me/avatar} - body là byte ảnh, trả về hồ sơ mới. */
     @NonNull
     public ApiCall<User> putAvatar(@NonNull byte[] jpeg) {
         return call(
@@ -1218,7 +1219,7 @@ public final class ApiService {
         );
     }
 
-    /** {@code DELETE /users/me/avatar} - tra ve ho so moi. */
+    /** {@code DELETE /users/me/avatar} - trả về hồ sơ mới. */
     @NonNull
     public ApiCall<User> deleteAvatar() {
         return call(
@@ -1230,8 +1231,8 @@ public final class ApiService {
     }
 
     /**
-     * {@code GET /users/{id}/avatar} - blocking, goi tu luong nen. Null khi nguoi do chua co anh
-     * hoac co loi: anh chi de trang tri nen khong dung duong refresh token cua {@link ApiCall}.
+     * {@code GET /users/{id}/avatar} - blocking, gọi từ luồng nền. Null khi người đó chưa có ảnh
+     * hoặc có lỗi: ảnh chỉ để trang trí nên không dùng đường refresh token của {@link ApiCall}.
      */
     @Nullable
     public byte[] avatarBytes(long userId) {
@@ -1254,7 +1255,7 @@ public final class ApiService {
 
     // ================================================================ meeting
 
-    /** {@code POST /meetings/token} - ten phong chi gom chu, so, '-' va '_'. */
+    /** {@code POST /meetings/token} - tên phòng chỉ gồm chữ, số, '-' và '_'. */
     @NonNull
     public ApiCall<com.doan.studyy.data.model.MeetingGrant> meetingToken(
             @NonNull String room, @Nullable String displayName) {
@@ -1282,7 +1283,7 @@ public final class ApiService {
         return call("POST groups/devices/unregister", true, false, () -> api.unregisterDevice(body));
     }
 
-    // ================================================================= nhom
+    // ================================================================= nhóm
 
     @NonNull
     public ApiCall<List<com.doan.studyy.data.model.GroupRemote>> groups(
@@ -1384,7 +1385,7 @@ public final class ApiService {
                 () -> api.recallGroupMessage(id, messageId));
     }
 
-    /** Tai tep dinh kem (toi da {@code maxBytes}); null neu loi hoac qua lon. */
+    /** Tải tệp đính kèm (tối đa {@code maxBytes}); null nếu lỗi hoặc quá lớn. */
     @Nullable
     public byte[] groupMessageFileBytes(long id, long messageId, long maxBytes) {
         try {
@@ -1406,11 +1407,14 @@ public final class ApiService {
     }
 
     /**
-     * khởi tạo instance call có kiểu generic để nhận các request
-     * description: mô tả endpoint của request
-     * requiresAuth: có yêu cầu đăng nhập hay không
-     * expectsData: có yêu cầu server trả về dữ liệu hay không
-     * factory: hàm tạo request
+     * Khởi tạo instance call có kiểu generic để nhận các request.
+     *
+     * @param <T> kiểu dữ liệu trả về của request
+     * @param description mô tả endpoint của request
+     * @param requiresAuth có yêu cầu đăng nhập hay không
+     * @param expectsData có yêu cầu server trả về dữ liệu hay không
+     * @param factory hàm tạo request
+     * @return call đã được cấu hình
      */
     @NonNull
     private static <T> ApiCall<T> call(

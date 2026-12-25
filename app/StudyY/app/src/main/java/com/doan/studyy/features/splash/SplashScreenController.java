@@ -61,14 +61,14 @@ public class SplashScreenController {
             return;
         }
 
-        // Khong an thanh dieu huong o day nua.
+        // Không ẩn thanh điều hướng ở đây nữa.
         //
-        // Splash la mot lop phu nen trang duc phu toan man hinh (xem
-        // view_splash_screen.xml: background white, clickable, focusable), nen no
-        // da che thanh dieu huong trong luc hien. Truoc day doan code duoi an thanh
-        // dieu huong roi dismiss() khong bat lai, khien no bien mat vinh vien.
+        // Splash là một lớp phủ nền trắng đục phủ toàn màn hình (xem
+        // view_splash_screen.xml: background white, clickable, focusable), nên nó
+        // đã che thanh điều hướng trong lúc hiện. Trước đây đoạn code dưới ẩn thanh
+        // điều hướng rồi dismiss() không bật lại, khiến nó biến mất vĩnh viễn.
         //
-        // Trang thai hien/an gio do ScreenNavigator quan ly theo man hinh dang mo.
+        // Trạng thái hiện/ẩn giờ do ScreenNavigator quản lý theo màn hình đang mở.
 
         // Status bar & Navigation bar: dark icons on clean white splash background
         WindowInsetsControllerCompat controller = new WindowInsetsControllerCompat(activity.getWindow(), activity.getWindow().getDecorView());

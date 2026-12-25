@@ -8,7 +8,7 @@ import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Mot trang thu vien, khop {@code FlashcardPage}; {@code total} la tong so bo khop bo loc. */
+/** Một trang thư viện, khớp {@code FlashcardPage}; {@code total} là tổng số bộ khớp bộ lọc. */
 public final class FlashcardPage {
 
     @SerializedName("items")

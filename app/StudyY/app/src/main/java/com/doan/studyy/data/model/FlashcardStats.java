@@ -2,7 +2,7 @@ package com.doan.studyy.data.model;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Thong ke mot bo the cua nguoi dung, khop {@code FlashcardStatsResponse}. */
+/** Thống kê một bộ thẻ của người dùng, khớp {@code FlashcardStatsResponse}. */
 public final class FlashcardStats {
 
     @SerializedName("cardCount")

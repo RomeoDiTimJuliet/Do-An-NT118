@@ -29,7 +29,7 @@ REGISTRY = os.path.join(MAIN, "assets", "screen_registry.json")
 
 WRITE = "--write" in sys.argv
 
-# spec nguon -> [(view id, target spec id)]
+# spec nguồn -> [(view id, target spec id)]
 NEW_ROUTES = {
     # ---- 4. Luyện đề: luồng chính  --------------------------------
     # Tab "Bài của tôi" / "Đã làm" ở màn Khám phá

@@ -11,12 +11,12 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Fallback tiet kiem pin khi OEM khong tat man hinh bang proximity wake lock.
+ * Fallback tiết kiệm pin khi OEM không tắt màn hình bằng proximity wake lock.
  *
- * <p>Chi thay doi do sang cua cua so StudyY, khong can quyen WRITE_SETTINGS va
- * khong can can thiep vao do sang he thong cua ung dung khac. Khi cua so bi
- * huy, Android tu dong tra lai trang thai man hinh; khi phien tam dung/ket
- * thuc, ham {@link #restore(Activity)} tra lai gia tri cua cua so hien tai.
+ * <p>Chỉ thay đổi độ sáng của cửa sổ StudyY, không cần quyền WRITE_SETTINGS và
+ * không cần can thiệp vào độ sáng hệ thống của ứng dụng khác. Khi cửa sổ bị
+ * hủy, Android tự động trả lại trạng thái màn hình; khi phiên tạm dừng/kết
+ * thúc, hàm {@link #restore(Activity)} trả lại giá trị của cửa sổ hiện tại.
  */
 public final class StudyScreenBrightness {
 
@@ -31,7 +31,7 @@ public final class StudyScreenBrightness {
         throw new AssertionError("No instance for StudyScreenBrightness");
     }
 
-    /** Ha do sang cua cua so StudyY xuong muc rat thap. */
+    /** Hạ độ sáng của cửa sổ StudyY xuống mức rất thấp. */
     public static void dim(@NonNull Activity activity) {
         Window window = activity.getWindow();
         WindowManager.LayoutParams attributes = window.getAttributes();
@@ -54,7 +54,7 @@ public final class StudyScreenBrightness {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
-    /** Khoi phuc do sang truoc khi vao phien hoc. */
+    /** Khôi phục độ sáng trước khi vào phiên học. */
     public static void restore(@NonNull Activity activity) {
         Window window = activity.getWindow();
         Float original = ORIGINAL_BRIGHTNESS.remove(window);

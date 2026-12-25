@@ -11,7 +11,7 @@ import com.doan.studyy.features.mission.data.GoalForm;
 
 import org.junit.Test;
 
-/** Luat nhap form Muc tieu: don vi mac dinh la phut, o chi nhan so, khop gioi han backend. */
+/** Luật nhập form Mục tiêu: đơn vị mặc định là phút, ô chỉ nhận số, khớp giới hạn backend. */
 public class GoalFormTest {
 
     @Test
@@ -73,7 +73,7 @@ public class GoalFormTest {
 
     @Test
     public void groupStudyIsNeverAllowed() {
-        // Backend: "Khong dat muc tieu cho hoc nhom".
+        // Backend: "Không đặt mục tiêu cho học nhóm".
         assertFalse(GoalForm.validate(StudyActivityType.GROUP_STUDY, "30", "").isOk());
         assertNull(GoalForm.validate(StudyActivityType.FLASHCARD, "30", "").getError());
     }

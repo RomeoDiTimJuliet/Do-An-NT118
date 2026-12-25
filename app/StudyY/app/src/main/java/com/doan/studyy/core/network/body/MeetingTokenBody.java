@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /meetings/token}: ten phong (chu, so, - hoac _; toi da 64 ky tu). */
+/** Body của {@code POST /meetings/token}: tên phòng (chữ, số, - hoặc _; tối đa 64 ký tự). */
 public final class MeetingTokenBody {
 
     @SerializedName("room")

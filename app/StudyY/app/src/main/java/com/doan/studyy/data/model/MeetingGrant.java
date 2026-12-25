@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Quyen vao phong LiveKit, khop {@code LiveKitTokenService.Grant}. */
+/** Quyền vào phòng LiveKit, khớp {@code LiveKitTokenService.Grant}. */
 public final class MeetingGrant {
 
     @SerializedName("url")
@@ -24,7 +24,7 @@ public final class MeetingGrant {
     @Nullable
     private String identity;
 
-    /** Dia chi {@code wss://...} de ket noi LiveKit. */
+    /** Địa chỉ {@code wss://...} để kết nối LiveKit. */
     @NonNull
     public String getUrl() {
         return url == null ? "" : url;

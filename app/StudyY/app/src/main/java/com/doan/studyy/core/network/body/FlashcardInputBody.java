@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Mot the khi tao hoac sua: {@code POST /sets/{id}/cards}, {@code PUT /cards/{id}}. */
+/** Một thẻ khi tạo hoặc sửa: {@code POST /sets/{id}/cards}, {@code PUT /cards/{id}}. */
 public final class FlashcardInputBody {
 
     @SerializedName("term")

@@ -9,11 +9,11 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Ket qua {@code POST /auth/totp/confirm}.
+ * Kết quả {@code POST /auth/totp/confirm}.
  *
- * <p>{@link #getRecoveryCodes()} chi tra ve **dung mot lan**. App phai hien
- * cho nguoi dung luu lai (chep, chup man hinh, luu vao trinh quan ly mat khau)
- * truoc khi roi man hinh, vi server chi luu hash BCrypt.
+ * <p>{@link #getRecoveryCodes()} chỉ trả về **đúng một lần**. App phải hiện
+ * cho người dùng lưu lại (chép, chụp màn hình, lưu vào trình quản lý mật khẩu)
+ * trước khi rời màn hình, vì server chỉ lưu hash BCrypt.
  */
 public final class TotpConfirmResult {
 
@@ -27,7 +27,7 @@ public final class TotpConfirmResult {
     @Nullable
     private List<String> recoveryCodes;
 
-    /** Gson can constructor rong. */
+    /** Gson cần constructor rỗng. */
     public TotpConfirmResult() {
     }
 
@@ -45,7 +45,7 @@ public final class TotpConfirmResult {
         return phoneVerified;
     }
 
-    /** 10 ma khoi phuc, moi ma dung duoc mot lan. */
+    /** 10 mã khôi phục, mỗi mã dùng được một lần. */
     @NonNull
     public List<String> getRecoveryCodes() {
         return recoveryCodes == null ? Collections.emptyList() : recoveryCodes;

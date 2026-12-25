@@ -15,7 +15,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 MAIN = r"D:\temp\fe-connect\app\StudyY\app\src\main"
 LAYOUT = os.path.join(MAIN, "res", "layout")
 
-# (layout, id cu, id moi)
+# (layout, id cũ, id mới)
 RENAMES = [
     ("s04_test_explore_fragment", "screen_root_422_983", "cl_test_explore_root"),
     ("s04_test_my_tests_fragment", "screen_root_422_2959", "cl_test_my_tests_root"),
@@ -46,8 +46,8 @@ def all_files():
 
 
 def scan_references(old_id, own_layout_path):
-    # Phai dung ranh gioi tu: "node_422_184" la chuoi con cua "node_422_1842"
-    # nen tim theo chuoi thuong se bao dong gia.
+    # Phải dùng ranh giới từ: "node_422_184" là chuỗi con của "node_422_1842"
+    # nên tìm theo chuỗi thường sẽ báo động giả.
     pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(old_id) + r"(?![A-Za-z0-9_])")
     hits = []
     for p in all_files():
@@ -94,7 +94,7 @@ for lay, old, new in RENAMES:
     s = io.open(p, encoding="utf-8", errors="replace").read()
     n = s.count(f'@+id/{old}')
     s2 = s.replace(f'@+id/{old}', f'@+id/{new}')
-    # tham chieu kieu @id/... trong cung file
+    # tham chiếu kiểu @id/... trong cùng file
     s2 = s2.replace(f'@id/{old}', f'@id/{new}')
     io.open(p, "w", encoding="utf-8", newline="\n").write(s2)
     print(f"  {lay:42s} {n} lan")

@@ -16,46 +16,46 @@ import androidx.navigation.NavController;
 import com.doan.studyy.R;
 
 /**
- * Dieu khien thanh dieu huong duoi (4 tab) o {@code activity_main.xml}.
+ * Điều khiển thanh điều hướng dưới (4 tab) ở {@code activity_main.xml}.
  *
- * <p>Ba viec:
+ * <p>Ba việc:
  * <ol>
- *   <li>Bat/tat thanh dieu huong theo man hinh dang mo: chi hien o cac tab
- *       chinh, an o man dang nhap va luong hoc ngoai app (can toan man hinh).</li>
- *   <li>Gan su kien cho tung tab.</li>
- *   <li><b>To sang tab dang chon.</b> Truoc day khong ai lam viec nay: layout
- *       ghi cung {@code textColor="@color/study_blue"} cho tab Trang chu, nen
- *       bam sang Flashcard / Luyen de / Nhom van thay tab Trang chu sang.</li>
+ *   <li>Bật/tắt thanh điều hướng theo màn hình đang mở: chỉ hiện ở các tab
+ *       chính, ẩn ở màn đăng nhập và luồng học ngoài app (cần toàn màn hình).</li>
+ *   <li>Gắn sự kiện cho từng tab.</li>
+ *   <li><b>Tô sáng tab đang chọn.</b> Trước đây không ai làm việc này: layout
+ *       ghi cứng {@code textColor="@color/study_blue"} cho tab Trang chủ, nên
+ *       bấm sang Flashcard / Luyện đề / Nhóm vẫn thấy tab Trang chủ sáng.</li>
  * </ol>
  *
- * <h3>Cach to sang</h3>
- * <p>Do tren ban thiet ke ({@code design/screenshots/figma/}):
+ * <h3>Cách tô sáng</h3>
+ * <p>Đo trên bản thiết kế ({@code design/screenshots/figma/}):
  * <ul>
- *   <li>chu tab dang chon: {@code #6158EF} + bold;</li>
- *   <li>chu tab thuong: {@code #5F6B84}, khong bold;</li>
- *   <li>vien pill nen phia sau icon: {@code #EDEBFF}, truot sang tab dang chon.</li>
+ *   <li>chữ tab đang chọn: {@code #6158EF} + bold;</li>
+ *   <li>chữ tab thường: {@code #5F6B84}, không bold;</li>
+ *   <li>viền pill nền phía sau icon: {@code #EDEBFF}, trượt sang tab đang chọn.</li>
  * </ul>
  *
- * <p>Icon <b>khong</b> doi mau theo tab (moi icon co mau rieng trong thiet ke);
- * chi rieng icon Trang chu doi giua xam va tim nen phai tint.
+ * <p>Icon <b>không</b> đổi màu theo tab (mỗi icon có màu riêng trong thiết kế);
+ * chỉ riêng icon Trang chủ đổi giữa xám và tím nên phải tint.
  */
 public final class ScreenNavigator {
 
-    /** Tab Trang chu — cung la man hinh mac dinh khi dang nhap. */
+    /** Tab Trang chủ — cũng là màn hình mặc định khi đăng nhập. */
     private static final int TAB_HOME = R.id.cl_home_root;
 
     /** Tab Flashcard. */
     private static final int TAB_FLASHCARD = R.id.cl_flashcard_base_root;
 
-    /** Tab Luyen de. */
+    /** Tab Luyện đề. */
     private static final int TAB_TEST = R.id.cl_test_explore_root;
 
-    /** Tab Nhom. */
+    /** Tab Nhóm. */
     private static final int TAB_GROUP = R.id.cl_group_rooms_root;
 
     /**
-     * Cac man hinh cap 2 cua tab Luyen de. Figma ve chung trong cung khung co
-     * thanh dieu huong, va tab "Luyen de" van phai sang khi o cac man nay.
+     * Các màn hình cấp 2 của tab Luyện đề. Figma vẽ chung trong cùng khung có
+     * thanh điều hướng, và tab "Luyện đề" vẫn phải sáng khi ở các màn này.
      */
     private static final int[] TAB_TEST_CHILDREN = {
             R.id.cl_test_my_tests_root,
@@ -63,21 +63,21 @@ public final class ScreenNavigator {
     };
 
     /**
-     * Cac man hinh cap 2 cua tab Nhom. Man chi tiet nhom KHONG co thanh dieu
-     * huong (Figma 422:1380 khong ve), chi man danh sach phong va cac man con
-     * cua no moi giu thanh.
+     * Các màn hình cấp 2 của tab Nhóm. Màn chi tiết nhóm KHÔNG có thanh điều
+     * hướng (Figma 422:1380 không vẽ), chỉ màn danh sách phòng và các màn con
+     * của nó mới giữ thanh.
      */
     private static final int[] TAB_GROUP_CHILDREN = {};
 
-    /** Mau chu tab dang chon — do tren anh Figma. */
+    /** Màu chữ tab đang chọn — đo trên ảnh Figma. */
     @ColorInt
     private static final int COLOR_ACTIVE = 0xFF6158EF;
 
-    /** Mau chu tab thuong — do tren anh Figma. */
+    /** Màu chữ tab thường — đo trên ảnh Figma. */
     @ColorInt
     private static final int COLOR_IDLE = 0xFF5F6B84;
 
-    /** Icon Trang chu doi mau theo trang thai (thiet ke: xam khi thuong, tim khi chon). */
+    /** Icon Trang chủ đổi màu theo trạng thái (thiết kế: xám khi thường, tím khi chọn). */
     @ColorInt
     private static final int ICON_HOME_IDLE = 0xFF8794A9;
 
@@ -85,11 +85,11 @@ public final class ScreenNavigator {
     }
 
     /**
-     * Gan thanh dieu huong duoi cho {@code activity}.
+     * Gắn thanh điều hướng dưới cho {@code activity}.
      *
-     * <p>Phai goi truoc {@code NavController.setGraph()}: listener duoc kich
-     * hoat ngay khi graph duoc dat, nho vay trang thai hien/an dung ngay tu man
-     * hinh dau tien.
+     * <p>Phải gọi trước {@code NavController.setGraph()}: listener được kích
+     * hoạt ngay khi graph được đặt, nhờ vậy trạng thái hiện/ẩn đúng ngay từ màn
+     * hình đầu tiên.
      */
     public static void bind(
             @NonNull AppCompatActivity activity,
@@ -108,7 +108,7 @@ public final class ScreenNavigator {
 
             bottomNav.setVisibility(showsBottomNav(id) ? View.VISIBLE : View.GONE);
 
-            // Man khong co thanh dieu huong thi khong con tab nao de to sang.
+            // Màn không có thanh điều hướng thì không còn tab nào để tô sáng.
             if (showsBottomNav(id)) {
                 highlightTab(activity, id);
             }
@@ -121,8 +121,8 @@ public final class ScreenNavigator {
     }
 
     /**
-     * To sang dung tab cua {@code destinationId}: doi mau chu, do dam, va
-     * truot vien pill ve tam tab do.
+     * Tô sáng đúng tab của {@code destinationId}: đổi màu chữ, độ đậm, và
+     * trượt viền pill về tâm tab đó.
      */
     private static void highlightTab(@NonNull AppCompatActivity activity, @IdRes int destinationId) {
 
@@ -168,10 +168,10 @@ public final class ScreenNavigator {
     }
 
     /**
-     * Truot {@code nav_indicator} ve tam ngang cua {@code activeView}.
+     * Trượt {@code nav_indicator} về tâm ngang của {@code activeView}.
      *
-     * <p>Dung {@code post} vi luc listener chay, thanh dieu huong vua duoc dat
-     * {@code VISIBLE} nen chua co kich thuoc do — tinh ngay se ra 0.
+     * <p>Dùng {@code post} vì lúc listener chạy, thanh điều hướng vừa được đặt
+     * {@code VISIBLE} nên chưa có kích thước đo — tính ngay sẽ ra 0.
      */
     private static void moveIndicator(
             @NonNull AppCompatActivity activity,
@@ -201,10 +201,10 @@ public final class ScreenNavigator {
     }
 
     /**
-     * Tab chua {@code destinationId}.
+     * Tab chứa {@code destinationId}.
      *
-     * <p>Man hinh con cua mot tab phai giu tab do sang — vi du "Bo kiem tra cua
-     * toi" nam trong {@code test_nav} nen tab Luyen de van la tab hien tai.
+     * <p>Màn hình con của một tab phải giữ tab đó sáng — ví dụ "Bộ kiểm tra của
+     * tôi" nằm trong {@code test_nav} nên tab Luyện đề vẫn là tab hiện tại.
      */
     @IdRes
     private static int tabOf(@IdRes int destinationId) {
@@ -240,11 +240,11 @@ public final class ScreenNavigator {
         return 0;
     }
 
-    /** Doi mau icon cua tab Trang chu (vector drawable phai duoc tint qua compat). */
+    /** Đổi màu icon của tab Trang chủ (vector drawable phải được tint qua compat). */
     private static void tintHomeIcon(@NonNull TextView button, @ColorInt int color) {
 
-        // setCompoundDrawableTintList cua AppCompat lo ca vector drawable va
-        // state list, khong phai tu mutate/wrap nhu cach thu cong.
+        // setCompoundDrawableTintList của AppCompat lo cả vector drawable và
+        // state list, không phải tự mutate/wrap như cách thủ công.
         TextViewCompat.setCompoundDrawableTintList(
                 button,
                 ColorStateList.valueOf(color)
@@ -252,12 +252,12 @@ public final class ScreenNavigator {
     }
 
     /**
-     * Chuyen tab.
+     * Chuyển tab.
      *
-     * <p>Dung {@code popUpTo} ve man hinh goc cua {@code main_nav} de back stack
-     * khong phinh ra khi bam qua lai giua cac tab. Neu khong pop, bam
-     * Flashcard -> Nhom -> Flashcard se chong 3 man hinh va phim Back phai bam
-     * nhieu lan moi thoat.
+     * <p>Dùng {@code popUpTo} về màn hình gốc của {@code main_nav} để back stack
+     * không phình ra khi bấm qua lại giữa các tab. Nếu không pop, bấm
+     * Flashcard -> Nhóm -> Flashcard sẽ chồng 3 màn hình và phím Back phải bấm
+     * nhiều lần mới thoát.
      */
     private static void switchTab(@NonNull NavController controller, @IdRes int destinationId) {
 
@@ -270,12 +270,12 @@ public final class ScreenNavigator {
     }
 
     /**
-     * Man hinh nao hien thanh dieu huong duoi.
+     * Màn hình nào hiện thanh điều hướng dưới.
      *
-     * <p>Chi cac man hinh goc cua 4 tab va 2 man con cua tab Luyen de (Figma ve
-     * chung trong khung co thanh dieu huong). Man hinh con khac (vi du chi tiet
-     * bo the, chi tiet nhom, phong goi) an di de co toi da khong gian doc, va de
-     * nguoi dung khong vo tinh nhay sang tab khac giua luong dang do.
+     * <p>Chỉ các màn hình gốc của 4 tab và 2 màn con của tab Luyện đề (Figma vẽ
+     * chung trong khung có thanh điều hướng). Màn hình con khác (ví dụ chi tiết
+     * bộ thẻ, chi tiết nhóm, phòng gọi) ẩn đi để có tối đa không gian đọc, và để
+     * người dùng không vô tình nhảy sang tab khác giữa luồng dang dở.
      */
     private static boolean showsBottomNav(@IdRes int destinationId) {
 
@@ -309,7 +309,7 @@ public final class ScreenNavigator {
         }
     }
 
-    /** Hien thi thong bao cho tinh nang chua lam. */
+    /** Hiển thị thông báo cho tính năng chưa làm. */
     public static void comingSoon(@NonNull AppCompatActivity activity, @NonNull String name) {
         Toast.makeText(activity, name + " đang được phát triển", Toast.LENGTH_SHORT).show();
     }

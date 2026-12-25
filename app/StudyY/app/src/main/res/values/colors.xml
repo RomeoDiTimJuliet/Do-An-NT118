@@ -8,10 +8,10 @@
     <color name="study_blue">#0E5EB7</color>
     <color name="study_green">#2EA84F</color>
 
-    <!-- Thanh dieu huong duoi: mau chu tab active / tab thuong.
-         Do truc tiep tren design/screenshots/figma/422_2507.png (Home active),
-         422_774.png (Flashcard), 422_983.png (Luyen de), 422_1251.png (Nhom).
-         Icon KHONG doi mau theo tab — chi chu va vien pill doi. -->
+    <!-- Thanh điều hướng dưới: màu chữ tab active / tab thường.
+         Đo trực tiếp trên design/screenshots/figma/422_2507.png (Home active),
+         422_774.png (Flashcard), 422_983.png (Luyện đề), 422_1251.png (Nhóm).
+         Icon KHÔNG đổi màu theo tab — chỉ chữ và viền pill đổi. -->
     <color name="study_nav_active">#6158EF</color>
     <color name="study_nav_idle">#5F6B84</color>
 

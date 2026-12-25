@@ -19,15 +19,15 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Danh sach su kien cua mot ngay.
+ * Danh sách sự kiện của một ngày.
  *
- * <p>Moi dong hien thi ten va khoang gio; su kien lap co them hau to "Lap lai"
- * de nguoi dung biet day la ban sao chu khong phai su kien rieng.
+ * <p>Mỗi dòng hiển thị tên và khoảng giờ; sự kiện lặp có thêm hậu tố "Lặp lại"
+ * để người dùng biết đây là bản sao chứ không phải sự kiện riêng.
  */
 public final class CalendarEventAdapter
         extends RecyclerView.Adapter<CalendarEventAdapter.EventHolder> {
 
-    /** Callback khi nguoi dung bam mot su kien. */
+    /** Callback khi người dùng bấm một sự kiện. */
     public interface OnEventClickListener {
         void onEventClick(@NonNull CalendarEvent event);
     }
@@ -89,7 +89,7 @@ public final class CalendarEventAdapter
             });
         }
 
-        /** "09:00 - 10:30" (them "· Lặp lại" cho su kien lap). */
+        /** "09:00 - 10:30" (thêm "· Lặp lại" cho sự kiện lặp). */
         private String buildTimeText(@NonNull CalendarEvent event) {
             ZoneId zone = ZoneId.systemDefault();
             String start = TIME_FORMAT.format(

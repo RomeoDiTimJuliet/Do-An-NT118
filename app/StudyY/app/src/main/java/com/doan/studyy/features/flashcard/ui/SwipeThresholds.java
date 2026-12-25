@@ -1,28 +1,28 @@
 package com.doan.studyy.features.flashcard.ui;
 
-/** Nguong vuot cua man Flashcard, tach rieng de test duoc ma khong can View. */
+/** Ngưỡng vuốt của màn Flashcard, tách riêng để test được mà không cần View. */
 final class SwipeThresholds {
 
-    /** Keo hang bo the qua ty le nay chieu rong thi hoi xoa. */
+    /** Kéo hàng bộ thẻ qua tỷ lệ này chiều rộng thì hỏi xóa. */
     static final float DELETE_FRACTION = 0.35f;
 
-    /** Keo the hoc qua ty le nay chieu rong thi tinh la da thuoc / chua thuoc. */
+    /** Kéo thẻ học qua tỷ lệ này chiều rộng thì tính là đã thuộc / chưa thuộc. */
     static final float RATE_FRACTION = 0.3f;
 
     private SwipeThresholds() {
     }
 
-    /** {@code translationX} am la dang vuot sang trai. */
+    /** {@code translationX} âm là đang vuốt sang trái. */
     static boolean shouldDelete(float translationX, float width) {
         return width > 0f && translationX <= -width * DELETE_FRACTION;
     }
 
-    /** {@code translationX} duong la dang vuot sang phai (mo man sua). */
+    /** {@code translationX} dương là đang vuốt sang phải (mở màn sửa). */
     static boolean shouldEdit(float translationX, float width) {
         return width > 0f && translationX >= width * DELETE_FRACTION;
     }
 
-    /** Tien do keo the tu -1 (het nguong trai) den 1 (het nguong phai), de hien dan icon. */
+    /** Tiến độ kéo thẻ từ -1 (hết ngưỡng trái) đến 1 (hết ngưỡng phải), để hiện dần icon. */
     static float rateProgress(float dx, float width) {
         if (width <= 0f) {
             return 0f;
@@ -30,7 +30,7 @@ final class SwipeThresholds {
         return Math.max(-1f, Math.min(1f, dx / (width * RATE_FRACTION)));
     }
 
-    /** 1 = vuot phai (da thuoc), -1 = vuot trai (chua thuoc), 0 = chua du de tinh. */
+    /** 1 = vuốt phải (đã thuộc), -1 = vuốt trái (chưa thuộc), 0 = chưa đủ để tính. */
     static int rateDirection(float dx, float width) {
         if (width <= 0f) {
             return 0;

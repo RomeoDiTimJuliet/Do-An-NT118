@@ -5,7 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Nguoi bi chan khoi nhom, khop {@code BlockView}. */
+/** Người bị chặn khỏi nhóm, khớp {@code BlockView}. */
 public final class GroupBlockRemote {
 
     @SerializedName("userId")

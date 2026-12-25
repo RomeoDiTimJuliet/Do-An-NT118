@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.google.gson.annotations.SerializedName;
 
-/** Body cua {@code POST /auth/totp/setup}. */
+/** Body của {@code POST /auth/totp/setup}. */
 public final class TotpSetupBody {
 
     @SerializedName("phoneNumber")

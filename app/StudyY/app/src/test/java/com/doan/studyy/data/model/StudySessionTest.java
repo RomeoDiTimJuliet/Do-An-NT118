@@ -10,11 +10,11 @@ import com.doan.studyy.core.network.GsonFactory;
 import org.junit.Test;
 
 /**
- * Kiem tra {@link StudySession}: map JSON va quy tac tinh gio.
+ * Kiểm tra {@link StudySession}: map JSON và quy tắc tính giờ.
  *
- * <p>Quy tac quan trong nhat: {@code totalActiveSeconds} la so server tinh,
- * bao gom ca segment dang mo. Client chi duoc cong phan troi qua ke tu
- * {@code serverTime} de dong ho tick, va chi khi dang {@code STUDYING}.
+ * <p>Quy tắc quan trọng nhất: {@code totalActiveSeconds} là số server tính,
+ * bao gồm cả segment đang mở. Client chỉ được cộng phần trôi qua kể từ
+ * {@code serverTime} để đồng hồ tick, và chỉ khi đang {@code STUDYING}.
  */
 public class StudySessionTest {
 
@@ -44,7 +44,7 @@ public class StudySessionTest {
         assertFalse(session.isFinished());
         assertTrue(session.isCounting());
 
-        // Moc thoi gian duoc parse mot lan sang epoch millis.
+        // Mốc thời gian được parse một lần sang epoch millis.
         assertEquals(1_794_207_600_000L, session.getStartedAtMillis());
         assertEquals(1_794_208_500_000L, session.getServerTimeMillis());
         assertEquals(0L, session.getEndedAtMillis());
@@ -58,7 +58,7 @@ public class StudySessionTest {
         assertEquals(0L, session.getTotalActiveSeconds());
         assertEquals(0L, session.getServerTimeMillis());
         assertEquals(StudyActivityType.OUTSIDE_STUDY, session.getActivityType());
-        // Trang thai mac dinh la ket thuc, de UI khong vo tinh hien dong ho chay.
+        // Trạng thái mặc định là kết thúc, để UI không vô tình hiện đồng hồ chạy.
         assertEquals(StudySessionStatus.COMPLETED, session.getStatus());
         assertTrue(session.isFinished());
     }
@@ -92,11 +92,11 @@ public class StudySessionTest {
         assertFalse(session.isCounting());
     }
 
-    // ---------------------------------------------------------- tinh thoi gian
+    // ---------------------------------------------------------- tính thời gian
 
     /**
-     * Khi dang STUDYING, dong ho phai tick theo {@code serverTime} chu khong
-     * theo {@code startedAt}: server moi la nguon su that.
+     * Khi đang STUDYING, đồng hồ phải tick theo {@code serverTime} chứ không
+     * theo {@code startedAt}: server mới là nguồn sự thật.
      */
     @Test
     public void projectsSecondsForwardOnlyWhileStudying() {
@@ -133,8 +133,8 @@ public class StudySessionTest {
     }
 
     /**
-     * Neu dong ho may chay cham hon server (drift am), khong duoc tru bot gio
-     * hoc — chi bo qua phan tick.
+     * Nếu đồng hồ máy chạy chậm hơn server (drift âm), không được trừ bớt giờ
+     * học — chỉ bỏ qua phần tick.
      */
     @Test
     public void clockBehindServerDoesNotSubtractTime() {
@@ -152,7 +152,7 @@ public class StudySessionTest {
         StudySession session = parse("{\"sessionId\":1,\"status\":\"STUDYING\","
                 + "\"totalActiveSeconds\":900}");
 
-        // Khong co moc serverTime thi khong the tick an toan, dung so goc.
+        // Không có mốc serverTime thì không thể tick an toàn, dùng số gốc.
         assertEquals(900L, session.projectSecondsAt(System.currentTimeMillis()));
     }
 
@@ -162,7 +162,7 @@ public class StudySessionTest {
                 + "\"totalActiveSeconds\":900,"
                 + "\"serverTime\":\"2026-11-09T07:15:00Z\"}");
 
-        // Day la moc bat dau cho phan tick, khong duoc cong them gi.
+        // Đây là mốc bắt đầu cho phần tick, không được cộng thêm gì.
         assertEquals(900L, session.getTotalActiveSecondsAtServerTime());
     }
 
@@ -170,7 +170,7 @@ public class StudySessionTest {
 
     @Test
     public void activityTypesMatchBackendNames() {
-        // Ten enum duoc gui thang trong body, nen doi ten la doi hop dong.
+        // Tên enum được gửi thẳng trong body, nên đổi tên là đổi hợp đồng.
         assertEquals("OUTSIDE_STUDY", StudyActivityType.OUTSIDE_STUDY.name());
         assertEquals("FLASHCARD", StudyActivityType.FLASHCARD.name());
         assertEquals("TEST", StudyActivityType.TEST.name());

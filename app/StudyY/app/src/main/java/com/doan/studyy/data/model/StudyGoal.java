@@ -6,11 +6,11 @@ import androidx.annotation.Nullable;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Mot muc tieu hoc tap kem tien do, khop {@code StudyGoalResponse} cua study service.
+ * Một mục tiêu học tập kèm tiến độ, khớp {@code StudyGoalResponse} của study service.
  *
- * <p>{@code goalDate} la chuoi {@code yyyy-MM-dd} (Gson khong doc duoc
- * {@code LocalDate}); chi co gia tri khi {@code scope == DAILY}. {@code weekday}
- * theo quy uoc 1 = thu 2 ... 7 = chu nhat, chi co khi {@code scope == WEEKLY}.
+ * <p>{@code goalDate} là chuỗi {@code yyyy-MM-dd} (Gson không đọc được
+ * {@code LocalDate}); chỉ có giá trị khi {@code scope == DAILY}. {@code weekday}
+ * theo quy ước 1 = thứ 2 ... 7 = chủ nhật, chỉ có khi {@code scope == WEEKLY}.
  */
 public final class StudyGoal {
 
@@ -70,14 +70,14 @@ public final class StudyGoal {
         return weekday;
     }
 
-    /** Khong bao gio null; mac dinh {@link StudyActivityType#OUTSIDE_STUDY}. */
+    /** Không bao giờ null; mặc định {@link StudyActivityType#OUTSIDE_STUDY}. */
     @NonNull
     public StudyActivityType getGoalType() {
         if (goalType != null) {
             try {
                 return StudyActivityType.valueOf(goalType);
             } catch (IllegalArgumentException ignored) {
-                // Loai moi tu server ma app chua biet: coi nhu hoc ngoai app.
+                // Loại mới từ server mà app chưa biết: coi như học ngoài app.
             }
         }
         return StudyActivityType.OUTSIDE_STUDY;
@@ -99,7 +99,7 @@ public final class StudyGoal {
         return progressSeconds;
     }
 
-    /** Ty le hoan thanh 0..100; muc tieu 0 giay tinh la 0. */
+    /** Tỷ lệ hoàn thành 0..100; mục tiêu 0 giây tính là 0. */
     public int getProgressPercent() {
         if (targetSeconds <= 0L) {
             return 0;

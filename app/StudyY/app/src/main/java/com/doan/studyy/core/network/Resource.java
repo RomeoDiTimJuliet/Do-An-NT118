@@ -4,21 +4,21 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Boc du lieu tu ViewModel ra UI theo dung 3 trang thai.
+ * Bọc dữ liệu từ ViewModel ra UI theo đúng 3 trạng thái.
  *
- * <p>UI chi can {@code switch (resource.getStatus())} la biet phai ve gi:
- * hien vong xoay, ve du lieu hay hien thong bao loi.
+ * <p>UI chỉ cần {@code switch (resource.getStatus())} là biết phải vẽ gì:
+ * hiện vòng xoay, vẽ dữ liệu hay hiện thông báo lỗi.
  *
- * @param <T> kieu du lieu khi thanh cong
+ * @param <T> kiểu dữ liệu khi thành công
  */
 public final class Resource<T> {
 
     public enum Status {
-        /** Dang cho phan hoi. */
+        /** Đang chờ phản hồi. */
         LOADING,
-        /** Co du lieu. {@link #getData()} khac null. */
+        /** Có dữ liệu. {@link #getData()} khác null. */
         SUCCESS,
-        /** That bai. {@link #getError()} khac null. */
+        /** Thất bại. {@link #getError()} khác null. */
         ERROR
     }
 
@@ -34,16 +34,16 @@ public final class Resource<T> {
         this.error = error;
     }
 
-    /** Trang thai dang tai, dung chung mot instance vi khong mang du lieu. */
+    /** Trạng thái đang tải, dùng chung một instance vì không mang dữ liệu. */
     @SuppressWarnings("unchecked")
     public static <T> Resource<T> loading() {
         return (Resource<T>) LOADING;
     }
 
     /**
-     * Thanh cong. {@code data} co the null voi cac endpoint khong tra du lieu
+     * Thành công. {@code data} có thể null với các endpoint không trả dữ liệu
      * ({@code /auth/logout}, {@code /auth/password/*}, {@code DELETE /users/me});
-     * khi do nen dung {@code Resource<Void>} de nguoi doc thay ro y dinh.
+     * khi đó nên dùng {@code Resource<Void>} để người đọc thấy rõ ý định.
      */
     public static <T> Resource<T> success(@Nullable T data) {
         return new Resource<>(Status.SUCCESS, data, null);
@@ -69,21 +69,21 @@ public final class Resource<T> {
         return status == Status.ERROR;
     }
 
-    /** Chi khac null khi {@link #isSuccess()}. */
+    /** Chỉ khác null khi {@link #isSuccess()}. */
     @Nullable
     public T getData() {
         return data;
     }
 
-    /** Chi khac null khi {@link #isError()}. */
+    /** Chỉ khác null khi {@link #isError()}. */
     @Nullable
     public ApiException getError() {
         return error;
     }
 
     /**
-     * Cau thong bao hien tren UI: loi cu the neu that bai, nguoc lai null.
-     * Giup Fragment khong phai null-check hai lan.
+     * Câu thông báo hiện trên UI: lỗi cụ thể nếu thất bại, ngược lại null.
+     * Giúp Fragment không phải null-check hai lần.
      */
     @Nullable
     public String getErrorMessage() {

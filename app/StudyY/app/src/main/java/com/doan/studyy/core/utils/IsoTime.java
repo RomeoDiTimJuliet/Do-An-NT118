@@ -11,20 +11,20 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Doc moc thoi gian ISO-8601 ma Study Service tra ve.
+ * Đọc mốc thời gian ISO-8601 mà Study Service trả về.
  *
- * <p>Vi sao khong dung {@code java.time.Instant.parse}: {@code java.time} chi
- * co san tu Android 8 (API 26) va can desugaring de chay tren {@code minSdk}
- * 24. Mot ham parse nho o day re hon nhieu so voi them mot compiler plugin
- * vao ca build.
+ * <p>Vì sao không dùng {@code java.time.Instant.parse}: {@code java.time} chỉ
+ * có sẵn từ Android 8 (API 26) và cần desugaring để chạy trên {@code minSdk}
+ * 24. Một hàm parse nhỏ ở đây rẻ hơn nhiều so với thêm một compiler plugin
+ * vào cả build.
  *
- * <p>Dinh dang backend tra ve:
+ * <p>Định dạng backend trả về:
  * <pre>
- * 2026-11-09T07:14:41.910061175Z     // Instant.toString() cua Java
+ * 2026-11-09T07:14:41.910061175Z     // Instant.toString() của Java
  * 2026-11-09T07:14:41Z
  * 2026-11-09T14:14:41+07:00
  * </pre>
- * Phan le giay co the co 0-9 chu so. Gia tri tra ve la epoch milliseconds.
+ * Phần lẻ giây có thể có 0-9 chữ số. Giá trị trả về là epoch milliseconds.
  */
 public final class IsoTime {
 
@@ -40,9 +40,9 @@ public final class IsoTime {
     }
 
     /**
-     * Doi chuoi ISO-8601 sang epoch milliseconds.
+     * Đổi chuỗi ISO-8601 sang epoch milliseconds.
      *
-     * @return epoch millis, hoac {@code null} neu chuoi rong / sai dinh dang
+     * @return epoch millis, hoặc {@code null} nếu chuỗi rỗng / sai định dạng
      */
     @Nullable
     public static Long parseMillis(@Nullable String raw) {
@@ -69,7 +69,7 @@ public final class IsoTime {
         int millis = 0;
         String fraction = matcher.group(7);
         if (fraction != null) {
-            // Chi lay 3 chu so dau: du chinh xac cho dong ho hien thi.
+            // Chỉ lấy 3 chữ số đầu: đủ chính xác cho đồng hồ hiển thị.
             String padded = (fraction + "000").substring(0, 3);
             millis = parseInt(padded);
         }

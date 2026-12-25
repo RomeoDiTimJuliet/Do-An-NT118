@@ -6,33 +6,33 @@ import androidx.annotation.Nullable;
 import com.doan.studyy.data.model.AuthSession;
 
 /**
- * Noi tang network doc va ghi phien dang nhap.
+ * Nơi tầng network đọc và ghi phiên đăng nhập.
  *
- * <p>Tach thanh interface de {@link ApiClient} khong phu thuoc Android
- * {@code SharedPreferences} — nho vay phan refresh token va gan header
- * {@code Authorization} kiem thu duoc tren JVM bang {@code MockWebServer}.
- * Implementation that la
+ * <p>Tách thành interface để {@link ApiClient} không phụ thuộc Android
+ * {@code SharedPreferences} — nhờ vậy phần refresh token và gắn header
+ * {@code Authorization} kiểm thử được trên JVM bằng {@code MockWebServer}.
+ * Implementation thật là
  * {@link com.doan.studyy.data.local.pref.SessionManager}.
  */
 public interface TokenStore {
 
-    /** Access token hien tai, hoac null neu chua dang nhap. */
+    /** Access token hiện tại, hoặc null nếu chưa đăng nhập. */
     @Nullable
     String getAccessToken();
 
-    /** Refresh token hien tai, hoac null neu chua dang nhap. */
+    /** Refresh token hiện tại, hoặc null nếu chưa đăng nhập. */
     @Nullable
     String getRefreshToken();
 
     /**
-     * Luu cap token moi. Goi sau {@code /auth/login}, {@code /auth/refresh}
-     * va cac endpoint tra ve {@code session}.
+     * Lưu cặp token mới. Gọi sau {@code /auth/login}, {@code /auth/refresh}
+     * và các endpoint trả về {@code session}.
      */
     void saveSession(@NonNull AuthSession session);
 
-    /** Xoa sach phien (dang xuat, refresh that bai, token bi thu hoi). */
+    /** Xóa sạch phiên (đăng xuất, refresh thất bại, token bị thu hồi). */
     void clear();
 
-    /** True khi da co access token. */
+    /** True khi đã có access token. */
     boolean isLoggedIn();
 }

@@ -43,7 +43,7 @@ public final class GoogleSignInExecutorTest {
     @Test
     public void callbackChayTrenMainThread() throws Exception {
 
-        assertTrue("không thấy file nguồn: " + SOURCE.getAbsolutePath(),
+        assertTrue("khong thay file nguon: " + SOURCE.getAbsolutePath(),
                 SOURCE.exists());
 
         String source = new String(
@@ -55,19 +55,19 @@ public final class GoogleSignInExecutorTest {
                 .replaceAll("(?m)//.*$", "");
 
         assertTrue(
-                "GoogleSignInClient phải lấy executor từ "
-                        + "ContextCompat.getMainExecutor(...) để callback chạy trên main thread",
+                "GoogleSignInClient phai lay executor tu "
+                        + "ContextCompat.getMainExecutor(...) de callback chay tren main thread",
                 withoutComments.contains("getMainExecutor")
         );
 
         assertFalse(
-                "GoogleSignInClient không được tự tạo executor chạy nền: callback sẽ "
-                        + "chạm vào view từ thread khác và ném CalledFromWrongThreadException",
+                "GoogleSignInClient khong duoc tu tao executor chay nen: callback se "
+                        + "cham vao view tu thread khac va nem CalledFromWrongThreadException",
                 withoutComments.contains("newSingleThreadExecutor")
         );
 
         assertFalse(
-                "GoogleSignInClient không được dùng Executors.* để chạy callback",
+                "GoogleSignInClient khong duoc dung Executors.* de chay callback",
                 withoutComments.contains("Executors.")
         );
 
@@ -75,7 +75,7 @@ public final class GoogleSignInExecutorTest {
         // Credential Manager dùng executor mặc định, không còn là lựa chọn của
         // mình nữa.
         assertTrue(
-                "phải truyền executor đã chọn vào getCredentialAsync",
+                "phai truyen executor da chon vao getCredentialAsync",
                 withoutComments.contains("getCredentialAsync")
         );
     }

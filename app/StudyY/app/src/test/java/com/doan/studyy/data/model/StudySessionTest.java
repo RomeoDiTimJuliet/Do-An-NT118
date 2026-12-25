@@ -106,9 +106,9 @@ public class StudySessionTest {
 
         long serverMillis = session.getServerTimeMillis();
 
-        assertEquals("Ngay lúc nhận response", 900L, session.projectSecondsAt(serverMillis));
-        assertEquals("Sau 30 giây", 930L, session.projectSecondsAt(serverMillis + 30_000L));
-        assertEquals("Sau 5 phút", 1200L, session.projectSecondsAt(serverMillis + 300_000L));
+        assertEquals("Ngay luc nhan response", 900L, session.projectSecondsAt(serverMillis));
+        assertEquals("Sau 30 giay", 930L, session.projectSecondsAt(serverMillis + 30_000L));
+        assertEquals("Sau 5 phut", 1200L, session.projectSecondsAt(serverMillis + 300_000L));
     }
 
     @Test

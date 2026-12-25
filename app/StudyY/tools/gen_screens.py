@@ -1,11 +1,11 @@
-"""Cấu hình nối màn hình: sinh Fragment class + nav graph + registry.
+"""Cau hinh noi man hinh: sinh Fragment class + nav graph + registry.
 
-Chạy lại được nhiều lần (idempotent): nội dung file sinh ra được ghi đè hoàn
-toàn, các màn hình do người viết tay (auth/home/study/statistics) không bị động
-tới.
+Chay lai duoc nhieu lan (idempotent): noi dung file sinh ra duoc ghi de hoan
+toan, cac man hinh do nguoi viet tay (auth/home/study/statistics) khong bi dong
+toi.
 
-Cách dùng:
-    python gen_screens.py            # chỉ báo cáo
+Cach dung:
+    python gen_screens.py            # chi bao cao
     python gen_screens.py --write    # ghi file
 """
 
@@ -283,7 +283,7 @@ def main():
     generated = []
     for sid, lay, mod, label in SCREENS:
         if sid in EXISTING_CLASS:
-            print(f"{sid:38s} {'(viết tay)':30s} {mod}")
+            print(f"{sid:38s} {'(viet tay)':30s} {mod}")
             continue
         pkg, graph, gfile = MODULES[mod]
         cls = class_name(lay)
@@ -294,19 +294,19 @@ def main():
             "pkg": pkg, "cls": cls, "fqcn": fqcn, "graph": graph, "gfile": gfile,
         })
 
-    print(f"\n{len(generated)} fragment sẽ sinh, "
-          f"{len(SCREENS) - len(generated)} đã có sẵn")
+    print(f"\n{len(generated)} fragment se sinh, "
+          f"{len(SCREENS) - len(generated)} da co san")
 
     # ---- kiểm tra mọi layout tồn tại
-    print("\n=== kiểm tra layout")
+    print("\n=== kiem tra layout")
     missing = []
     for sid, lay, mod, label in SCREENS:
         if not os.path.isfile(os.path.join(LAYOUT, lay + ".xml")):
             missing.append(lay)
-    print("  thiếu:", missing if missing else "không")
+    print("  thieu:", missing if missing else "khong")
 
     # ---- kiểm tra id gốc của layout có trùng với spec id
-    print("=== kiểm tra id gốc")
+    print("=== kiem tra id goc")
     bad = []
     for sid, lay, mod, label in SCREENS:
         p = os.path.join(LAYOUT, lay + ".xml")
@@ -319,14 +319,14 @@ def main():
         if root != sid:
             bad.append((lay, root, sid))
     if bad:
-        print("  CẦN SỬA id gốc:")
+        print("  CAN SUA id goc:")
         for lay, root, sid in bad:
-            print(f"    {lay:44s} hiện {root!s:34s} -> cần {sid}")
+            print(f"    {lay:44s} hien {root!s:34s} -> can {sid}")
     else:
-        print("  tất cả đúng")
+        print("  tat ca dung")
 
     if not WRITE:
-        print("\n(chạy lại với --write để ghi file)")
+        print("\n(chay lai voi --write de ghi file)")
         return
 
     write_all(generated)
@@ -378,7 +378,7 @@ public final class {g["cls"]} extends BaseScreenFragment {{
 
 
 def write_graph(graph, gfile, items):
-    """Sinh nav graph. Màn hình đầu tiên là start destination."""
+    """Sinh nav graph. Man hinh dau tien la start destination."""
     frags = []
     for g in items:
         frags.append(f'''    <fragment
@@ -389,12 +389,12 @@ def write_graph(graph, gfile, items):
     body = "\n".join(frags)
     xml = f'''<?xml version="1.0" encoding="utf-8"?>
 <!--
-  Sinh từ tools gen_screens.py — đừng sửa tay, chạy lại script sau khi đổi
-  danh sách màn hình trong SCREENS.
+  Sinh tu tools gen_screens.py — dung sua tay, chay lai script sau khi doi
+  danh sach man hinh trong SCREENS.
 
-  Mỗi màn hình là một fragment rỗng kế thừa BaseScreenFragment: layout lấy từ
-  assets/screen_registry.json, route cũng lấy từ đó. Module chưa có API backend
-  nên dữ liệu hiển thị là mẫu tĩnh.
+  Moi man hinh la mot fragment rong ke thua BaseScreenFragment: layout lay tu
+  assets/screen_registry.json, route cung lay tu do. Module chua co API backend
+  nen du lieu hien thi la mau tinh.
 -->
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

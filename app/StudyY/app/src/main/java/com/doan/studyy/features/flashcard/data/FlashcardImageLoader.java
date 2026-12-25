@@ -46,7 +46,7 @@ public final class FlashcardImageLoader {
             };
 
     private FlashcardImageLoader() {
-        throw new AssertionError("Không tạo instance cho FlashcardImageLoader");
+        throw new AssertionError("Khong tao instance cho FlashcardImageLoader");
     }
 
     /** {@code side}: {@code front} hoặc {@code back}. */

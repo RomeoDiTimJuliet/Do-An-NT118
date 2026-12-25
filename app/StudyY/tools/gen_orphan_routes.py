@@ -1,16 +1,16 @@
-"""Nối route cho các màn hình "mồ côi" (không nút nào trỏ tới).
+"""Noi route cho cac man hinh "mo coi" (khong nut nao tro toi).
 
-Vấn đề: 25 màn hình có trong registry + nav graph + layout nhưng không có
-đường vào. Người dùng không bao giờ nhìn thấy chúng -> coi như không tồn tại.
+Van de: 25 man hinh co trong registry + nav graph + layout nhung khong co
+duong vao. Nguoi dung khong bao gio nhin thay chung -> coi nhu khong ton tai.
 
-Nguyên tắc chọn route:
-  - Chỉ nối nút CÓ THẬT trong layout (id đọc từ file xml, không bịa).
-  - Back / đóng  -> màn hình cha hợp lý (không phải màn hình trước tùy tiện).
-  - Chỉ dùng `navigate`; BaseScreenFragment tự gắn listener theo registry.
-  - Không nối nút đã có route rồi.
+Nguyen tac chon route:
+  - Chi noi nut CO THAT trong layout (id doc tu file xml, khong bia).
+  - Back / dong  -> man hinh cha hop ly (khong phai man hinh truoc tuy tien).
+  - Chi dung `navigate`; BaseScreenFragment tu gan listener theo registry.
+  - Khong noi nut da co route roi.
 
-Cách dùng:
-    python gen_orphan_routes.py           # báo cáo
+Cach dung:
+    python gen_orphan_routes.py           # bao cao
     python gen_orphan_routes.py --write   # ghi
 """
 
@@ -135,7 +135,7 @@ NEW_ROUTES = {
 
 
 def find_view_in_layout(layout_path, view_id):
-    """True khi layout có view mang id này."""
+    """True khi layout co view mang id nay."""
     if not os.path.isfile(layout_path):
         return False
     s = io.open(layout_path, encoding="utf-8", errors="replace").read()
@@ -153,7 +153,7 @@ def main():
     for source, pairs in NEW_ROUTES.items():
         spec = by_id.get(source)
         if spec is None:
-            problems.append(f"spec nguồn không tồn tại: {source}")
+            problems.append(f"spec nguon khong ton tai: {source}")
             continue
 
         existing = {r["view"] for r in spec["routes"]}
@@ -161,13 +161,13 @@ def main():
 
         for view, target in pairs:
             if target not in ids:
-                problems.append(f"{source}: target không tồn tại {target}")
+                problems.append(f"{source}: target khong ton tai {target}")
                 continue
             if view in existing:
                 continue
             if not find_view_in_layout(layout_path, view):
                 problems.append(
-                    f"{source}: KHÔNG có view {view} trong {spec['layout']}.xml")
+                    f"{source}: KHONG co view {view} trong {spec['layout']}.xml")
                 continue
 
             spec["routes"].append({
@@ -180,20 +180,20 @@ def main():
             added += 1
             print(f"  {source:32s} {view:30s} -> {target}")
 
-    print(f"\nthêm {added} route")
+    print(f"\nthem {added} route")
 
     if problems:
-        print("\n=== VẤN ĐỀ:")
+        print("\n=== VAN DE:")
         for p in problems:
             print("  " + p)
 
     if not WRITE:
-        print("\n(chạy lại với --write)")
+        print("\n(chay lai voi --write)")
         return
 
     io.open(REGISTRY, "w", encoding="utf-8", newline="\n").write(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    print("đã ghi")
+    print("da ghi")
 
 
 if __name__ == "__main__":

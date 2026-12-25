@@ -52,7 +52,7 @@ public final class AvatarLoader {
     };
 
     private AvatarLoader() {
-        throw new AssertionError("Không tạo instance cho AvatarLoader");
+        throw new AssertionError("Khong tao instance cho AvatarLoader");
     }
 
     /**

@@ -122,7 +122,7 @@ public final class StudyTrackingService extends Service {
             ContextCompat.startForegroundService(context, intent);
         } catch (RuntimeException e) {
             running = false;
-            Log.w(TAG, "không khởi động được foreground service", e);
+            Log.w(TAG, "khong khoi dong duoc foreground service", e);
         }
     }
 
@@ -147,7 +147,7 @@ public final class StudyTrackingService extends Service {
         try {
             context.stopService(new Intent(context, StudyTrackingService.class));
         } catch (RuntimeException e) {
-            Log.w(TAG, "không dừng được service", e);
+            Log.w(TAG, "khong dung duoc service", e);
         }
     }
 
@@ -234,7 +234,7 @@ public final class StudyTrackingService extends Service {
             try {
                 ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
             } catch (RuntimeException e) {
-                Log.w(TAG, "lỗi tắt foreground", e);
+                Log.w(TAG, "loi tat foreground", e);
             }
         }
 
@@ -279,7 +279,7 @@ public final class StudyTrackingService extends Service {
             // startForegroundService: không gọi được startForeground thì cả
             // tiến trình sẽ bị ném ForegroundServiceDidNotStartInTimeException.
             // Dừng gọn thay vì chạy mù.
-            Log.w(TAG, "không vào được foreground, dừng service", e);
+            Log.w(TAG, "khong vao duoc foreground, dung service", e);
 
             if (current == this) {
                 current = null;
@@ -461,7 +461,7 @@ public final class StudyTrackingService extends Service {
             try {
                 cpuLock.acquire();
             } catch (RuntimeException e) {
-                Log.w(TAG, "không giữ được partial wake lock", e);
+                Log.w(TAG, "khong giu duoc partial wake lock", e);
             }
         }
     }
@@ -481,7 +481,7 @@ public final class StudyTrackingService extends Service {
         // the portable behavior is to keep the foreground service alive and
         // let StudyFragment dim only its own window.
         if (want) {
-            Log.i(TAG, "không tắt màn hình bằng proximity wake lock; dùng fallback giảm sáng cửa sổ");
+            Log.i(TAG, "khong tat man hinh bang proximity wake lock; dung fallback giam sang cua so");
         }
         releaseProximityLock();
     }
@@ -503,9 +503,9 @@ public final class StudyTrackingService extends Service {
         if (proximityLock.isHeld()) {
             try {
                 proximityLock.release();
-                Log.d(TAG, "nhả khóa tắt màn hình khi bị che");
+                Log.d(TAG, "nha khoa tat man hinh khi bi che");
             } catch (RuntimeException e) {
-                Log.w(TAG, "lỗi nhả proximity wake lock", e);
+                Log.w(TAG, "loi nha proximity wake lock", e);
             }
         }
         proximityLock = null;
@@ -517,7 +517,7 @@ public final class StudyTrackingService extends Service {
             try {
                 cpuLock.release();
             } catch (RuntimeException e) {
-                Log.w(TAG, "lỗi nhả partial wake lock", e);
+                Log.w(TAG, "loi nha partial wake lock", e);
             }
         }
         cpuLock = null;

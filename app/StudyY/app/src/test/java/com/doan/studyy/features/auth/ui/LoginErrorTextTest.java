@@ -38,9 +38,9 @@ public class LoginErrorTextTest {
         assertEquals(LoginErrorText.PHONE_NOT_VERIFIED_BY_EMAIL, text);
 
         // Phải nói rõ số điện thoại là đường đi tiếp theo, không chỉ báo lỗi.
-        assertTrue("thiếu hướng dẫn đăng nhập bằng số điện thoại: " + text,
+        assertTrue("thieu huong dan dang nhap bang so dien thoai: " + text,
                 text.contains("số điện thoại"));
-        assertTrue("không nêu được việc cần làm: " + text,
+        assertTrue("khong neu duoc viec can lam: " + text,
                 text.contains("xác minh"));
     }
 
@@ -81,7 +81,7 @@ public class LoginErrorTextTest {
         String fallback = LoginErrorText.describe(
                 ApiException.Kind.SERVER, "kt123456@example.com", null);
 
-        assertTrue("câu mặc định không được rỗng", !fallback.trim().isEmpty());
+        assertTrue("cau mac dinh khong duoc rong", !fallback.trim().isEmpty());
 
         assertEquals(fallback, LoginErrorText.describe(
                 ApiException.Kind.SERVER, "kt123456@example.com", "   "));

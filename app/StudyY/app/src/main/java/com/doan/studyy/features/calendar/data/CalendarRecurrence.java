@@ -22,7 +22,7 @@ import java.time.ZoneId;
 public final class CalendarRecurrence {
 
     private CalendarRecurrence() {
-        throw new AssertionError("Không tạo instance cho CalendarRecurrence");
+        throw new AssertionError("Khong tao instance cho CalendarRecurrence");
     }
 
     /**

@@ -40,7 +40,7 @@ public class ScreenRegistryTest {
     @Test
     public void registryAssetExistsAndIsValidJson() throws Exception {
         JSONArray screens = readAsset();
-        assertTrue("screen_registry.json phải có ít nhất 20 màn hình", screens.length() >= 20);
+        assertTrue("screen_registry.json phai co it nhat 20 man hinh", screens.length() >= 20);
     }
 
     @Test
@@ -50,16 +50,16 @@ public class ScreenRegistryTest {
         for (int i = 0; i < screens.length(); i++) {
             JSONObject screen = screens.getJSONObject(i);
             String id = screen.getString("id");
-            assertTrue("id trùng: " + id, ids.add(id));
-            assertTrue("id rỗng", !id.trim().isEmpty());
-            assertTrue("thiếu name: " + id, !screen.getString("name").trim().isEmpty());
-            assertTrue("module ngoài 1..13: " + id,
+            assertTrue("id trung: " + id, ids.add(id));
+            assertTrue("id rong", !id.trim().isEmpty());
+            assertTrue("thieu name: " + id, !screen.getString("name").trim().isEmpty());
+            assertTrue("module ngoai 1..13: " + id,
                     screen.getInt("module") >= 1 && screen.getInt("module") <= 13);
-            assertTrue("thiếu layout: " + id, !screen.getString("layout").trim().isEmpty());
-            assertTrue("thiếu kind: " + id, !screen.getString("kind").trim().isEmpty());
-            assertTrue("background sai định dạng: " + id,
+            assertTrue("thieu layout: " + id, !screen.getString("layout").trim().isEmpty());
+            assertTrue("thieu kind: " + id, !screen.getString("kind").trim().isEmpty());
+            assertTrue("background sai dinh dang: " + id,
                     screen.getString("background").matches("#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?"));
-            assertTrue("designWidth/Height phải dương: " + id,
+            assertTrue("designWidth/Height phai duong: " + id,
                     screen.getInt("designWidth") > 0 && screen.getInt("designHeight") > 0);
         }
         // 21 màn hình auth + home + study + statistics, cộng 42 màn hình mới
@@ -91,7 +91,7 @@ public class ScreenRegistryTest {
     public void everySpecLayoutFileExists() throws Exception {
         JSONArray screens = readAsset();
         File dir = new File("src/main/res/layout");
-        assertTrue("không thấy thư mục layout", dir.isDirectory());
+        assertTrue("khong thay thu muc layout", dir.isDirectory());
 
         List<String> missing = new ArrayList<>();
         for (int i = 0; i < screens.length(); i++) {
@@ -103,7 +103,7 @@ public class ScreenRegistryTest {
             }
         }
 
-        assertTrue("layout không tồn tại: " + missing, missing.isEmpty());
+        assertTrue("layout khong ton tai: " + missing, missing.isEmpty());
     }
 
     @Test
@@ -118,16 +118,16 @@ public class ScreenRegistryTest {
                 JSONObject route = routes.getJSONObject(j);
                 String view = route.getString("view");
                 String action = route.getString("action");
-                assertTrue("route thiếu view: " + screenId, !view.trim().isEmpty());
-                assertTrue("route thiếu action: " + screenId, !action.trim().isEmpty());
+                assertTrue("route thieu view: " + screenId, !view.trim().isEmpty());
+                assertTrue("route thieu action: " + screenId, !action.trim().isEmpty());
                 if ("navigate".equals(action)) {
                     String target = route.optString("target", "");
-                    assertTrue("route navigate thiếu target: " + screenId + "/" + view,
+                    assertTrue("route navigate thieu target: " + screenId + "/" + view,
                             !target.trim().isEmpty());
                     // Target có thể là màn hình trong module khác (ví dụ
                     // btn_auth_login -> cl_home_root), nên chỉ kiểm tra
                     // không trỏ về chính nó.
-                    assertTrue("route tự trỏ về chính nó: " + screenId,
+                    assertTrue("route tu tro ve chinh no: " + screenId,
                             !target.equals(screenId));
                 }
             }
@@ -182,7 +182,7 @@ public class ScreenRegistryTest {
                 break;
             }
         }
-        assertNotNull("phải có màn hình đăng nhập", login);
+        assertNotNull("phai co man hinh dang nhap", login);
         assertEquals("s01_auth_login_fragment", login.getString("layout"));
 
         JSONArray routes = login.getJSONArray("routes");
@@ -196,12 +196,12 @@ public class ScreenRegistryTest {
     }
 
     private static JSONArray readAsset() throws IOException {
-        assertTrue("Không tìm thấy " + ASSET.getAbsolutePath(), ASSET.isFile());
+        assertTrue("Khong tim thay " + ASSET.getAbsolutePath(), ASSET.isFile());
         String json = new String(Files.readAllBytes(ASSET.toPath()), StandardCharsets.UTF_8);
         try {
             return new JSONArray(json);
         } catch (Exception e) {
-            throw new AssertionError("screen_registry.json không phải JSON hợp lệ", e);
+            throw new AssertionError("screen_registry.json khong phai JSON hop le", e);
         }
     }
 

@@ -1,10 +1,10 @@
-"""Mở rộng screen_registry.json với các màn hình mới + route.
+"""Mo rong screen_registry.json voi cac man hinh moi + route.
 
-Giữ nguyên 21 spec cũ (ScreenRegistryTest khóa con số 21 -> sẽ cập nhật test
-sau). Thêm spec cho các màn hình vừa sinh, và route cho cả màn hình cũ.
+Giu nguyen 21 spec cu (ScreenRegistryTest khoa con so 21 -> se cap nhat test
+sau). Them spec cho cac man hinh vua sinh, va route cho ca man hinh cu.
 
-Cách dùng:
-    python gen_registry.py           # báo cáo
+Cach dung:
+    python gen_registry.py           # bao cao
     python gen_registry.py --write   # ghi file
 """
 
@@ -93,10 +93,10 @@ def build():
 def main():
     data, added, route_changed = build()
 
-    print(f"spec cũ: 21")
-    print(f"spec mới: {added}")
-    print(f"tổng   : {len(data)}")
-    print(f"route mới: {route_changed}")
+    print(f"spec cu: 21")
+    print(f"spec moi: {added}")
+    print(f"tong   : {len(data)}")
+    print(f"route moi: {route_changed}")
 
     # kiểm tra target có tồn tại
     ids = {s["id"] for s in data}
@@ -106,17 +106,17 @@ def main():
             t = r.get("target") or ""
             if r["action"] == "navigate" and t and t not in ids:
                 bad.append((s["id"], r["view"], t))
-    print(f"\ntarget không tồn tại: {len(bad)}")
+    print(f"\ntarget khong ton tai: {len(bad)}")
     for sid, view, t in bad:
         print(f"  {sid} / {view} -> {t}")
 
     if not WRITE:
-        print("\n(chạy lại với --write)")
+        print("\n(chay lai voi --write)")
         return
 
     io.open(ASSET, "w", encoding="utf-8", newline="\n").write(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    print(f"\nđã ghi {ASSET}")
+    print(f"\nda ghi {ASSET}")
 
 
 if __name__ == "__main__":

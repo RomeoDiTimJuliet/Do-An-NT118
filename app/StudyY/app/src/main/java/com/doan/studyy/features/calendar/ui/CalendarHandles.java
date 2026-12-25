@@ -20,7 +20,7 @@ import androidx.navigation.NavController;
 final class CalendarHandles {
 
     private CalendarHandles() {
-        throw new AssertionError("Không tạo instance cho CalendarHandles");
+        throw new AssertionError("Khong tao instance cho CalendarHandles");
     }
 
     /**

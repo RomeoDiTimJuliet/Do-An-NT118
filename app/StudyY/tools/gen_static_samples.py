@@ -1,16 +1,16 @@
-"""Bơm dữ liệu mẫu tĩnh vào các layout "màn hình đang phát triển".
+"""Bom du lieu mau tinh vao cac layout "man hinh dang phat trien".
 
-Vấn đề: Figma xuất ra `android:text=""` + `tools:text="<nội dung mẫu>"`.
-`tools:text` chỉ hiện trong Android Studio; lúc chạy TextView TRỐNG TRƠN. Màn
-hình trông như bị lỗi tải dữ liệu.
+Van de: Figma xuat ra `android:text=""` + `tools:text="<noi dung mau>"`.
+`tools:text` chi hien trong Android Studio; luc chay TextView TRONG TRON. Man
+hinh trong nhu bi loi tai du lieu.
 
-Cách sửa: chép `tools:text` sang `android:text` CHỈ với các màn hình chưa có
-code thật (fragment chỉ kế thừa BaseScreenFragment, không có logic). Màn hình
-đã nối API/ViewModel thì để nguyên — code sẽ tự điền dữ liệu thật, và giá trị
-mẫu chỉ làm nhấp nháy lúc khởi tạo.
+Cach sua: chep `tools:text` sang `android:text` CHI voi cac man hinh chua co
+code that (fragment chi ke thua BaseScreenFragment, khong co logic). Man hinh
+da noi API/ViewModel thi de nguyen — code se tu dien du lieu that, va gia tri
+mau chi lam nhap nhay luc khoi tao.
 
-Cách dùng:
-    python gen_static_samples.py           # báo cáo
+Cach dung:
+    python gen_static_samples.py           # bao cao
     python gen_static_samples.py --write   # ghi file
 """
 
@@ -37,7 +37,7 @@ REAL_PREFIXES = ("s01_", "s02_", "s06_", "s08_", "s10_")
 
 
 def stub_layouts():
-    """Layout của màn hình chưa có code thật."""
+    """Layout cua man hinh chua co code that."""
     data = json.load(io.open(REGISTRY, encoding="utf-8"))
     out = []
     for spec in data:
@@ -51,9 +51,9 @@ def stub_layouts():
 
 
 def fill(path):
-    """Chép tools:text -> android:text khi android:text đang rỗng.
+    """Chep tools:text -> android:text khi android:text dang rong.
 
-    Trả về số ô đã điền.
+    Tra ve so o da dien.
     """
     s = io.open(path, encoding="utf-8", errors="replace").read()
     filled = [0]
@@ -91,7 +91,7 @@ def main():
     for spec_id, layout in stub_layouts():
         path = os.path.join(LAYOUT, layout + ".xml")
         if not os.path.isfile(path):
-            print(f"THIẾU: {layout}")
+            print(f"THIEU: {layout}")
             continue
         n = fill(path)
         if n:
@@ -99,10 +99,10 @@ def main():
             total_fields += n
             print(f"{layout:46s} +{n}")
 
-    print(f"\n{total_files} layout, {total_fields} ô được bơm dữ liệu mẫu")
+    print(f"\n{total_files} layout, {total_fields} o duoc bom du lieu mau")
 
     if not WRITE:
-        print("(chạy lại với --write)")
+        print("(chay lai voi --write)")
 
 
 if __name__ == "__main__":

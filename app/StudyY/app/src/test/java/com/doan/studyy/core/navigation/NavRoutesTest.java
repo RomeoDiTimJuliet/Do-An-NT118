@@ -84,14 +84,14 @@ public class NavRoutesTest {
 
                 assertTrue(
                         "route " + screenId + "/" + route.optString("view")
-                                + " thiếu target",
+                                + " thieu target",
                         !target.trim().isEmpty()
                 );
 
                 assertTrue(
                         "route " + screenId + " -> " + target
-                                + " trỏ tới màn hình không có trong nav graph"
-                                + " (bấm sẽ crash)",
+                                + " tro toi man hinh khong co trong nav graph"
+                                + " (bam se crash)",
                         owner.containsKey(target)
                 );
             }
@@ -150,7 +150,7 @@ public class NavRoutesTest {
         }
 
         assertTrue(
-                "màn hình nằm trong graph chưa được main_nav include: " + missing,
+                "man hinh nam trong graph chua duoc main_nav include: " + missing,
                 missing.isEmpty()
         );
     }
@@ -194,7 +194,7 @@ public class NavRoutesTest {
                 List<String> targetGraphs = owner.get(target);
 
                 if (targetGraphs == null) {
-                    broken.add(screenId + " -> " + target + " (không có fragment)");
+                    broken.add(screenId + " -> " + target + " (khong co fragment)");
                     continue;
                 }
 
@@ -207,12 +207,12 @@ public class NavRoutesTest {
                 }
 
                 if (!ok) {
-                    broken.add(screenId + " -> " + target + " (graph chưa nối)");
+                    broken.add(screenId + " -> " + target + " (graph chua noi)");
                 }
             }
         }
 
-        assertTrue("route không bấm được: " + broken, broken.isEmpty());
+        assertTrue("route khong bam duoc: " + broken, broken.isEmpty());
     }
 
     /**
@@ -225,13 +225,13 @@ public class NavRoutesTest {
 
         Map<String, List<String>> includes = graphIncludes();
 
-        assertTrue("main_nav phải include home_nav",
+        assertTrue("main_nav phai include home_nav",
                 includes.get("main_nav").contains("home_nav"));
-        assertTrue("main_nav phải include studyout_nav",
+        assertTrue("main_nav phai include studyout_nav",
                 includes.get("main_nav").contains("studyout_nav"));
-        assertTrue("main_nav phải include statistics_nav",
+        assertTrue("main_nav phai include statistics_nav",
                 includes.get("main_nav").contains("statistics_nav"));
-        assertTrue("main_nav phải include auth_nav",
+        assertTrue("main_nav phai include auth_nav",
                 includes.get("main_nav").contains("auth_nav"));
     }
 
@@ -335,7 +335,7 @@ public class NavRoutesTest {
             Element fragment = (Element) nodes.item(i);
             String id = fragment.getAttributeNS(A_NS, "id");
 
-            assertNotNull("fragment thiếu id trong " + file.getName(), id);
+            assertNotNull("fragment thieu id trong " + file.getName(), id);
             out.add(lastSegment(id));
         }
 
@@ -347,7 +347,7 @@ public class NavRoutesTest {
         Element root = parse(file).getDocumentElement();
         String id = root.getAttributeNS(A_NS, "id");
 
-        assertNotNull("nav graph thiếu id: " + file.getName(), id);
+        assertNotNull("nav graph thieu id: " + file.getName(), id);
         return lastSegment(id);
     }
 
@@ -362,14 +362,14 @@ public class NavRoutesTest {
 
         File[] files = NAV_DIR.listFiles((dir, name) -> name.endsWith(".xml"));
 
-        assertNotNull("không tìm thấy " + NAV_DIR.getAbsolutePath(), files);
-        assertTrue("không có nav graph nào", files.length > 0);
+        assertNotNull("khong tim thay " + NAV_DIR.getAbsolutePath(), files);
+        assertTrue("khong co nav graph nao", files.length > 0);
         return files;
     }
 
     private static JSONArray readRegistry() throws Exception {
 
-        assertTrue("không tìm thấy " + REGISTRY.getAbsolutePath(), REGISTRY.isFile());
+        assertTrue("khong tim thay " + REGISTRY.getAbsolutePath(), REGISTRY.isFile());
 
         String json = new String(
                 java.nio.file.Files.readAllBytes(REGISTRY.toPath()),

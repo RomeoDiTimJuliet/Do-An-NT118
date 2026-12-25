@@ -21,7 +21,7 @@ final class CalendarRecurrenceText {
             DateTimeFormatter.ofPattern("dd/MM/yyyy", Locale.ROOT);
 
     private CalendarRecurrenceText() {
-        throw new AssertionError("Không tạo instance cho CalendarRecurrenceText");
+        throw new AssertionError("Khong tao instance cho CalendarRecurrenceText");
     }
 
     /**

@@ -117,9 +117,9 @@ public class CalendarRecurrenceTest {
         for (CalendarEvent.Recurrence recurrence : CalendarEvent.Recurrence.values()) {
             CalendarEvent event = event(WEDNESDAY, recurrence, 4);
 
-            assertFalse("kiểu " + recurrence + " không được trả ngày trước start",
+            assertFalse("kieu " + recurrence + " khong duoc tra ngay truoc start",
                     occursOn(event, WEDNESDAY.minusDays(1)));
-            assertFalse("kiểu " + recurrence + " không được trả ngày trước start",
+            assertFalse("kieu " + recurrence + " khong duoc tra ngay truoc start",
                     occursOn(event, WEDNESDAY.minusWeeks(4)));
         }
     }
@@ -242,7 +242,7 @@ public class CalendarRecurrenceTest {
 
         for (int i = 0; i < 21; i++) {
             LocalDate day = WEDNESDAY.plusDays(i);
-            assertEquals("ngày " + day, occursOn(weekly, day), occursOn(custom, day));
+            assertEquals("ngay " + day, occursOn(weekly, day), occursOn(custom, day));
         }
     }
 

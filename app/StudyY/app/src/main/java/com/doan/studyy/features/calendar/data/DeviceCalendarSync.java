@@ -30,7 +30,7 @@ public final class DeviceCalendarSync {
     private static volatile Handler main;
 
     private DeviceCalendarSync() {
-        throw new AssertionError("Không tạo instance cho DeviceCalendarSync");
+        throw new AssertionError("Khong tao instance cho DeviceCalendarSync");
     }
 
     /**

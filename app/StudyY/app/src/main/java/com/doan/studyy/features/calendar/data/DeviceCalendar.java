@@ -43,7 +43,7 @@ public final class DeviceCalendar {
     private static final String[] DAY_CODES = {"MO", "TU", "WE", "TH", "FR", "SA", "SU"};
 
     private DeviceCalendar() {
-        throw new AssertionError("Không tạo instance cho DeviceCalendar");
+        throw new AssertionError("Khong tao instance cho DeviceCalendar");
     }
 
     public static boolean canRead(@NonNull Context context) {

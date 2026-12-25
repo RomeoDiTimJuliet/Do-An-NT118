@@ -288,9 +288,9 @@ public final class GoogleSignInClient {
             }
             delivered = true;
             mainHandler.removeCallbacks(watchdog);
-            Log.w(TAG, "Credential Manager không trả kết quả trong "
+            Log.w(TAG, "Credential Manager khong tra ket qua trong "
                     + (System.currentTimeMillis() - startedAt) + "ms "
-                    + "(provider của hệ điều hành có thể đã bị kill)");
+                    + "(provider cua he dieu hanh co the da bi kill)");
             callback.onProviderUnavailable();
         }
 
@@ -349,7 +349,7 @@ public final class GoogleSignInClient {
         } catch (RuntimeException e) {
             // createFrom ném IllegalArgumentException khi payload không đúng
             // định dạng. Log lại để còn dấu vết khi debug.
-            Log.w(TAG, "không đọc được GoogleIdTokenCredential", e);
+            Log.w(TAG, "khong doc duoc GoogleIdTokenCredential", e);
             callback.onError("Không đọc được thông tin tài khoản Google.");
         }
     }
@@ -381,7 +381,7 @@ public final class GoogleSignInClient {
             return;
         }
 
-        Log.w(TAG, "Credential Manager lỗi: " + e.getClass().getSimpleName(), e);
+        Log.w(TAG, "Credential Manager loi: " + e.getClass().getSimpleName(), e);
         callback.onError("Đăng nhập Google thất bại. Vui lòng thử lại.");
     }
 }

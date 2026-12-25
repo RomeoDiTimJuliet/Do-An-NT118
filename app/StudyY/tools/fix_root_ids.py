@@ -1,7 +1,7 @@
-"""Đổi root id thô từ Figma thành id nghiệp vụ.
+"""Doi root id tho tu Figma thanh id nghiep vu.
 
-Chỉ đổi khi id đó KHÔNG được tham chiếu ở bất kỳ file java/xml nào khác
-(ngoài chính layout của nó), để không làm hỏng code đang chạy.
+Chi doi khi id do KHONG duoc tham chieu o bat ky file java/xml nao khac
+(ngoai chinh layout cua no), de khong lam hong code dang chay.
 """
 
 import glob
@@ -59,25 +59,25 @@ def scan_references(old_id, own_layout_path):
     return hits
 
 
-print(f"{'LAYOUT':42s} {'ID CŨ':26s} THAM CHIẾU")
+print(f"{'LAYOUT':42s} {'ID CU':26s} THAM CHIEU")
 print("-" * 100)
 blocked = []
 for lay, old, new in RENAMES:
     p = os.path.join(LAYOUT, lay + ".xml")
     if not os.path.isfile(p):
-        print(f"{lay:42s} {old:26s} KHÔNG CÓ FILE")
+        print(f"{lay:42s} {old:26s} KHONG CO FILE")
         continue
     refs = scan_references(old, p)
     if refs:
-        print(f"{lay:42s} {old:26s} {len(refs)} nơi: {', '.join(refs[:2])}")
+        print(f"{lay:42s} {old:26s} {len(refs)} noi: {', '.join(refs[:2])}")
         blocked.append((lay, old, refs))
     else:
-        print(f"{lay:42s} {old:26s} sạch")
+        print(f"{lay:42s} {old:26s} sach")
 
-print(f"\n{len(RENAMES) - len(blocked)} đổi được, {len(blocked)} bị chặn")
+print(f"\n{len(RENAMES) - len(blocked)} doi duoc, {len(blocked)} bi chan")
 
 if blocked:
-    print("\n=== bị chặn, cần xử lý riêng:")
+    print("\n=== bi chan, can xu ly rieng:")
     for lay, old, refs in blocked:
         print(f"  {lay} ({old})")
         for r in refs:
@@ -85,10 +85,10 @@ if blocked:
     sys.exit(0)
 
 if not WRITE:
-    print("\n(chạy lại với --write để đổi)")
+    print("\n(chay lai voi --write de doi)")
     sys.exit(0)
 
-print("\n=== đổi id")
+print("\n=== doi id")
 for lay, old, new in RENAMES:
     p = os.path.join(LAYOUT, lay + ".xml")
     s = io.open(p, encoding="utf-8", errors="replace").read()
@@ -97,4 +97,4 @@ for lay, old, new in RENAMES:
     # tham chiếu kiểu @id/... trong cùng file
     s2 = s2.replace(f'@id/{old}', f'@id/{new}')
     io.open(p, "w", encoding="utf-8", newline="\n").write(s2)
-    print(f"  {lay:42s} {n} lần")
+    print(f"  {lay:42s} {n} lan")

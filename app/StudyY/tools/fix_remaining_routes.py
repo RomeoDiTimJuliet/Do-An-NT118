@@ -1,20 +1,20 @@
-"""Nối 2 màn hình thật còn lại, và loại 1 spec trùng lặp.
+"""Noi 2 man hinh that con lai, va loai 1 spec trung lap.
 
-1. cl_group_join_pass_root ("Tham gia phòng với mật khẩu")
-   Vào từ nút "Tham gia" ở màn chi tiết nhóm. Figma ghi route 422:1389 -> 422:1764;
-   422:1764 chính là màn nhập mật khẩu.
+1. cl_group_join_pass_root ("Tham gia phong voi mat khau")
+   Vao tu nut "Tham gia" o man chi tiet nhom. Figma ghi route 422:1389 -> 422:1764;
+   422:1764 chinh la man nhap mat khau.
 
-2. cl_test_edit_settings_root ("Chỉnh sửa bộ kiểm tra")
-   Vào từ dòng trạng thái nháp ở màn Cài đặt bộ kiểm tra ("40 câu hỏi . Đã lưu
-   bản nháp"). Phải bật clickable cho TextView đó vì layout gốc không khai báo.
+2. cl_test_edit_settings_root ("Chinh sua bo kiem tra")
+   Vao tu dong trang thai nhap o man Cai dat bo kiem tra ("40 cau hoi . Da luu
+   ban nhap"). Phai bat clickable cho TextView do vi layout goc khong khai bao.
 
-3. sv_auth_profile_edit_root — LOẠI BỎ.
-   Nó dùng CHUNG layout với sv_auth_profile_root và không có nav destination.
-   Màn "Sửa hồ sơ" đã được làm bằng cách sửa tại chỗ trong ProfileFragment
-   (bấm "Sửa hồ sơ" -> hiện ô nhập).
+3. sv_auth_profile_edit_root — LOAI BO.
+   No dung CHUNG layout voi sv_auth_profile_root va khong co nav destination.
+   Man "Sua ho so" da duoc lam bang cach sua tai cho trong ProfileFragment
+   (bam "Sua ho so" -> hien o nhap).
 
-Cách dùng:
-    python fix_remaining_routes.py            # báo cáo
+Cach dung:
+    python fix_remaining_routes.py            # bao cao
     python fix_remaining_routes.py --write    # ghi
 """
 
@@ -67,7 +67,7 @@ def main():
         s = io.open(p, encoding="utf-8", errors="replace").read()
         n = s.count(f'android:id="@+id/{path}"')
         if n != 1:
-            print(f"CẢNH BÁO: {view} có {n} view id {path} (cần đúng 1)")
+            print(f"CANH BAO: {view} co {n} view id {path} (can dung 1)")
             continue
         # Thêm clickable ngay sau dòng id
         pattern = re.compile(
@@ -75,17 +75,17 @@ def main():
         s2, cnt = pattern.subn(r'\1\2android:clickable="true"\2'
                                r'android:focusable="true"\2', s, count=1)
         if cnt:
-            print(f"  bật clickable: {view} / {path}")
+            print(f"  bat clickable: {view} / {path}")
             if WRITE:
                 io.open(p, "w", encoding="utf-8", newline="\n").write(s2)
 
     for source, view, target in NEW:
         spec = by_id.get(source)
         if spec is None or target not in ids:
-            print(f"  BỎ QUA {source} -> {target}")
+            print(f"  BO QUA {source} -> {target}")
             continue
         if any(r["view"] == view for r in spec["routes"]):
-            print(f"  đã có route {source}/{view}")
+            print(f"  da co route {source}/{view}")
             continue
         spec["routes"].append({
             "view": view, "target": target,
@@ -98,7 +98,7 @@ def main():
             continue
         for r in spec["routes"]:
             if r["view"] == view:
-                print(f"  đổi đích {source}/{view}: {r['target']} -> {target}")
+                print(f"  doi dich {source}/{view}: {r['target']} -> {target}")
                 r["target"] = target
                 break
         else:
@@ -110,25 +110,25 @@ def main():
     for sid in DROP:
         spec = by_id.get(sid)
         if spec is None:
-            print(f"  {sid}: không tồn tại")
+            print(f"  {sid}: khong ton tai")
             continue
         layout = spec["layout"]
         same = [s["id"] for s in data if s["layout"] == layout and s["id"] != sid]
         if not same:
-            print(f"  KHÔNG XÓA {sid}: layout {layout} không có spec nào khác dùng")
+            print(f"  KHONG XOA {sid}: layout {layout} khong co spec nao khac dung")
             continue
         data = [s for s in data if s["id"] != sid]
-        print(f"  - xóa spec trùng lặp {sid} (dùng chung layout với {same[0]})")
+        print(f"  - xoa spec trung lap {sid} (dung chung layout voi {same[0]})")
 
-    print(f"\ntổng spec: {len(data)}")
+    print(f"\ntong spec: {len(data)}")
 
     if not WRITE:
-        print("(chạy lại với --write)")
+        print("(chay lai voi --write)")
         return
 
     io.open(REGISTRY, "w", encoding="utf-8", newline="\n").write(
         json.dumps(data, ensure_ascii=False, indent=2) + "\n")
-    print("đã ghi")
+    print("da ghi")
 
 
 if __name__ == "__main__":

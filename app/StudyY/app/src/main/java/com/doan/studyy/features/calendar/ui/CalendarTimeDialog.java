@@ -17,7 +17,7 @@ final class CalendarTimeDialog {
     }
 
     private CalendarTimeDialog() {
-        throw new AssertionError("Không tạo instance cho CalendarTimeDialog");
+        throw new AssertionError("Khong tao instance cho CalendarTimeDialog");
     }
 
     static void show(

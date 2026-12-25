@@ -47,7 +47,7 @@ public final class IcsCodec {
             DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss", Locale.ROOT);
 
     private IcsCodec() {
-        throw new AssertionError("Không tạo instance cho IcsCodec");
+        throw new AssertionError("Khong tao instance cho IcsCodec");
     }
 
     // ------------------------------------------------------------------ ghi

@@ -50,7 +50,7 @@ public class GoalFormTest {
 
         GoalForm.Result self = GoalForm.validate(StudyActivityType.OUTSIDE_STUDY, "30", "25");
         assertTrue(self.isOk());
-        assertEquals("số lượng bị bỏ qua với tự học", 0, self.getTargetCount());
+        assertEquals("so luong bi bo qua voi tu hoc", 0, self.getTargetCount());
     }
 
     @Test
@@ -61,7 +61,7 @@ public class GoalFormTest {
         assertEquals(20, countOnly.getTargetCount());
 
         assertTrue(GoalForm.validate(StudyActivityType.TEST, "45", "").isOk());
-        assertFalse("cần ít nhất một mục tiêu", GoalForm.validate(StudyActivityType.TEST, "", "").isOk());
+        assertFalse("can it nhat mot muc tieu", GoalForm.validate(StudyActivityType.TEST, "", "").isOk());
         assertFalse(GoalForm.validate(StudyActivityType.TEST, "0", "0").isOk());
     }
 

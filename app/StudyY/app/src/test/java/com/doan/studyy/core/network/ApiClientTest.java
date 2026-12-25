@@ -400,7 +400,7 @@ public class ApiClientTest {
         }
         assertEquals("Refresh phải là single-flight", 1, refreshCalls);
         assertEquals("new", tokenStore.accessToken);
-        assertTrue("Không được có lỗi mạng", failures.isEmpty());
+        assertTrue("Khong duoc co loi mang", failures.isEmpty());
     }
 
     @Test

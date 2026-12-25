@@ -74,6 +74,6 @@ final class CalendarNavArgs {
     static final String RESULT_RELOAD = "calendarReload";
 
     private CalendarNavArgs() {
-        throw new AssertionError("Không tạo instance cho CalendarNavArgs");
+        throw new AssertionError("Khong tao instance cho CalendarNavArgs");
     }
 }

@@ -121,7 +121,7 @@ public final class CalendarEventsFragment extends BaseScreenFragment {
             boolean ok;
             try (OutputStream out = app.getContentResolver().openOutputStream(uri)) {
                 if (out == null) {
-                    throw new IOException("Không mở được nơi lưu");
+                    throw new IOException("Khong mo duoc noi luu");
                 }
                 out.write(text.getBytes(StandardCharsets.UTF_8));
                 ok = true;

@@ -36,7 +36,7 @@ public final class CalendarSync {
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     private CalendarSync() {
-        throw new AssertionError("Không tạo instance cho CalendarSync");
+        throw new AssertionError("Khong tao instance cho CalendarSync");
     }
 
     static void push(@NonNull CalendarEvent event) {

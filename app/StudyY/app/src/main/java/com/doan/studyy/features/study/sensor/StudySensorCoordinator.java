@@ -185,12 +185,12 @@ public final class StudySensorCoordinator {
         started = true;
 
         if (!detector.isAvailable()) {
-            Log.w(TAG, "máy không có cảm biến tiệm cận lẫn gia tốc kế");
+            Log.w(TAG, "may khong co cam bien tien lai lan gia toc ke");
             return;
         }
 
         detector.start();
-        Log.d(TAG, "bắt đầu theo dõi hướng và độ ổn định chuyển động"
+        Log.d(TAG, "bat dau theo doi huong va do on dinh chuyen dong"
                 + (detector.usesMotionStability()
                 ? " (accelerometer)" : " (orientation)"));
 
@@ -219,7 +219,7 @@ public final class StudySensorCoordinator {
         mainHandler.removeCallbacksAndMessages(null);
         tracker.reset();
         started = false;
-        Log.d(TAG, "dừng theo dõi cảm biến");
+        Log.d(TAG, "dung theo doi cam bien");
     }
 
     /**
@@ -249,8 +249,8 @@ public final class StudySensorCoordinator {
             return;
         }
 
-        Log.w(TAG, "lệch trạng thái: cảm biến báo covered=" + weReportedCovered
-                + " nhưng server là " + session.getStatus() + " - gui lai");
+        Log.w(TAG, "lech trang thai: cam bien bao covered=" + weReportedCovered
+                + " nhung server la " + session.getStatus() + " - gui lai");
 
         if (weReportedCovered) {
             controller.faceDown();
@@ -271,18 +271,18 @@ public final class StudySensorCoordinator {
             @Override
             public void faceDown() {
                 controller.faceDown();
-                Log.d(TAG, "bắt đầu tính giờ (úp xuống và ổn định)");
+                Log.d(TAG, "bat dau tinh gio (up xuong va on dinh)");
             }
 
             @Override
             public void pickUp() {
                 controller.pickUp();
-                Log.d(TAG, "tạm dừng tính giờ (nhấc lên hoặc mất ổn định)");
+                Log.d(TAG, "tam dung tinh gio (nhac len hoac mat on dinh)");
             }
         });
 
         if (!sent) {
-            Log.d(TAG, "cảm biến " + covered + " nhưng không đổi trạng thái");
+            Log.d(TAG, "cam bien " + covered + " nhung khong doi trang thai");
         }
     }
 }

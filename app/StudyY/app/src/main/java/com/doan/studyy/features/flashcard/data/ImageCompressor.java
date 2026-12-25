@@ -31,7 +31,7 @@ public final class ImageCompressor {
     private static final int[] QUALITIES = {85, 75, 65, 55, 45};
 
     private ImageCompressor() {
-        throw new AssertionError("Không tạo instance cho ImageCompressor");
+        throw new AssertionError("Khong tao instance cho ImageCompressor");
     }
 
     /**
